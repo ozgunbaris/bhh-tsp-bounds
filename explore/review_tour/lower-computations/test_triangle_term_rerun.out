@@ -1,0 +1,6 @@
+gamma52 and H bounds valid
+cov_angle_hi valid
+arcs_union_hi valid
+angle_hi valid
+ring-area lower bound valid in all cases (8336 with positive area); largest relative shortfall 1.000
+union3_upper_fast valid

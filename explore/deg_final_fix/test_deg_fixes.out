@@ -1,0 +1,64 @@
+=== F2: atan_hi and acos_hi at special arguments
+atan_hi(0.0) = 0.0
+atan_hi(-0.0) = 0.0
+atan_hi(nan) = 1.5707963267948968
+atan_hi(-1.0) = 1.5707963267948968
+atan_hi(-5e-324) = 1.5707963267948968
+atan_hi(-inf) = 1.5707963267948968
+atan_hi(inf) = 1.5707963267948968
+atan_hi(1e+300) = 1.5707963267948968
+acos_hi(nan) = 3.1415926535897936, atan_lo(nan) = 0.0, atan_lo(-1) = 0.0
+enclosures of atan (3013 arguments) and acos (3007 arguments) against 40-digit values: 0 violations
+
+=== F1 (a): completion counts of M_lower
+kappa=0.5 c=0.0 k=3 range 0..-1: value 8.947857016140055e-05, completed 112 of 112
+kappa=0.54 c=-0.08 k=3 range 0..-1: value 4.6647115229459596e-05, completed 112 of 112
+kappa=0.54 c=-0.08 k=3 range 10..47: value 9.04207753928691e-06, completed 37 of 37
+kappa=0.54 c=-0.08 k=4 range 400..428: value 1.201557230718989e-06, completed 28 of 28
+kappa=0.5 c=0.0 k=4 range 427..-1: value -1e-323, completed 1 of 1
+
+=== F1 (b): completion flags in a parallel loop with a division by zero in one iteration
+no zero: (sum, count) = (48.0, 8) for 8 iterations
+zero at iteration 0: raised SystemError
+zero at iteration 4: raised SystemError
+zero at iteration 7: raised SystemError
+zero at iteration 3: raised SystemError
+zero at iteration 1: raised SystemError
+
+=== F1 (c): run_deg.py with a stub module
+correct count: exit 0, 1 log line(s): M_lower kappa=0.54 c=-0.08 h=2^-6 zeta_cells=60 (step 0.005, last edge 0.3) tstep=0.005 first_squares=2..6 of 10 threads=2 value=0.000125 events=5 pos ...
+count one too small: exit 3, log lines 1, stderr: run_deg.py: only 4 of the 5 first squares of the range reached the end of their loop iteration; nothing was logged
+code file changed during the run: exit 3, log lines 1, stderr: run_deg.py: a code file changed between the import and the end of the run; nothing was logged
+NUMBA_CACHE_DIR set: exit 2
+range 7..2: exit 2
+
+=== F1 (d): a copy of M_lower in which one iteration ends before its last statement
+largest first squares of 10..46: 37 (1.705353862517451e-06) and 36 (1.611481474170527e-06); M_lower over the range: 9.04207753928691e-06
+driver exit code 0
+no injection:                           {'case': 'control', 'value': '9.04207753928691e-06', 'completed': 37}
+iteration 27 ends before 'part[t] = acc': {'case': 'skip', 'value': '7.336723676769461e-06', 'completed': 36}
+division by zero in iteration 26:       {'case': 'error', 'value': '7.430596065116384e-06', 'completed': 36}
+
+=== F3: sum_ranges_deg.py on synthetic logs
+valid cover: exit 0, sum 1.6199999999999994e-05
+duplicate line, an old-format line and a line with another level step: exit 0
+line with trailing text after the code field: exit 4
+lines with the code field of the files in this folder, no expect_code=: exit 0
+value -5e-324            -> exit 0, sum 3.6999999999999993e-06
+value -1e-300            -> exit 0, sum 3.6999999999999993e-06
+NaN value                -> stop: first squares 0..2: the value nan is not a finite number >= -1e-300
+infinite value           -> stop: first squares 0..2: the value inf is not a finite number >= -1e-300
+negative value           -> stop: first squares 0..2: the value -1e-09 is not a finite number >= -1e-300
+value below -1e-300      -> stop: first squares 0..2: the value -1.0000000000000002e-300 is not a finite number >= -1e-300
+other code field         -> stop: the lines carry 2 different sets of SHA-256 values of the code:
+code not of this folder  -> stop: the code field of the lines differs from the SHA-256 values of the code files in /Users/ozgunbaris/Documents/Northwestern/Second_Year/Bora's_problem/cert:
+code not expect_code=    -> stop: the code field of the lines differs from the code field given by expect_code=:
+wrong completion count   -> stop: first squares 0..2: 2 completed first squares instead of 3
+overlap                  -> stop: ranges overlap at first square 6
+one shared square        -> stop: ranges overlap at first square 2
+one shared last square   -> stop: ranges overlap at first square 7
+other level cells        -> stop: the lines do not have the same list of squares or the same level cells
+range outside the list   -> stop: first squares 7..10: the range does not lie in the list of 10 squares
+gap (squares 3..6 missing) -> exit 4; ['NOTE: the ranges do not cover all 10 first squares; the sum is a lower bound of a part']
+
+RESULT: PASS

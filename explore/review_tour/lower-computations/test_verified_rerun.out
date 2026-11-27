@@ -1,0 +1,11 @@
+elementary functions: all enclosures valid; worst widths: {'expneg': 6.115432341089525e-12, 'atan': 1.0359421442665613e-14, 'acos': 3.108624468950438e-14, 'erf': 2.942091015256665e-13, 'erfc': 2.942091015256794e-13}
+lens_bounds valid; worst width 7.827621075762181e-07
+union3_upper >= arc formula; worst relative excess with 2000 strips: 0.0006815474678198985
+  union3 arc formula 13.8320  Monte Carlo 13.8204
+  union3 arc formula 14.3529  Monte Carlo 14.3627
+  union3 arc formula 11.2593  Monte Carlo 11.2386
+  union3 arc formula 12.7138  Monte Carlo 12.7071
+  union3 arc formula 16.7221  Monte Carlo 16.7264
+gamma52_lo valid
+G_upper (point cells) >= float value; worst excess 1.3655743202889425e-14
+tail_upper valid

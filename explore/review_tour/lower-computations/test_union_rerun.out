@@ -1,0 +1,7 @@
+radii as in the computations: 200000 cases, violations 0, largest relative excess outside fallback 1.32e-13, mean relative excess of the strip bound 1.26e-03
+   cases: one disk 0.567, two disks 0.224, circle covered 0.024, lens inside 0.020, generic 0.166, fallback 0.000
+comparable radii: 200000 cases, violations 0, largest relative excess outside fallback 1.04e-13, mean relative excess of the strip bound 1.28e-03
+   cases: one disk 0.013, two disks 0.245, circle covered 0.037, lens inside 0.122, generic 0.582, fallback 0.000
+arbitrary radii: 200000 cases, violations 0, largest relative excess outside fallback 1.39e-13, mean relative excess of the strip bound 1.26e-03
+   cases: one disk 0.402, two disks 0.464, circle covered 0.007, lens inside 0.026, generic 0.087, fallback 0.013
+high precision: bound >= exact area in 3000 cases; largest relative excess 6.84e-14

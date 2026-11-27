@@ -1,0 +1,57 @@
+Folder ub_lab_other: scripts, logs and saved tables (23 November 2026).
+Interpreter: /opt/anaconda3/bin/python3, one thread per run, nice -n 15.  All seeds are fixed in the scripts.
+
+Modules
+  fsm.py          frontier state machines (early decision; options: cap on points that are not closed, two main paths)
+  offline.py      strip simulation, offline dynamic programme on exact distances, rolling-horizon rule
+  chain.py        classes, cost tables (jensen, subK, lowK, quad, okeefe), early-decision Bellman operator
+  fwd.py          forward operator on the early machine (operator of the Lean repository), one step and m steps
+  multistep.py    late-decision machine, causal Bellman operator with m-step look-ahead, coarse look-ahead variant
+  graded.py       late-decision chain with fine classes for the oldest window points and coarse classes for the newest
+  classdp.py      simulation of the offline optimum on class costs (gap/height classes, box lattice)
+
+Experiments (script -> logs)
+  fsm.py                 -> fsm_selftest.log              state and transition counts
+  e1_validate.py         -> e1_validate.log               offline DP against the listed J(w,h); seed 7301
+  e2_openpoint.py        -> e2_openpoint_*.log, e2_res_*.npz   cap on points that are not closed; seed 7302 + 100 h^2
+  e3_twopaths.py         -> e3_twopaths.log               two parallel paths; seed 7303 + 100 H^2
+  e4_blocks.py           -> e4_blocks_h4.84.log           restriction of the frontier state every m points; seed 7304 + 100 h^2
+  e5_classloss.py        -> e5_h*_w*.log                  offline optimum on class costs; seed 7305 + 100 h^2
+  e7_tubes.py            -> e7_tubes_h*.log               re-centred strips; seed 7307 + 1000 rho + 100 h^2
+  e7b_tubes_heights.py   -> e7b_tubes_*.log               re-centred strips with different heights; seed 7317 + ...
+  e8_orbit.py            -> e8_orbit_*.log                number of distinct relative-value vectors; seed 7308
+  c1_cal.py              -> c1_cal_w2_jensen.log, c1_cal_w3_jensen.log (+ .npz tables)   CAL-2, CAL-3
+  chain.py               -> chain_selftest.log            cost tables against the exact w = 1 value
+  fwd.py                 -> fwd_selftest.log              forward operator, h = sqrt(3), 8x8, Jensen
+  multistep.py           -> multistep_selftest.log        late chain w = 2, 3 and early chain by a second code path
+  c2_repo_grid.py        -> c2_*.log, c2_V_*.npy          grid of the Lean repository (h = 11/5, w = 4, 4x6)
+  c3_chain.py            -> c3_*.log, c3_V_*.npy          chains for general (h, w, grid, m)
+  graded.py              -> g_h*.log, g_V_*.npy           two class resolutions
+  c5_tablefree.py        -> c5_tablefree_w3.log           potential on frontier states only
+  v1_policy_sim.py       -> v1_policy_w3.log, v1_policy_w4.log, v1_policy_w4_6x8.log   simulation of the rule of a saved table; seeds 7311, 7312, 7315
+  v2_graded_sim.py       -> v2_graded_*.log               the same for tables with two class resolutions; seeds 7313, 7314
+  (inline count)         -> d_reduction.log               table factor when height classes of closed points are dropped
+  collect.py             -> results_tables.txt            all numbers of the logs in one text file
+  run_*.sh               queue scripts that started the runs (kept for the record)
+
+Saved tables V (float64, numpy .npy; index = (frontier state * windows + window), window = gap digits then height digits,
+oldest first, as in chain.py): c1_cal_w*_jensen.npz, c2_V_*.npy, c3_V_*.npy, g_V_*.npy.
+Tables above 60 MB were deleted after use, except c3_V_h2_5.00_w4_6x8_late_quad_m1.npy (290 MB, used by v1_policy_w4_6x8.log);
+every deleted table is recomputed by the command in the first line of its log.
+Runs that were stopped by hand (no result line): forward operator with three steps for w = 3; blocks with m = 12 and at h^2 = 6;
+window with 4 fine points and one 2x3 coarse point (147 s per sweep, above the 25 minute limit).
+
+Reproduce the main numbers
+  python3 c1_cal.py 2 jensen ; python3 c1_cal.py 3 jensen           (CAL-2, CAL-3)
+  python3 multistep.py                                              (late chain w = 2, 3 on the calibration grid)
+  python3 c2_repo_grid.py fwd okeefe                                (0.8549324, operator and cost tables of the repository)
+  python3 c2_repo_grid.py late quad                                 (0.8528279)
+  python3 v1_policy_sim.py 4.84 4 4 6 c2_V_late_quad_w4_m1.npy 0.8528279 2000000 7312
+  python3 c3_chain.py 4.84 4 4 6 late quad 2 5 1e-8                 (two-step check, starts from the saved one-step table)
+  python3 e5_classloss.py 4.84 4 g:4:6:okeefe g:4:6:quad g:8:12:lazy b:0.2:8
+  python3 e7_tubes.py 6.0 0 0.2 0.35 0.45
+  python3 c3_chain.py 5.00 4 6 8 late quad 1 12 1e-7   (twice; second call continues from the saved table) -> 0.84883
+  python3 v1_policy_sim.py 5.00 4 6 8 c3_V_h2_5.00_w4_6x8_late_quad_m1.npy 0.8488259 3000000 7315
+  python3 graded.py 4.84 4 6 quad 3 1 2 3 45 1e-7 ; python3 v2_graded_sim.py 4.84 4 6 3 1 2 3 0.8547615 2000000 7313
+
+Not run: the function backward_look in multistep.py (look-ahead points that cannot receive edges); graded.py covers the more general case.

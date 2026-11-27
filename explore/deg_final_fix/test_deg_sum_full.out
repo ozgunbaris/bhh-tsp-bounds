@@ -1,0 +1,77 @@
+
+=== grid kappa=0.5 c=0.0 h=2^-3 level step 0.02 up to 0.3, bin step 0.0
+k=3: 112 squares in disk_cells, 112 in the exact upper half; same squares: True; weights above the exact ones: 0; below: 0; lower half is the mirror image: True
+level cells 15, size bins 1 (last shift 0.0)
+enumeration: 752640 calls of single_cell, 22066 positive cells, 40 s
+M_lower                8.947857016140055e-05  (events 13488, positive 5592, completed 112 of 112)
+REP  (exact, visited pairs with factors 4 and 2)   8.9478570161401571e-05
+FULL (exact, all ordered pairs, no symmetry)       8.9478570161402533e-05
+enumeration of the visited pairs: usable cells 13488, positive cells 5592
+(REP - M_lower) / REP = 1.129e-14   (M_lower - FULL) / FULL = -2.217e-14
+ranges [0, 28, 35, 109, 112]: sum 8.947857016140061e-05, relative difference to the whole run 6.06e-16, completion counts equal the range lengths: True
+ranges [0, 7, 62, 93, 112]: sum 8.947857016140091e-05, relative difference to the whole run 3.94e-15, completion counts equal the range lengths: True
+ranges [0, 18, 85, 90, 112]: sum 8.94785701614008e-05, relative difference to the whole run 2.73e-15, completion counts equal the range lengths: True
+range arguments: (5,5) -> 0.0 [0], (7,3) -> 0.0 [0], (-4,nc+9) equals the whole run: True [112], (nc,-1) -> 0.0 [0]
+grid done in 63 s
+
+=== grid kappa=0.54 c=-0.08 h=2^-3 level step 0.02 up to 0.3, bin step 0.04
+k=3: 112 squares in disk_cells, 112 in the exact upper half; same squares: True; weights above the exact ones: 0; below: 0; lower half is the mirror image: True
+level cells 15, size bins 33 (last shift 2.6400000000000023)
+enumeration: 24837120 calls of single_cell, 69571 positive cells, 234 s
+M_lower                4.6647115229459596e-05  (events 48456, positive 17604, completed 112 of 112)
+REP  (exact, visited pairs with factors 4 and 2)   4.6647115229460267e-05
+FULL (exact, all ordered pairs, no symmetry)       4.6647115351130526e-05
+enumeration of the visited pairs: usable cells 48456, positive cells 17604
+(REP - M_lower) / REP = 1.441e-14   (M_lower - FULL) / FULL = -2.608e-09
+ranges [0, 14, 70, 106, 112]: sum 4.6647115229459826e-05, relative difference to the whole run 4.94e-15, completion counts equal the range lengths: True
+ranges [0, 23, 49, 101, 112]: sum 4.664711522945969e-05, relative difference to the whole run 2.03e-15, completion counts equal the range lengths: True
+ranges [0, 21, 92, 94, 112]: sum 4.664711522945974e-05, relative difference to the whole run 3.05e-15, completion counts equal the range lengths: True
+range arguments: (5,5) -> 0.0 [0], (7,3) -> 0.0 [0], (-4,nc+9) equals the whole run: True [112], (nc,-1) -> 0.0 [0]
+grid done in 239 s
+
+=== grid kappa=0.5 c=0.0 h=2^-2 level step 0.005 up to 0.3, bin step 0.0
+k=2: 30 squares in disk_cells, 30 in the exact upper half; same squares: True; weights above the exact ones: 0; below: 0; lower half is the mirror image: True
+level cells 60, size bins 1 (last shift 0.0)
+enumeration: 216000 calls of single_cell, 22 positive cells, 2 s
+M_lower                1.2145243014398715e-07  (events 58, positive 10, completed 30 of 30)
+REP  (exact, visited pairs with factors 4 and 2)   1.2145243014398765e-07
+FULL (exact, all ordered pairs, no symmetry)       1.2145243014398757e-07
+enumeration of the visited pairs: usable cells 58, positive cells 10
+(REP - M_lower) / REP = 4.204e-15   (M_lower - FULL) / FULL = -3.512e-15
+ranges [0, 2, 17, 21, 30]: sum 1.2145243014398734e-07, relative difference to the whole run 1.53e-15, completion counts equal the range lengths: True
+ranges [0, 4, 14, 22, 30]: sum 1.214524301439873e-07, relative difference to the whole run 1.31e-15, completion counts equal the range lengths: True
+ranges [0, 22, 23, 27, 30]: sum 1.214524301439873e-07, relative difference to the whole run 1.31e-15, completion counts equal the range lengths: True
+range arguments: (5,5) -> 0.0 [0], (7,3) -> 0.0 [0], (-4,nc+9) equals the whole run: True [30], (nc,-1) -> 0.0 [0]
+grid done in 2 s
+
+=== grid kappa=0.54 c=-0.08 h=2^-2 level step 0.005 up to 0.3, bin step 0.005
+k=2: 30 squares in disk_cells, 30 in the exact upper half; same squares: True; weights above the exact ones: 0; below: 0; lower half is the mirror image: True
+level cells 60, size bins 260 (last shift 2.600000000000002)
+enumeration: 56160000 calls of single_cell, 206 positive cells, 622 s
+M_lower                1.0309531717395788e-07  (events 2055, positive 103, completed 30 of 30)
+REP  (exact, visited pairs with factors 4 and 2)   1.030953171739596e-07
+FULL (exact, all ordered pairs, no symmetry)       1.030953175319175e-07
+enumeration of the visited pairs: usable cells 2055, positive cells 103
+(REP - M_lower) / REP = 1.669e-14   (M_lower - FULL) / FULL = -3.472e-09
+ranges [0, 11, 19, 26, 30]: sum 1.0309531717395797e-07, relative difference to the whole run 8.99e-16, completion counts equal the range lengths: True
+ranges [0, 5, 17, 30]: sum 1.0309531717395788e-07, relative difference to the whole run 0.00e+00, completion counts equal the range lengths: True
+ranges [0, 1, 2, 10, 30]: sum 1.0309531717395788e-07, relative difference to the whole run 0.00e+00, completion counts equal the range lengths: True
+range arguments: (5,5) -> 0.0 [0], (7,3) -> 0.0 [0], (-4,nc+9) equals the whole run: True [30], (nc,-1) -> 0.0 [0]
+grid done in 622 s
+
+=== disk_cells against the exact list
+k=2: 30 squares in disk_cells, 30 in the exact upper half; same squares: True; weights above the exact ones: 0; below: 0; lower half is the mirror image: True
+k=3: 112 squares in disk_cells, 112 in the exact upper half; same squares: True; weights above the exact ones: 0; below: 0; lower half is the mirror image: True
+k=4: 428 squares in disk_cells, 428 in the exact upper half; same squares: True; weights above the exact ones: 0; below: 0; lower half is the mirror image: True
+k=5: 1650 squares in disk_cells, 1650 in the exact upper half; same squares: True; weights above the exact ones: 0; below: 0; lower half is the mirror image: True
+k=6: 6528 squares in disk_cells, 6528 in the exact upper half; same squares: True; weights above the exact ones: 0; below: 0; lower half is the mirror image: True
+
+=== level edges and size bins of the production grid (kappa = 0.54, c = -0.08, both steps 0.005)
+level edges: 60 cells, first edge np.float64(0.0), last edge np.float64(0.3), increasing: True
+size bins up to shift 2.6: 260 bins, edges decrease and shifts are valid (exact check)
+
+=== wrong arguments and short statistics array
+values for wrong arguments (kappa > 1, c > 0, k = 0, decreasing edges, tstep = 0 with c < 0, negative edge, kappa NaN, c NaN, statistics array of length 3): [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]; the short array is unchanged: True
+
+total time 931 s
+RESULT: PASS

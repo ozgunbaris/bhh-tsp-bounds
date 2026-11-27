@@ -1,0 +1,8 @@
+degenerate  configurations    25  no enclosure   0  violations 0  too wide 0  largest width 8.625e+00
+perturbed   configurations   150  no enclosure   0  violations 0  too wide 0  largest width 8.625e+00
+run-like    configurations   480  no enclosure   0  violations 0  too wide 0  largest width 6.946e-13
+random      configurations  1500  no enclosure   0  violations 0  too wide 0  largest width 2.164e-12
+cells (0.5, 0)      cells  240  with unions  187  unions  2458  with an upper disk  1297  four disks, upper circle crossing   448  failed 0  violations 0  too wide 0  largest width 4.796e-13
+cells (0.54, -0.08) cells  240  with unions  169  unions  2354  with an upper disk  1315  four disks, upper circle crossing   460  failed 0  violations 0  too wide 0  largest width 1.263e-12
+random radii        cells  600  with unions  557  unions  7300  with an upper disk  4480  four disks, upper circle crossing  1432  failed 0  violations 0  too wide 0  largest width 1.313e-12
+RESULT: PASS

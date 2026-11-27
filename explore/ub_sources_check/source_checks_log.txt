@@ -1,0 +1,132 @@
+Log of source comparisons, folder explore/ub_sources_check, 2026-11-23 (local time), 2026-11-24 (UTC)
+====================================================================================================
+
+Method
+------
+Every source was fetched again with fetch.sh (curl, user agent "generic-research-client").
+The body went to standard output and was read in the terminal. No source file was stored.
+fetch_log.txt holds one line per fetch: UTC time, SHA-256 of the body, byte count, URL.
+HTML pages were converted to text lines by html_text.py. PDF text came from "pdftotext -layout - -".
+No name, e-mail address or folder name was sent to any service.
+
+Repository state
+----------------
+https://api.github.com/repos/devinokeefe/travelling-sales-person-constant-bounds/commits?per_page=20
+  6 commits. Head of main: 68893eb2b4b0, 2026-11-23T23:53:05Z. Same head as in the collecting agent's file.
+.../tags
+  v2.0.0 -> 2a42a4b67148 (2026-11-23T02:55:34Z); v1.0.0 -> 69b864b97262 (2026-10-12T23:24:55Z).
+.../git/trees/main?recursive=1
+  71 files. BHHBounds/Upper has 14 files. With UpperBound, Audit, Asymptotics, Defs and Bounds this gives 19 files.
+
+O'Keefe repository, branch main (raw.githubusercontent.com/devinokeefe/travelling-sales-person-constant-bounds/main/)
+---------------------------------------------------------------------------------------------------------------------
+README.md (107 lines, read in full)
+  line 7: 0.650928770 <= beta <= 0.8549326. Lines 22-24: theorem with 8549326/10^7 + eps.
+  lines 51-55: 33 native_decide computations; the upper bound uses 5 (four cost tables and the fixed point).
+  lines 76-84: strips, edges at most four places apart, automaton with 56 states, potential checked in integers.
+  lines 97-98: Cert4.lean took about 2.5 hours on one thread of an i9-14900K.
+BHHBounds/UpperBound.lean (28 lines, read in full): theorem expectedTourLength_upper_bound, lines 14-16.
+BHHBounds/Upper/Cert4.lean (29 lines, read in full): one native_decide, line 16.
+BHHBounds/Audit.lean (98 lines, read in full): lines 47-54 list 5 native_decide axioms for the upper bound.
+BHHBounds/Upper/Cert4Spec.lean (533 lines; all lines outside the number tables read)
+  line 4: d = 4, G = 4, B = 6, h = 11/5. Line 12: costScale 10^7. Line 13: upperBoundInt4 = 8549326.
+  costFlat1..4 have 24, 96, 384 and 1,536 entries (parsed by check_costs_dp.py).
+  lines 197-205: an entry depends on the gap classes between the two points and on |difference of height classes|.
+  lines 399-464: dpStepArr, ceiling division by 24 (line 456), shift by entry 0 (lines 457-458).
+  line 466: 56 * 64 * 1296 = 4,644,864. Lines 467-471: the check. Line 473: dpPotential4 := computedpPotential4 22.
+  line 350: comment on 2.5B closure allocations.
+BHHBounds/Upper/DP.lean (545 lines; lines 1-330 read, declarations of 330-545 read)
+  lines 7-14: header. Lines 210-214: sum_listMin_le. Lines 235-248: optDP. Lines 306-314: dpOp.
+  lines 397-411: concave_dp_conditional_bound.
+BHHBounds/Upper/Automaton.lean (lines 1-250 read): lines 5-13 header, 67-72 state values, 76-128 definitions.
+BHHBounds/Upper/Automaton4.lean (307 lines; lines 1-120 read, whole file parsed by check_automaton.py)
+  line 6: 56 states and 140 transitions.
+BHHBounds/Upper/ExpBins.lean (lines 1-176 read): lines 129-131 expCut, 155-158 expBinSet, 163-164 mass 1/n.
+BHHBounds/Upper/Costs.lean (240 lines; comments and declarations read): lines 213-218 integral_sqrt_le_sqrt_of_le.
+BHHBounds/Upper/CostTableSound.lean (lines 1-140 and 830-990 read)
+  lines 6-13: header. Line 89: logBoundsQ = logBoundsFuelQ 14 8. Line 839: momentScale 10^12.
+  lines 882-890: moments of 4 and of 64 quantile classes. Lines 920-934: 256 sub-cells and the ceiling of their mean.
+  lines 939-982: the four table checks and their native_decide theorems.
+BHHBounds/Upper/StripDPBound.lean (lines 1-45 and 840-915 read)
+  lines 4-11: header (Exp(1) gaps, heights in (0, 11/5], path from 0 to 4 + m).
+  line 883: comment on the optimal walk for each discrete bin. Lines 884-911: the walk and the function len.
+BHHBounds/Upper/PoissonCoupling.lean (lines 1-45, 500-540, 855-892 read)
+  lines 509-523: mu = M * (11/5)^2. Lines 861-866: expectedTourLength_div_sqrt_le_of_dp.
+Text search over README.md and the 19 Lean files for: five, bandwidth 5, d = 5, limitation, limits of, future,
+memory, RAM, GB, simulat, monte, look-ahead, causal, policy, online, offline, hours, slack, suboptimal, tight.
+  2 hits: README.md line 97 (run time) and DP.lean line 23 (the word "memory" in a definition comment).
+
+O'Keefe repository, tag v1.0.0 (.../v1.0.0/)
+--------------------------------------------
+README.md (179 lines, read in full): lines 52-56 run times; lines 69-75 results table; lines 108-113 Lean run.
+runs/limits.txt (44 lines, read in full): 4 * 10^7 blocks, seed 20261009, standard errors 0.000026 to 0.000039.
+paper/tex/limits_table.tex, controls_table.tex, results_table.tex (read in full).
+paper/tex/sec5_computation.tex, sec6_remarks.tex (read; long lines cut at 420 characters).
+paper/tex/numbers.tex: SimBlocks 4*10^8, LimitSamples 4*10^7, LimitStepFirst 0.007, LimitStepLast 0.003,
+  LossFive 0.0046, LossMain 0.0077, MainCells 1.6*10^13, DongCaoRule 0.87467 +- 0.00012 (4*10^6 blocks).
+paper/tex/abstract.tex: Edmundson-Madansky inequality on a mesh finer than the partition.
+paper/tex/sec1_intro.tex line 37: the 0.8749 value of Dong and Cao is called not a proved bound.
+
+Dong and Cao, https://arxiv.org/html/2610.02809v1 (914 text lines)
+------------------------------------------------------------------
+Text lines 39 (abstract), 57-68 (Theorem 1.2), 436-489 (Table 1), 490-704 (Section 4, conclusion, code statement) read.
+HTML nesting checked: the block with id S1.Thmtheorem2 contains inequality (2) AND the sentence with inequality (3).
+Text search for words on computing time, machines, seeds and cell counts: no statement found.
+Line 704: the Python code is available on request.
+
+Gaudio and Guan, https://arxiv.org/html/2602.11250v1 (833 text lines)
+---------------------------------------------------------------------
+Text lines 139-195 (Tables 1 and 2, Theorem 3.1) and 305-374 (Tables 3 and 4, Corollary 4.1) read.
+
+Johnson and McGeoch 1997, https://www.cs.ubc.ca/~hutter/previous-earg/EmpAlgReadingGroup/TSP-JohMcg97.pdf (PDF text)
+---------------------------------------------------------------------------------------------------------------------
+Lines 462-491 (formula, limit .7124, spacefilling curve), 618-644 (Table 1), 920-944 (Table 3),
+1496-1523 (2.5-Opt and Or-Opt), 2073-2097 (Table 7), 3964-3966 (optimum 0.60 to 0.80 percent above the bound).
+
+Waterloo pages, https://www.math.uwaterloo.ca/~bico/beta/
+---------------------------------------------------------
+index (44 text lines), table.euc, table.euc.1m, table.tor read in full. bounds.100k: 100 lines, summarised in memory.
+
+Other
+-----
+https://arxiv.org/pdf/cond-mat/0403277 (PDF text): Table I at lines 190-200, method at lines 202-246.
+https://www2.eecs.berkeley.edu/Pubs/TechRpts/1977/ERL-m-77-31.pdf (PDF text, scanned): lines 715-778.
+https://archive.dimacs.rutgers.edu/Challenges/TSP/papers/stspchap.pdf: the text layer has no table numbers
+  (0 matches for 30.75, 1.92, 2.02). The tables of this chapter were NOT checked.
+
+Local computations (all with nice -n 15, one thread each, at most two at a time)
+--------------------------------------------------------------------------------
+check_automaton.py   -> check_automaton.log     (no random numbers)
+check_costs_dp.py    -> check_costs_dp.log      (no random numbers)
+  The first start was stopped by me because its output was buffered. The second start ran to the end.
+  The kept log is from a third start, after a correction of the last two diagnostic lines of the script.
+check_numbers.py     -> check_numbers.log       (no random numbers)
+selftest_bw4.py      -> selftest_bw4.log        (seed 20261123)
+sim_offline_bw4.py   -> sim_offline_bw4.log     (seeds 20261123 .. 20261138)
+sim_strip_bw.py      -> sim_strip_bw_planar.log, sim_strip_bw_cylinder.log   (seeds 20261124 + 1000 * case + strip)
+  A first start of sim_strip_bw.py with bandwidth 8 was stopped by me after 3 minutes because it would have run
+  longer than 25 minutes. The kept logs are from the second start without bandwidth 8 (551 s and 410 s).
+
+Results of the local computations (details in the logs)
+-------------------------------------------------------
+Automaton, bandwidth 4: 56 states and 140 transitions; identical to stateArr4 and predsArr4 of the repository.
+  41 states and 113 transitions lie on walks that return to the initial state.
+Automaton, bandwidth 5: 215 states, 727 transitions, 427,991,040 table entries for G = 4 and B = 6.
+  159 states and 587 transitions lie on walks that return to the initial state (316,514,304 table entries).
+Cost tables: each of the 2,040 integers of costFlat1..4 exceeds my floating-point value of
+  "mean over 256 sub-cells of sqrt(conditional second moment)" by 0.44 to 1.57 units of 1e-7.
+Fixed point: after 22 sweeps the check passes with 8549326 and fails with 8549325. 23 sweeps took 91 s on one thread.
+  The floating-point iteration converges to 0.854932506 (optimal average cost of the windowed problem).
+Simulation, bandwidth 4, h = 11/5, 16 strips of 10^6 points:
+  minimum table cost per point 0.843258 (standard error 0.000162);
+  minimum true length per point 0.831983 (standard error 0.000199).
+Simulation, planar strips, minimum true length per point of bandwidth-d paths (4 strips each):
+  h = 2.2: d = 4: 0.83236 (0.00055), d = 5: 0.82907 (0.00056), d = 6: 0.82817 (0.00056), d = 7: 0.82718 (0.00069)
+  h = 3:   d = 4: 0.83141 (0.00024), d = 5: 0.81580 (0.00023), d = 6: 0.80991 (0.00023), d = 7: 0.80792 (0.00073)
+  h = 4:   d = 5: 0.82463 (0.00016), d = 6: 0.80522 (0.00023), d = 7: 0.79592 (0.00054)
+  h = 5:   d = 6: 0.81251 (0.00043), d = 7: 0.79347 (0.00065)
+  Strips have 400,000 points for d <= 6 and 100,000 points for d = 7.
+Simulation, cylinders of width W, same quantity with periodic vertical distance:
+  W = 1: d = 4, 5, 6: 1.07498 (0.00149), d = 7: 1.07461 (0.00141)
+  W = 2: d = 4: 0.74638 (0.00024), d = 5: 0.74607 (0.00023), d = 6: 0.74602 (0.00024), d = 7: 0.74590 (0.00062)
+  W = 3: d = 5: 0.71996 (0.00017), d = 6: 0.71859 (0.00020), d = 7: 0.71755 (0.00030)

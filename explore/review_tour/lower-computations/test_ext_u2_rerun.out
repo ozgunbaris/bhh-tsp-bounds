@@ -1,0 +1,7 @@
+ce=2.0 kappa=0.5 c=0.0: cell value <= exact integrand at up to 3 points of each of 1500 cells (exact-union mode: mean ratio 0.952, min 0.696, max 0.9948; 0 points outside D skipped)
+ce=2.0 kappa=0.515 c=-0.03: cell value <= exact integrand at up to 3 points of each of 1500 cells (exact-union mode: mean ratio 0.926, min 0.014, max 0.9952; 0 points outside D skipped)
+ce=2.0 kappa=0.555 c=-0.12: cell value <= exact integrand at up to 3 points of each of 1500 cells (exact-union mode: mean ratio 0.919, min 0.310, max 0.9930; 0 points outside D skipped)
+ce=4.0 kappa=0.5 c=0.0: cell value <= exact integrand at up to 3 points of each of 1500 cells (exact-union mode: mean ratio 0.933, min 0.405, max 0.9966; 0 points outside D skipped)
+ce=4.0 kappa=0.515 c=-0.03: cell value <= exact integrand at up to 3 points of each of 1500 cells (exact-union mode: mean ratio 0.893, min 0.012, max 0.9944; 0 points outside D skipped)
+ce=4.0 kappa=0.555 c=-0.12: cell value <= exact integrand at up to 3 points of each of 1500 cells (exact-union mode: mean ratio 0.868, min 0.252, max 0.9840; 0 points outside D skipped)
+all tests passed

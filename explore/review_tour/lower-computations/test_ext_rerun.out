@@ -1,0 +1,10 @@
+1. Gamma(7/2), I7 and H at r = 0: bounds valid on 4000 inputs
+2a. covering half-angle bounds valid on 60000 inputs (largest gap for exact sides 7.1e-13)
+2b. triangle angle bounds valid on 20000 inputs
+2c. side and angle bounds of 3000 cells contain the values at random points of the cells
+3. free_area_lo <= exact free area on 4000 cells (mean ratio 0.860 where the area exceeds 0.001)
+4. ring_in_lo <= exact ring area on 4000 cells (mean ratio 0.720 where the area exceeds 1e-5)
+5. kappa=0.5 c=0.0: psi2_cell <= exact integrand at 3 points of each of 1500 cells (mean ratio 0.932, min 0.542)
+5. kappa=0.515 c=-0.03: psi2_cell <= exact integrand at 3 points of each of 1500 cells (mean ratio 0.882, min 0.006)
+5. kappa=0.555 c=-0.12: psi2_cell <= exact integrand at 3 points of each of 1500 cells (mean ratio 0.864, min 0.327)
+all tests passed
