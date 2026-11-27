@@ -1,0 +1,5 @@
+engine float r: max 0.854624838296312 min 0.854624838292735 ; verified max 0.8546248382963150
+own r: max 0.854624838296306 min 0.854624838211281
+own minus engine float r over all 13188096 states: max -2.220e-16 min -8.452e-11
+engine verified r minus own r: min 1.665e-15 max 8.453e-11
+spur tables: 24 rows; largest |engine upper end - own| 1.17e-15; own value above engine upper end by > 1e-14: 0 entries

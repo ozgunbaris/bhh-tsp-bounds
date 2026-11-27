@@ -1,0 +1,3 @@
+engine spur rows 168
+(1) 168 rows (mine 168), 129528 entries: largest |engine - mine| 1.22e-15 ; engine below mine by > 1e-14: 0
+(2) 60 random (row, J): engine R_J upper end minus exact value in units of one double: [1.09, 1.96]; entries below the exact value (R_J or 1 - R_J) or zero cases above 1e-50: 0; cases with exact R_J = 0: 11

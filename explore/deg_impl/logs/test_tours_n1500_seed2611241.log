@@ -1,0 +1,32 @@
+part A sample 0 block random done, 2 s
+part A sample 0 block open done, 4 s
+part A sample 0 block closed done, 6 s
+part A sample 1 block random done, 8 s
+part A sample 1 block open done, 9 s
+part A sample 1 block closed done, 11 s
+part A sample 2 block random done, 13 s
+part A sample 2 block open done, 15 s
+part A sample 2 block closed done, 16 s
+part B, sets of 4 points done, 22 s
+part B, sets of 5 points done, 28 s
+part B, sets of 6 points done, 34 s
+part B, sets of 7 points done, 42 s
+part B, sets of 8 points done, 47 s
+part B, sets of 9 points done, 63 s
+closed tours enumerated: 954034272; sets solved by the dynamic programme alone: 13524
+part A (subsets of a sample), radii kappa d3 + c/2        : 13500 sets, violations with Lr 0, with M 0, smallest slack -1.332e-15; Lr > 0 in 8350 sets (slack 0 in 145), M > 0 in 4833; sets with a far triple 4535, with a shared pair 2323; controls violated: W1 5073, W2 554, W3 38
+part A (subsets of a sample), radii a(x) d3(x)            : 13500 sets, violations with Lr 0, with M 0, smallest slack -8.882e-16; Lr > 0 in 12452 sets (slack 0 in 4), M > 0 in 9419; sets with a far triple 4535, with a shared pair 2323; controls violated: W1 525, W2 78, W3 1
+part A (subsets of a sample), integers 0..3 on all pairs  : 13500 sets, violations with Lr 0, with M 0, smallest slack 0.000e+00; Lr > 0 in 8637 sets (slack 0 in 0), M > 0 in 1807; sets with a far triple 4535, with a shared pair 2323; controls violated: W1 29, W2 2, W3 0
+part A (subsets of a sample), 0/1 on all pairs            : 13500 sets, violations with Lr 0, with M 0, smallest slack 0.000e+00; Lr > 0 in 3820 sets (slack 0 in 1), M > 0 in 885; sets with a far triple 4535, with a shared pair 2323; controls violated: W1 43, W2 2, W3 0
+part A (subsets of a sample), uniform on structural pairs : 13500 sets, violations with Lr 0, with M 0, smallest slack -1.776e-15; Lr > 0 in 12728 sets (slack 0 in 48), M > 0 in 8010; sets with a far triple 4535, with a shared pair 2323; controls violated: W1 1737, W2 435, W3 38
+part A (subsets of a sample), integers 0..2 on struct. pairs: 13500 sets, violations with Lr 0, with M 0, smallest slack 0.000e+00; Lr > 0 in 7017 sets (slack 0 in 51), M > 0 in 3523; sets with a far triple 4535, with a shared pair 2323; controls violated: W1 913, W2 93, W3 16
+part B (whole sets), radii kappa d3 + c/2        : 16500 sets, violations with Lr 0, with M 0, smallest slack -8.882e-16; Lr > 0 in 9456 sets (slack 0 in 165), M > 0 in 3552; sets with a far triple 10019, with a shared pair 2250; controls violated: W1 6925, W2 548, W3 10
+part B (whole sets), radii a(x) d3(x)            : 16500 sets, violations with Lr 0, with M 0, smallest slack -4.441e-16; Lr > 0 in 16401 sets (slack 0 in 14), M > 0 in 12842; sets with a far triple 10019, with a shared pair 2250; controls violated: W1 732, W2 134, W3 0
+part B (whole sets), integers 0..3 on all pairs  : 66000 sets, violations with Lr 0, with M 0, smallest slack 0.000e+00; Lr > 0 in 52620 sets (slack 0 in 16), M > 0 in 12635; sets with a far triple 40076, with a shared pair 9000; controls violated: W1 548, W2 55, W3 0
+part B (whole sets), 0/1 on all pairs            : 66000 sets, violations with Lr 0, with M 0, smallest slack 0.000e+00; Lr > 0 in 25712 sets (slack 0 in 62), M > 0 in 6352; sets with a far triple 40076, with a shared pair 9000; controls violated: W1 734, W2 72, W3 2
+part B (whole sets), uniform on structural pairs : 66000 sets, violations with Lr 0, with M 0, smallest slack 0.000e+00; Lr > 0 in 65900 sets (slack 0 in 10), M > 0 in 32831; sets with a far triple 40076, with a shared pair 9000; controls violated: W1 3877, W2 745, W3 10
+part B (whole sets), integers 0..2 on struct. pairs: 66000 sets, violations with Lr 0, with M 0, smallest slack 0.000e+00; Lr > 0 in 44399 sets (slack 0 in 129), M > 0 in 14330; sets with a far triple 40076, with a shared pair 9000; controls violated: W1 2569, W2 323, W3 14
+control W5 (whole sets of four points): 81000 weightings, violations with Lr 4026, with M 3056
+total violations of the lemma: 0
+violations of the controls W1, W2, W3: 23705 3041 129
+RESULT: PASS

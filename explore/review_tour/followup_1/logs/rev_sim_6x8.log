@@ -1,0 +1,9 @@
+  arrival 2500000: 48.6s, mean length 0.848954, mean cost bound 0.849912
+  arrival 5000000: 99.8s, mean length 0.848664, mean cost bound 0.849531
+  arrival 7500000: 132.9s, mean length 0.848441, mean cost bound 0.849332
+points 10000000, arrivals with edges 9999996, label mismatches 0, choice-list mismatches 0
+completion edges 2 (<= w-1 = 3); edges 9999999 (= N-1: True); components 1; cycles 0; max degree 2; ends [1, 9999997] (vertex 1 is an end: True); largest rank span 4 (<= w: True)
+mean exact length per arrival 0.848516 +- 0.000180 (batch means); mean cost bound of the chosen edges 0.849381 +- 0.000165; verified g 0.8496777257
+g - mean length = 0.001162 (6.4 se);  g - mean cost bound = 0.000297 (1.8 se)
+seconds 167.1
+nice -n 15 /opt/anaconda3/bin/python3 rev_sim.py "$PWD/engine" 5 6 8 3 24 4    176.57s user 0.81s system 100% cpu 2:55.71 total

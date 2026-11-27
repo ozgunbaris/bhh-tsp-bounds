@@ -1,0 +1,11 @@
+kappa=0.5 c=0.0 h=2^-2 step=0.02 tstep=0.0 range=0..-1 value=7.313577014774481e-08 (0.0% of the exact value) events=11 cpu_seconds=0
+kappa=0.5 c=0.0 h=2^-3 step=0.02 tstep=0.0 range=0..-1 value=8.947857016140055e-05 (5.1% of the exact value) events=13488 cpu_seconds=0
+kappa=0.5 c=0.0 h=2^-4 step=0.02 tstep=0.0 range=0..-1 value=0.00046432561478034336 (26.7% of the exact value) events=425447 cpu_seconds=8
+kappa=0.5 c=0.0 h=2^-5 step=0.02 tstep=0.0 range=0..-1 value=0.0008621086800426883 (49.5% of the exact value) events=8399498 cpu_seconds=161
+kappa=0.5 c=0.0 h=2^-4 step=0.01 tstep=0.0 range=0..-1 value=0.0005178524837358598 (29.7% of the exact value) events=886574 cpu_seconds=17
+kappa=0.5 c=0.0 h=2^-4 step=0.005 tstep=0.0 range=0..-1 value=0.0005445907049996493 (31.3% of the exact value) events=1806249 cpu_seconds=33
+kappa=0.54 c=-0.08 h=2^-2 step=0.02 tstep=0.04 range=0..-1 value=1.9883675452737493e-08 (0.0% of the exact value) events=28 cpu_seconds=0
+kappa=0.54 c=-0.08 h=2^-3 step=0.02 tstep=0.04 range=0..-1 value=4.6647115229459596e-05 (2.9% of the exact value) events=48456 cpu_seconds=1
+kappa=0.54 c=-0.08 h=2^-4 step=0.02 tstep=0.04 range=0..-1 value=0.00028977345413447076 (17.8% of the exact value) events=1813769 cpu_seconds=44
+kappa=0.54 c=-0.08 h=2^-5 step=0.02 tstep=0.04 range=0..-1 value=0.0005613190712745274 (34.5% of the exact value) events=38279462 cpu_seconds=954
+kappa=0.54 c=-0.08 h=2^-4 step=0.02 tstep=0.02 range=0..-1 value=0.00033027828820727015 (20.3% of the exact value) events=3904406 cpu_seconds=100

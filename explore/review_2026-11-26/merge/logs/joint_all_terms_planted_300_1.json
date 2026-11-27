@@ -1,0 +1,50 @@
+{
+ "family": "planted",
+ "count": 300,
+ "seed": 1,
+ "seconds": 0.3,
+ "stats": {
+  "windows": 300,
+  "with_group": 69,
+  "with_V_group": "15",
+  "with_tri_one_point": 13,
+  "pos_gap": "266",
+  "pos_M": "39"
+ },
+ "failures": {
+  "main_M": 0,
+  "main_L": 0,
+  "ctrl_naive": 0,
+  "ctrl_gap1": 60,
+  "ctrl_M2": 0,
+  "length_form": 0
+ },
+ "largest_deficit": {
+  "main_M": 1.1102230246251565e-16,
+  "main_L": 1.1102230246251565e-16,
+  "ctrl_naive": 1.1102230246251565e-16,
+  "ctrl_gap1": 3.0613086403872725,
+  "ctrl_M2": 1.1102230246251565e-16,
+  "length_form": -4.440892098500626e-16
+ },
+ "first_failure": {
+  "ctrl_gap1": {
+   "mode": "tied",
+   "m": 9,
+   "deficit": 0.014205572738462902,
+   "terms": {
+    "gam": 0,
+    "dp": 0.0,
+    "M_out": 0.0,
+    "M_all": 0.0,
+    "L_out": 0.0,
+    "A": 3.1382834244640265,
+    "nF": 0,
+    "nG": 0,
+    "nV": 2,
+    "nY": 0
+   },
+   "lhs": 3.1240778517255636
+  }
+ }
+}

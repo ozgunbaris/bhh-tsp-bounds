@@ -1,0 +1,13 @@
+sample 10 of 40, 8 s
+sample 20 of 40, 16 s
+sample 30 of 40, 23 s
+sample 40 of 40, 30 s
+kappa = 0.50, c = +0.00: 40 samples of 500000 points, seeds 2611301..2611340
+   E[M]  = 0.0017394 +- 0.0000021
+   E[Lr] = 0.0025715 +- 0.0000024
+   P(M > 0) = 0.07201 +- 0.00007
+kappa = 0.54, c = -0.08: 40 samples of 500000 points, seeds 2611301..2611340
+   E[M]  = 0.0016244 +- 0.0000020
+   E[Lr] = 0.0024747 +- 0.0000023
+   P(M > 0) = 0.07821 +- 0.00007
+NUMBA_NUM_THREADS=3 nice -n 15 /opt/anaconda3/bin/python3 sim_M.py 500000 40   55.43s user 0.71s system 180% cpu 31.184 total

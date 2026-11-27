@@ -1,0 +1,4 @@
+tables of the same classes: g_verified = 0.9115881197743702
+spur tables made for another strip height (h^2 = 9): accepted, g_verified = 1.0421627070741024
+spur tables made for another number of height classes (Ny = 8): accepted, g_verified = 0.9115881197743702
+spur tables made for another gap grid (pow:2): accepted, g_verified = 0.9167930481081116

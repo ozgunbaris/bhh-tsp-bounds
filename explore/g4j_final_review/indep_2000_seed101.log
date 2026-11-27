@@ -1,0 +1,3 @@
+cells=2000 {'B': 395, 'rand': 528, 'A': 586, 'c0': 491} cells_with_positive_bound=1523 shapes=12964 comparisons=478244 with_positive_bound=478244 cell_value_checks=1521
+max bound/exact=1.000000000000 max val/size_integral=0.996460338 min P=7.34233e-5 failures=0 [95 s]
+exit 0

@@ -1,0 +1,25 @@
+late  w=2 d=1: live 4, choices 5, spur states 1, configurations explored 4524  EQUAL
+late  w=2 d=2: live 3, choices 4, spur states 1, configurations explored 4518  EQUAL
+late  w=3 d=1: live 15, choices 27, spur states 4, configurations explored 4590  EQUAL
+late  w=3 d=2: live 11, choices 22, spur states 3, configurations explored 4566  EQUAL
+late  w=3 d=3: live 11, choices 22, spur states 3, configurations explored 4566  EQUAL
+late  w=4 d=1: live 56, choices 140, spur states 15, configurations explored 4836  EQUAL
+late  w=4 d=2: live 41, choices 113, spur states 11, configurations explored 4746  EQUAL
+late  w=4 d=3: live 41, choices 113, spur states 11, configurations explored 4746  EQUAL
+late  w=4 d=4: live 41, choices 113, spur states 11, configurations explored 4746  EQUAL
+early w=2 d=1: live 3, choices 4, spur states 1, configurations explored 1835  EQUAL
+early w=2 d=2: live 3, choices 4, spur states 0, configurations explored 4524  EQUAL
+early w=3 d=1: live 11, choices 22, spur states 3, configurations explored 2638  EQUAL
+early w=3 d=2: live 11, choices 22, spur states 3, configurations explored 2416  EQUAL
+early w=3 d=3: live 11, choices 22, spur states 0, configurations explored 4590  EQUAL
+early w=4 d=1: live 41, choices 113, spur states 11, configurations explored 3326  EQUAL
+early w=4 d=2: live 41, choices 113, spur states 11, configurations explored 3347  EQUAL
+early w=4 d=3: live 41, choices 113, spur states 11, configurations explored 3408  EQUAL
+early w=4 d=4: live 41, choices 113, spur states 0, configurations explored 4836  EQUAL
+free  w=2 d=1: live 4, choices 8, spur states 1, configurations explored 1216  EQUAL
+free  w=2 d=2: live 4, choices 8, spur states 1, configurations explored 1216  EQUAL
+free  w=3 d=1: live 15, choices 76, spur states 4, configurations explored 1260  EQUAL
+free  w=3 d=2: live 15, choices 76, spur states 4, configurations explored 1260  EQUAL
+free  w=3 d=3: live 15, choices 76, spur states 4, configurations explored 1260  EQUAL
+RESULT automaton: all tables equal (26s)
+nice -n 15 /opt/anaconda3/bin/python3 check_spur_automaton.py ../src  19.23s user 1.22s system 79% cpu 25.816 total

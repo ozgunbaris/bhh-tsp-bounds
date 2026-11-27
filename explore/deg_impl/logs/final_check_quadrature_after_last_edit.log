@@ -1,0 +1,3 @@
+E[M] = 0.0017392 +- 0.0000010   (share of points with a nonzero integrand 0.0944)
+E[M] = 0.0016228 +- 0.0000016   (share of points with a nonzero integrand 0.1004)
+20000 configurations: largest difference to the boundary-arc routine 7.798e-08 (kinds 0 to 2); largest relative difference to the grid count 3.954e-05 (every 50th configuration, all kinds)

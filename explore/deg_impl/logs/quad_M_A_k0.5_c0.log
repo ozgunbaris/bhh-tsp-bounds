@@ -1,0 +1,10 @@
+  scrambling 0: 0.00174084  (3 s)
+  scrambling 1: 0.00173797  (4 s)
+  scrambling 2: 0.00174147  (4 s)
+  scrambling 3: 0.00174286  (5 s)
+  scrambling 4: 0.00174219  (5 s)
+  scrambling 5: 0.00174086  (5 s)
+  scrambling 6: 0.00173796  (6 s)
+  scrambling 7: 0.00174177  (6 s)
+Form A, kappa 0.5, c 0, 8 scramblings of 2^19 Sobol points, seed 2613001, threads 3
+E[M] = 0.0017407 +- 0.0000006   (share of points with a nonzero integrand 0.0946)

@@ -1,0 +1,14 @@
+single cells accepted: 24 after 179 tries
+union  0 n=2 centres equal: True radii equal: True | fused lo=3.1415926535897913 hi=3.1415926535897953 | two roundings lo=3.1415926535897913 hi=3.1415926535897953 | line differs: False
+union  1 n=3 centres equal: True radii equal: True | fused lo=7.202849862854717 hi=7.202849862854825 | two roundings lo=7.202849862854717 hi=7.202849862854825 | line differs: False
+union  2 n=4 centres equal: True radii equal: False | fused lo=11.547967926271847 hi=11.547967926271937 | two roundings lo=11.547967926271843 hi=11.547967926271935 | line differs: True
+union  3 n=2 centres equal: True radii equal: False | fused lo=7.411817197539287 hi=7.411817197539362 | two roundings lo=7.411817197539287 hi=7.411817197539358 | line differs: True
+union  4 n=3 centres equal: True radii equal: True | fused lo=7.828926430447487 hi=7.82892643044756 | two roundings lo=7.828926430447487 hi=7.82892643044756 | line differs: False
+union  5 n=4 centres equal: True radii equal: False | fused lo=6.050572116290808 hi=6.050572116290851 | two roundings lo=6.050572116290808 hi=6.050572116290851 | line differs: False
+union  6 n=2 centres equal: True radii equal: True | fused lo=4.832916117710782 hi=4.832916117710824 | two roundings lo=4.832916117710782 hi=4.832916117710824 | line differs: False
+union  7 n=3 centres equal: True radii equal: False | fused lo=5.253617614215598 hi=5.253617614215672 | two roundings lo=5.253617614215599 hi=5.253617614215671 | line differs: True
+union  8 n=4 centres equal: True radii equal: False | fused lo=7.10298626695448 hi=7.102986266954608 | two roundings lo=7.10298626695448 hi=7.102986266954606 | line differs: True
+union  9 n=2 centres equal: True radii equal: False | fused lo=4.02122696376696 hi=4.021226963767009 | two roundings lo=4.02122696376696 hi=4.021226963767008 | line differs: True
+union 10 n=3 centres equal: True radii equal: True | fused lo=6.448914998272503 hi=6.448914998272701 | two roundings lo=6.448914998272503 hi=6.448914998272701 | line differs: False
+union 11 n=4 centres equal: True radii equal: True | fused lo=7.725224193913516 hi=7.7252241939136095 | two roundings lo=7.725224193913516 hi=7.7252241939136095 | line differs: False
+union lines that differ between fused and two-rounding draws: 5 of 12

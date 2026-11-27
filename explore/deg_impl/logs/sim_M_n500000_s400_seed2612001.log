@@ -1,0 +1,48 @@
+sample 10 of 400, 8 s
+sample 20 of 400, 16 s
+sample 30 of 400, 25 s
+sample 40 of 400, 33 s
+sample 50 of 400, 41 s
+sample 60 of 400, 49 s
+sample 70 of 400, 56 s
+sample 80 of 400, 64 s
+sample 90 of 400, 71 s
+sample 100 of 400, 78 s
+sample 110 of 400, 85 s
+sample 120 of 400, 92 s
+sample 130 of 400, 100 s
+sample 140 of 400, 107 s
+sample 150 of 400, 114 s
+sample 160 of 400, 121 s
+sample 170 of 400, 128 s
+sample 180 of 400, 135 s
+sample 190 of 400, 143 s
+sample 200 of 400, 150 s
+sample 210 of 400, 157 s
+sample 220 of 400, 165 s
+sample 230 of 400, 172 s
+sample 240 of 400, 179 s
+sample 250 of 400, 186 s
+sample 260 of 400, 194 s
+sample 270 of 400, 200 s
+sample 280 of 400, 208 s
+sample 290 of 400, 216 s
+sample 300 of 400, 225 s
+sample 310 of 400, 232 s
+sample 320 of 400, 239 s
+sample 330 of 400, 247 s
+sample 340 of 400, 254 s
+sample 350 of 400, 261 s
+sample 360 of 400, 269 s
+sample 370 of 400, 275 s
+sample 380 of 400, 283 s
+sample 390 of 400, 291 s
+sample 400 of 400, 298 s
+kappa = 0.50, c = +0.00: 400 samples of 500000 points, seeds 2612001..2612400
+   E[M]  = 0.0017413 +- 0.0000006
+   E[Lr] = 0.0025720 +- 0.0000008
+   P(M > 0) = 0.07199 +- 0.00002
+kappa = 0.54, c = -0.08: 400 samples of 500000 points, seeds 2612001..2612400
+   E[M]  = 0.0016266 +- 0.0000006
+   E[Lr] = 0.0024760 +- 0.0000008
+   P(M > 0) = 0.07824 +- 0.00002

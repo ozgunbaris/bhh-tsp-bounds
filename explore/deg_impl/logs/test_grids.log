@@ -1,0 +1,25 @@
+kappa=0.5 c=0.0 h=2^-2 step=0.02 tstep=0.0 range=0..-1 value=7.313577014774481e-08 (0.0% of the exact value) events=11 cpu_seconds=0
+kappa=0.5 c=0.0 h=2^-3 step=0.02 tstep=0.0 range=0..-1 value=8.947857016140055e-05 (5.1% of the exact value) events=13488 cpu_seconds=0
+kappa=0.5 c=0.0 h=2^-4 step=0.02 tstep=0.0 range=0..-1 value=0.00046432561478034336 (26.7% of the exact value) events=425447 cpu_seconds=8
+kappa=0.5 c=0.0 h=2^-4 step=0.01 tstep=0.0 range=0..-1 value=0.0005178524837358598 (29.7% of the exact value) events=886574 cpu_seconds=14
+kappa=0.5 c=0.0 h=2^-4 step=0.005 tstep=0.0 range=0..-1 value=0.0005445907049996493 (31.3% of the exact value) events=1806249 cpu_seconds=24
+kappa=0.54 c=-0.08 h=2^-2 step=0.02 tstep=0.04 range=0..-1 value=1.9883675452737493e-08 (0.0% of the exact value) events=28 cpu_seconds=0
+kappa=0.54 c=-0.08 h=2^-3 step=0.02 tstep=0.04 range=0..-1 value=4.6647115229459596e-05 (2.9% of the exact value) events=48456 cpu_seconds=1
+kappa=0.54 c=-0.08 h=2^-4 step=0.02 tstep=0.04 range=0..-1 value=0.00028977345413447076 (17.8% of the exact value) events=1813769 cpu_seconds=27
+kappa=0.54 c=-0.08 h=2^-4 step=0.02 tstep=0.02 range=0..-1 value=0.00033027828820727015 (20.3% of the exact value) events=3904406 cpu_seconds=69
+kappa=0.54 c=-0.08 h=2^-4 step=0.01 tstep=0.02 range=0..-1 value=0.00038481970490082413 (23.7% of the exact value) events=8241922 cpu_seconds=122
+from logs/verified_log.txt: kappa=0.5 c=0.0 h=2^-5 step=0.02 tstep=0.0 value=0.0008621086800426883 (49.5% of the exact value)
+from logs/verified_log.txt: kappa=0.54 c=-0.08 h=2^-5 step=0.02 tstep=0.04 value=0.0005613190712745274 (34.5% of the exact value)
+
+chain (k=2, step=0.02, tstep=0) -> (k=3, step=0.02, tstep=0) -> (k=4, step=0.02, tstep=0) -> (k=5, step=0.02, tstep=0): values 0.0000001, 0.0000895, 0.0004643, 0.0008621: increasing
+chain (k=4, step=0.02, tstep=0) -> (k=4, step=0.01, tstep=0) -> (k=4, step=0.005, tstep=0): values 0.0004643, 0.0005179, 0.0005446: increasing
+chain (k=2, step=0.02, tstep=0.04) -> (k=3, step=0.02, tstep=0.04) -> (k=4, step=0.02, tstep=0.04) -> (k=5, step=0.02, tstep=0.04): values 0.0000000, 0.0000466, 0.0002898, 0.0005613: increasing
+chain (k=4, step=0.02, tstep=0.04) -> (k=4, step=0.02, tstep=0.02) -> (k=4, step=0.01, tstep=0.02): values 0.0002898, 0.0003303, 0.0003848: increasing
+kappa=0.5 c=0.0 h=2^-3 step=0.02 tstep=0.0 range=0..40 value=1.7233701799065926e-05 (1.0% of the exact value) events=9290 cpu_seconds=0
+kappa=0.5 c=0.0 h=2^-3 step=0.02 tstep=0.0 range=40..-1 value=7.224486836233467e-05 (4.2% of the exact value) events=4198 cpu_seconds=0
+additivity: 1.7233701799065926e-05 + 7.224486836233467e-05 = 8.94785701614006e-05 against 8.947857016140055e-05, relative difference 4.54e-16
+kappa=0.54 c=-0.08 h=2^-3 step=0.02 tstep=0.04 range=0..40 value=9.440980236588659e-06 (0.6% of the exact value) events=33887 cpu_seconds=0
+kappa=0.54 c=-0.08 h=2^-3 step=0.02 tstep=0.04 range=40..-1 value=3.7206134992870976e-05 (2.3% of the exact value) events=14569 cpu_seconds=1
+additivity: 9.440980236588659e-06 + 3.7206134992870976e-05 = 4.664711522945964e-05 against 4.6647115229459596e-05, relative difference 8.72e-16
+values for wrong arguments (kappa > 1, c > 0, k = 0, decreasing edges, tstep = 0 with c < 0, negative edge, kappa not a number, c not a number): [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+RESULT: PASS

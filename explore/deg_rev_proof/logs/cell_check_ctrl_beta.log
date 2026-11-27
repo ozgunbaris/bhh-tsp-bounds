@@ -1,0 +1,2 @@
+kappa 0.5 c 0: 4000 usable cells, 71470 comparisons (32741 with positive cell value), P(E') > p in 1303 (largest excess 1.24e-01); mean cell value / mean point value = 0.572; 3s
+kappa 0.54 c -0.08: 4000 usable cells, 61212 comparisons (28838 with positive cell value), P(E') > p in 829 (largest excess 6.61e-02); mean cell value / mean point value = 0.522; 5s

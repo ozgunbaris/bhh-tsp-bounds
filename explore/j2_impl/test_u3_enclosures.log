@@ -1,0 +1,13 @@
+1. Gamma(9/2, z) and Gamma(11/2, z): bounds valid on 6000 inputs; largest relative width 4.0e-02 and 4.8e-03
+2. I9, I11, the closed forms for rmin = 0 and the powers of U: bounds valid on 6000 inputs (largest relative width of [I_lo, I_hi] 3.3e-02); guard for small U checked
+3. radii of closed vertices: 200000 configurations, violations 0, differences from union3_upper_exact 0, largest relative width 2.7e-13 (lower side 1.4e-13, upper side 1.3e-13)
+      cases: one disk 113343, two disks 44912, circle covered 4795, lens inside 4065, generic 32885, not certified 0
+3. comparable radii: 200000 configurations, violations 0, differences from union3_upper_exact 0, largest relative width 4.6e-13 (lower side 2.3e-13, upper side 2.3e-13)
+      cases: one disk 2615, two disks 48598, circle covered 7568, lens inside 24474, generic 116727, not certified 18
+3. arbitrary radii: 200000 configurations, violations 0, differences from union3_upper_exact 0, largest relative width 6.6e-13 (lower side 3.0e-13, upper side 3.6e-13)
+      cases: one disk 80354, two disks 93165, circle covered 1480, lens inside 5151, generic 17276, not certified 2574
+3. two large disks and a smaller disk: 200000 configurations, violations 0, differences from union3_upper_exact 0, largest relative width 1.9e-12 (lower side 9.2e-13, upper side 9.6e-13)
+      cases: one disk 41815, two disks 94290, circle covered 3436, lens inside 10026, generic 50433, not certified 0
+3. high precision: lower bound <= area with 30 digits <= upper bound in 2999 certified configurations; largest relative width 7.41e-14
+3. union2_lo <= float area <= union2_hi on 20000 pairs of disks
+all tests passed

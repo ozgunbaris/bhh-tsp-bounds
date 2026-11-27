@@ -1,0 +1,18 @@
+    program states that occur only right after a spur: 56
+    random walks: 30000 steps, conflicts with the recorded transitions: 0
+late w=5 d=1: explored labels=159 expansions=4770 conflicts=0 live(mine)=159 live(prog)=215 spur states(prog)=56 same states=True same choices=True same spurs=True n_choices=587
+    live states without spur transitions: 159; same set as with spurs: False
+    random walks: 30000 steps, conflicts with the recorded transitions: 0
+late w=5 d=2: explored labels=159 expansions=4770 conflicts=0 live(mine)=159 live(prog)=159 spur states(prog)=41 same states=True same choices=True same spurs=True n_choices=587
+    live states without spur transitions: 159; same set as with spurs: True
+    random walks: 30000 steps, conflicts with the recorded transitions: 0
+late w=5 d=3: explored labels=159 expansions=4770 conflicts=0 live(mine)=159 live(prog)=159 spur states(prog)=41 same states=True same choices=True same spurs=True n_choices=587
+    live states without spur transitions: 159; same set as with spurs: True
+    random walks: 30000 steps, conflicts with the recorded transitions: 0
+late w=5 d=4: explored labels=159 expansions=4770 conflicts=0 live(mine)=159 live(prog)=159 spur states(prog)=41 same states=True same choices=True same spurs=True n_choices=587
+    live states without spur transitions: 159; same set as with spurs: True
+    random walks: 30000 steps, conflicts with the recorded transitions: 0
+late w=5 d=5: explored labels=159 expansions=4770 conflicts=0 live(mine)=159 live(prog)=159 spur states(prog)=41 same states=True same choices=True same spurs=True n_choices=587
+    live states without spur transitions: 159; same set as with spurs: True
+ALL OK
+nice -n 15 python3 check_automaton_w5.py "../../upper/spur" 5 30 45  28.73s user 2.04s system 107% cpu 28.653 total

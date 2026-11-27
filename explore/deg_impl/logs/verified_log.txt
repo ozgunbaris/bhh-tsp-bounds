@@ -1,0 +1,9 @@
+M_lower kappa=0.5 c=0.0 h=2^-5 zeta_cells=15 (step 0.02, last edge 0.3) tstep=0.0 first_squares=0..1649 of 1650 threads=3 value=0.0008621086800426883 events=8399498 positive=4402170 seconds=60 cpu_seconds=174
+M_lower kappa=0.5 c=0.0 h=2^-5 zeta_cells=30 (step 0.01, last edge 0.3) tstep=0.0 first_squares=0..1649 of 1650 threads=3 value=0.0009502878669266124 events=17410445 positive=9183704 seconds=117 cpu_seconds=338
+M_lower kappa=0.54 c=-0.08 h=2^-5 zeta_cells=15 (step 0.02, last edge 0.3) tstep=0.04 first_squares=0..1649 of 1650 threads=3 value=0.0005613190712745274 events=38279462 positive=18874750 seconds=365 cpu_seconds=1046
+M_lower kappa=0.5 c=0.0 h=2^-6 zeta_cells=30 (step 0.01, last edge 0.3) tstep=0.0 first_squares=0..688 of 6528 threads=3 value=0.00011480638045454313 events=66459190 positive=21255167 seconds=237 cpu_seconds=705
+M_lower kappa=0.5 c=0.0 h=2^-6 zeta_cells=30 (step 0.01, last edge 0.3) tstep=0.0 first_squares=689..1470 of 6528 threads=3 value=0.00014408843001890892 events=65286147 positive=24007326 seconds=236 cpu_seconds=702
+M_lower kappa=0.5 c=0.0 h=2^-6 zeta_cells=30 (step 0.01, last edge 0.3) tstep=0.0 first_squares=1471..2398 of 6528 threads=3 value=0.00020762997657803318 events=62601597 positive=29866957 seconds=238 cpu_seconds=708
+M_lower kappa=0.5 c=0.0 h=2^-6 zeta_cells=30 (step 0.01, last edge 0.3) tstep=0.0 first_squares=2399..3607 of 6528 threads=3 value=0.00032525128132422025 events=59272987 positive=40602563 seconds=247 cpu_seconds=740
+M_lower kappa=0.5 c=0.0 h=2^-6 zeta_cells=30 (step 0.01, last edge 0.3) tstep=0.0 first_squares=3608..6527 of 6528 threads=3 value=0.000450964854799789 events=51459959 positive=49513805 seconds=329 cpu_seconds=978
+M_lower kappa=0.54 c=-0.08 h=2^-4 zeta_cells=30 (step 0.01, last edge 0.3) tstep=0.01 first_squares=0..427 of 428 threads=3 value=0.0004136024366837136 events=17090260 positive=6760613 seconds=96 cpu_seconds=279

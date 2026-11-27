@@ -1,0 +1,2 @@
+M_lower kappa=0.5 c=0.0 h=2^-4 zeta_cells=30 (step 0.01, last edge 0.3) tstep=0.0 first_squares=0..427 of 428 threads=3 value=0.00041382177366277976 events=853470 positive=398075 seconds=13 cpu_seconds=27
+M_lower kappa=0.5 c=0.0 h=2^-5 zeta_cells=30 (step 0.01, last edge 0.3) tstep=0.0 first_squares=0..1649 of 1650 threads=3 value=0.0008612028555152195 events=17153025 positive=8753506 seconds=230 cpu_seconds=523

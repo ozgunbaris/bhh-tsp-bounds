@@ -1,0 +1,7 @@
+largest relative excess of the upper doubles: mean 4.02e-16 var 4.16e-16 weight 4.01e-16 yvar 2.97e-16 middiff 3.97e-16; violations 0
+span 1: 384 entries (all distinct positions: True), engine/mine - 1 in [1.776e-15, 5.329e-15]
+span 2: 2304 entries (all distinct positions: True), engine/mine - 1 in [2.665e-15, 7.616e-14]
+span 3: 13824 entries (all distinct positions: True), engine/mine - 1 in [4.219e-15, 1.797e-12]
+span 4: 82944 entries (all distinct positions: True), engine/mine - 1 in [8.438e-15, 4.329e-11]
+class data violations 0; 3.0s
+nice -n 15 /opt/anaconda3/bin/python3 own_ctab.py "$PWD/engine"  10.71s user 0.48s system 161% cpu 6.924 total

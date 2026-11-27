@@ -1,0 +1,3 @@
+(degtour): 120000 sets, violations with M: 0, with Lambda: 0, smallest slack -1.776e-15
+(degtour), whole sets: 40000 sets, violations with Lambda: 0, smallest slack -1.332e-15
+Lemma gradbeta: 2211780 points, violations 0, smallest margin 3.102e-07

@@ -1,0 +1,11 @@
+V dtype float32 shape (884736, 41) min 0.0 max 8.68582534790039
+verified_pass(V f32)       g = 0.8496777257081584  (0x1.b308f5781cc61p-1)  min = 0.849676297760226   8.5s
+verified_pass(V as f64)    g = 0.8496777257081584  (0x1.b308f5781cc61p-1)  min = 0.849676297760226   8.5s
+residual_ref(V, True).max  g = 0.8496777257081584  (0x1.b308f5781cc61p-1)  min = 0.849676297760226   59.7s
+bitwise equal: max True, min True
+undefined entries of the reference residual: 0
+float pass r in [0.849676297760187, 0.849677725708130]; reference float r in [0.849676297760187, 0.849677725708130]; differences 0.00e+00 0.00e+00  (40.2s)
+verified r - float r over all states: min 2.665e-15 max 4.985e-14 (must be >= 0: True)
+largest verified r: 0.8496777257081584 at (c, f) = (204837, 11); 1000th largest 0.8496775444735106
+states with verified r equal to g: 1
+nice -n 15 /opt/anaconda3/bin/python3 check_bitwise.py "$PWD/engine" V.npy   145.70s user 0.56s system 115% cpu 2:06.18 total

@@ -1,0 +1,10 @@
+area formula vs quadrature, 400 cases: largest difference 1.78e-15
+my automaton: 159 live states, 41 with a spur; tables built in 0.4s
+kappa-bar, second route, 12 entries: largest relative difference 5.26e-14
+own r(s) for the engine table: max 0.864157944393218 min 0.864157944321255  (0.3s)
+engine g_verified 0.8641579443933064 ; g_verified - own max r = 8.848e-14
+exact minimisation over J: max 0.864157944393218 ; largest |difference| to the threshold-count rule 0.00e+00
+same table without spur choices: max r 1.069305310362
+own value iteration: 34 sweeps, r in [0.864157944384680, 0.864157944394179]  (7.7s)
+engine g_verified - own chain value (upper end) = -8.730e-13
+own value iteration without spurs: 36 sweeps, r in [0.867337036597918, 0.867337036601765]

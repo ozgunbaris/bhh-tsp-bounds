@@ -1,0 +1,26 @@
+exhaustive: n, entries, structures, matrices, viol(Lambda), viol(M), tight, controls 2Lambda / no tau / 2M
+whole planar        n=4 entries 0..3 structures  30 matrices     122880 |   2850   2050 | tight    10030 |    19230    47900     2070  [0s]
+whole planar        n=5 entries 0..3 structures  40 matrices   41943040 |      0      0 | tight    45552 |   128544  1082261        0  [16s]
+whole planar        n=6 entries 0..1 structures  60 matrices    1966080 |      0      0 | tight      536 |      766    10429      101  [17s]
+whole planar        n=6 entries 0..2 structures   3 matrices   43046721 |      0      0 | tight     2646 |     6064    65852        0  [55s]
+whole planar        n=7 entries 0..1 structures  10 matrices   20971520 |      0      0 | tight      319 |      403    11572       50  [98s]
+planar subset       n=4 entries 0..3 structures  16 matrices      65536 |      0      0 | tight      441 |      723     4340        0  [98s]
+planar subset       n=5 entries 0..3 structures  26 matrices   27262976 |      0      0 | tight     8544 |    24338   160029        0  [106s]
+planar subset       n=6 entries 0..1 structures  39 matrices    1277952 |      0      0 | tight      135 |      179     2585       14  [107s]
+planar subset       n=6 entries 0..2 structures   2 matrices   28697814 |      0      0 | tight        0 |        0     5976        0  [128s]
+planar subset       n=7 entries 0..1 structures   7 matrices   14680064 |      0      0 | tight       56 |       56     1340        0  [158s]
+random matrix       n=4 entries 0..3 structures  17 matrices      69632 |    855    615 | tight     4098 |     7986     9586      621  [158s]
+random matrix       n=5 entries 0..3 structures  30 matrices   31457280 |      0      0 | tight    21882 |   199980   229061        0  [167s]
+random matrix       n=6 entries 0..1 structures  51 matrices    1671168 |      0      0 | tight      583 |     1296     1069      266  [168s]
+random matrix       n=6 entries 0..2 structures   3 matrices   43046721 |      0      0 | tight     2025 |     9537     8724     2411  [197s]
+random matrix       n=7 entries 0..1 structures   9 matrices   18874368 |      0      0 | tight      252 |      398      928       53  [229s]
+arbitrary rankings  n=4 entries 0..3 structures  17 matrices      69632 |      0      0 | tight     4479 |     7487    12544        0  [229s]
+arbitrary rankings  n=5 entries 0..3 structures  27 matrices   28311552 |      0      0 | tight    11003 |    80173    63011        0  [236s]
+arbitrary rankings  n=6 entries 0..1 structures  50 matrices    1638400 |      0      0 | tight      461 |      771      711      194  [237s]
+arbitrary rankings  n=6 entries 0..2 structures   2 matrices   28697814 |      0      0 | tight      595 |     1660        0      419  [256s]
+local search for the largest right side minus left side (the lemma states <= 0):
+whole planar        searches   8610  largest value 5.329e-15
+planar subset       searches   5446  largest value 4.774e-15
+random matrix       searches   7614  largest value 4.774e-15
+arbitrary rankings  searches   7667  largest value 4.441e-15
+seconds 420.0

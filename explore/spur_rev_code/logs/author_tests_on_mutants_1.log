@@ -1,0 +1,4 @@
+E07 test_spur_kernel exit 0 : 0 lines with FAIL or MISMATCH; RESULT: kernel agrees with the reference and with the unchanged engine in all cases  (49.2s)
+E07 test_spur_cert_iv exit 0 : 0 lines with FAIL or MISMATCH; RESULT: the interval re-check confirms the certificate inequality with spurs in all cases  (64s)
+E10 test_spur_kernel exit 0 : 18 lines with FAIL or MISMATCH; RESULT: FAILURE  (38.3s)
+E10 test_spur_cert_iv exit 0 : 0 lines with FAIL or MISMATCH; RESULT: the interval re-check confirms the certificate inequality with spurs in all cases  (56s)

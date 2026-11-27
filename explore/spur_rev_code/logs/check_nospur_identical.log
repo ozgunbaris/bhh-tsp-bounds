@@ -1,0 +1,22 @@
+late  w=2 6x6 h2=3.50 sub=2 tail=16 f8: states=     648 sweeps= 23 g_verified=0.8963490667396453 (random table 4.9264425394833085)  IDENTICAL  (0s)
+late  w=2 8x8 h2=3.00 sub=1 tail=0 f8: states=    1536 sweeps= 22 g_verified=0.9105000423153534 (random table 5.652066712546453)  IDENTICAL  (0s)
+late  w=2 12x16 h2=3.25 sub=4 tail=32 f4: states=    9216 sweeps= 21 g_verified=0.8933926420972363 (random table 6.21533106815195)  IDENTICAL  (1s)
+late  w=3 4x6 h2=4.25 sub=3 tail=24 f8: states=   38016 sweeps= 25 g_verified=0.8684838114389787 (random table 6.885667448312574)  IDENTICAL  (1s)
+late  w=3 6x8 h2=4.25 sub=3 tail=24 f8: states=  202752 sweeps= 26 g_verified=0.8653091653053534 (random table 7.630742815465722)  IDENTICAL  (3s)
+late  w=3 5x5 h2=4.00 sub=2 tail=8 f4: states=   34375 sweeps= 26 g_verified=0.871473441106109 (random table 7.235814092401973)  IDENTICAL  (0s)
+late  w=4 3x4 h2=4.50 sub=3 tail=24 f8: states=  283392 sweeps= 28 g_verified=0.8633042764161428 (random table 7.967365616690023)  IDENTICAL  (3s)
+late  w=4 4x4 h2=4.50 sub=3 tail=24 f8: states=  671744 sweeps= 28 g_verified=0.8609716720721475 (random table 8.74634911401235)  IDENTICAL  (6s)
+late  w=4 3x4 h2=5.00 sub=2 tail=8 f4: states=  283392 sweeps= 27 g_verified=0.8681241415665505 (random table 7.970592019883614)  IDENTICAL  (1s)
+late  w=4 3x6 h2=5.00 sub=3 tail=24 f8: states= 1434672 sweeps= 30 g_verified=0.8573686442967473 (random table 8.104860198793814)  IDENTICAL  (9s)
+late  w=5 2x3 h2=4.50 sub=3 tail=12 f8: states=  618192 sweeps= 31 g_verified=0.8740857303653674 (random table 8.412091710771044)  IDENTICAL  (3s)
+late  w=5 2x2 h2=5.00 sub=1 tail=0 f8: states=   81408 sweeps= 33 g_verified=0.9733771749124217 (random table 8.409190797749284)  IDENTICAL  (0s)
+early w=3 4x4 h2=3.00 sub=1 tail=0 f8: states=   11264 sweeps=  6 g_verified=0.9573591256851534 (random table 6.780556532482641)  IDENTICAL  (0s)
+early w=4 3x3 h2=4.00 sub=2 tail=6 f8: states=   89667 sweeps=  8 g_verified=0.9439119206341059 (random table 7.93732353761109)  IDENTICAL  (0s)
+free  w=3 3x3 h2=4.00 sub=2 tail=4 f8: states=    3645 sweeps= 24 g_verified=0.8872173626814333 (random table 6.238680281717305)  IDENTICAL  (0s)
+late  w=1 6x5 h2=3.00 sub=2 tail=8 f8: states=       5 sweeps=  2 g_verified=0.9241230872263054 (random table 1.635692710888024)  IDENTICAL  (0s)
+run_ub.py --rule late --w 3 --h2 4.25 --Ng 4 --Ny 6 --sub 3: g_verified=0.8684838114389787  log fields and saved table IDENTICAL
+run_ub.py --rule late --w 4 --h2 4.5 --Ng 3 --Ny 4 --sub 3 --tail 24: g_verified=0.8633042764161428  log fields and saved table IDENTICAL
+run_ub.py --rule late --w 2 --h2 3.5 --Ng 6 --Ny 6 --sub 2 --dtype f4: g_verified=0.896349232908035  log fields and saved table IDENTICAL
+run_ub.py --rule late --w 5 --h2 4.5 --Ng 2 --Ny 3 --sub 2 --tail 6 --sets: g_verified=0.8798883712528359  log fields and saved table IDENTICAL
+RESULT no-spur comparison: identical in all configurations (108s)
+NUMBA_CACHE_DIR="$PWD/../nbcache/nospur" NUMBA_NUM_THREADS=2 nice -n 15      101.58s user 10.67s system 103% cpu 1:48.71 total

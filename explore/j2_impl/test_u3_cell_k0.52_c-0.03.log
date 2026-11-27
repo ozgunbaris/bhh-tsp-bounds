@@ -1,0 +1,20 @@
+   250 cells done [33s]
+   500 cells done [81s]
+   750 cells done [128s]
+   1000 cells done [188s]
+   1250 cells done [241s]
+   1500 cells done [300s]
+   1750 cells done [355s]
+   2000 cells done [424s]
+   2250 cells done [492s]
+   2500 cells done [551s]
+kappa=0.52 c=-0.03 seed=8: 2500 random cells, 5000 points; every cell value is at most the exact integrand (relative tolerance 0.0002, absolute 1e-13)
+   cells with value 0 in all modes: 0;  cells where umode 1 is below umode 0: 37
+   high part, umode 0: ratio cell value / exact integrand where the integrand exceeds 1e-6: mean 0.7728, median 0.8228, max 0.970665 (4417 points)
+   high part, umode 1: ratio cell value / exact integrand where the integrand exceeds 1e-6: mean 0.7780, median 0.8278, max 0.976357 (4417 points)
+   high part, umode 2: ratio cell value / exact integrand where the integrand exceeds 1e-6: mean 0.8047, median 0.8588, max 0.989005 (4417 points)
+   low part,  umode 0: ratio cell value / exact quadrant part where it exceeds 1e-7: mean 0.5884, median 0.6215, max 0.918662 (3696 points)
+   low part,  umode 1: ratio cell value / exact quadrant part where it exceeds 1e-7: mean 0.5932, median 0.6263, max 0.925371 (3696 points)
+   low part,  umode 2: ratio cell value / exact quadrant part where it exceeds 1e-7: mean 0.6305, median 0.6667, max 0.950612 (3696 points)
+   time 551s
+all tests passed

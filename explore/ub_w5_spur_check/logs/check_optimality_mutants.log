@@ -1,0 +1,5 @@
+mutant: no spur transitions mismatches 121 of 200
+mutant: one spur transition removed mismatches 5 of 200
+mutant: one choice removed mismatches 4 of 200
+mutant: rank 3 also eligible in brute force mismatches 84 of 200
+unmutated mismatches 0 of 200

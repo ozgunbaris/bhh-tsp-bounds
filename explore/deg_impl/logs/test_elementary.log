@@ -1,0 +1,7 @@
+arctangent: 40011 arguments, largest relative width for arguments below 1e100: 7.319e-15
+arccosine: 60007 arguments, largest width 1.954e-14
+direction angle: 19740 vectors, largest width 7.105e-15
+incomplete gamma functions: 4004 arguments, 7 orders each, largest relative width for arguments up to 16: 2.706e-09
+size integrals: 1000 parameter sets, both modes, 7 orders each; largest relative width of a bin integral for union widths below 1e-12: 1.343e+16
+invalid bounds: 0
+RESULT: PASS

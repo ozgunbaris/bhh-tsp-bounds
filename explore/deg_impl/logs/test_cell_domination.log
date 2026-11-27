@@ -1,0 +1,3 @@
+kappa=0.5, c=0: 3000 usable cells with a positive value, 59170 points; cell probability above point probability: 0 (largest excess 0.00e+00); mean of point minus cell probability 2.405e-02; control (centre event without margins above the point event): 42559 points
+kappa=0.54, c=-0.08: 3000 usable cells with a positive value, 59301 points; cell probability above point probability: 0 (largest excess 0.00e+00); mean of point minus cell probability 6.355e-02; control (centre event without margins above the point event): 53214 points
+RESULT: PASS

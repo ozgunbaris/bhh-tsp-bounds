@@ -1,0 +1,8 @@
+kappa=0.5 c=0.0 h=2^-6 zeta step 0.01 to 0.3 (30 cells) tstep=0.0: 200000 sampled cell pairs, seed 81, threads 3
+   estimate of the cell sum: 0.0012565 +- 0.0000081
+   share of pairs with a positive value 0.3005; cell events per pair 7.24
+   processor time per pair 118.23 microseconds; M_lower has 42621312 cell pairs; estimated processor time 1.4 core-hours (3.09e+08 events)
+kappa=0.5 c=0.0 h=2^-7 zeta step 0.005 to 0.3 (60 cells) tstep=0.0: 200000 sampled cell pairs, seed 81, threads 3
+   estimate of the cell sum: 0.0014765 +- 0.0000090
+   share of pairs with a positive value 0.3207; cell events per pair 15.40
+   processor time per pair 229.81 microseconds; M_lower has 671561310 cell pairs; estimated processor time 42.9 core-hours (1.03e+10 events)

@@ -1,0 +1,207 @@
+######## work
+cells=300 {'A': 91, 'c0': 82, 'rand': 78, 'B': 49} cells_with_positive_bound=230 shapes=1955 comparisons=69284 with_positive_bound=69284 cell_value_checks=230
+max bound/exact=1.000000000000 max val/size_integral=0.994081647 min P=1.93397e-5 failures=0 [25 s]
+indep exit 0
+(1) W equal to the doubles of the Mac run: yes
+(2) V4' equal to the doubles of cert/results/regress_g4.out: yes
+(3) W below V4' on every grid: yes
+regress exit 0
+kappa=0.54 c=-0.08 mode=A grid=random seed=12: 60 fine cells with N > 0, 60 with a positive bound, 1724 positive interval bounds; 182 shapes of Dom, 53387 comparisons with exact D** (15694 with a positive bound): 0 failures  [21 s]
+builderA exit 0
+kappa=0.5 c=0.0 mode=rm0 grid=random seed=11: 100 fine cells with N > 0, 44 with a positive bound, 44 positive interval bounds; 317 shapes of Dom, 951 comparisons with exact D** (420 with a positive bound): 0 failures  [15 s]
+builderC0 exit 0
+######## mutants/M1a_round_dn_in_mdeg
+cells=300 {'A': 91, 'c0': 82, 'rand': 78, 'B': 49} cells_with_positive_bound=230 shapes=1955 comparisons=69284 with_positive_bound=69284 cell_value_checks=230
+max bound/exact=1.000000000000 max val/size_integral=0.994081647 min P=1.93397e-5 failures=0 [26 s]
+indep exit 0
+(1) W equal to the doubles of the Mac run: NO
+(2) V4' equal to the doubles of cert/results/regress_g4.out: yes
+(3) W below V4' on every grid: yes
+regress exit 1
+kappa=0.54 c=-0.08 mode=A grid=random seed=12: 60 fine cells with N > 0, 60 with a positive bound, 1724 positive interval bounds; 182 shapes of Dom, 53387 comparisons with exact D** (15694 with a positive bound): 0 failures  [23 s]
+builderA exit 0
+kappa=0.5 c=0.0 mode=rm0 grid=random seed=11: 100 fine cells with N > 0, 44 with a positive bound, 44 positive interval bounds; 317 shapes of Dom, 951 comparisons with exact D** (420 with a positive bound): 0 failures  [15 s]
+builderC0 exit 0
+######## mutants/M1b_round_up_after_subtraction
+cells=300 {'A': 93, 'rand': 77, 'c0': 77, 'B': 53} cells_with_positive_bound=277 shapes=1909 comparisons=80646 with_positive_bound=65460 cell_value_checks=233
+max bound/exact=1.000000000000 max val/size_integral=0.988067453 min P=0.0 failures=0 [26 s]
+indep exit 0
+(1) W equal to the doubles of the Mac run: NO
+(2) V4' equal to the doubles of cert/results/regress_g4.out: yes
+(3) W below V4' on every grid: yes
+regress exit 1
+kappa=0.54 c=-0.08 mode=A grid=random seed=12: 60 fine cells with N > 0, 60 with a positive bound, 3411 positive interval bounds; 182 shapes of Dom, 53387 comparisons with exact D** (31377 with a positive bound): 0 failures  [22 s]
+builderA exit 0
+kappa=0.5 c=0.0 mode=rm0 grid=random seed=11: 100 fine cells with N > 0, 83 with a positive bound, 83 positive interval bounds; 317 shapes of Dom, 951 comparisons with exact D** (792 with a positive bound): 0 failures  [16 s]
+builderC0 exit 0
+######## mutants/M2a_whi_wlo_swapped
+  FAIL d_t=0.05045657580523614 > exact 0.048104491529204678341 cfg=A kappa=0.54 c=-0.08 n=100 q=4 s=1 fine=(252,-176,250,-67) t=47 r=0.481427403409 D'=0.0363653411811 sumM=0.0132065207319
+stopped at the first failure after 11 cells
+indep exit 1
+(1) W equal to the doubles of the Mac run: NO
+(2) V4' equal to the doubles of cert/results/regress_g4.out: yes
+(3) W below V4' on every grid: NO
+regress exit 1
+   FAIL: bound -1e-323 above the 40-digit formula -0.000038745007527321611773 in interval 46 at n=16 q=1 s=2 cell=(4, -9, 3, -6) fine=(0, 0, 0, 0)
+   FAIL: bound -1e-323 above the 40-digit formula -0.0024587330170168195717 in interval 47 at n=16 q=1 s=2 cell=(4, -9, 3, -6) fine=(0, 0, 0, 0)
+   FAIL: bound -1e-323 above the 40-digit formula -0.0048082359388512871825 in interval 48 at n=16 q=1 s=2 cell=(4, -9, 3, -6) fine=(0, 0, 0, 0)
+builderA exit 1
+   FAIL: bound 0.1444573298775826 above the 40-digit formula 0.14185335018209467141 in interval 0 at n=16 q=3 s=4 cell=(8, -4, 9, -6) fine=(1, 0, 1, 0)
+   FAIL: cell value 0.00046217650321738753 above the 40-digit formula 0.00045384533559075199955 at n=16 q=3 s=4 cell=(8, -4, 9, -6) fine=(1, 0, 1, 0)
+   FAIL: bound 0.06400996933533602 above the 40-digit formula 0.057111920330969887046 in interval 0 at n=100 q=1 s=4 cell=(72, -38, 69, -62) fine=(0, 0, 0, 0)
+builderC0 exit 1
+######## mutants/M2b_pairs_exchanged
+  FAIL d_t=0.054916965901244494 > exact 0.054679421608473302836 cfg=B kappa=0.54 c=-0.08 n=20 q=3 s=2 fine=(25,-47,38,-12) t=193 r=1.41591160431 D'=0.1215695268 sumM=0.0441482992277
+stopped at the first failure after 13 cells
+indep exit 1
+(1) W equal to the doubles of the Mac run: NO
+(2) V4' equal to the doubles of cert/results/regress_g4.out: yes
+(3) W below V4' on every grid: yes
+regress exit 1
+   FAIL: bound -0.0168130799543395 far below the 40-digit formula 0.0022250018936736233726 in interval 65 at n=20 q=2 s=4 cell=(6, 2, 4, -11) fine=(1, 1, 0, 1)
+   FAIL: bound -0.013928701579393186 far below the 40-digit formula 0.0050679777082140075455 in interval 66 at n=20 q=2 s=4 cell=(6, 2, 4, -11) fine=(1, 1, 0, 1)
+   FAIL: bound -0.011128334225076392 far below the 40-digit formula 0.0078281484019425335221 in interval 67 at n=20 q=2 s=4 cell=(6, 2, 4, -11) fine=(1, 1, 0, 1)
+builderA exit 1
+   FAIL: bound -0.011735869761487163 far below the 40-digit formula 0.051236266072124664062 in interval 0 at n=10 q=3 s=4 cell=(1, 2, 3, -4) fine=(1, 0, 2, 2)
+   FAIL: cell value 0.0 far below the 40-digit formula 0.00012042038335204759151 at n=10 q=3 s=4 cell=(1, 2, 3, -4) fine=(1, 0, 2, 2)
+   FAIL: bound -0.17806346319038743 far below the 40-digit formula 0.029401791746811778077 in interval 0 at n=16 q=3 s=4 cell=(14, -2, 11, -2) fine=(2, 2, 0, 2)
+builderC0 exit 1
+######## mutants/M2c_whi_both
+cells=300 {'A': 98, 'c0': 70, 'rand': 85, 'B': 47} cells_with_positive_bound=225 shapes=1891 comparisons=71206 with_positive_bound=71206 cell_value_checks=225
+max bound/exact=1.000000000000 max val/size_integral=0.989763955 min P=2.83607e-5 failures=0 [32 s]
+indep exit 0
+(1) W equal to the doubles of the Mac run: NO
+(2) V4' equal to the doubles of cert/results/regress_g4.out: yes
+(3) W below V4' on every grid: yes
+regress exit 1
+   FAIL: bound -0.00864613856307201 above the 40-digit formula -0.0093039385793677848019 in interval 50 at n=16 q=1 s=2 cell=(4, -9, 3, -6) fine=(0, 0, 0, 0)
+   FAIL: bound -0.00864613856307201 above the 40-digit formula -0.011454066581910474471 in interval 51 at n=16 q=1 s=2 cell=(4, -9, 3, -6) fine=(0, 0, 0, 0)
+   FAIL: bound -0.008646138563072009 above the 40-digit formula -0.013541569497000460379 in interval 52 at n=16 q=1 s=2 cell=(4, -9, 3, -6) fine=(0, 0, 0, 0)
+builderA exit 1
+   FAIL: bound 0.1444573298775826 above the 40-digit formula 0.14185335018209467141 in interval 0 at n=16 q=3 s=4 cell=(8, -4, 9, -6) fine=(1, 0, 1, 0)
+   FAIL: cell value 0.00046217650321738753 above the 40-digit formula 0.00045384533559075199955 at n=16 q=3 s=4 cell=(8, -4, 9, -6) fine=(1, 0, 1, 0)
+   FAIL: bound 0.060640879553123576 above the 40-digit formula 0.057111920330969887046 in interval 0 at n=100 q=1 s=4 cell=(72, -38, 69, -62) fine=(0, 0, 0, 0)
+builderC0 exit 1
+######## mutants/M3a_no_half
+cells=300 {'A': 107, 'c0': 68, 'rand': 61, 'B': 64} cells_with_positive_bound=227 shapes=1914 comparisons=70900 with_positive_bound=70900 cell_value_checks=227
+max bound/exact=1.000000000000 max val/size_integral=0.991208869 min P=4.05345e-5 failures=0 [34 s]
+indep exit 0
+(1) W equal to the doubles of the Mac run: NO
+(2) V4' equal to the doubles of cert/results/regress_g4.out: yes
+(3) W below V4' on every grid: yes
+regress exit 1
+   FAIL: bound -0.029589167682956358 far below the 40-digit formula 0.00058232022431493612419 in interval 65 at n=16 q=1 s=2 cell=(4, -9, 3, -6) fine=(0, 0, 0, 0)
+   FAIL: bound -0.02666338674760411 far below the 40-digit formula 0.0034666985992612493952 in interval 66 at n=16 q=1 s=2 cell=(4, -9, 3, -6) fine=(0, 0, 0, 0)
+   FAIL: bound -0.02382282273269903 far below the 40-digit formula 0.0062670659535780548109 in interval 67 at n=16 q=1 s=2 cell=(4, -9, 3, -6) fine=(0, 0, 0, 0)
+builderA exit 1
+   FAIL: bound 0.1392493704866042 far below the 40-digit formula 0.14185335018209467141 in interval 0 at n=16 q=3 s=4 cell=(8, -4, 9, -6) fine=(1, 0, 1, 0)
+   FAIL: cell value 0.0004455141679640618 far below the 40-digit formula 0.00045384533559075199955 at n=16 q=3 s=4 cell=(8, -4, 9, -6) fine=(1, 0, 1, 0)
+   FAIL: bound 0.025715031333136264 far below the 40-digit formula 0.057111920330969887046 in interval 0 at n=100 q=1 s=4 cell=(72, -38, 69, -62) fine=(0, 0, 0, 0)
+builderC0 exit 1
+######## mutants/M3b_quarter
+  FAIL d_t=0.02298759129772519 > exact 0.022882658664916517134 cfg=c0 kappa=0.5 c=0.0 n=100 q=4 s=2 fine=(160,310,140,33) t=0 r=1.0 D'=0.0356645696005 sumM=0.0127819109356
+stopped at the first failure after 3 cells
+indep exit 1
+(1) W equal to the doubles of the Mac run: NO
+(2) V4' equal to the doubles of cert/results/regress_g4.out: yes
+(3) W below V4' on every grid: yes
+regress exit 1
+   FAIL: bound -1.937250376374268e-05 above the 40-digit formula -0.000038745007527321611773 in interval 46 at n=16 q=1 s=2 cell=(4, -9, 3, -6) fine=(0, 0, 0, 0)
+   FAIL: bound -0.0012293665085084957 above the 40-digit formula -0.0024587330170168195717 in interval 47 at n=16 q=1 s=2 cell=(4, -9, 3, -6) fine=(0, 0, 0, 0)
+   FAIL: bound -0.002404117969425726 above the 40-digit formula -0.0048082359388512871825 in interval 48 at n=16 q=1 s=2 cell=(4, -9, 3, -6) fine=(0, 0, 0, 0)
+builderA exit 1
+   FAIL: bound 0.143155340029838 above the 40-digit formula 0.14185335018209467141 in interval 0 at n=16 q=3 s=4 cell=(8, -4, 9, -6) fine=(1, 0, 1, 0)
+   FAIL: cell value 0.0004580109194040561 above the 40-digit formula 0.00045384533559075199955 at n=16 q=3 s=4 cell=(8, -4, 9, -6) fine=(1, 0, 1, 0)
+   FAIL: bound 0.07281036482988543 above the 40-digit formula 0.057111920330969887046 in interval 0 at n=100 q=1 s=4 cell=(72, -38, 69, -62) fine=(0, 0, 0, 0)
+builderC0 exit 1
+######## mutants/M4a_point_z_missing
+  FAIL d_t=0.03084851613668025 > exact 0.022882658664916517134 cfg=c0 kappa=0.5 c=0.0 n=100 q=4 s=2 fine=(160,310,140,33) t=0 r=1.0 D'=0.0356645696005 sumM=0.0127819109356
+stopped at the first failure after 3 cells
+indep exit 1
+(1) W equal to the doubles of the Mac run: NO
+(2) V4' equal to the doubles of cert/results/regress_g4.out: yes
+(3) W below V4' on every grid: yes
+regress exit 1
+   FAIL: bound -5e-324 above the 40-digit formula -0.000038745007527321611773 in interval 46 at n=16 q=1 s=2 cell=(4, -9, 3, -6) fine=(0, 0, 0, 0)
+   FAIL: bound -5e-324 above the 40-digit formula -0.0024587330170168195717 in interval 47 at n=16 q=1 s=2 cell=(4, -9, 3, -6) fine=(0, 0, 0, 0)
+   FAIL: bound -5e-324 above the 40-digit formula -0.0048082359388512871825 in interval 48 at n=16 q=1 s=2 cell=(4, -9, 3, -6) fine=(0, 0, 0, 0)
+builderA exit 1
+   FAIL: bound 0.03918171864909302 above the 40-digit formula 0.012033513372035088852 in interval 0 at n=8 q=3 s=1 cell=(2, 4, 2, 3) fine=(1, 1, 1, 2)
+   FAIL: cell value 6.963769784732256e-05 above the 40-digit formula 0.000021387172312384653483 at n=8 q=3 s=1 cell=(2, 4, 2, 3) fine=(1, 1, 1, 2)
+   FAIL: bound 0.02298945242269499 above the 40-digit formula 0.011204536544703118392 in interval 0 at n=8 q=2 s=1 cell=(1, -4, 3, -3) fine=(1, 0, 0, 1)
+builderC0 exit 1
+######## mutants/M4b_point_o_missing
+cells=300 {'A': 91, 'c0': 82, 'rand': 78, 'B': 49} cells_with_positive_bound=230 shapes=1955 comparisons=69284 with_positive_bound=69284 cell_value_checks=230
+max bound/exact=1.000000000000 max val/size_integral=0.994081647 min P=1.93397e-5 failures=0 [30 s]
+indep exit 0
+(1) W equal to the doubles of the Mac run: NO
+(2) V4' equal to the doubles of cert/results/regress_g4.out: yes
+(3) W below V4' on every grid: yes
+regress exit 1
+kappa=0.54 c=-0.08 mode=A grid=random seed=12: 60 fine cells with N > 0, 60 with a positive bound, 1724 positive interval bounds; 182 shapes of Dom, 53387 comparisons with exact D** (15694 with a positive bound): 0 failures  [25 s]
+builderA exit 0
+kappa=0.5 c=0.0 mode=rm0 grid=random seed=11: 100 fine cells with N > 0, 44 with a positive bound, 44 positive interval bounds; 317 shapes of Dom, 951 comparisons with exact D** (420 with a positive bound): 0 failures  [21 s]
+builderC0 exit 0
+######## mutants/M5_no_clip
+  FAIL d_t=0.2267127306554138 > exact 0.0 cfg=A kappa=0.54 c=-0.08 n=10 q=4 s=4 fine=(3,5,3,-6) t=7 r=0.147584863851 D'=0.0 sumM=0.0
+stopped at the first failure after 1 cells
+indep exit 1
+(1) W equal to the doubles of the Mac run: NO
+(2) V4' equal to the doubles of cert/results/regress_g4.out: yes
+(3) W below V4' on every grid: NO
+regress exit 1
+   FAIL: bound 0.0056983184393098974 above the 40-digit formula 0.0 in interval 9 at n=20 q=2 s=4 cell=(6, 2, 4, -11) fine=(1, 1, 0, 1)
+   FAIL: bound 0.020580196737244465 above the 40-digit formula 0.0 in interval 10 at n=20 q=2 s=4 cell=(6, 2, 4, -11) fine=(1, 1, 0, 1)
+   FAIL: bound 0.03502862226921968 above the 40-digit formula 0.0 in interval 11 at n=20 q=2 s=4 cell=(6, 2, 4, -11) fine=(1, 1, 0, 1)
+builderA exit 1
+   FAIL: bound 0.8339783509155272 above the 40-digit formula 0.0 in interval 0 at n=20 q=3 s=2 cell=(11, 0, 3, 4) fine=(2, 1, 2, 1)
+   FAIL: cell value 0.002596418458240888 above the 40-digit formula 0.0 at n=20 q=3 s=2 cell=(11, 0, 3, 4) fine=(2, 1, 2, 1)
+   FAIL: bound 0.8339783509155272 above the exact D** 0.0 at level 0.0, n=20 q=3 s=2 cell=(11, 0, 3, 4) fine=(2, 1, 2, 1) shape (0.5965496145419992, 0.018235390937153644, 0.18839002104374208, 0.21817784229153064)
+builderC0 exit 1
+######## mutants/M6_no_subtraction_rmode1
+  FAIL d_t=0.017921410308950076 > exact 0.0091935261380132345819 cfg=A kappa=0.54 c=-0.08 n=100 q=4 s=1 fine=(252,-176,250,-67) t=37 r=0.358227201341 D'=0.00658674227775 sumM=0.00329337113888
+stopped at the first failure after 11 cells
+indep exit 1
+(1) W equal to the doubles of the Mac run: NO
+(2) V4' equal to the doubles of cert/results/regress_g4.out: yes
+(3) W below V4' on every grid: NO
+regress exit 1
+   FAIL: bound 0.0 above the 40-digit formula -0.000038745007527321611773 in interval 46 at n=16 q=1 s=2 cell=(4, -9, 3, -6) fine=(0, 0, 0, 0)
+   FAIL: bound 0.0 above the 40-digit formula -0.0024587330170168195717 in interval 47 at n=16 q=1 s=2 cell=(4, -9, 3, -6) fine=(0, 0, 0, 0)
+   FAIL: bound 0.0 above the 40-digit formula -0.0048082359388512871825 in interval 48 at n=16 q=1 s=2 cell=(4, -9, 3, -6) fine=(0, 0, 0, 0)
+builderA exit 1
+kappa=0.5 c=0.0 mode=rm0 grid=random seed=11: 100 fine cells with N > 0, 44 with a positive bound, 44 positive interval bounds; 317 shapes of Dom, 951 comparisons with exact D** (420 with a positive bound): 0 failures  [19 s]
+builderC0 exit 0
+######## mutants/M7_wrong_partner_table
+  FAIL d_t=0.03084851613668025 > exact 0.022882658664916517134 cfg=c0 kappa=0.5 c=0.0 n=100 q=4 s=2 fine=(160,310,140,33) t=0 r=1.0 D'=0.0356645696005 sumM=0.0127819109356
+stopped at the first failure after 3 cells
+indep exit 1
+(1) W equal to the doubles of the Mac run: NO
+(2) V4' equal to the doubles of cert/results/regress_g4.out: yes
+(3) W below V4' on every grid: yes
+regress exit 1
+   FAIL: bound -1e-323 above the 40-digit formula -0.000038745007527321611773 in interval 46 at n=16 q=1 s=2 cell=(4, -9, 3, -6) fine=(0, 0, 0, 0)
+   FAIL: bound -1e-323 above the 40-digit formula -0.0024587330170168195717 in interval 47 at n=16 q=1 s=2 cell=(4, -9, 3, -6) fine=(0, 0, 0, 0)
+   FAIL: bound -1e-323 above the 40-digit formula -0.0048082359388512871825 in interval 48 at n=16 q=1 s=2 cell=(4, -9, 3, -6) fine=(0, 0, 0, 0)
+builderA exit 1
+   FAIL: bound -0.019161645078771473 far below the 40-digit formula 0.029401791746811778077 in interval 0 at n=16 q=3 s=4 cell=(14, -2, 11, -2) fine=(2, 2, 0, 2)
+   FAIL: cell value 0.0 far below the 40-digit formula 0.000095352033609270432624 at n=16 q=3 s=4 cell=(14, -2, 11, -2) fine=(2, 2, 0, 2)
+   FAIL: bound 0.10894120610541197 far below the 40-digit formula 0.14185335018209467141 in interval 0 at n=16 q=3 s=4 cell=(8, -4, 9, -6) fine=(1, 0, 1, 0)
+builderC0 exit 1
+######## mutants/M8_min_over_5_pairs
+cells=300 {'A': 97, 'c0': 82, 'B': 49, 'rand': 72} cells_with_positive_bound=225 shapes=1928 comparisons=71004 with_positive_bound=71004 cell_value_checks=225
+max bound/exact=1.000000000000 max val/size_integral=0.992256561 min P=2.83607e-5 failures=0 [33 s]
+indep exit 0
+(1) W equal to the doubles of the Mac run: NO
+(2) V4' equal to the doubles of cert/results/regress_g4.out: yes
+(3) W below V4' on every grid: yes
+regress exit 1
+   FAIL: bound -0.036031297601066034 far below the 40-digit formula 0.00063508377300145772729 in interval 72 at n=20 q=3 s=4 cell=(8, -2, 11, -13) fine=(2, 2, 1, 2)
+   FAIL: bound -0.03368603402889485 far below the 40-digit formula 0.0029466832747587035063 in interval 73 at n=20 q=3 s=4 cell=(8, -2, 11, -13) fine=(2, 2, 1, 2)
+   FAIL: bound -0.03140907910445681 far below the 40-digit formula 0.0051909546356880669881 in interval 74 at n=20 q=3 s=4 cell=(8, -2, 11, -13) fine=(2, 2, 1, 2)
+builderA exit 1
+   FAIL: bound -0.022796915883011516 far below the 40-digit formula 0.02375779205849467253 in interval 0 at n=16 q=2 s=4 cell=(10, 2, 11, -10) fine=(1, 0, 0, 0)
+   FAIL: cell value 0.0 far below the 40-digit formula 0.00004405219006256361412 at n=16 q=2 s=4 cell=(10, 2, 11, -10) fine=(1, 0, 0, 0)
+   FAIL: bound -0.02275874971350499 far below the 40-digit formula 0.0018032517167539761623 in interval 0 at n=100 q=1 s=2 cell=(61, -78, 51, 12) fine=(0, 0, 0, 0)
+builderC0 exit 1
+ALLDONE

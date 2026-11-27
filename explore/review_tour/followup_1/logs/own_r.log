@@ -1,0 +1,9 @@
+quadrature moments: 39 gap sub-classes, 0.3s
+own Xi table: 99456 entries, 5.6s
+vectorised Xi vs rev_costs.my_xi on 304 entries: largest relative difference 4.36e-14 (1.6s)
+frontier states (graph semantics): 41, start (1, 1, 1, 2), allowed choices 113
+own r(s) for 11000 states: 0.8s
+1000 states of largest verified r: own max r = 0.8496777257075179, g - own max r = 6.405e-13, own r > g: 0; own r - engine float r in [-1.95e-11, -2.84e-14]; engine verified r - own r in [4.98e-14, 1.95e-11]
+10000 random states: own max r = 0.8496774714468005, g - own max r = 2.543e-07, own r > g: 0; own r - engine float r in [-3.21e-11, 8.88e-16]; engine verified r - own r in [3.66e-15, 3.22e-11]
+state of the largest own r: c = 204837 (g_1..g_3 = [2, 5, 5], y_1..y_4 = [5, 3, 0, 1]), frontier IMII; own r 0.8496777257075179, engine verified r 0.8496777257081584, g 0.8496777257081584
+nice -n 15 /opt/anaconda3/bin/python3 own_r.py V.npy sel.npz 300  12.64s user 0.98s system 157% cpu 8.659 total

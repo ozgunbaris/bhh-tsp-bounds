@@ -1,0 +1,24 @@
+kappa=0.54 c=-0.08 h=2^-6 zeta step 0.01 to 0.3 (30 cells) tstep=0.01: 20000 sampled cell pairs, seed 82, threads 3
+   estimate of the cell sum: 0.0010147 +- 0.0000210
+   share of pairs with a positive value 0.3247; cell events per pair 148.00
+   processor time per pair 2970.49 microseconds; M_lower has 42621312 cell pairs; estimated processor time 35.2 core-hours (6.31e+09 events)
+kappa=0.54 c=-0.08 h=2^-6 zeta step 0.01 to 0.3 (30 cells) tstep=0.02: 20000 sampled cell pairs, seed 82, threads 3
+   estimate of the cell sum: 0.0009453 +- 0.0000198
+   share of pairs with a positive value 0.3243; cell events per pair 71.75
+   processor time per pair 1446.43 microseconds; M_lower has 42621312 cell pairs; estimated processor time 17.1 core-hours (3.06e+09 events)
+kappa=0.54 c=-0.08 h=2^-6 zeta step 0.005 to 0.3 (60 cells) tstep=0.005: 12000 sampled cell pairs, seed 83, threads 3
+   estimate of the cell sum: 0.0011799 +- 0.0000305
+   share of pairs with a positive value 0.3360; cell events per pair 624.24
+   processor time per pair 12787.37 microseconds; M_lower has 42621312 cell pairs; estimated processor time 151.4 core-hours (2.66e+10 events)
+kappa=0.54 c=-0.08 h=2^-7 zeta step 0.01 to 0.3 (30 cells) tstep=0.02: 20000 sampled cell pairs, seed 83, threads 3
+   estimate of the cell sum: 0.0010835 +- 0.0000217
+   share of pairs with a positive value 0.3382; cell events per pair 76.19
+   processor time per pair 1632.29 microseconds; M_lower has 671561310 cell pairs; estimated processor time 304.5 core-hours (5.12e+10 events)
+kappa=0.54 c=-0.08 h=2^-7 zeta step 0.005 to 0.3 (60 cells) tstep=0.01: 12000 sampled cell pairs, seed 83, threads 3
+   estimate of the cell sum: 0.0012782 +- 0.0000319
+   share of pairs with a positive value 0.3523; cell events per pair 324.39
+   processor time per pair 6046.21 microseconds; M_lower has 671561310 cell pairs; estimated processor time 1127.9 core-hours (2.18e+11 events)
+kappa=0.54 c=-0.08 h=2^-7 zeta step 0.005 to 0.3 (60 cells) tstep=0.005: 12000 sampled cell pairs, seed 83, threads 3
+   estimate of the cell sum: 0.0013351 +- 0.0000330
+   share of pairs with a positive value 0.3528; cell events per pair 658.42
+   processor time per pair 13388.96 microseconds; M_lower has 671561310 cell pairs; estimated processor time 2497.6 core-hours (4.42e+11 events)

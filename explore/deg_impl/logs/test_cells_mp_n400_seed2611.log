@@ -1,0 +1,5 @@
+point c=0 : 812 cells compared, 76 dropped by the rules, 0 skipped as ambiguous, 400 with a value above 1e-12; verified above the 40-digit value: 0; mismatches: 0; largest relative distance below: 1.828e-04; sum of verified values / sum of 40-digit values: 0.999999999999461
+cell c=0  : 796 cells compared, 90 dropped by the rules, 0 skipped as ambiguous, 400 with a value above 1e-12; verified above the 40-digit value: 0; mismatches: 0; largest relative distance below: 2.947e-05; sum of verified values / sum of 40-digit values: 0.999999999999390
+point c<0 : 822 cells compared, 83 dropped by the rules, 0 skipped as ambiguous, 400 with a value above 1e-12; verified above the 40-digit value: 0; mismatches: 0; largest relative distance below: 1.000e+00; sum of verified values / sum of 40-digit values: 0.999999979438883
+cell c<0  : 796 cells compared, 90 dropped by the rules, 0 skipped as ambiguous, 400 with a value above 1e-12; verified above the 40-digit value: 0; mismatches: 0; largest relative distance below: 1.000e+00; sum of verified values / sum of 40-digit values: 0.999999953646052
+RESULT: PASS

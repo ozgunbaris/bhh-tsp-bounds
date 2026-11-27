@@ -1,0 +1,16 @@
+kappa=0.54 c=-0.08 h=2^-5 zeta step 0.01 to 0.5 (50 cells) tstep=0.01: 60000 sampled cell pairs, seed 73, threads 3
+   estimate of the cell sum: 0.0007128 +- 0.0000097
+   share of pairs with a positive value 0.2803; cell events per pair 136.68
+   processor time per pair 3560.20 microseconds; M_lower has 2724150 cell pairs; estimated processor time 2.7 core-hours (3.72e+08 events)
+kappa=0.54 c=-0.08 h=2^-5 zeta step 0.01 to 0.5 (50 cells) tstep=0.02: 60000 sampled cell pairs, seed 73, threads 3
+   estimate of the cell sum: 0.0006845 +- 0.0000095
+   share of pairs with a positive value 0.2792; cell events per pair 70.21
+   processor time per pair 1932.06 microseconds; M_lower has 2724150 cell pairs; estimated processor time 1.5 core-hours (1.91e+08 events)
+kappa=0.54 c=-0.08 h=2^-5 zeta step 0.01 to 0.5 (50 cells) tstep=0.04: 60000 sampled cell pairs, seed 73, threads 3
+   estimate of the cell sum: 0.0006297 +- 0.0000090
+   share of pairs with a positive value 0.2789; cell events per pair 36.99
+   processor time per pair 1043.93 microseconds; M_lower has 2724150 cell pairs; estimated processor time 0.8 core-hours (1.01e+08 events)
+kappa=0.54 c=-0.08 h=2^-5 zeta step 0.01 to 0.5 (50 cells) tstep=5.0: 60000 sampled cell pairs, seed 73, threads 3
+   estimate of the cell sum: 0.0003363 +- 0.0000055
+   share of pairs with a positive value 0.2483; cell events per pair 8.03
+   processor time per pair 216.05 microseconds; M_lower has 2724150 cell pairs; estimated processor time 0.2 core-hours (2.19e+07 events)

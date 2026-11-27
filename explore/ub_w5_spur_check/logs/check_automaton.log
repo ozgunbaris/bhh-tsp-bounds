@@ -1,0 +1,24 @@
+    program states that occur only right after a spur: 15
+late w=4 d=1: explored labels=41 expansions=820 conflicts=0 live(mine)=41 live(prog)=56 spur states(prog)=15 same states=True same choices=True same spurs=True n_choices=113
+    live states without spur transitions: 41; same set as with spurs: False
+late w=4 d=2: explored labels=41 expansions=820 conflicts=0 live(mine)=41 live(prog)=41 spur states(prog)=11 same states=True same choices=True same spurs=True n_choices=113
+    live states without spur transitions: 41; same set as with spurs: True
+late w=4 d=3: explored labels=41 expansions=820 conflicts=0 live(mine)=41 live(prog)=41 spur states(prog)=11 same states=True same choices=True same spurs=True n_choices=113
+    live states without spur transitions: 41; same set as with spurs: True
+late w=4 d=4: explored labels=41 expansions=820 conflicts=0 live(mine)=41 live(prog)=41 spur states(prog)=11 same states=True same choices=True same spurs=True n_choices=113
+    live states without spur transitions: 41; same set as with spurs: True
+ALL OK
+nice -n 15 python3 check_automaton_w5.py "../../upper/spur" 4 20 40  0.32s user 1.49s system 800% cpu 0.226 total
+    program states that occur only right after a spur: 56
+late w=5 d=1: explored labels=159 expansions=4770 conflicts=0 live(mine)=159 live(prog)=215 spur states(prog)=56 same states=True same choices=True same spurs=True n_choices=587
+    live states without spur transitions: 159; same set as with spurs: False
+late w=5 d=2: explored labels=159 expansions=4770 conflicts=0 live(mine)=159 live(prog)=159 spur states(prog)=41 same states=True same choices=True same spurs=True n_choices=587
+    live states without spur transitions: 159; same set as with spurs: True
+late w=5 d=3: explored labels=159 expansions=4770 conflicts=0 live(mine)=159 live(prog)=159 spur states(prog)=41 same states=True same choices=True same spurs=True n_choices=587
+    live states without spur transitions: 159; same set as with spurs: True
+late w=5 d=4: explored labels=159 expansions=4770 conflicts=0 live(mine)=159 live(prog)=159 spur states(prog)=41 same states=True same choices=True same spurs=True n_choices=587
+    live states without spur transitions: 159; same set as with spurs: True
+late w=5 d=5: explored labels=159 expansions=4770 conflicts=0 live(mine)=159 live(prog)=159 spur states(prog)=41 same states=True same choices=True same spurs=True n_choices=587
+    live states without spur transitions: 159; same set as with spurs: True
+ALL OK
+nice -n 15 python3 check_automaton_w5.py "../../upper/spur" 5 30 45  2.02s user 1.61s system 235% cpu 1.538 total

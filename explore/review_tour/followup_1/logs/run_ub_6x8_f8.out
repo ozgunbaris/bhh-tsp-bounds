@@ -1,0 +1,2 @@
+date=2026-11-24T18:51:36 rule=late w=4 h2=5 h=2.23606797749979 Ng=6 Ny=8 ggrid=eq ygrid=eq sub=3 tail=24 frontier_live=41 states=36274176 dtype=f8 inplace=0 sweeps=25 g_verified=0.8496770325453352 g_quote=0.8496770325453353 r_min=0.849677029921 r_max=0.849677032545 sec_vi=16.0 sec_float_pass=0.7 sec_verified=4.5 sec_tables=3.5 sec_total=24.7 cpu_vi=31.9 cpu_verified=9.0 cpu_tables=4.6 table_MB=290.2 threads=2 tag=followup1-6x8-f8
+nice -n 15 /opt/anaconda3/bin/python3 run_ub.py --rule late --w 4 --h2 5 --Ng  46.99s user 0.18s system 189% cpu 24.930 total

@@ -1,0 +1,10 @@
+grid: h = 11/5, gap boundaries [-0.          0.13076458  0.3150669   0.6301338          inf], 6 height classes; w = 4; cost mode okeefe; m = 1
+   m=1 it    1: value in [0.0000000000, 7.7351143172] width 7.74e+00 [3.4s]
+   m=1 it    2: value in [0.0000000000, 5.7164909411] width 5.72e+00 [6.0s]
+   m=1 it    5: value in [0.6396944015, 1.0294424320] width 3.90e-01 [15.0s]
+   m=1 it   10: value in [0.8518219779, 0.8565788340] width 4.76e-03 [29.1s]
+   m=1 it   15: value in [0.8546122582, 0.8546455945] width 3.33e-05 [42.6s]
+   m=1 it   20: value in [0.8546324174, 0.8546329092] width 4.92e-07 [57.8s]
+   m=1 it   25: value in [0.8546327226, 0.8546327263] width 3.69e-09 [74.5s]
+   m=1 it   27: value in [0.8546327245, 0.8546327253] width 7.66e-10 [82.1s]
+RESULT late w=4 mode=okeefe m=1: value in [0.8546327245, 0.8546327253] after 27 sweeps, 3400704 table entries

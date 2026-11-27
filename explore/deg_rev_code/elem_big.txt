@@ -1,0 +1,10 @@
+arctangent                   arguments  602342  violations 0 (distance of the bounds from the value, in ulp: smallest 0.765 below, 0.766 above; largest width 60 ulp)
+arccosine                    arguments  525415  violations 0 (smallest distance 2.441 ulp below, 2.253 ulp above; largest width 66 ulp for |v| < 0.999)
+direction angle              arguments   73275  violations 0 (0 calls returned no enclosure)
+incomplete gamma             arguments  367822  violations 0 (largest relative width for z <= 10: 2.03e-11)
+complete gamma               arguments       7  violations 0 
+constants DMAX, GDER         arguments      14  violations 0 
+size integrals               arguments   15000  violations 0 (0 lower bounds equal to 0)
+expneg (cert_copy)           arguments   75006  violations 0 
+pow_m72 (cert_copy)          arguments   37503  violations 0 
+TOTAL VIOLATIONS 0

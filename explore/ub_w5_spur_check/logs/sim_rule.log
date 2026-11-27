@@ -1,0 +1,54 @@
+== grid 2x4 ke 1 seed 1
+points 1200036 (strip length 536656.3), arrivals with a rule step 1200031, time 9s
+errors: none
+spurs 9791 (0.0082 per point); arrivals where a spur was possible 579978
+mean realized length per arrival 0.860834 (se 0.000487) ; mean charged cost bound 0.864312 (se 0.000372) ; g = 0.8641579444
+mean of charged minus realized 0.003477 (se 0.000324); charged minus g 0.000154
+doubled edges: mean 2|p - z| 1.078152 ; mean C_n 1.118992 ; mean theta_J 1.123968
+path length + doubled edges per point 0.860834 (g = 0.864158, difference g - value = 0.003324)
+edge classes with >= 30 edges: 284 ; largest z = (mean length - kappa-bar)/se = 2.14 at ((4, 1, 0, 0, 0, 3, 3), 839, 1.232120037278226, np.float64(1.1956818195254848))
+== grid 2x4 ke 1 seed 2
+points 1199214 (strip length 536656.3), arrivals with a rule step 1199209, time 10s
+errors: none
+spurs 9787 (0.0082 per point); arrivals where a spur was possible 579788
+mean realized length per arrival 0.860875 (se 0.000481) ; mean charged cost bound 0.864655 (se 0.000361) ; g = 0.8641579444
+mean of charged minus realized 0.003780 (se 0.000317); charged minus g 0.000497
+doubled edges: mean 2|p - z| 1.081949 ; mean C_n 1.123965 ; mean theta_J 1.128942
+path length + doubled edges per point 0.860875 (g = 0.864158, difference g - value = 0.003283)
+edge classes with >= 30 edges: 286 ; largest z = (mean length - kappa-bar)/se = 1.94 at ((3, 0, 0, 1, 2, 3), 1121, 1.2348953004986831, np.float64(1.208745362114742))
+== grid 2x4 ke 2 seed 1
+points 1200036 (strip length 536656.3), arrivals with a rule step 1200031, time 13s
+errors: none
+spurs 9713 (0.0081 per point); arrivals where a spur was possible 1169393
+mean realized length per arrival 0.860838 (se 0.000487) ; mean charged cost bound 0.864316 (se 0.000372) ; g = 0.8641623203
+mean of charged minus realized 0.003478 (se 0.000324); charged minus g 0.000154
+doubled edges: mean 2|p - z| 1.080386 ; mean C_n 1.121216 ; mean theta_J 1.126188
+path length + doubled edges per point 0.860838 (g = 0.864162, difference g - value = 0.003325)
+edge classes with >= 30 edges: 284 ; largest z = (mean length - kappa-bar)/se = 2.14 at ((4, 1, 0, 0, 0, 3, 3), 839, 1.232120037278226, np.float64(1.1956818195254848))
+== grid 2x4 ke 2 seed 2
+points 1199214 (strip length 536656.3), arrivals with a rule step 1199209, time 14s
+errors: none
+spurs 9711 (0.0081 per point); arrivals where a spur was possible 1168925
+mean realized length per arrival 0.860877 (se 0.000481) ; mean charged cost bound 0.864659 (se 0.000361) ; g = 0.8641623203
+mean of charged minus realized 0.003782 (se 0.000317); charged minus g 0.000497
+doubled edges: mean 2|p - z| 1.084147 ; mean C_n 1.126205 ; mean theta_J 1.131188
+path length + doubled edges per point 0.860877 (g = 0.864162, difference g - value = 0.003286)
+edge classes with >= 30 edges: 286 ; largest z = (mean length - kappa-bar)/se = 1.94 at ((3, 0, 0, 1, 2, 3), 1121, 1.2348953004986831, np.float64(1.208745362114742))
+== grid 3x4 ke 1 seed 1
+points 1200036 (strip length 536656.3), arrivals with a rule step 1200031, time 9s
+errors: none
+spurs 11308 (0.0094 per point); arrivals where a spur was possible 575298
+mean realized length per arrival 0.851426 (se 0.000472) ; mean charged cost bound 0.854435 (se 0.000385) ; g = 0.8546248383
+mean of charged minus realized 0.003009 (se 0.000272); charged minus g -0.000189
+doubled edges: mean 2|p - z| 1.101559 ; mean C_n 1.136258 ; mean theta_J 1.141282
+path length + doubled edges per point 0.851426 (g = 0.854625, difference g - value = 0.003199)
+edge classes with >= 30 edges: 742 ; largest z = (mean length - kappa-bar)/se = 2.83 at ((3, 1, 1, 0, 1, 2), 220, 0.9698315278573705, np.float64(0.9365145099478573))
+== grid 3x4 ke 1 seed 2
+points 1199214 (strip length 536656.3), arrivals with a rule step 1199209, time 9s
+errors: none
+spurs 11335 (0.0095 per point); arrivals where a spur was possible 574859
+mean realized length per arrival 0.851670 (se 0.000468) ; mean charged cost bound 0.855201 (se 0.000384) ; g = 0.8546248383
+mean of charged minus realized 0.003531 (se 0.000263); charged minus g 0.000576
+doubled edges: mean 2|p - z| 1.098735 ; mean C_n 1.139928 ; mean theta_J 1.144871
+path length + doubled edges per point 0.851670 (g = 0.854625, difference g - value = 0.002955)
+edge classes with >= 30 edges: 756 ; largest z = (mean length - kappa-bar)/se = 2.33 at ((3, 1, 1, 1, 1, 0), 263, 1.154677037551279, np.float64(1.1289663504409055))

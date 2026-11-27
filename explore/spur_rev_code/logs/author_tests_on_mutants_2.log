@@ -1,0 +1,6 @@
+C01 test_spur_tables exit 0 : 0 lines with FAIL or MISMATCH; RESULT: the spur tables agree with the independent computations  (15s)
+C01 test_spur_cert_iv exit 0 : 0 lines with FAIL or MISMATCH; RESULT: the interval re-check confirms the certificate inequality with spurs in all cases  (66s)
+C03 test_spur_tables exit 0 : 0 lines with FAIL or MISMATCH; RESULT: the spur tables agree with the independent computations  (15s)
+C03 test_spur_cert_iv exit 0 : 0 lines with FAIL or MISMATCH; RESULT: the interval re-check confirms the certificate inequality with spurs in all cases  (67s)
+C29 test_spur_tables exit 0 : 9 lines with FAIL or MISMATCH; RESULT: FAILURE  (15s)
+C29 test_spur_cert_iv exit 0 : 0 lines with FAIL or MISMATCH; RESULT: the interval re-check confirms the certificate inequality with spurs in all cases  (61s)

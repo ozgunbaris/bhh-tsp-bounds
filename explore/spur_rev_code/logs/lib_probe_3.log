@@ -1,0 +1,8 @@
+1. iv.sqrt at 200 bits, 1500000 arguments: not outward 0, ends not the nearest 200-bit numbers 0
+   iv.sqrt of 150000 proper intervals: not outward 0
+2. iv.sin at 200 bits, 1500000 arguments in (0, pi/2): lower end above sin 0, upper end below sin 0, undecided 0
+   smallest relative margin of an end of iv.sin = 2^-210.00; largest relative distance of an end from sin = 2^-199.00
+   mpf_sin with directed rounding (no perturbation): lower end above sin 0, upper end below sin 1183, largest relative deficit 2^-208.98, largest relative distance 2^-199.00
+3. iv.exp at 200 bits, 1500000 arguments in [-12, 0): lower end above exp 0, upper end below exp 341, largest relative deficit 2^-210.59, largest relative distance of an end 2^-199.00
+4. iv.pi at 200 bits: lower end <= pi: True, upper end >= pi: True, width / spacing = 1
+nice -n 15 /opt/anaconda3/bin/python3 lib_probe.py 1500000 424242  414.77s user 0.77s system 99% cpu 6:58.18 total

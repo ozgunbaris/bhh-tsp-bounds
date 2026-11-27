@@ -1,0 +1,5 @@
+samples 200000000 (batches 200 of 1000000), seed0 9000, seconds 161.3
+kappa 0.500 c +0.00 : mean M = 0.0017413  se 0.0000006 (from variance)  se 0.0000006 (from batch means) | mean Lambda = 0.0025721 se 0.0000007
+kappa 0.540 c -0.08 : mean M = 0.0016264  se 0.0000006 (from variance)  se 0.0000006 (from batch means) | mean Lambda = 0.0024762 se 0.0000007
+kappa 0.555 c -0.12 : mean M = 0.0013455  se 0.0000005 (from variance)  se 0.0000005 (from batch means) | mean Lambda = 0.0019871 se 0.0000006
+Lemma levels: 400000000 comparisons, 0 mismatches; d3(o) != D: 0; Lambda < M: 0

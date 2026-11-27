@@ -1,0 +1,29 @@
+rule=late w=4 all_states=56 reachable=41 live=41 closed_classes=1 closed_states=41 loop=True choices(min/mean/max)=1/2.76/6 pairs=4 edge_sets=11 start=IIIM  states=36274176 (F=41, NC=884736)  threads=2  setup 4.3s
+sweep    1  r in [0.000000000000, 8.598423898220]  span 8.598e+00  2.3s
+sweep    2  r in [-0.000000427167, 6.284704188506]  span 6.285e+00  2.9s
+sweep    3  r in [-0.000000476837, 4.155240190817]  span 4.155e+00  3.4s
+sweep    4  r in [-0.000000546376, 1.825382856963]  span 1.825e+00  4.0s
+sweep    5  r in [0.606488049030, 1.045187453429]  span 4.387e-01  4.5s
+sweep    6  r in [0.721715480089, 0.959391822418]  span 2.377e-01  5.1s
+sweep    7  r in [0.790555323164, 0.907690872749]  span 1.171e-01  5.7s
+sweep    8  r in [0.829056772093, 0.872020008663]  span 4.296e-02  6.2s
+sweep    9  r in [0.841090937455, 0.858295291662]  span 1.720e-02  6.8s
+sweep   10  r in [0.845825860898, 0.852171093225]  span 6.345e-03  7.4s
+sweep   11  r in [0.848595473915, 0.850860454142]  span 2.265e-03  8.0s
+sweep   12  r in [0.849281405409, 0.850126951933]  span 8.455e-04  8.6s
+sweep   13  r in [0.849542369445, 0.849850654602]  span 3.083e-04  9.2s
+sweep   14  r in [0.849606906374, 0.849711510042]  span 1.046e-04  9.8s
+sweep   15  r in [0.849647422632, 0.849693454802]  span 4.603e-05  10.4s
+sweep   16  r in [0.849666068951, 0.849691828092]  span 2.576e-05  10.9s
+sweep   17  r in [0.849672059218, 0.849685728550]  span 1.367e-05  11.5s
+sweep   18  r in [0.849674771229, 0.849679718415]  span 4.947e-06  12.1s
+sweep   19  r in [0.849675814311, 0.849678074320]  span 2.260e-06  12.7s
+sweep   20  r in [0.849676291148, 0.849677622318]  span 1.331e-06  13.2s
+sweep   21  r in [0.849676509698, 0.849677602450]  span 1.093e-06  13.8s
+sweep   22  r in [0.849676410357, 0.849677602450]  span 1.192e-06  14.4s
+sweep   23  r in [0.849676569303, 0.849677522977]  span 9.537e-07  15.0s
+sweep   24  r in [0.849676529566, 0.849677622318]  span 1.093e-06  15.6s
+sweep   25  r in [0.849676529566, 0.849677522977]  span 9.934e-07  16.1s
+sweep   26  r in [0.849676529566, 0.849677542845]  span 1.013e-06  16.7s
+date=2026-11-24T18:52:18 rule=late w=4 h2=5 h=2.23606797749979 Ng=6 Ny=8 ggrid=eq ygrid=eq sub=3 tail=24 frontier_live=41 states=36274176 dtype=f4 inplace=0 sweeps=26 g_verified=0.8496777187986205 g_quote=0.8496777187986206 r_min=0.849676282859 r_max=0.849677718799 sec_vi=16.7 sec_float_pass=2.3 sec_verified=4.7 sec_tables=4.3 sec_total=28.0 cpu_vi=31.6 cpu_verified=9.2 cpu_tables=5.5 table_MB=145.1 threads=2 tag=followup1-6x8-f4-nofast
+nice -n 15 /opt/anaconda3/bin/python3 run_ub.py --rule late --w 4 --h2 5 --Ng  49.46s user 0.25s system 175% cpu 28.264 total

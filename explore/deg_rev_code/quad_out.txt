@@ -1,0 +1,2 @@
+kappa=0.5 c=0.0: quadrature of the exact formula 0.001738 +- 0.000008 (1500000 samples, 9.4% nonzero, 132 s)
+kappa=0.54 c=-0.08: quadrature of the exact formula 0.001625 +- 0.000009 (1500000 samples, 9.5% nonzero, 122 s)

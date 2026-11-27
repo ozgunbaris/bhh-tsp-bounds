@@ -1,0 +1,6 @@
+late w=5 d=1: 600 instances (N = 6..12), mismatches 0, structure errors 0, spurs in optima 626
+late w=5 d=2: 600 instances (N = 6..12), mismatches 0, structure errors 0, spurs in optima 588
+late w=5 d=3: 600 instances (N = 6..12), mismatches 0, structure errors 0, spurs in optima 624
+late w=5 d=4: 600 instances (N = 6..12), mismatches 0, structure errors 0, spurs in optima 673
+late w=5 d=5: 600 instances (N = 6..12), mismatches 0, structure errors 0, spurs in optima 544
+ALL OK

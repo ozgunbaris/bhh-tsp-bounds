@@ -1,0 +1,3 @@
+late w=3 h2=4.25 4x6 m=3 T=24 (d,E,ke)=(2,1,2) (c0,step,K)=(0.2,0.01,256): states=38016 sweeps=24 g_verified=0.8627766955360193 (logged 0.8627766955360193)  maximising state (c=3266, f=1)  replica equal in 151 of 151 states (194 terms with J>=1)  enclosure states 5, max(r-hat - lower end) 2.9e-14  OK  (3s, enclosures 0s)
+RESULT production rows: all checks passed
+NUMBA_NUM_THREADS=2 nice -n 15 /opt/anaconda3/bin/python3 check_production.py  3.72s user 1.31s system 155% cpu 3.229 total
