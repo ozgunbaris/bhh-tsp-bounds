@@ -1,0 +1,10 @@
+random configurations: 4000, union3 time 0.15 s, quadtree depth 18
+  enclosure outside [inner, outer]: 0
+  largest relative width of the union3 enclosure 4.915e-13, median 4.574e-15
+  quadtree relative gap: median 2.06e-05, max 2.95e-04
+  kind 0: max relative width 5.677e-14
+  kind 1: max relative width 2.428e-14
+  kind 2: max relative width 1.277e-14
+  kind 3: max relative width 4.915e-13
+closed-form configurations: 600, failures 0, max relative width 9.458e-15
+NUMBA_NUM_THREADS=2 OMP_NUM_THREADS=2 nice -n 15 python3  4000 18  129.63s user 0.35s system 99% cpu 2:10.29 total

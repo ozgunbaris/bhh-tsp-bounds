@@ -1,0 +1,12 @@
+kxy=2 h=2^-3: squares mine 14, production enumeration 14, equal sets True
+kxy=3 h=2^-4: squares mine 67, production enumeration 67, equal sets True
+kxy=4 h=2^-5: squares mine 292, production enumeration 292, equal sets True
+kxy=5 h=2^-6: squares mine 1212, production enumeration 1212, equal sets True
+kxy=6 h=2^-7: squares mine 4938, production enumeration 4938, equal sets True
+kxy=7 h=2^-8: squares mine 19946, production enumeration 19946, equal sets True
+kxy=8 h=2^-9: squares mine 80142, production enumeration 80142, equal sets True
+kxy=9 h=2^-10: squares mine 321296, production enumeration 321296, equal sets True
+h=2^-10: 321296 squares (paper 321296): equal
+zeta edges: 920 cells, first edge 0.0, last edge 0.5750000000000001 (log: zeta_cells=920, last edge 0.575000); production grid builder gives the same doubles: True
+level cells used (c < 0): 919 (paper 919); cells 295271024 (expected 295271024)
+COUNTS EQUAL

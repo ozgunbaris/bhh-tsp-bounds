@@ -1,0 +1,17 @@
+audited cells 120000 (distinct 119934), production value missing in 0
+errors: production above upper enclosure 0, independent paper-mode value above upper enclosure 0, lower enclosure above upper 0
+cells with Xhi > 1e-250: 119964; P / Xhi max 0.993231, 99.9th percentile 0.992706, median 0.981661
+relative width (Xhi - Xlo) / Xhi: median 1.7333e-02, 90th percentile 4.1150e-02
+(P - M) / M for 113329 cells with M > 1e-13: min -3.162e-08, median 8.174e-12 (absolute), max -1.317e-12; P > M in 0 cells
+cells with 0 < M <= 1e-13: 5875, (P - M) / M from -9.957e-01 to 3.203e+00
+cells with M = 0: 0, of them with P > 0: 0
+sample sums times 4 pi kappa: P 2.188629124700e-05, M 2.188629124729e-05, Xlo 2.191349931476e-05, Xhi 2.226991620992e-05
+  part h=2^-9, zeta <= 1.00049: 80765 cells, max P/Xhi 0.993231, level range 0.00075 to 1.00049
+  part h=2^-8, zeta > 1.00049: 39199 cells, max P/Xhi 0.990527, level range 1.00049 to 5.50423
+  levels [0, 0.05): 6035 cells, max P/Xhi 0.731876, median P/Xhi 0.033816, median width 9.361e-01
+  levels [0.05, 0.2): 16427 cells, max P/Xhi 0.992522, median P/Xhi 0.971499, median width 2.699e-02
+  levels [0.2, 0.5): 26342 cells, max P/Xhi 0.993231, median P/Xhi 0.985455, median width 1.311e-02
+  levels [0.5, 1.0005): 31992 cells, max P/Xhi 0.992019, median P/Xhi 0.984016, median width 1.518e-02
+  levels [1.0005, 2.0): 14156 cells, max P/Xhi 0.990527, median P/Xhi 0.980449, median width 1.877e-02
+  levels [2.0, 3.5): 13199 cells, max P/Xhi 0.989055, median P/Xhi 0.980506, median width 1.896e-02
+  levels [3.5, 5.6): 11813 cells, max P/Xhi 0.987503, median P/Xhi 0.980474, median width 1.916e-02

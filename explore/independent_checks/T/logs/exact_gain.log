@@ -1,0 +1,4 @@
+20000 uniform cells (seed 3), 89 s: sum paper 5.603219594094e-07, sum exact 5.603941937618e-07, ratio 1.00012892; exact >= paper in 16602 cells
+estimate for the full grid: 4 pi kappa x (sum / n) x 93291478 cells: paper 1.773590e-02, exact 1.773819e-02
+  h=2^-9: 14596 cells, ratio exact/paper 1.00012836
+  h=2^-8: 5404 cells, ratio exact/paper 1.00013266

@@ -1,0 +1,6 @@
+k=3 kappa=0.555 c=-0.12 grid=3072x2048: production 0.5667314960217037  independent upper 0.5667314960204596  lower 0.5558096596096871  (prod-upper)/upper +2.195e-12  prod>=lower True  times 12.2s 6.6s
+k=3 kappa=0.54 c=-0.08 grid=3072x2048: production 0.5933641415315482  independent upper 0.5933641415303353  lower 0.5819970019698799  (prod-upper)/upper +2.044e-12  prod>=lower True  times 10.8s 3.7s
+k=3 kappa=0.5 c=0.0 grid=3072x2048: production 0.6092479541701536  independent upper 0.6092479541690616  lower 0.5978145961415494  (prod-upper)/upper +1.792e-12  prod>=lower True  times 10.5s 3.8s
+k=2 kappa=0.6047 c=-0.0764 grid=3072x2048: production 0.3774933887226144  independent upper 0.3774933887216397  lower 0.36700441691143626  (prod-upper)/upper +2.582e-12  prod>=lower True  times 10.3s 3.9s
+all production values above the independent lower sums
+env NUMBA_CACHE_DIR="$SCR/numba_J" PYTHONDONTWRITEBYTECODE=1   nice -n 15   1  113.27s user 0.74s system 183% cpu 1:02.24 total

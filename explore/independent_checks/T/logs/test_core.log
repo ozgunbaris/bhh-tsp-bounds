@@ -1,0 +1,8 @@
+constants bracketed
+exp_neg: 20000 inputs, max rel width 1.224e-14
+atan: 20000 inputs, max rel width 9.082e-15
+atan2: 20000 inputs, max rel width 9.465e-15
+acos: 20000 inputs, max rel width 1.007e-14
+Gamma(5/2,.), Gamma(7/2,.): 20000 inputs, max rel widths 1.262e-13 6.620e-14
+I52, I72: 5000 inputs, max rel width (I52, where above 1e-290) 4.711e-13
+all enclosures hold

@@ -1,0 +1,13 @@
+{
+ "kxy": 3,
+ "h": 0.0625,
+ "zeta_step": 0.05,
+ "zeta_cells": 12,
+ "squares": 67,
+ "cells": 737,
+ "independent_lower_sum": "0.00268968474724833819445018046147102",
+ "production": "0.002689684747247789",
+ "relative_difference": 2.041241048086612e-13,
+ "seconds_independent": 698,
+ "union_fallbacks": 0
+}

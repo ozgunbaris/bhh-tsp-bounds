@@ -1,0 +1,1 @@
+PRODUCTION T3_lower_u umode=1 kappa=0.54 c=-0.08 h=2^-7 below edge np.float64(1.0052625694683204) (213 cells, part 0.014988438368298721), h=2^-6 above (319 cells, part 0.0021408730303703553) zeta=(0.003,1.004,5.5) cells 532 d=0.01 strips=1000: 0.017129311398669075 = 0x1.18a58a10a87cfp-6, seconds 788

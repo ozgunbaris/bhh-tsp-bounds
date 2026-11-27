@@ -1,0 +1,13 @@
+w=2 d=1: live states 4, allowed choices 5, states with a spur 1, start index 1 (engine 1): equal
+w=2 d=2: live states 3, allowed choices 4, states with a spur 1, start index 0 (engine 0): equal
+w=3 d=2: live states 11, allowed choices 22, states with a spur 3, start index 1 (engine 1): equal
+w=3 d=3: live states 11, allowed choices 22, states with a spur 3, start index 1 (engine 1): equal
+w=4 d=2: live states 41, allowed choices 113, states with a spur 11, start index 5 (engine 5): equal
+w=4 d=3: live states 41, allowed choices 113, states with a spur 11, start index 5 (engine 5): equal
+w=4 d=4: live states 41, allowed choices 113, states with a spur 11, start index 5 (engine 5): equal
+w=5 d=1: live states 215, allowed choices 727, states with a spur 56, start index 76 (engine 76): equal
+w=5 d=2: live states 159, allowed choices 587, states with a spur 41, start index 20 (engine 20): equal
+w=5 d=3: live states 159, allowed choices 587, states with a spur 41, start index 20 (engine 20): equal
+w=5 d=4: live states 159, allowed choices 587, states with a spur 41, start index 20 (engine 20): equal
+w=5 d=5: live states 159, allowed choices 587, states with a spur 41, start index 20 (engine 20): equal
+ORDER AND TABLES EQUAL

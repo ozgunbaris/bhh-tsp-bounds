@@ -1,0 +1,5 @@
+runs/compare_T3.jsonl: 200 cells; interval time 447 s; union fallbacks 0; choice (A) uses 0
+[hi] cells with production value > 0: 200; interval/production ratio: min 7.52e-13 + 1, median 6.22e-12 + 1, max 7.67e-6 + 1; interval value below production value: 0
+      values above the exact minimum over 9 points: production 0, interval 0; smallest relative margin (Fmin - interval)/Fmin: 0.01725
+[lo] cells with production value > 0: 143; interval/production ratio: min 2.69e-12 + 1, median 1.29e-11 + 1, max 7.0e-7 + 1; interval value below production value: 0
+      values above the exact minimum over 9 points: production 0, interval 0; smallest relative margin (Fmin - interval)/Fmin: 0.04684

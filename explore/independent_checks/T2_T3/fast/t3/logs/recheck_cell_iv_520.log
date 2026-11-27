@@ -1,0 +1,7 @@
+520 cells of runs/cell_iv_520.jsonl; fast values that changed against the stored ones: high 0, low 0
+[high] cells with interval value > 0: 520; fast above interval: 0 []; fast = 0: 2 [(2, '1.3303897e-2045'), (1, '7.2353264e-6896')]
+[high] fast > 0 (518 cells): (interval - fast)/interval min 1.509e-13, 1% 2.230e-13, 10% 7.199e-13, median 1.843e-12, 90% 3.744e-12, 99% 6.693e-12, max 8.697e-12
+[high] production (518 cells with production > 0): (interval - production)/interval min 4.420e-13, median 6.706e-12, 90% 7.506e-10, 99% 9.146e-06, max 9.397e-06; production above interval: 0
+[low] cells with interval value > 0: 397; fast above interval: 0 []; fast = 0: 2 [(2, '1.6981793e-1987'), (1, '3.6879912e-7609')]
+[low] fast > 0 (395 cells): (interval - fast)/interval min 1.064e-12, 1% 1.112e-12, 10% 1.440e-12, median 2.694e-12, 90% 8.794e-12, 99% 1.370e-10, max 2.183e-06
+[low] production (395 cells with production > 0): (interval - production)/interval min 2.372e-12, median 1.495e-11, 90% 5.195e-09, 99% 1.398e-06, max 2.576e-05; production above interval: 0

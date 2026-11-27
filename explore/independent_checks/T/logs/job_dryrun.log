@@ -1,0 +1,16 @@
+running ../explore/independent_checks/T/regress_tind.py
+T kappa=0.5 c=0.0 h=2^-5 zeta=(0.02,1.03,5.5) d=0.02: paper 0.016390866179766928 (0x1.0c8c468c7e580p-6) exact 0.016423396179856088 (0x1.0d14b75ed4b7ap-6) production 0.01639086617976538 relative difference 9.440e-14
+T kappa=0.5 c=0.0 h=2^-6 zeta=(0.05,1.05,3.0) d=0.05: paper 0.0159736756321858 (0x1.05b6739bfa449p-6) exact 0.015988121214047475 (0x1.05f30a6f48ca2p-6) production 0.015973675632184773 relative difference 6.429e-14
+T kappa=0.555 c=-0.12 h=2^-5 zeta=(0.02,1.03,5.5) d=0.02: paper 0.014069741746205035 (0x1.cd098c54e100ep-7) exact 0.014098025881056431 (0x1.cdf6d00c744adp-7) production 0.014069741746185856 relative difference 1.363e-12
+T kappa=0.555 c=-0.12 h=2^-6 zeta=(0.05,1.05,3.0) d=0.05: paper 0.012823033302303022 (0x1.a42f66559edadp-7) exact 0.01283455798617402 (0x1.a490136794f2cp-7) production 0.012823033302293604 relative difference 7.344e-13
+consistent
+exit code 0
+running ../explore/independent_checks/T/run_grid.py 0.54 -0.08 4 3 1.0 0.02 1.05 5.5 0.02 --mode paper --chunks 2 --label final
+machine arm64, python 3.13.9, numpy 2.3.5, numba 0.62.1, threads 2
+grid: kappa=0.54 c=-0.08 zeta cells 56 (first 0.02, growth 1.05, last edge np.float64(5.746964984877032)), split at edge index 26 (zeta np.float64(1.0222690751777421)), h_fine 2^-5, h_coarse 2^-4, d=0.02
+  progress lower mode 0 fine: chunk 1/2, squares 146/292, partial sum 0.0009664345278128033, 1 s
+  progress lower mode 0 fine: chunk 2/2, squares 292/292, partial sum 0.0019121481700482567, 1 s
+  progress lower mode 0 coarse: chunk 1/2, squares 33/67, partial sum 0.00012231242503702526, 1 s
+  progress lower mode 0 coarse: chunk 2/2, squares 67/67, partial sum 0.000244709305319038, 2 s
+RESULT T_lower mode=paper final kappa=0.54 c=-0.08 fine part: 26 cells x 292 squares, 4 pi kappa sum = 0.012975531790173338 (1 s); coarse part: 30 cells x 67 squares, 4 pi kappa sum = 0.0016605582246475585 (0 s); T >= 0.014636090014820894 = 0x1.df986bfa3c635p-7; unions 378372, covered stops 13105, seconds 2
+exit code 0

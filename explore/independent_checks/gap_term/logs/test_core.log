@@ -1,0 +1,75 @@
+exp(-x): 5135 arguments, max relative width 1.78e-15
+arctan: 6041 arguments, max relative width 2.26e-15
+lens: 7997 cases, max absolute width 1.07e-13, max relative width (area > 1e-6) 1.08e-11
+polynomial: 1500 random cases
+P^o corners: 600 random cases
+G (generic path): 5000 random cases
+tail: 300 random cases
+  slab h=2^-4 xi=1/128 cell (np.int64(0), np.int64(0), np.int64(3)): [1.218130700179999e-05, 1.218130701848100e-05] exact 1.218130700348582e-5 rel width 1.4e-09
+  slab h=2^-4 xi=1/128 cell (np.int64(0), np.int64(1), np.int64(3)): [8.187152108504786e-05, 8.187152110620403e-05] exact 8.187152108998395e-5 rel width 2.6e-10
+  slab h=2^-4 xi=1/128 cell (np.int64(0), np.int64(2), np.int64(3)): [1.428239698610677e-04, 1.428239698851092e-04] exact 0.0001428239698694174 rel width 1.7e-10
+  slab h=2^-4 xi=1/128 cell (np.int64(0), np.int64(3), np.int64(3)): [8.676536490689295e-05, 8.676536492586504e-05] exact 8.676536491408442e-5 rel width 2.2e-10
+  slab h=2^-4 xi=1/128 cell (np.int64(1), np.int64(1), np.int64(3)): [1.320488656978112e-04, 1.320488657169593e-04] exact 0.0001320488657021336 rel width 1.5e-10
+  slab h=2^-4 xi=1/128 cell (np.int64(2), np.int64(2), np.int64(3)): [3.887691560853959e-04, 3.887691561044749e-04] exact 0.0003887691560917605 rel width 4.9e-11
+  slab h=2^-4 xi=1/128 cell (np.int64(2), np.int64(3), np.int64(3)): [5.040895900083925e-04, 5.040895900258283e-04] exact 0.0005040895900153331 rel width 3.5e-11
+  slab h=2^-4 xi=1/128 cell (np.int64(3), np.int64(3), np.int64(3)): [2.245843708710400e-04, 2.245843708827681e-04] exact 0.0002245843708762586 rel width 5.2e-11
+  slab h=2^-4 xi=1/128 cell (np.int64(0), np.int64(4), np.int64(10)): [2.759129810740991e-04, 2.759129811821693e-04] exact 0.0002759129811164519 rel width 3.9e-10
+  slab h=2^-4 xi=1/128 cell (np.int64(1), np.int64(6), np.int64(10)): [1.201129646883897e-03, 1.201129646998251e-03] exact 0.001201129646930533 rel width 9.5e-11
+  slab h=2^-4 xi=1/128 cell (np.int64(3), np.int64(4), np.int64(10)): [1.953492354952770e-03, 1.953492355055318e-03] exact 0.001953492354993757 rel width 5.2e-11
+  slab h=2^-4 xi=1/128 cell (np.int64(4), np.int64(10), np.int64(10)): [2.721767814108194e-03, 2.721767814161924e-03] exact 0.002721767814132262 rel width 2.0e-11
+  slab h=2^-4 xi=1/128 cell (np.int64(6), np.int64(10), np.int64(10)): [3.970171255459986e-03, 3.970171255510983e-03] exact 0.003970171255483258 rel width 1.3e-11
+  slab h=2^-4 xi=1/128 cell (np.int64(8), np.int64(8), np.int64(10)): [4.596578754852171e-03, 4.596578754921954e-03] exact 0.004596578754884399 rel width 1.5e-11
+  slab h=2^-4 xi=1/128 cell (np.int64(9), np.int64(9), np.int64(10)): [5.649753329466407e-03, 5.649753329516339e-03] exact 0.005649753329491418 rel width 8.8e-12
+  slab h=2^-4 xi=1/128 cell (np.int64(3), np.int64(6), np.int64(17)): [3.917183935732209e-04, 3.917183936266273e-04] exact 0.0003917183935906372 rel width 1.4e-10
+  slab h=2^-4 xi=1/128 cell (np.int64(4), np.int64(4), np.int64(17)): [1.740881637104159e-04, 1.740881637588687e-04] exact 0.0001740881637259141 rel width 2.8e-10
+  slab h=2^-4 xi=1/128 cell (np.int64(4), np.int64(15), np.int64(17)): [1.162075310011100e-03, 1.162075310056496e-03] exact 0.001162075310029048 rel width 3.9e-11
+  slab h=2^-4 xi=1/128 cell (np.int64(5), np.int64(16), np.int64(17)): [1.434949669748838e-03, 1.434949669783206e-03] exact 0.001434949669763276 rel width 2.4e-11
+  slab h=2^-4 xi=1/128 cell (np.int64(9), np.int64(12), np.int64(17)): [2.060190891643629e-03, 2.060190891688313e-03] exact 0.002060190891659501 rel width 2.2e-11
+  slab h=2^-4 xi=1/128 cell (np.int64(9), np.int64(17), np.int64(17)): [1.138743774011280e-03, 1.138743774025001e-03] exact 0.001138743774016759 rel width 1.2e-11
+  slab h=2^-4 xi=1/128 cell (np.int64(10), np.int64(13), np.int64(17)): [2.458017639248252e-03, 2.458017639289723e-03] exact 0.002458017639263485 rel width 1.7e-11
+  slab h=2^-4 xi=1/128 cell (np.int64(12), np.int64(17), np.int64(17)): [1.508678290971277e-03, 1.508678290983161e-03] exact 0.001508678290976171 rel width 7.9e-12
+  slab h=2^-5 xi=3/64 cell (np.int64(0), np.int64(0), np.int64(3)): [1.606580373764830e-05, 1.606580378049426e-05] exact 1.606580374570092e-5 rel width 2.7e-09
+  slab h=2^-5 xi=3/64 cell (np.int64(0), np.int64(3), np.int64(3)): [1.142805643153333e-04, 1.142805643670149e-04] exact 0.0001142805643376076 rel width 4.5e-10
+  slab h=2^-5 xi=3/64 cell (np.int64(1), np.int64(2), np.int64(3)): [4.979100579283655e-04, 4.979100579929445e-04] exact 0.0004979100579556909 rel width 1.3e-10
+  slab h=2^-5 xi=3/64 cell (np.int64(1), np.int64(3), np.int64(3)): [3.461906259666379e-04, 3.461906260185672e-04] exact 0.0003461906259892998 rel width 1.5e-10
+  slab h=2^-5 xi=3/64 cell (np.int64(2), np.int64(2), np.int64(3)): [4.192904432808207e-04, 4.192904433365951e-04] exact 0.0004192904433040443 rel width 1.3e-10
+  slab h=2^-5 xi=3/64 cell (np.int64(3), np.int64(3), np.int64(3)): [2.735647305156414e-04, 2.735647305472049e-04] exact 0.0002735647305322304 rel width 1.2e-10
+  slab h=2^-5 xi=3/64 cell (np.int64(0), np.int64(0), np.int64(10)): [1.642339254211406e-05, 1.642339272181403e-05] exact 1.642339259808236e-5 rel width 1.1e-08
+  slab h=2^-5 xi=3/64 cell (np.int64(1), np.int64(1), np.int64(10)): [1.456491747748991e-04, 1.456491749695331e-04] exact 0.0001456491748458275 rel width 1.3e-09
+  slab h=2^-5 xi=3/64 cell (np.int64(1), np.int64(7), np.int64(10)): [1.466906461443637e-03, 1.466906461699190e-03] exact 0.001466906461553974 rel width 1.7e-10
+  slab h=2^-5 xi=3/64 cell (np.int64(2), np.int64(2), np.int64(10)): [4.035696672624239e-04, 4.035696674639661e-04] exact 0.0004035696673403709 rel width 5.0e-10
+  slab h=2^-5 xi=3/64 cell (np.int64(4), np.int64(5), np.int64(10)): [3.232805251724400e-03, 3.232805251949531e-03] exact 0.00323280525181972 rel width 7.0e-11
+  slab h=2^-5 xi=3/64 cell (np.int64(5), np.int64(10), np.int64(10)): [3.545023230029285e-03, 3.545023230159914e-03] exact 0.003545023230089111 rel width 3.7e-11
+  slab h=2^-5 xi=3/64 cell (np.int64(6), np.int64(8), np.int64(10)): [7.287138090900014e-03, 7.287138091128262e-03] exact 0.007287138091004807 rel width 3.1e-11
+  slab h=2^-5 xi=3/64 cell (np.int64(1), np.int64(9), np.int64(17)): [2.669412366973712e-04, 2.669412368215163e-04] exact 0.000266941236741531 rel width 4.7e-10
+  slab h=2^-5 xi=3/64 cell (np.int64(3), np.int64(3), np.int64(17)): [1.114342049290002e-04, 1.114342050387510e-04] exact 0.0001114342049669753 rel width 9.8e-10
+  slab h=2^-5 xi=3/64 cell (np.int64(5), np.int64(5), np.int64(17)): [2.716296511877169e-04, 2.716296512919314e-04] exact 0.0002716296512241166 rel width 3.8e-10
+  slab h=2^-5 xi=3/64 cell (np.int64(6), np.int64(6), np.int64(17)): [3.788009042411718e-04, 3.788009043413092e-04] exact 0.000378800904276181 rel width 2.6e-10
+  slab h=2^-5 xi=3/64 cell (np.int64(6), np.int64(16), np.int64(17)): [1.786631346938039e-03, 1.786631347020076e-03] exact 0.001786631346973663 rel width 4.6e-11
+  slab h=2^-5 xi=3/64 cell (np.int64(7), np.int64(17), np.int64(17)): [9.643429359604164e-04, 9.643429360001388e-04] exact 0.000964342935976997 rel width 4.1e-11
+  slab h=2^-5 xi=3/64 cell (np.int64(12), np.int64(14), np.int64(17)): [3.241599905719408e-03, 3.241599905796038e-03] exact 0.003241599905750839 rel width 2.4e-11
+  slab h=2^-5 xi=3/64 cell (np.int64(13), np.int64(15), np.int64(17)): [3.649231712758174e-03, 3.649231712824120e-03] exact 0.003649231712786859 rel width 1.8e-11
+  slab h=2^-6 xi=1/1024 cell (np.int64(0), np.int64(2), np.int64(3)): [1.096972142547869e-04, 1.096972143350466e-04] exact 0.0001096972142826916 rel width 7.3e-10
+  slab h=2^-6 xi=1/1024 cell (np.int64(0), np.int64(3), np.int64(3)): [7.157327524647744e-05, 7.157327531274897e-05] exact 7.157327527089148e-5 rel width 9.3e-10
+  slab h=2^-6 xi=1/1024 cell (np.int64(1), np.int64(1), np.int64(3)): [1.050153084533899e-04, 1.050153085117567e-04] exact 0.0001050153084655174 rel width 5.6e-10
+  slab h=2^-6 xi=1/1024 cell (np.int64(1), np.int64(2), np.int64(3)): [3.510967563298756e-04, 3.510967564078630e-04] exact 0.0003510967563576032 rel width 2.2e-10
+  slab h=2^-6 xi=1/1024 cell (np.int64(1), np.int64(3), np.int64(3)): [2.298827627542664e-04, 2.298827628201219e-04] exact 0.0002298827627792261 rel width 2.9e-10
+  slab h=2^-6 xi=1/1024 cell (np.int64(2), np.int64(2), np.int64(3)): [3.008926743676874e-04, 3.008926744329313e-04] exact 0.0003008926743900908 rel width 2.2e-10
+  slab h=2^-6 xi=1/1024 cell (np.int64(3), np.int64(3), np.int64(3)): [1.857562422450991e-04, 1.857562422861286e-04] exact 0.0001857562422630483 rel width 2.2e-10
+  slab h=2^-6 xi=1/1024 cell (np.int64(1), np.int64(2), np.int64(10)): [3.615182625627875e-04, 3.615182628636717e-04] exact 0.0003615182626552082 rel width 8.3e-10
+  slab h=2^-6 xi=1/1024 cell (np.int64(1), np.int64(4), np.int64(10)): [6.629627533704185e-04, 6.629627537189771e-04] exact 0.0006629627534943736 rel width 5.3e-10
+  slab h=2^-6 xi=1/1024 cell (np.int64(2), np.int64(2), np.int64(10)): [3.069973368164417e-04, 3.069973371006012e-04] exact 0.0003069973369032965 rel width 9.3e-10
+  slab h=2^-6 xi=1/1024 cell (np.int64(3), np.int64(10), np.int64(10)): [1.507181603553918e-03, 1.507181603764768e-03] exact 0.001507181603642838 rel width 1.4e-10
+  slab h=2^-6 xi=1/1024 cell (np.int64(4), np.int64(6), np.int64(10)): [3.030445264498816e-03, 3.030445264860423e-03] exact 0.003030445264639667 rel width 1.2e-10
+  slab h=2^-6 xi=1/1024 cell (np.int64(6), np.int64(6), np.int64(10)): [2.217932850442297e-03, 2.217932850718118e-03] exact 0.002217932850550186 rel width 1.2e-10
+  slab h=2^-6 xi=1/1024 cell (np.int64(9), np.int64(9), np.int64(10)): [4.346230239144603e-03, 4.346230239329673e-03] exact 0.004346230239237137 rel width 4.3e-11
+  slab h=2^-6 xi=1/1024 cell (np.int64(0), np.int64(17), np.int64(17)): [5.437709999307049e-05, 5.437710005040267e-05] exact 5.437710001287751e-5 rel width 1.1e-09
+  slab h=2^-6 xi=1/1024 cell (np.int64(1), np.int64(6), np.int64(17)): [1.510261270305914e-04, 1.510261271953878e-04] exact 0.0001510261270736017 rel width 1.1e-09
+  slab h=2^-6 xi=1/1024 cell (np.int64(2), np.int64(11), np.int64(17)): [4.478356811388305e-04, 4.478356813053857e-04] exact 0.0004478356811858171 rel width 3.7e-10
+  slab h=2^-6 xi=1/1024 cell (np.int64(3), np.int64(14), np.int64(17)): [7.709654538539077e-04, 7.709654540045451e-04] exact 0.0007709654539038163 rel width 2.0e-10
+  slab h=2^-6 xi=1/1024 cell (np.int64(4), np.int64(4), np.int64(17)): [1.566511769651418e-04, 1.566511771110734e-04] exact 0.0001566511770025916 rel width 9.3e-10
+  slab h=2^-6 xi=1/1024 cell (np.int64(6), np.int64(11), np.int64(17)): [1.170286290048349e-03, 1.170286290203030e-03] exact 0.001170286290092811 rel width 1.3e-10
+  slab h=2^-6 xi=1/1024 cell (np.int64(7), np.int64(15), np.int64(17)): [1.678916557859652e-03, 1.678916557987506e-03] exact 0.001678916557905535 rel width 7.6e-11
+  slab h=2^-6 xi=1/1024 cell (np.int64(12), np.int64(12), np.int64(17)): [1.230927709795635e-03, 1.230927709884488e-03] exact 0.001230927709822376 rel width 7.2e-11
+TOTAL checks 26639, failures 0
+NUMBA_NUM_THREADS=2 OMP_NUM_THREADS=2 nice -n 15 python3 test_core.py  12.05s user 0.10s system 101% cpu 11.999 total

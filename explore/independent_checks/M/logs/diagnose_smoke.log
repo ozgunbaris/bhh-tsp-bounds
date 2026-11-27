@@ -1,0 +1,19 @@
+2026-11-27T00:28:00Z
+SQUARE 5 events independent 2025 production 2025
+SQUARE 6 events independent 3796 production 3796
+TIE ia=5 ib=6 s=0 l=2 b=1 usable=1 margin=1.485e-04 which: rbar_1 - upper bound of lambda_12; production status np.float64(2.0) (usable)
+TIE ia=5 ib=6 s=0 l=2 b=2 usable=1 margin=1.485e-04 which: rbar_1 - upper bound of lambda_12; production status np.float64(2.0) (usable)
+TIE ia=6 ib=6 s=1 l=2 b=1 usable=1 margin=1.485e-04 which: rbar_1 - upper bound of lambda_12; production status np.float64(2.0) (usable)
+TIE ia=6 ib=6 s=1 l=2 b=2 usable=1 margin=1.485e-04 which: rbar_1 - upper bound of lambda_12; production status np.float64(2.0) (usable)
+DIAGNOSIS first squares 5..6: 2 examined, near ties within 1e-03: 3789, of which listed with another usability in production: 0; 4 s
+exit 0
+SQUARE 0 events independent 2103 production 2103
+SQUARE 1 events independent 2111 production 2111
+SQUARE 2 events independent 1987 production 1987
+SQUARE 3 events independent 1819 production 1819
+SQUARE 4 events independent 1729 production 1729
+SQUARE 5 events independent 2025 production 2025
+SQUARE 6 events independent 3796 production 3796
+SQUARE 7 events independent 6966 production 6966
+DIAGNOSIS first squares 0..7: 8 examined, near ties within 1e-12: 0, of which listed with another usability in production: 0; 5 s
+exit 0

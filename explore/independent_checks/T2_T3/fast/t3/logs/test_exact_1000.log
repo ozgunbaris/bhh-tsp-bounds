@@ -1,0 +1,13 @@
+100/1000 cells, 1000 points, 147 s
+200/1000 cells, 1200 points, 176 s
+300/1000 cells, 1400 points, 205 s
+400/1000 cells, 1600 points, 238 s
+500/1000 cells, 1800 points, 268 s
+600/1000 cells, 2000 points, 296 s
+700/1000 cells, 2200 points, 327 s
+800/1000 cells, 2400 points, 360 s
+900/1000 cells, 2600 points, 389 s
+1000/1000 cells, 2800 points, 420 s
+1000 cells, 2800 points (2 random per cell, corners in 100 cells), seed 20261203, 420 s
+[high] points with fast value > 0: 2784; fast value above F - err: 0; smallest relative margin (F - err - fast)/F = 0.01273 at (ix, ie, iz, xi, eta, zeta) = (34, 135, 44, 0.06640625000195312, 0.2656249999980469, 0.05500000000125)
+[low] points with fast value > 0: 1950; fast value above F - err: 0; smallest relative margin (F - err - fast)/F = 0.04597 at (ix, ie, iz, xi, eta, zeta) = (24, 31, 162, 0.048828124998046875, 0.060546875001953125, 0.20374999999875001)

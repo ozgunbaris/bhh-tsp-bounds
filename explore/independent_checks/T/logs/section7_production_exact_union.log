@@ -1,0 +1,1 @@
+PRODUCTION T3_lower_u umode=1 kappa=0.555 c=-0.12 h=2^-7 zeta=(0.003,1.004,6.0) cells 551 d=0.01 strips=1000: 0.016206683535592695 = 0x1.0987c1f0c47b4p-6, seconds 1963

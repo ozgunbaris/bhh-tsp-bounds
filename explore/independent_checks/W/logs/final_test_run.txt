@@ -1,0 +1,8 @@
+regress exit 0
+enclosures exit 0
+counts exit 0
+cells_mp exit 0
+compare exit 0
+26 November 2026, after the two-sided comparisons (accept_w.py 64838ab5190b1a1f, test_compare_prod.py 69fe428a0e70282d):
+compare exit 0 (logs/test_compare_prod.log)
+accept exit 0 (logs/test_accept_w.log)

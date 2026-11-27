@@ -1,0 +1,7 @@
+parts c; limit 2e-7 relative on both sides
+(c) random fine cells of the production grids
+  n=100 q=4 s=2 edges (0.08, 2.5, 1.015): 3000 fine cells with M_F > 0, volume counts different 0, radii different 0, 3000 with a value; cell value (mine - prod)/prod from 1.857e-13 to 4.702e-13 (median 2.741e-13); area bound from -4.991e-14 to -7.028e-16; outside +-2e-7: 0 cell values, 0 area bounds
+  n=200 q=2 s=2 edges (0.08, 2.5, 1.015): 3000 fine cells with M_F > 0, volume counts different 0, radii different 0, 3000 with a value; cell value (mine - prod)/prod from 1.980e-13 to 1.004e-12 (median 2.746e-13); area bound from -1.052e-13 to -1.407e-15; outside +-2e-7: 0 cell values, 0 area bounds
+  n=100 q=4 s=2 edges (0.12, 2.0, 1.03): 3000 fine cells with M_F > 0, volume counts different 0, radii different 0, 3000 with a value; cell value (mine - prod)/prod from 1.010e-13 to 5.192e-13 (median 1.454e-13); area bound from -7.070e-14 to -8.270e-16; outside +-2e-7: 0 cell values, 0 area bounds
+failures 0 [1 s]
+PASS

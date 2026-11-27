@@ -1,0 +1,11 @@
+arith      cases  15000  outside 0  too wide 0
+asin       cases   6000  outside 0  too wide 0
+asin_edge  cases     10  outside 0  too wide 0
+atan       cases   6008  outside 0  too wide 0
+exp        cases  12010  outside 0  too wide 0
+ln2        cases      2  outside 0  too wide 0
+log        cases   6000  outside 0  too wide 0
+log_exact  cases   6000  outside 0  too wide 0
+pi         cases      2  outside 0  too wide 0
+sqrt       cases   6000  outside 0  too wide 0
+ALL PASS

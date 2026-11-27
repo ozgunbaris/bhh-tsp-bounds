@@ -1,0 +1,12 @@
+Part A (3 s): atan table 129 entries, 40262 atan01, 56008 acos, 20000 psi cases, 20000 Omega cases, 10000 I7 cases; failures 0
+   largest relative width I7: 5.862e-13
+   largest relative width acos: 3.658e-15
+   largest relative width atan01: 2.639e-15
+   largest relative width psi_hi - psi (point intervals): 6.772e-12
+Part B (12 s): 4000 random cells of the final grid, 6 points each; comparisons {'free': 24000, 'ring': 2604, 'ringin': 2604, 'union': 24000}; cases with a positive bound {'free': 3361, 'ring': 434, 'ringin': 197}
+   free: relative margin (exact - bound)/exact (union: (bound - exact)/exact) min 7.754e-04 median 3.958e-03 max 9.430e-01
+   ring: relative margin (exact - bound)/exact (union: (bound - exact)/exact) min 3.628e-04 median 7.149e-03 max 9.724e-02
+   ringin: relative margin (exact - bound)/exact (union: (bound - exact)/exact) min 6.974e-04 median 4.119e-02 max 9.286e-01
+   union: relative margin (exact - bound)/exact (union: (bound - exact)/exact) min 6.470e-16 median 2.596e-05 max 5.165e-04
+failures: none
+ALL ENCLOSURES HOLD

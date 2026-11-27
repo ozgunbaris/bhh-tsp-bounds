@@ -1,0 +1,29 @@
+[high] interval sum 0.000458041421780529932039886022832, fast 0.000458041421779742828136596087295, production 0.0004580414217781149; fast - interval -1.718e-12, production - interval -5.273e-12, fast - production 3.554e-12 (relative)
+[low] interval sum 0.00000181660355955872845932627678725, fast 0.00000181660355955451500294507822701, production 1.8166035595396485e-06; fast - interval -2.319e-12, production - interval -1.050e-11, fast - production 8.184e-12 (relative)
+{
+ "kxy": 3,
+ "h": 0.0625,
+ "zeta_step": 0.05,
+ "zeta_cells_used": 9,
+ "squares": 67,
+ "cells": 603,
+ "seconds_interval": 1905,
+ "union_fallbacks": 0,
+ "choiceA": 0,
+ "high": {
+  "interval_sum": "0.000458041421780529932039886022832",
+  "fast_sum": "0.000458041421779742828136596087295",
+  "production": "0.0004580414217781149",
+  "fast_minus_interval_relative": -1.718412060267937e-12,
+  "production_minus_interval_relative": -5.272540612588961e-12,
+  "fast_minus_production_relative": 3.554128552339763e-12
+ },
+ "low": {
+  "interval_sum": "0.00000181660355955872845932627678725",
+  "fast_sum": "0.00000181660355955451500294507822701",
+  "production": "1.8166035595396485e-06",
+  "fast_minus_interval_relative": -2.319414359301405e-12,
+  "production_minus_interval_relative": -1.0503096764163305e-11,
+  "fast_minus_production_relative": 8.183682404947854e-12
+ }
+}

@@ -1,0 +1,3 @@
+grid kappa=0.555 c=-0.12 h=2^-5 zeta=(0.02,1.03,5.5) d=0.02: T3_lower_u 0.014069741746185856 (15 s), harness sum in production order 0.014069741746185856, identical: True
+  cells 22192, used 21900, skipped 292 (of them in the first level cell 292); harness 8 s
+  independent paper-mode cells 21900 (6 s): max relative difference 1.522e-01, median 7.288e-13; production above independent in 0 cells, largest excess (relative) 0.000e+00

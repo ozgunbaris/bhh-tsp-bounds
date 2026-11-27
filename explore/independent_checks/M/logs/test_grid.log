@@ -1,0 +1,20 @@
+k=2: independent 30 squares (16 inside the disk), production 30: centres, order and weights equal
+k=3: independent 112 squares (82 inside the disk), production 112: centres, order and weights equal
+k=4: independent 428 squares (366 inside the disk), production 428: centres, order and weights equal
+k=5: independent 1650 squares (1540 inside the disk), production 1650: centres, order and weights equal
+k=6: independent 6528 squares (6298 inside the disk), production 6528: centres, order and weights equal
+k=7: independent 25914 squares (25460 inside the disk), production 25914: centres, order and weights equal
+k=8: independent 103310 squares (102418 inside the disk), production 103310: centres, order and weights equal
+level edges: 60 cells, last edge np.float64(0.3), equal to run_deg.py's edges and exact widths: True
+production ranges: 16 ranges, contiguous cover of 0..6527: True
+size bins: 205 bins, tbar_1 = np.float64(0.010000000000000002), tbar_last = np.float64(2.0500000000000007), D_1 = np.float64(14.814814814814813): bounds hold in exact arithmetic: True
+events kappa=0.54 c=-0.08 h=2^-3 steps 0.005/0.005 first squares 0..111: independent 1994232, production 1994232: equal; positive 813546 / 610958
+events kappa=0.54 c=-0.08 h=2^-4 steps 0.02/0.02 first squares 0..39: independent 833214, production 833214: equal; positive 207002 / 168848
+events kappa=0.5 c=0.0 h=2^-4 steps 0.01/0.0 first squares 0..427: independent 886574, production 886574: equal; positive 440138 / 440103
+k=2: build_rows weights of 30 squares equal to the definition and to production: True; rows 2i, 2i+1 hold the centre and its mirror image: True; delta 0.1767766952966369 smallest double >= h sqrt(2)/2: True
+k=3: build_rows weights of 112 squares equal to the definition and to production: True; rows 2i, 2i+1 hold the centre and its mirror image: True; delta 0.08838834764831845 smallest double >= h sqrt(2)/2: True
+k=4: build_rows weights of 428 squares equal to the definition and to production: True; rows 2i, 2i+1 hold the centre and its mirror image: True; delta 0.04419417382415922 smallest double >= h sqrt(2)/2: True
+k=5: build_rows weights of 1650 squares equal to the definition and to production: True; rows 2i, 2i+1 hold the centre and its mirror image: True; delta 0.02209708691207961 smallest double >= h sqrt(2)/2: True
+k=6: build_rows weights of 6528 squares equal to the definition and to production: True; rows 2i, 2i+1 hold the centre and its mirror image: True; delta 0.011048543456039806 smallest double >= h sqrt(2)/2: True
+46 s
+ALL PASS

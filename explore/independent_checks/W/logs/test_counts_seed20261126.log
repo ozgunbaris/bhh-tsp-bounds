@@ -1,0 +1,14 @@
+(1) volume counts: 3000 fine cells, failures 0
+(2) n=4 q=1 s=1: 64 cells, 12 orbits, failures so far 0
+(2) n=5 q=1 s=2: 970 cells, 143 orbits, failures so far 0
+(2) n=6 q=2 s=1: 1832 cells, 248 orbits, failures so far 0
+(2) n=7 q=1 s=1: 1430 cells, 209 orbits, failures so far 0
+(2) n=8 q=1 s=2: 6544 cells, 854 orbits, failures so far 0
+(2) n=9 q=1 s=1: 5336 cells, 724 orbits, failures so far 0
+(3) kappa=0.5 c=0.0 n=8 q=2 s=2: symmetric sum 40.881444314002394, full sum 40.88144431399138, relative 2.69e-13 (limit 7.2e-12); volume counts 1215920 and 1215920; cells 7164; ok
+(3) kappa=0.54 c=-0.08 n=8 q=2 s=2: symmetric sum 37.27612786742249, full sum 37.27612786739974, relative 6.10e-13 (limit 7.2e-12); volume counts 1215920 and 1215920; cells 7164; ok
+(3) kappa=0.54 c=-0.08 n=12 q=1 s=2: symmetric sum 7.730963209424641, full sum 7.730963209411154, relative 1.74e-12 (limit 2.8e-11); volume counts 356424 and 356424; cells 27868; ok
+(3) kappa=0.5 c=0.0 n=16 q=1 s=2: symmetric sum 45.77923609495947, full sum 45.779236094870996, relative 1.93e-12 (limit 9.4e-11); volume counts 1215920 and 1215920; cells 94412; ok
+(3) kappa=0.52 c=-0.03 n=10 q=2 s=1: symmetric sum 14.824992927251685, full sum 14.824992927236885, relative 9.98e-13 (limit 1.4e-11); volume counts 171128 and 171128; cells 14380; ok
+failures 0 [10 s]
+PASS

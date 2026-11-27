@@ -1,0 +1,29 @@
+files: ['runs/audit_T3_part1.jsonl', 'runs/audit_T3_part2.jsonl', 'runs/audit_T3_part3.jsonl']; cells: 50000; points: 70000
+
+[hi] cells 50000: production value <= 0 in 561 (exact value > 0 in 561 of them; negative values in 561, smallest -1.255e-321), positive in 49439
+   violations v > Fmin + err: 0;  doubtful (|v - Fmin| <= err): 0
+   ratio v/Fmin over cells with v > 0: max 0.992493212, quantiles 50% 0.949703, 90% 0.967764, 99% 0.975084, 99.9% 0.979583; min 1.259e-89
+   ratio v/F at the random points only: max 0.989446441
+   cells with ratio > 0.999: 0, > 0.99: 1
+   largest relative quadrature error estimate at the minimizing points: 1.67e-10
+   largest ratios:
+     ratio 0.992493212 at c point; cell ix=5 ie=11 iz=51 zeta=[0.06375, 0.065]; v=2.009994e-03; Fmin=0.00202519673122; err=5.8e-16
+     ratio 0.989446441 at r point; cell ix=1 ie=1 iz=191 zeta=[0.23875000000000002, 0.24]; v=1.457569e-03; Fmin=0.00147311562094; err=1.3e-15
+     ratio 0.989065570 at c point; cell ix=10 ie=85 iz=42 zeta=[0.0525, 0.05375]; v=1.434604e-04; Fmin=0.000145046372847; err=1.8e-17
+     ratio 0.988697066 at c point; cell ix=7 ie=3 iz=231 zeta=[0.28875, 0.29]; v=5.894002e-04; Fmin=0.000596138338065; err=1.6e-17
+     ratio 0.987205684 at c point; cell ix=20 ie=74 iz=37 zeta=[0.04625, 0.0475]; v=2.550953e-05; Fmin=2.58401385777e-5; err=8.3e-19
+     ratio 0.986742755 at c point; cell ix=30 ie=72 iz=38 zeta=[0.0475, 0.04875]; v=5.767278e-05; Fmin=5.8447633357e-5; err=2.0e-16
+
+[lo] cells 50000: production value <= 0 in 13275 (exact value > 0 in 944 of them; negative values in 0, smallest 0.000e+00), positive in 36725
+   violations v > Fmin + err: 0;  doubtful (|v - Fmin| <= err): 0
+   ratio v/Fmin over cells with v > 0: max 0.953966068, quantiles 50% 0.857207, 90% 0.918533, 99% 0.939790, 99.9% 0.949158; min 3.509e-91
+   ratio v/F at the random points only: max 0.951954894
+   cells with ratio > 0.999: 0, > 0.99: 0
+   largest relative quadrature error estimate at the minimizing points: 8.15e-11
+   largest ratios:
+     ratio 0.953966068 at c point; cell ix=18 ie=11 iz=120 zeta=[0.15, 0.15125]; v=6.774994e-04; Fmin=0.000710192320427; err=1.6e-15
+     ratio 0.953545957 at c point; cell ix=55 ie=72 iz=114 zeta=[0.14250000000000002, 0.14375000000000002]; v=2.934523e-04; Fmin=0.000307748509367; err=3.9e-16
+     ratio 0.953456978 at c point; cell ix=41 ie=35 iz=131 zeta=[0.16375, 0.165]; v=2.542415e-04; Fmin=0.000266652253555; err=3.1e-16
+     ratio 0.953294389 at c point; cell ix=60 ie=77 iz=144 zeta=[0.18, 0.18125]; v=1.049971e-04; Fmin=0.000110141325375; err=6.2e-17
+     ratio 0.953222570 at c point; cell ix=40 ie=38 iz=151 zeta=[0.18875, 0.19]; v=1.494967e-04; Fmin=0.00015683297706; err=1.2e-16
+     ratio 0.953132314 at c point; cell ix=29 ie=9 iz=151 zeta=[0.18875, 0.19]; v=2.095482e-04; Fmin=0.000219852177915; err=2.3e-16

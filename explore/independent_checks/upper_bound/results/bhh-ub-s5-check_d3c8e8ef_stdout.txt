@@ -1,0 +1,83 @@
+bootstrap start 2026-11-26T04:34:03Z
+machine x86_64, python 3.12.14, reserved cores 6
+source archive sha256 4503ef9ad9a1fee9191ca3a2a5b6cfb668d1b5d57164a77265f328fcddbaae36
+file sha256 77c6f73da07d76eee2f3e9fb08ca42dde690de0cacc1e779c21f10c12aacf641 ub_classes.py
+file sha256 545064f1e93c564fac91fb682c4e05a6510bfbcb2660499ca5e1128f5003abc3 ub_automaton.py
+file sha256 f0187a031748c5f1709e522cd710a2a1e07ddf8cdb605050c92b136f8293f119 ub_engine.py
+file sha256 4fc21daf2090bc3b0f3eae94603cdc647a3215da63df8194afa915d74258e5e1 run_ub.py
+file sha256 6d02666cf89704abee7a38124acc39c7b711d996f7c92cfc224adbca1a92777e check/ivfix.py
+file sha256 f781a27e1c51795738cbaafac4ff162c63dd4d0be21ba32667be62a6878203e8 check/automaton_check.py
+file sha256 ddad62f7a6aad99cb96353226f8f3b30260e235b90c56258495f0919bde0d659 check/classes_check.py
+file sha256 29f0c411c42b93d28313e0960414604065dd32ff945615f71bf25cada4440035 check/kernels_check.py
+file sha256 a9f77aabb2bfcdcadb93b771cacbd40ea512421c125c43062e248770b75bad79 check/ub_check.py
+file sha256 da4f5e69f69ddf30ba6fd93145914383f7ed4cfc2fcbe25322bb0c3f3bae00a6 check/compare_order.py
+file sha256 75ff07fbec10ac951171fc0f4210240228c49de0666dd7aeddbcd5e6b3908787 check/test_enclosures.py
+file sha256 693f67a1431de5c2ed0c0bb97fa9a3b9bea8dd72bd23e22aa85282254ebd3d3a check/delete_file.py
+disk at start: free 500.2 GB of 1005.9 GB
+numpy 2.3.5, numba 0.62.1, llvmlite 0.45.1, mpmath 1.3.0
+
+=== command: check/compare_order.py . 4 2 5 2 | start 2026-11-26T04:34:15Z
+w=4 d=2: live states 41, allowed choices 113, states with a spur 11, start index 5 (engine 5): equal
+w=5 d=2: live states 159, allowed choices 587, states with a spur 41, start index 20 (engine 20): equal
+ORDER AND TABLES EQUAL
+=== exit code 0 after 0 s | end 2026-11-26T04:34:16Z
+
+=== command: check/test_enclosures.py 300 5 | start 2026-11-26T04:34:16Z
+arith      cases   1500  outside 0  too wide 0
+asin       cases    600  outside 0  too wide 0
+asin_edge  cases     10  outside 0  too wide 0
+atan       cases    608  outside 0  too wide 0
+exp        cases   1210  outside 0  too wide 0
+ln2        cases      2  outside 0  too wide 0
+log        cases    600  outside 0  too wide 0
+log_exact  cases    600  outside 0  too wide 0
+pi         cases      2  outside 0  too wide 0
+sqrt       cases    600  outside 0  too wide 0
+ALL PASS
+=== exit code 0 after 5 s | end 2026-11-26T04:34:20Z
+
+=== command: run_ub.py --rule late --w 5 --h2 5 --Ng 2 --Ny 4 --sub 3 --tail 12 --spur --spos 2 --emax 1 --ke 2 --c0 0.1 --step 0.01 --K 256 --dtype f8 --saveV V_smoke.npy --log results/ub_log.txt --tag smoke-w5-2x4 | start 2026-11-26T04:34:20Z
+date=2026-11-26T04:34:57 rule=late w=5 h2=5 h=2.23606797749979 Ng=2 Ny=4 ggrid=eq ygrid=eq sub=3 tail=12 frontier_live=159 states=2605056 dtype=f8 inplace=0 spur=1 sweeps=32 g_verified=0.8641623202710315 g_quote=0.8641623202710316 r_min=0.864162320248 r_max=0.864162320271 spos=2 emax=1 ke=2 c0=0.1 step=0.01 K=256 spur_rows=24 sec_vi=24.7 sec_float_pass=0.1 sec_verified=0.3 sec_tables=8.3 sec_spur_tables=2.1 sec_total=35.8 cpu_vi=38.6 cpu_verified=1.6 cpu_tables=9.9 table_MB=20.8 threads=6 tag=smoke-w5-2x4
+=== exit code 0 after 37 s | end 2026-11-26T04:34:57Z
+
+=== command: check/ub_check.py --V V_smoke.npy --rule late --w 5 --h2 5 --Ng 2 --Ny 4 --sub 3 --tail 12 --spur --spos 2 --emax 1 --ke 2 --c0 0.1 --step 0.01 --K 256 --lower --engine-log results/ub_log.txt --log results/check_log.txt --tag smoke-w5-2x4 | start 2026-11-26T04:34:57Z
+spur tables: 24 rows, 256 thresholds, 6144 area enclosures ({'zero': 4774, 'full': 0, 'general': 1370}), 14.2 s
+upper pass: g_check=0.8641623202710261 (0x1.ba737bcfffc31p-1), all 2605056 states, after 8.1 s
+lower pass: g_lower=0.8641623202710197 (0x1.ba737bcfffbf7p-1) after 9.1 s
+date=2026-11-26T04:35:33 check=ub_check rule=late w=5 h2=5 h=2.23606797749979 Ng=2 Ny=4 sub=3 tail=12 frontier_live=159 states=2605056 dtype=float64 spur=1 spos=2 emax=1 ke=2 c0=0.1 step=0.01 K=256 spur_rows=24 g_check=0.8641623202710261 g_check_quote=0.8641623202710262 g_check_hex=0x1.ba737bcfffc31p-1 r_min_check=0.864162320178 argmax_frontier=11112 argmax_y=3,0,0,0,0 argmax_g=0,1,0,1 spur_terms=793654 equal_weights=1 g_lower=0.8641623202710197 g_lower_hex=0x1.ba737bcfffbf7p-1 g_check_minus_g_lower=6.439e-15 engine_g_verified=0.8641623202710315 diff_ulps=-48.0 diff=-5.329e-15 engine_r_max=0.864162320271 check_minus_engine_r_max=2.609e-14 engine_value_found=1 g_lower_le_g_check=1 g_lower_le_engine_g=1 acceptance=PASS sec_classes=0.0 sec_cost_tables=4.6 sec_spur_tables=14.2 sec_load=0.0 sec_cert=8.1 sec_lower=9.1 sec_total=36.0 threads=6 chunks=384 tag=smoke-w5-2x4
+ACCEPTANCE PASS: engine_value_found=1, g_lower_le_g_check=1, g_lower_le_engine_g=1
+=== exit code 0 after 37 s | end 2026-11-26T04:35:34Z
+
+=== command: check/delete_file.py V_smoke.npy | start 2026-11-26T04:35:34Z
+deleted V_smoke.npy (20840576 bytes)
+free disk space in /local/work: 500.2 GB of 1005.9 GB
+=== exit code 0 after 0 s | end 2026-11-26T04:35:34Z
+
+=== command: run_ub.py --rule late --w 5 --h2 5 --Ng 6 --Ny 8 --sub 3 --tail 12 --spur --spos 2 --emax 1 --ke 2 --c0 0.1 --step 0.01 --K 256 --dtype f4 --tol 1e-8 --maxseconds 60000 --saveV V_s5.npy --log results/ub_log.txt --tag s5-6x8-saveV | start 2026-11-26T04:35:34Z
+date=2026-11-26T06:46:35 rule=late w=5 h2=5 h=2.23606797749979 Ng=6 Ny=8 ggrid=eq ygrid=eq sub=3 tail=12 frontier_live=159 states=6752305152 dtype=f4 inplace=0 spur=1 sweeps=28 g_verified=0.8355995493792606 g_quote=0.8355995493792607 r_min=0.835597215904 r_max=0.835599549379 spos=2 emax=1 ke=2 c0=0.1 step=0.01 K=256 spur_rows=168 sec_vi=6146.4 sec_float_pass=227.0 sec_verified=1354.4 sec_tables=105.7 sec_spur_tables=26.8 sec_total=7860.7 cpu_vi=36465.8 cpu_verified=8057.3 cpu_tables=235.9 table_MB=27009.2 threads=6 tag=s5-6x8-saveV
+=== exit code 0 after 7902 s | end 2026-11-26T06:47:15Z
+
+=== command: check/ub_check.py --V V_s5.npy --rule late --w 5 --h2 5 --Ng 6 --Ny 8 --sub 3 --tail 12 --spur --spos 2 --emax 1 --ke 2 --c0 0.1 --step 0.01 --K 256 --lower --engine-log results/ub_log.txt --bound 0.8355996 --expect-g 0.8355995493792606 --log results/check_log.txt --tag s5-6x8-check | start 2026-11-26T06:47:15Z
+spur tables: 168 rows, 256 thresholds, 43008 area enclosures ({'zero': 21128, 'full': 0, 'general': 21880}), 92.4 s
+upper pass: g_check=0.8355995493705973 (0x1.abd3b44232b71p-1), all 6752305152 states, after 1474.9 s
+lower pass: g_lower=0.8355995493703662 (0x1.abd3b4423234fp-1) after 2417.2 s
+date=2026-11-26T07:53:54 check=ub_check rule=late w=5 h2=5 h=2.23606797749979 Ng=6 Ny=8 sub=3 tail=12 frontier_live=159 states=6752305152 dtype=float32 spur=1 spos=2 emax=1 ke=2 c0=0.1 step=0.01 K=256 spur_rows=168 g_check=0.8355995493705973 g_check_quote=0.8355995493705974 g_check_hex=0x1.abd3b44232b71p-1 r_min_check=0.835597215887 argmax_frontier=12001 argmax_y=6,6,0,0,0 argmax_g=3,5,5,5 spur_terms=17160532708 equal_weights=1 g_lower=0.8355995493703662 g_lower_hex=0x1.abd3b4423234fp-1 g_check_minus_g_lower=2.311e-13 engine_g_verified=0.8355995493792606 diff_ulps=-78032.0 diff=-8.663e-12 engine_r_max=0.835599549379 check_minus_engine_r_max=-8.403e-12 bound=0.8355996 g_check_le_bound=1 engine_value_found=1 g_lower_le_g_check=1 g_lower_le_engine_g=1 expected_g=0.8355995493792606 engine_g_equals_expected=1 acceptance=PASS sec_classes=0.0 sec_cost_tables=6.7 sec_spur_tables=92.4 sec_load=6.6 sec_cert=1474.9 sec_lower=2417.2 sec_total=3998.0 threads=6 chunks=384 tag=s5-6x8-check
+ACCEPTANCE PASS: g_check_le_bound=1, engine_value_found=1, g_lower_le_g_check=1, g_lower_le_engine_g=1
+=== exit code 0 after 3999 s | end 2026-11-26T07:53:54Z
+
+=== command: check/delete_file.py V_s5.npy | start 2026-11-26T07:53:54Z
+deleted V_s5.npy (27009220736 bytes)
+free disk space in /local/work: 500.4 GB of 1005.9 GB
+=== exit code 0 after 3 s | end 2026-11-26T07:53:57Z
+
+=== results/ub_log.txt of this job
+date=2026-11-26T04:34:57 rule=late w=5 h2=5 h=2.23606797749979 Ng=2 Ny=4 ggrid=eq ygrid=eq sub=3 tail=12 frontier_live=159 states=2605056 dtype=f8 inplace=0 spur=1 sweeps=32 g_verified=0.8641623202710315 g_quote=0.8641623202710316 r_min=0.864162320248 r_max=0.864162320271 spos=2 emax=1 ke=2 c0=0.1 step=0.01 K=256 spur_rows=24 sec_vi=24.7 sec_float_pass=0.1 sec_verified=0.3 sec_tables=8.3 sec_spur_tables=2.1 sec_total=35.8 cpu_vi=38.6 cpu_verified=1.6 cpu_tables=9.9 table_MB=20.8 threads=6 tag=smoke-w5-2x4
+date=2026-11-26T06:46:35 rule=late w=5 h2=5 h=2.23606797749979 Ng=6 Ny=8 ggrid=eq ygrid=eq sub=3 tail=12 frontier_live=159 states=6752305152 dtype=f4 inplace=0 spur=1 sweeps=28 g_verified=0.8355995493792606 g_quote=0.8355995493792607 r_min=0.835597215904 r_max=0.835599549379 spos=2 emax=1 ke=2 c0=0.1 step=0.01 K=256 spur_rows=168 sec_vi=6146.4 sec_float_pass=227.0 sec_verified=1354.4 sec_tables=105.7 sec_spur_tables=26.8 sec_total=7860.7 cpu_vi=36465.8 cpu_verified=8057.3 cpu_tables=235.9 table_MB=27009.2 threads=6 tag=s5-6x8-saveV
+
+
+=== results/check_log.txt of this job
+date=2026-11-26T04:35:33 check=ub_check rule=late w=5 h2=5 h=2.23606797749979 Ng=2 Ny=4 sub=3 tail=12 frontier_live=159 states=2605056 dtype=float64 spur=1 spos=2 emax=1 ke=2 c0=0.1 step=0.01 K=256 spur_rows=24 g_check=0.8641623202710261 g_check_quote=0.8641623202710262 g_check_hex=0x1.ba737bcfffc31p-1 r_min_check=0.864162320178 argmax_frontier=11112 argmax_y=3,0,0,0,0 argmax_g=0,1,0,1 spur_terms=793654 equal_weights=1 g_lower=0.8641623202710197 g_lower_hex=0x1.ba737bcfffbf7p-1 g_check_minus_g_lower=6.439e-15 engine_g_verified=0.8641623202710315 diff_ulps=-48.0 diff=-5.329e-15 engine_r_max=0.864162320271 check_minus_engine_r_max=2.609e-14 engine_value_found=1 g_lower_le_g_check=1 g_lower_le_engine_g=1 acceptance=PASS sec_classes=0.0 sec_cost_tables=4.6 sec_spur_tables=14.2 sec_load=0.0 sec_cert=8.1 sec_lower=9.1 sec_total=36.0 threads=6 chunks=384 tag=smoke-w5-2x4
+date=2026-11-26T07:53:54 check=ub_check rule=late w=5 h2=5 h=2.23606797749979 Ng=6 Ny=8 sub=3 tail=12 frontier_live=159 states=6752305152 dtype=float32 spur=1 spos=2 emax=1 ke=2 c0=0.1 step=0.01 K=256 spur_rows=168 g_check=0.8355995493705973 g_check_quote=0.8355995493705974 g_check_hex=0x1.abd3b44232b71p-1 r_min_check=0.835597215887 argmax_frontier=12001 argmax_y=6,6,0,0,0 argmax_g=3,5,5,5 spur_terms=17160532708 equal_weights=1 g_lower=0.8355995493703662 g_lower_hex=0x1.abd3b4423234fp-1 g_check_minus_g_lower=2.311e-13 engine_g_verified=0.8355995493792606 diff_ulps=-78032.0 diff=-8.663e-12 engine_r_max=0.835599549379 check_minus_engine_r_max=-8.403e-12 bound=0.8355996 g_check_le_bound=1 engine_value_found=1 g_lower_le_g_check=1 g_lower_le_engine_g=1 expected_g=0.8355995493792606 engine_g_equals_expected=1 acceptance=PASS sec_classes=0.0 sec_cost_tables=6.7 sec_spur_tables=92.4 sec_load=6.6 sec_cert=1474.9 sec_lower=2417.2 sec_total=3998.0 threads=6 chunks=384 tag=s5-6x8-check
+
+disk at end: free 500.4 GB
+bootstrap end 2026-11-26T07:53:57Z, failed commands: 0

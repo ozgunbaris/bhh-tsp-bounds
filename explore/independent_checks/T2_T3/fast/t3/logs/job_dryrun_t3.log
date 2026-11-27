@@ -1,0 +1,57 @@
+archive sha256 de386658c62ad737d85fc8fd0cc9d159b697a46a20d8714ac91c5665ca9f41a4
+  verified.py                                                      30039 bytes sha256 0d70b4f55b97e24f equal to the file on disk
+  verified_ext.py                                                  22418 bytes sha256 cdaed315e36a2d57 equal to the file on disk
+  verified_union.py                                                16572 bytes sha256 614d6f9541301ae6 equal to the file on disk
+  verified_ext_u.py                                                11001 bytes sha256 9a50d8710a731956 equal to the file on disk
+  verified_ext_u2.py                                                6907 bytes sha256 8f643da5ab93d699 equal to the file on disk
+  run_ext.py                                                        2490 bytes sha256 ca0143a91ddc20a8 equal to the file on disk
+  run_ext_u.py                                                      3461 bytes sha256 e94075cd109164de equal to the file on disk
+  run_ext_u2.py                                                     2983 bytes sha256 3dd0eb1afeb76d79 equal to the file on disk
+  regress_u.py                                                      2014 bytes sha256 3b5cd24a1273670e equal to the file on disk
+  regress_u2.py                                                     2744 bytes sha256 1733b5f261ada5ef equal to the file on disk
+  ../explore/independent_checks/T/tind_core.py                     23172 bytes sha256 d0d149ffc4793dac equal to the file on disk
+  ../explore/independent_checks/T/tind_cells.py                    17112 bytes sha256 0c859481292c71f7 equal to the file on disk
+  ../explore/independent_checks/T2_T3/fast/t3/t3_core.py           22961 bytes sha256 f34d94e600cc5efe equal to the file on disk
+  ../explore/independent_checks/T2_T3/fast/t3/t3_cells.py          18355 bytes sha256 dab0c32319743c45 equal to the file on disk
+  ../explore/independent_checks/T2_T3/fast/t3/run_t3.py            10204 bytes sha256 9f7419c5e0d6140f equal to the file on disk
+  ../explore/independent_checks/T2_T3/fast/t3/combine_t3.py         4881 bytes sha256 7ea926059571541b equal to the file on disk
+/Users/ozgunbaris/Documents/Northwestern/Second_Year/Bora's_problem/explore/independent_checks/T2_T3/fast/t3/job_dryrun_t3.py:39: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.
+  tarfile.open(fileobj=io.BytesIO(raw), mode="r:gz").extractall(work)
+=== command: ../explore/independent_checks/T2_T3/fast/t3/run_t3.py high 0.54 -0.08 3 0.05 0.5 0.04 0.005 --label selftest
+machine arm64, python 3.13.9, numpy 2.3.5, numba 0.62.1, threads 2
+grid: part=high kappa=0.54 c=-0.08 h=2^-4 squares=67 level cells 0 to 9 (step 0.05, edges 0.0 to 0.5; cells used 1 to 9, 9 cells) dstep=0.04 dbin=0.005
+RESULT T3_high selftest kappa=0.54 c=-0.08 h=2^-4 squares=67 cells 1 to 9 (step 0.05) dstep=0.04 dbin=0.005: sum >= 0.000458041421779742828136596087295 (rounded down), double 0.0004580414217797428 = 0x1.e04a8ed3ff808p-12; positive cells 603, terms 51408, free areas 146104, unions 51408, bins 61240, stops 1219, strips 13366, radius failures 0, seconds 0, threads 2
+=== exit code 0
+=== command: ../explore/independent_checks/T2_T3/fast/t3/run_t3.py low 0.54 -0.08 3 0.05 0.5 0.04 0.005 --label selftest
+machine arm64, python 3.13.9, numpy 2.3.5, numba 0.62.1, threads 2
+grid: part=low kappa=0.54 c=-0.08 h=2^-4 squares=67 level cells 0 to 9 (step 0.05, edges 0.0 to 0.5; cells used 1 to 9, 9 cells) dstep=0.04 dbin=0.005
+RESULT T3_low selftest kappa=0.54 c=-0.08 h=2^-4 squares=67 cells 1 to 9 (step 0.05) dstep=0.04 dbin=0.005: sum >= 0.00000181660355955451500294507822701 (rounded down), double 1.816603559554515e-06 = 0x1.e7a40bc9e3bedp-20; positive cells 314, terms 11654, free areas 25750, unions 11654, bins 14684, stops 1809, strips 0, radius failures 0, seconds 0, threads 2
+=== exit code 0
+=== command: ../explore/independent_checks/T2_T3/fast/t3/run_t3.py high 0.54 -0.08 4 0.00125 0.5 0.04 0.005 --chunks 2 --label final --expect 0.00140884528 --out results/t3_high.json
+machine arm64, python 3.13.9, numpy 2.3.5, numba 0.62.1, threads 2
+grid: part=high kappa=0.54 c=-0.08 h=2^-5 squares=292 level cells 0 to 399 (step 0.00125, edges 0.0 to 0.5; cells used 1 to 399, 399 cells) dstep=0.04 dbin=0.005
+  progress high: chunk 1/2, squares 146/292, partial sum 0.0005463297528063301, 25 s
+  progress high: chunk 2/2, squares 292/292, partial sum 0.0011796350782814374, 48 s
+RESULT T3_high final kappa=0.54 c=-0.08 h=2^-5 squares=292 cells 1 to 399 (step 0.00125) dstep=0.04 dbin=0.005: sum >= 0.00117963507828143744301442347009 (rounded down), double 0.0011796350782814374 = 0x1.353bf854695cap-10; positive cells 115230, terms 11754508, free areas 33570496, unions 11936580, bins 14104264, stops 203117, strips 2970668, radius failures 0, seconds 48, threads 2
+ACCEPTANCE FAIL: T3_high sum 0.00117963507828143744301442347009 < 0.00140884528 (shortfall 0.000229210)
+=== exit code 3
+=== command: ../explore/independent_checks/T2_T3/fast/t3/run_t3.py low 0.54 -0.08 4 0.00125 0.5 0.04 0.005 --chunks 2 --label final --expect 0.00004546973 --out results/t3_low.json
+machine arm64, python 3.13.9, numpy 2.3.5, numba 0.62.1, threads 2
+grid: part=low kappa=0.54 c=-0.08 h=2^-5 squares=292 level cells 0 to 399 (step 0.00125, edges 0.0 to 0.5; cells used 1 to 399, 399 cells) dstep=0.04 dbin=0.005
+  progress low: chunk 1/2, squares 146/292, partial sum 1.7462155008953406e-05, 8 s
+  progress low: chunk 2/2, squares 292/292, partial sum 1.996018085763383e-05, 16 s
+RESULT T3_low final kappa=0.54 c=-0.08 h=2^-5 squares=292 cells 1 to 399 (step 0.00125) dstep=0.04 dbin=0.005: sum >= 0.0000199601808576338284869985826639 (rounded down), double 1.9960180857633827e-05 = 0x1.4ee052f20affap-16; positive cells 79071, terms 4127855, free areas 9287932, unions 4276519, bins 4993490, stops 349524, strips 0, radius failures 0, seconds 16, threads 2
+ACCEPTANCE FAIL: T3_low sum 0.0000199601808576338284869985826639 < 0.00004546973 (shortfall 0.0000255095)
+=== exit code 3
+=== command: ../explore/independent_checks/T2_T3/fast/t3/combine_t3.py results/t3_high.json results/t3_low.json
+results/t3_high.json: kxy = 4, the final grid has 8
+results/t3_high.json: squares = 292, the final grid has 80142
+results/t3_low.json: kxy = 4, the final grid has 8
+results/t3_low.json: squares = 292, the final grid has 80142
+T3 high: independent sum 0.001179635078281437443014423 >= paper 0.00140884528 : False (margin -0.000229211)
+T3 high: (independent - production double 0.0014088452811669492) / production = -1.6269e-01 <= 1e-8 : True (independent - production = -0.000229211)
+T3 low: independent sum 0.00001996018085763382848699858 >= paper 0.00004546973 : False (margin -0.0000255096)
+T3 low: (independent - production double 4.5469731517664424e-05) / production = -5.6102e-01 <= 1e-8 : True (independent - production = -0.0000255096)
+T3 high + low: 0.001199595259139071271501422 >= paper Tj 0.0014543150 : False (margin -0.000254720)
+ACCEPTANCE FAIL
+=== exit code 3

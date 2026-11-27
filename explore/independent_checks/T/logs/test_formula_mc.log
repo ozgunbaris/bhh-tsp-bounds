@@ -1,0 +1,7 @@
+r=0.4 z=(0.5, 0.8): formula 9.584590e-02 (10 s), simulation 9.595375e-02 +- 1.70e-04 (1000000 samples), deviation +0.63 standard errors
+r=0.6 z=(0.3, 0.6): formula 3.165981e-02 (10 s), simulation 3.174822e-02 +- 1.02e-04 (1000000 samples), deviation +0.87 standard errors
+r=0.8 z=(0.45, 0.4): formula 8.757327e-03 (10 s), simulation 8.685340e-03 +- 5.28e-05 (1000000 samples), deviation -1.36 standard errors
+r=0.5 z=(0.1, 0.35): formula 6.721749e-02 (9 s), simulation 6.707132e-02 +- 1.47e-04 (1000000 samples), deviation -1.00 standard errors
+r=1.0 z=(0.25, 0.85): formula 1.334226e-04 (9 s), simulation 1.339677e-04 +- 6.14e-06 (1000000 samples), deviation +0.09 standard errors
+r=0.7 z=(0.4, 0.15): formula 1.989773e-02 (9 s), simulation 1.988452e-02 +- 8.04e-05 (1000000 samples), deviation -0.16 standard errors
+largest deviation 1.36 standard errors

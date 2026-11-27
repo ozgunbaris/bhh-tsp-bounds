@@ -1,0 +1,9 @@
+constants checked (0.0 s)
+Lemma 5.2 tail bound at kappa = 0.61: 4.34e-30
+exp: 100011 inputs, largest relative width for x <= 700: 1.55e-15
+atan: 100011 inputs, largest absolute width 1.33e-15
+angle: 100000 inputs, largest absolute width 1.33e-15
+lens and difference: 100000 configurations, largest absolute width 1.82e-12; 1.82e-12 for configurations at relative distance above 1e-6 from tangency
+Theta: 814 inputs, largest absolute width 1.14e-23
+cells: 25000 random cells, largest relative excess of the cell upper value over the exact corner value 3.61e-13 (cells with corner value above 1e-30), at (3, 0.54, 0.0, 2, 12, 5, 1.4417945101829754e-28, 1.4417945101824554e-28)
+0 failures, 17 s

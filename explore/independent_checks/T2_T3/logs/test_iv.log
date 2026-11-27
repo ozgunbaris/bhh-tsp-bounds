@@ -1,0 +1,11 @@
+erfc_iv: 400 arguments in [1e-3, 300]: 0 failures, largest relative width 2.64e-29
+gamma_half_iv: 300 cases p in (7,9,11), x in [1e-2, 6e4]: 0 failures, largest relative width 6.31e-30
+I_lo <= I_p <= I_hi: 300 cases: 0 failures
+acos_iv: 3000 arguments in [-1, 1] (600 within 1e-30 to 1e-1 of +-1): 0 failures at 60 digits, largest width 8.09e-33
+atan_pt: 3000 arguments with |z| in [1e-8, 1e8]: 0 failures at 60 digits
+atan2_iv: 3000 random points: 0 failures at 60 digits
+union_iv vs geom_mp.union_info: 1500 configurations: 0 failures, largest relative width 5.75e-32, fallbacks 0
+ring sums (Lemma 8.12) vs exact free areas at random points of 60 cells: 1500 cases, 0 failures
+ring bound (Lemma 8.7) vs exact ring areas: 1500 cases, 0 failures
+ring-in bound (Lemma 8.14) vs exact areas: 1500 cases, 0 failures
+union fallbacks in all tests: 0 of 1430 calls

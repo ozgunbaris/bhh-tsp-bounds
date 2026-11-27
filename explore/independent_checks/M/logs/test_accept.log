@@ -1,0 +1,5 @@
+case pass: failed rules [] (expected []), exit code 0: as expected
+case below: failed rules ['R5'] (expected ['R5']), exit code 3: as expected
+case events: failed rules ['R4'] (expected ['R4']), exit code 3: as expected
+case excess: failed rules ['R6'] (expected ['R6']), exit code 3: as expected
+ALL PASS

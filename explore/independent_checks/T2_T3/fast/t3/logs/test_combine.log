@@ -1,0 +1,27 @@
+case  1 production doubles: exit 0 (expected 0), comparisons [True, True, True, True, True] (expected [True, True, True, True, True]), last line 'ACCEPTANCE PASS': ok
+case  2 production times the sample excesses 1 + 2.4532e-12 and 1 + 5.3510e-12: exit 0 (expected 0), comparisons [True, True, True, True, True] (expected [True, True, True, True, True]), last line 'ACCEPTANCE PASS': ok
+    T3 high: independent sum 0.001408845281170405426702644 >= paper 0.00140884528 : True (margin 1.17040E-12)
+    T3 high: (independent - production double 0.0014088452811669492) / production = 2.4532e-12 <= 1e-8 : True (independent - production = 3.45617E-15)
+    T3 low: independent sum 0.00004546973151790773227843319 >= paper 0.00004546973 : True (margin 1.51790E-12)
+    T3 low: (independent - production double 4.5469731517664424e-05) / production = 5.3510e-12 <= 1e-8 : True (independent - production = 2.43308E-16)
+    T3 high + low: 0.001454315012688313158981078 >= paper Tj 0.0014543150 : True (margin 1.26883E-11)
+    ACCEPTANCE PASS
+case  3 paper values TjHigh and TjLow (below production): exit 0 (expected 0), comparisons [True, True, True, True, True] (expected [True, True, True, True, True]), last line 'ACCEPTANCE PASS': ok
+case  4 high at the limit, production (1 + 1e-8): exit 0 (expected 0), comparisons [True, True, True, True, True] (expected [True, True, True, True, True]), last line 'ACCEPTANCE PASS': ok
+case  5 high just above the limit, production (1 + 1e-8) + 2^-200: exit 3 (expected 3), comparisons [True, False, True, True, True] (expected [True, False, True, True, True]), last line 'ACCEPTANCE FAIL': ok
+case  6 low at production (1 + 2e-8): exit 3 (expected 3), comparisons [True, True, True, False, True] (expected [True, True, True, False, True]), last line 'ACCEPTANCE FAIL': ok
+case  7 both parts 512 times production (weight h instead of h^2, mutant T34): exit 3 (expected 3), comparisons [True, False, True, False, True] (expected [True, False, True, False, True]), last line 'ACCEPTANCE FAIL': ok
+    T3 high: independent sum 0.7213287839574780146989496 >= paper 0.00140884528 : True (margin 0.719919)
+    T3 high: (independent - production double 0.0014088452811669492) / production = 5.1100e+02 <= 1e-8 : False (independent - production = 0.719919)
+    T3 high: the independent sum exceeds the production double by more than 1e-8 relative; it does not count as a confirmation until a cell-level comparison explains the excess
+    T3 low: independent sum 0.02328050253704418495748207 >= paper 0.00004546973 : True (margin 0.0232350)
+    T3 low: (independent - production double 4.5469731517664424e-05) / production = 5.1100e+02 <= 1e-8 : False (independent - production = 0.0232350)
+    T3 low: the independent sum exceeds the production double by more than 1e-8 relative; it does not count as a confirmation until a cell-level comparison explains the excess
+    T3 high + low: 0.7446092864945221996564317 >= paper Tj 0.0014543150 : True (margin 0.743154)
+    ACCEPTANCE FAIL
+case  8 high = TjHigh - 2^-200: exit 3 (expected 3), comparisons [False, True, True, True, True] (expected [False, True, True, True, True]), last line 'ACCEPTANCE FAIL': ok
+case  9 low = TjLow - 2^-200: exit 3 (expected 3), comparisons [True, True, False, True, True] (expected [True, True, False, True, True]), last line 'ACCEPTANCE FAIL': ok
+case 10 high file from the grid h = 2^-5 (kxy 4, 292 squares): exit 3 (expected 3), comparisons [True, True, True, True, True] (expected [True, True, True, True, True]), last line 'ACCEPTANCE FAIL': ok
+case 11 low file with dbin 0.01: exit 3 (expected 3), comparisons [True, True, True, True, True] (expected [True, True, True, True, True]), last line 'ACCEPTANCE FAIL': ok
+case 12 files given in the wrong order: exit 3 (expected 3), comparisons [False, True, True, False, True] (expected None), last line 'ACCEPTANCE FAIL': ok
+TEST PASS

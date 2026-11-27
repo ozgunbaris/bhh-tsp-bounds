@@ -1,0 +1,4 @@
+threads 2; tables 7.4 s, spur tables 49.1 s, compile and one chunk 7.0 s
+25 of 6144 chunks: upper loop 10.7 s, lower loop 16.0 s
+estimate for all 6752305152 states with 2 threads of this machine: upper 2621 s, lower 3930 s
+thread-seconds: upper 5242, lower 7860

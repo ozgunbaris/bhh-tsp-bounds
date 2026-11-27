@@ -1,0 +1,10 @@
+gamma_half vs mpmath.gammainc at 40 digits: largest relative difference 2.4e-41
+z=(0.3,0.5) zeta=0.1 F2 k=2: closed form 0.00638072733602483  r-quadrature 0.00638072733602483  rel diff -3.62e-31
+z=(0.3,0.5) zeta=0.1 F3hi k=2: closed form 0.00306153101905153  r-quadrature 0.00306153101905153  rel diff -8.26e-20
+z=(0.3,0.5) zeta=0.1 F3lo k=2: closed form 0.000158927543575771  r-quadrature 0.000158927543575771  rel diff 3.69e-16
+z=(0.12,0.3) zeta=0.05 F2 k=2: closed form 2.45417773779569e-5  r-quadrature 2.45417773779569e-5  rel diff -7.36e-31
+z=(0.12,0.3) zeta=0.05 F3hi k=2: closed form 7.89535776459372e-5  r-quadrature 7.89535776459372e-5  rel diff 6.32e-27
+z=(0.12,0.3) zeta=0.05 F3lo k=2: closed form 3.87710012867364e-5  r-quadrature 3.87710012867363e-5  rel diff 1.38e-15
+z=(0.45,0.7) zeta=0.2 F2 k=2: closed form 0.0033964741104699  r-quadrature 0.0033964741104699  rel diff 6.28e-29
+z=(0.45,0.7) zeta=0.2 F3hi k=2: closed form 0.000507533677801113  r-quadrature 0.000507533677801114  rel diff -3.08e-15
+z=(0.45,0.7) zeta=0.2 F3lo k=2: closed form 9.83736747785686e-6  r-quadrature 9.83736747785685e-6  rel diff 3.91e-16

@@ -1,0 +1,11 @@
+20000 cells, 10 s
+40000 cells, 27 s
+60000 cells, 49 s
+80000 cells, 73 s
+100000 cells, 89 s
+100000 random cells of the final grid (seed 20261127); time per cell: t2_core 0.215 ms, production 0.670 ms (one thread, Mac)
+production value > 0: 98583; = 0: 358; < 0: 1059 (smallest -3.263e-316)
+t2_core value > 0: 98581; production <= 0 and t2_core > 0: 0; production > 0 and t2_core = 0: 2
+ratio t2_core/production - 1 over cells with production > 0: min -1.000e+00, 0.1% 5.285e-14, 1% 5.818e-14, median 1.144e-13, 99% 3.062e-05, 99.9% 7.349e-05, max 8.155e-05
+cells with t2_core below production: 2 of 98583; largest relative shortfall 1.000e+00; sum of shortfalls 8.624e-296 against the sum of production values 4.922961e+02
+sum over the sample: t2_core 4.922960885612298e+02, production 4.922960885611656e+02, relative difference 1.304e-13

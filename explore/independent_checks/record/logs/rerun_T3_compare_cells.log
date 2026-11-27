@@ -1,0 +1,6 @@
+1 cell iz=148 ix=146 ie=277: iv/production {'hi': 1.0000000000060112, 'lo': 1.0000000000098637}  iv 6.2 s  total 12 s
+2 cell iz=375 ix=188 ie=259: iv/production {'hi': 1.000000000025401, 'lo': None}  iv 0.6 s  total 13 s
+3 cell iz=165 ix=145 ie=277: iv/production {'hi': 1.0000000000065818, 'lo': 1.0000000000108666}  iv 3.3 s  total 18 s
+4 cell iz=363 ix=254 ie=37: iv/production {'hi': 1.000000000009327, 'lo': None}  iv 0.4 s  total 19 s
+done: 4 cells, 0 cells with production value 0 skipped
+env NUMBA_CACHE_DIR="$SCR/numba_T2T3" PYTHONDONTWRITEBYTECODE=1   nice -n 15   19.73s user 0.21s system 100% cpu 19.933 total

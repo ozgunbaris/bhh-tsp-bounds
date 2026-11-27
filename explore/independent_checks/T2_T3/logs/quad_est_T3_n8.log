@@ -1,0 +1,9 @@
+u=0.0199 done, 48 s
+u=0.1017 done, 95 s
+u=0.2372 done, 142 s
+u=0.4083 done, 190 s
+u=0.5917 done, 238 s
+u=0.7628 done, 285 s
+u=0.8983 done, 333 s
+u=0.9801 done, 382 s
+T3 quadrature estimate with n=8: 0.00153498420402  (high part 0.00148385882185, low part 5.11253821778e-5)  [382 s]

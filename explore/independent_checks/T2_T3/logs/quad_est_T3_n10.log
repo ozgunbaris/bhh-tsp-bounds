@@ -1,0 +1,11 @@
+u=0.0130 done, 75 s
+u=0.0675 done, 149 s
+u=0.1603 done, 223 s
+u=0.2833 done, 299 s
+u=0.4256 done, 383 s
+u=0.5744 done, 460 s
+u=0.7167 done, 545 s
+u=0.8397 done, 638 s
+u=0.9325 done, 729 s
+u=0.9870 done, 810 s
+T3 quadrature estimate with n=10: 0.00153504338486  (high part 0.00148391277508, low part 5.11306097807e-5)  [810 s]

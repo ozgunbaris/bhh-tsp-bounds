@@ -1,0 +1,12 @@
+samples per configuration: 30000000
+z=(0.45,0.8) zeta=0.15 r=0.6 O  k=1: formula 3.525578e-02  MC 3.518170e-02  (count 1055451)  deviation -2.20 standard errors
+z=(0.45,0.8) zeta=0.15 r=0.6 O  k=2: formula 3.160369e-02  MC 3.157270e-02  (count 947181)  deviation -0.97 standard errors
+z=(0.45,0.8) zeta=0.15 r=0.6 O  k=3: formula 3.210456e-02  MC 3.215263e-02  (count 964579)  deviation +1.49 standard errors
+z=(0.45,0.8) zeta=0.15 r=0.6 Qh k=1: formula 5.095570e-03  MC 5.079267e-03  (count 152378)  deviation -1.25 standard errors
+z=(0.45,0.8) zeta=0.15 r=0.6 Qh k=2: formula 5.643177e-03  MC 5.630333e-03  (count 168910)  deviation -0.94 standard errors
+z=(0.45,0.8) zeta=0.15 r=0.6 Qh k=3: formula 4.510559e-03  MC 4.511100e-03  (count 135333)  deviation +0.04 standard errors
+z=(0.45,0.8) zeta=0.15 r=0.6 Ql k=1: formula 1.363291e-04  MC 1.378000e-04  (count 4134)  deviation +0.69 standard errors
+z=(0.45,0.8) zeta=0.15 r=0.6 Ql k=2: formula 2.925055e-04  MC 2.868667e-04  (count 8606)  deviation -1.81 standard errors
+z=(0.45,0.8) zeta=0.15 r=0.6 Ql k=3: formula 1.498753e-04  MC 1.507667e-04  (count 4523)  deviation +0.40 standard errors
+   [228 s]
+largest deviation in standard errors: 2.2

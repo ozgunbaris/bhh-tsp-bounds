@@ -1,0 +1,115 @@
+engine cost tables 2.7 s
+k=1 gaps=(2,) b=0 b2=0 ref=0.94687084042121508234 mine_rel_excess=4.191e-15 engine_rel_excess=4.191e-15
+k=1 gaps=(2,) b=0 b2=7 ref=2.20257780895164941 mine_rel_excess=5.261e-15 engine_rel_excess=5.261e-15
+k=1 gaps=(2,) b=7 b2=1 ref=1.9555391188571682298 mine_rel_excess=3.642e-15 engine_rel_excess=4.096e-15
+k=1 gaps=(2,) b=0 b2=7 ref=2.20257780895164941 mine_rel_excess=5.261e-15 engine_rel_excess=5.261e-15
+k=1 gaps=(0,) b=0 b2=0 ref=0.14134433923292736887 mine_rel_excess=2.079e-15 engine_rel_excess=2.275e-15
+k=1 gaps=(0,) b=0 b2=7 ref=1.9594560917401237067 mine_rel_excess=1.977e-15 engine_rel_excess=2.204e-15
+k=1 gaps=(0,) b=7 b2=1 ref=1.6804326164535016081 mine_rel_excess=1.920e-15 engine_rel_excess=2.317e-15
+k=1 gaps=(0,) b=3 b2=0 ref=0.84533996243686600079 mine_rel_excess=1.758e-15 engine_rel_excess=2.283e-15
+k=1 gaps=(2,) b=0 b2=0 ref=0.94687084042121508234 mine_rel_excess=4.191e-15 engine_rel_excess=4.191e-15
+k=1 gaps=(2,) b=0 b2=7 ref=2.20257780895164941 mine_rel_excess=5.261e-15 engine_rel_excess=5.261e-15
+k=1 gaps=(2,) b=7 b2=1 ref=1.9555391188571682298 mine_rel_excess=3.642e-15 engine_rel_excess=4.096e-15
+k=1 gaps=(2,) b=2 b2=1 ref=0.99241665461026460029 mine_rel_excess=4.053e-15 engine_rel_excess=4.053e-15
+k=1 gaps=(1,) b=0 b2=0 ref=0.34022736432096476065 mine_rel_excess=2.198e-15 engine_rel_excess=2.198e-15
+k=1 gaps=(1,) b=0 b2=7 ref=1.9846930691274235973 mine_rel_excess=1.905e-15 engine_rel_excess=2.241e-15
+k=1 gaps=(1,) b=7 b2=1 ref=1.7098037065477831252 mine_rel_excess=1.821e-15 engine_rel_excess=2.081e-15
+k=1 gaps=(1,) b=5 b2=7 ref=0.65151674379310902978 mine_rel_excess=1.963e-15 engine_rel_excess=2.304e-15
+k=1 gaps=(0,) b=0 b2=0 ref=0.14134433923292736887 mine_rel_excess=2.079e-15 engine_rel_excess=2.275e-15
+k=1 gaps=(0,) b=0 b2=7 ref=1.9594560917401237067 mine_rel_excess=1.977e-15 engine_rel_excess=2.204e-15
+k=1 gaps=(0,) b=7 b2=1 ref=1.6804326164535016081 mine_rel_excess=1.920e-15 engine_rel_excess=2.317e-15
+k=1 gaps=(0,) b=3 b2=6 ref=0.84533996243686600079 mine_rel_excess=1.758e-15 engine_rel_excess=2.283e-15
+k=2 gaps=(2, 2) b=0 b2=0 ref=1.8811960829056812872 mine_rel_excess=7.325e-15 engine_rel_excess=5.950e-14
+k=2 gaps=(2, 2) b=0 b2=7 ref=2.7457396884085788465 mine_rel_excess=7.805e-15 engine_rel_excess=7.363e-14
+k=2 gaps=(2, 2) b=7 b2=1 ref=2.5488480911338955971 mine_rel_excess=8.168e-15 engine_rel_excess=7.594e-14
+k=2 gaps=(2, 2) b=6 b2=4 ref=1.9691948011803569763 mine_rel_excess=7.370e-15 engine_rel_excess=5.777e-14
+k=2 gaps=(0, 0) b=0 b2=0 ref=0.20665454454628409916 mine_rel_excess=2.809e-15 engine_rel_excess=3.078e-15
+k=2 gaps=(0, 0) b=0 b2=7 ref=1.9656227203346716597 mine_rel_excess=2.490e-15 engine_rel_excess=2.829e-15
+k=2 gaps=(0, 0) b=7 b2=1 ref=1.6876231437209091796 mine_rel_excess=2.553e-15 engine_rel_excess=2.948e-15
+k=2 gaps=(0, 0) b=2 b2=6 ref=1.1338801066133234564 mine_rel_excess=2.586e-15 engine_rel_excess=3.369e-15
+k=2 gaps=(2, 2) b=0 b2=0 ref=1.8811960829056812872 mine_rel_excess=7.325e-15 engine_rel_excess=5.950e-14
+k=2 gaps=(2, 2) b=0 b2=7 ref=2.7457396884085788465 mine_rel_excess=7.805e-15 engine_rel_excess=7.363e-14
+k=2 gaps=(2, 2) b=7 b2=1 ref=2.5488480911338955971 mine_rel_excess=8.168e-15 engine_rel_excess=7.594e-14
+k=2 gaps=(2, 2) b=2 b2=1 ref=1.9036957988988174586 mine_rel_excess=7.349e-15 engine_rel_excess=5.762e-14
+k=2 gaps=(0, 1) b=0 b2=0 ref=0.4209277137994148651 mine_rel_excess=2.731e-15 engine_rel_excess=2.994e-15
+k=2 gaps=(0, 1) b=0 b2=7 ref=2.0006786596659223927 mine_rel_excess=2.722e-15 engine_rel_excess=3.166e-15
+k=2 gaps=(0, 1) b=7 b2=1 ref=1.7283303374061291566 mine_rel_excess=2.583e-15 engine_rel_excess=2.969e-15
+k=2 gaps=(0, 1) b=2 b2=7 ref=1.4587004008787474328 mine_rel_excess=2.272e-15 engine_rel_excess=3.033e-15
+k=2 gaps=(1, 1) b=0 b2=0 ref=0.64890797523278625365 mine_rel_excess=2.834e-15 engine_rel_excess=3.176e-15
+k=2 gaps=(1, 1) b=0 b2=7 ref=2.0617736562680120304 mine_rel_excess=2.791e-15 engine_rel_excess=3.006e-15
+k=2 gaps=(1, 1) b=7 b2=1 ref=1.7986707615825708484 mine_rel_excess=2.429e-15 engine_rel_excess=3.046e-15
+k=2 gaps=(1, 1) b=2 b2=2 ref=0.64890797523278625365 mine_rel_excess=2.834e-15 engine_rel_excess=3.176e-15
+k=2 gaps=(2, 1) b=0 b2=0 ref=1.2633858092367833454 mine_rel_excess=5.445e-15 engine_rel_excess=9.312e-15
+k=2 gaps=(2, 1) b=0 b2=7 ref=2.3534808732334519205 mine_rel_excess=5.698e-15 engine_rel_excess=9.472e-15
+k=2 gaps=(2, 1) b=7 b2=1 ref=2.1236157241466456545 mine_rel_excess=5.291e-15 engine_rel_excess=9.265e-15
+k=2 gaps=(2, 1) b=0 b2=0 ref=1.2633858092367833454 mine_rel_excess=5.445e-15 engine_rel_excess=9.312e-15
+k=2 gaps=(0, 0) b=0 b2=0 ref=0.20665454454628409916 mine_rel_excess=2.809e-15 engine_rel_excess=3.078e-15
+k=2 gaps=(0, 0) b=0 b2=7 ref=1.9656227203346716597 mine_rel_excess=2.490e-15 engine_rel_excess=2.829e-15
+k=2 gaps=(0, 0) b=7 b2=1 ref=1.6876231437209091796 mine_rel_excess=2.553e-15 engine_rel_excess=2.948e-15
+k=2 gaps=(0, 0) b=3 b2=3 ref=0.20665454454628409916 mine_rel_excess=2.809e-15 engine_rel_excess=3.078e-15
+k=2 gaps=(1, 2) b=0 b2=0 ref=1.2633858092367833454 mine_rel_excess=5.445e-15 engine_rel_excess=1.160e-14
+k=2 gaps=(1, 2) b=0 b2=7 ref=2.3534808732334519205 mine_rel_excess=5.698e-15 engine_rel_excess=1.193e-14
+k=2 gaps=(1, 2) b=7 b2=1 ref=2.1236157241466456545 mine_rel_excess=5.291e-15 engine_rel_excess=1.177e-14
+k=2 gaps=(1, 2) b=2 b2=2 ref=1.2633858092367833454 mine_rel_excess=5.445e-15 engine_rel_excess=1.160e-14
+k=3 gaps=(2, 2, 2) b=0 b2=0 ref=2.8184069370070543859 mine_rel_excess=1.157e-14 engine_rel_excess=1.661e-12
+k=3 gaps=(2, 2, 2) b=0 b2=7 ref=3.4556012154784812258 mine_rel_excess=1.047e-14 engine_rel_excess=1.485e-12
+k=3 gaps=(2, 2, 2) b=7 b2=1 ref=3.3003303624820737808 mine_rel_excess=1.040e-14 engine_rel_excess=1.520e-12
+k=3 gaps=(2, 2, 2) b=3 b2=2 ref=2.8331377118107276229 mine_rel_excess=1.077e-14 engine_rel_excess=1.653e-12
+k=3 gaps=(0, 0, 0) b=0 b2=0 ref=0.28111578665118538017 mine_rel_excess=3.490e-15 engine_rel_excess=5.070e-15
+k=3 gaps=(0, 0, 0) b=0 b2=7 ref=1.9753891592149860578 mine_rel_excess=2.967e-15 engine_rel_excess=4.653e-15
+k=3 gaps=(0, 0, 0) b=7 b2=1 ref=1.6989907894819259159 mine_rel_excess=3.219e-15 engine_rel_excess=5.049e-15
+k=3 gaps=(0, 0, 0) b=3 b2=6 ref=0.88177618771123454944 mine_rel_excess=3.034e-15 engine_rel_excess=4.923e-15
+k=3 gaps=(1, 0, 0) b=0 b2=0 ref=0.50282258548412671123 mine_rel_excess=3.565e-15 engine_rel_excess=4.889e-15
+k=3 gaps=(1, 0, 0) b=0 b2=7 ref=2.0200615709356773523 mine_rel_excess=3.375e-15 engine_rel_excess=5.134e-15
+k=3 gaps=(1, 0, 0) b=7 b2=1 ref=1.7507209697035642982 mine_rel_excess=3.096e-15 engine_rel_excess=4.745e-15
+k=3 gaps=(1, 0, 0) b=4 b2=0 ref=1.225773583097613118 mine_rel_excess=3.052e-15 engine_rel_excess=5.407e-15
+k=3 gaps=(1, 0, 1) b=0 b2=0 ref=0.73231424990490394666 mine_rel_excess=3.426e-15 engine_rel_excess=4.942e-15
+k=3 gaps=(1, 0, 1) b=0 b2=7 ref=2.0900176631412100814 mine_rel_excess=3.128e-15 engine_rel_excess=5.253e-15
+k=3 gaps=(1, 0, 1) b=7 b2=1 ref=1.8309499574611330392 mine_rel_excess=3.122e-15 engine_rel_excess=4.698e-15
+k=3 gaps=(1, 0, 1) b=5 b2=6 ref=0.78414719484706578733 mine_rel_excess=3.341e-15 engine_rel_excess=5.182e-15
+k=3 gaps=(0, 2, 0) b=0 b2=0 ref=1.1147959384234260641 mine_rel_excess=5.970e-15 engine_rel_excess=2.350e-14
+k=3 gaps=(0, 2, 0) b=0 b2=7 ref=2.2786210243249529742 mine_rel_excess=6.030e-15 engine_rel_excess=2.357e-14
+k=3 gaps=(0, 2, 0) b=7 b2=1 ref=2.0405163440007067987 mine_rel_excess=5.662e-15 engine_rel_excess=2.286e-14
+k=3 gaps=(0, 2, 0) b=2 b2=2 ref=1.1147959384234260641 mine_rel_excess=5.970e-15 engine_rel_excess=2.350e-14
+k=3 gaps=(1, 2, 2) b=0 b2=0 ref=2.1993045754292102963 mine_rel_excess=8.844e-15 engine_rel_excess=2.251e-13
+k=3 gaps=(1, 2, 2) b=0 b2=7 ref=2.9690497416548755667 mine_rel_excess=8.150e-15 engine_rel_excess=2.045e-13
+k=3 gaps=(1, 2, 2) b=7 b2=1 ref=2.7881057198803072 mine_rel_excess=8.601e-15 engine_rel_excess=2.155e-13
+k=3 gaps=(1, 2, 2) b=4 b2=1 ref=2.3627227787324701682 mine_rel_excess=8.879e-15 engine_rel_excess=2.252e-13
+k=3 gaps=(2, 1, 0) b=0 b2=0 ref=1.3476198087021191928 mine_rel_excess=5.915e-15 engine_rel_excess=2.074e-14
+k=3 gaps=(2, 1, 0) b=0 b2=7 ref=2.3991535635972560239 mine_rel_excess=6.126e-15 engine_rel_excess=2.130e-14
+k=3 gaps=(2, 1, 0) b=7 b2=1 ref=2.1740357129709205327 mine_rel_excess=6.301e-15 engine_rel_excess=2.060e-14
+k=3 gaps=(2, 1, 0) b=5 b2=4 ref=1.3784895845135066516 mine_rel_excess=5.894e-15 engine_rel_excess=2.232e-14
+k=3 gaps=(2, 0, 2) b=0 b2=0 ref=1.9656332356548647999 mine_rel_excess=7.968e-15 engine_rel_excess=1.652e-13
+k=3 gaps=(2, 0, 2) b=0 b2=7 ref=2.8032310872956474163 mine_rel_excess=8.709e-15 engine_rel_excess=2.113e-13
+k=3 gaps=(2, 0, 2) b=7 b2=1 ref=2.6106930469197049035 mine_rel_excess=8.689e-15 engine_rel_excess=2.191e-13
+k=3 gaps=(2, 0, 2) b=0 b2=5 ref=2.4345975058318579937 mine_rel_excess=8.699e-15 engine_rel_excess=2.210e-13
+k=4 gaps=(0, 0, 0, 0) b=0 b2=0 ref=0.35973243610212471215 mine_rel_excess=4.095e-15 engine_rel_excess=9.959e-15
+k=4 gaps=(0, 0, 0, 0) b=0 b2=7 ref=1.9886958485006222744 mine_rel_excess=3.591e-15 engine_rel_excess=8.727e-15
+k=4 gaps=(0, 0, 0, 0) b=7 b2=1 ref=1.7144423226647800382 mine_rel_excess=3.879e-15 engine_rel_excess=9.319e-15
+k=4 gaps=(0, 0, 0, 0) b=2 b2=7 ref=1.442213380316689376 mine_rel_excess=3.279e-15 engine_rel_excess=9.283e-15
+k=4 gaps=(0, 0, 2, 2) b=0 b2=0 ref=2.0500820404807389826 mine_rel_excess=8.862e-15 engine_rel_excess=6.178e-13
+k=4 gaps=(0, 0, 2, 2) b=0 b2=7 ref=2.8621014178258651893 mine_rel_excess=8.942e-15 engine_rel_excess=6.311e-13
+k=4 gaps=(0, 0, 2, 2) b=7 b2=1 ref=2.6738317548933097826 mine_rel_excess=9.190e-15 engine_rel_excess=6.589e-13
+k=4 gaps=(0, 0, 2, 2) b=7 b2=2 ref=2.5022744992307279366 mine_rel_excess=9.334e-15 engine_rel_excess=6.537e-13
+k=4 gaps=(1, 1, 1, 0) b=0 b2=0 ref=1.0480386722665087243 mine_rel_excess=4.434e-15 engine_rel_excess=1.015e-14
+k=4 gaps=(1, 1, 1, 0) b=0 b2=7 ref=2.221543522593648649 mine_rel_excess=3.886e-15 engine_rel_excess=1.008e-14
+k=4 gaps=(1, 1, 1, 0) b=7 b2=1 ref=1.9796385178384877584 mine_rel_excess=3.873e-15 engine_rel_excess=8.809e-15
+k=4 gaps=(1, 1, 1, 0) b=0 b2=4 ref=1.5343871937235530174 mine_rel_excess=3.990e-15 engine_rel_excess=1.050e-14
+k=4 gaps=(1, 2, 0, 0) b=0 b2=0 ref=1.4318971939482905675 mine_rel_excess=6.321e-15 engine_rel_excess=5.873e-14
+k=4 gaps=(1, 2, 0, 0) b=0 b2=7 ref=2.4468983250974453086 mine_rel_excess=6.582e-15 engine_rel_excess=6.103e-14
+k=4 gaps=(1, 2, 0, 0) b=7 b2=1 ref=2.2265416546497494376 mine_rel_excess=6.666e-15 engine_rel_excess=5.473e-14
+k=4 gaps=(1, 2, 0, 0) b=0 b2=5 ref=2.0202828592345290473 mine_rel_excess=6.238e-15 engine_rel_excess=5.658e-14
+k=4 gaps=(2, 2, 2, 1) b=0 b2=0 ref=3.1368068166993935038 mine_rel_excess=1.159e-14 engine_rel_excess=3.795e-12
+k=4 gaps=(2, 2, 2, 1) b=0 b2=7 ref=3.7170406959137703264 mine_rel_excess=1.104e-14 engine_rel_excess=3.656e-12
+k=4 gaps=(2, 2, 2, 1) b=7 b2=1 ref=3.5735099852030384905 mine_rel_excess=1.088e-14 engine_rel_excess=3.717e-12
+k=4 gaps=(2, 2, 2, 1) b=6 b2=0 ref=3.5735099852030384905 mine_rel_excess=1.088e-14 engine_rel_excess=3.717e-12
+k=4 gaps=(2, 0, 2, 1) b=0 b2=0 ref=2.2837806239596576717 mine_rel_excess=9.417e-15 engine_rel_excess=4.985e-13
+k=4 gaps=(2, 0, 2, 1) b=0 b2=7 ref=3.031329049266057837 mine_rel_excess=9.084e-15 engine_rel_excess=4.316e-13
+k=4 gaps=(2, 0, 2, 1) b=7 b2=1 ref=2.8543841131231279403 mine_rel_excess=8.970e-15 engine_rel_excess=4.583e-13
+k=4 gaps=(2, 0, 2, 1) b=6 b2=5 ref=2.3019048127650710647 mine_rel_excess=9.317e-15 engine_rel_excess=5.009e-13
+k=4 gaps=(1, 1, 1, 1) b=0 b2=0 ref=1.2808342348764577189 mine_rel_excess=4.103e-15 engine_rel_excess=9.997e-15
+k=4 gaps=(1, 1, 1, 1) b=0 b2=7 ref=2.3408787395695181996 mine_rel_excess=3.745e-15 engine_rel_excess=9.437e-15
+k=4 gaps=(1, 1, 1, 1) b=7 b2=1 ref=2.1125818618719913875 mine_rel_excess=3.882e-15 engine_rel_excess=8.717e-15
+k=4 gaps=(1, 1, 1, 1) b=6 b2=0 ref=2.1125818618719913875 mine_rel_excess=3.882e-15 engine_rel_excess=8.717e-15
+entries 112, below the reference 0, largest relative excess: check 1.159e-14, engine 3.795e-12; check tables 2.9 s, references 7.2 s
+ALL AT OR ABOVE THE REFERENCE

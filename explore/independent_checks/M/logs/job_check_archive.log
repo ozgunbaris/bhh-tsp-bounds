@@ -1,0 +1,40 @@
+job file sha256 eb71dc11624959058b962bed7a9050f7aa5df8e62a2ffcf54c077f8d05654c3b
+archive sha256 f4754e4d01bc41e56deb2a65c078ada93715a0c75443c3e74c6d864579abb57a (header: f4754e4d01bc41e56deb2a65c078ada93715a0c75443c3e74c6d864579abb57a)
+  verified.py                                                  30039 bytes sha256 0d70b4f55b97e24f2ced5d73efe70619b2cdb2cdb2f31c4b950805e4e04e3526  equal to the file on disk
+  verified_ext.py                                              22418 bytes sha256 cdaed315e36a2d5792b80f2a036af9aceb3deee60f352340d25c31d088fba52e  equal to the file on disk
+  verified_union.py                                            16572 bytes sha256 614d6f9541301ae6e62301a256aed48afac36f3becccbd8fcea832cea795eab6  equal to the file on disk
+  verified_ext_u.py                                            11001 bytes sha256 9a50d8710a731956ec750160d227dce51c5b876db77de4f1599edc089a5ae349  equal to the file on disk
+  verified_ext_u2.py                                            6907 bytes sha256 8f643da5ab93d699baf9bf77156d8a422d62d0c3bbd02200181999dbf3ade1f2  equal to the file on disk
+  run_ext.py                                                    2490 bytes sha256 ca0143a91ddc20a87cbcfc8c39bcfc2cea24a659d48ff33a15c7f7345664f949  equal to the file on disk
+  run_ext_u.py                                                  3461 bytes sha256 e94075cd109164dee273251e562435f452b4753bbbebf84bf5b7d57d305a7fcb  equal to the file on disk
+  run_ext_u2.py                                                 2983 bytes sha256 3dd0eb1afeb76d795a41f21843594de075af46058759ffcc829c23b0d81be49b  equal to the file on disk
+  regress_u.py                                                  2014 bytes sha256 3b5cd24a1273670e55e717b7f4fca2bdf01210ffe2573671ade323d994369270  equal to the file on disk
+  regress_u2.py                                                 2744 bytes sha256 1733b5f261ada5efbce369c2515954fd5102bbdaae22459a22f71ff418e31697  equal to the file on disk
+  ../explore/independent_checks/M/mind_core.py                 65931 bytes sha256 7bb3485579314625cd2f2485704f047ea936e52ba9c02469e2d88c8b6073ed3e  equal to the file on disk
+  ../explore/independent_checks/M/run_mind.py                   6981 bytes sha256 c47015c0aa00339c1094b6a7e925e3dc94d411a682c1c4ca0793a2bbd51e8f0a  equal to the file on disk
+  ../explore/independent_checks/M/sum_mind.py                   5199 bytes sha256 2592d9d2dcd0d88d172161071087f495c2c38dbdf29ad06e2321cf51fc606d3b  equal to the file on disk
+  ../explore/independent_checks/M/regress_mind.py               6673 bytes sha256 26cd58dfdd81bfe9ac590b227ca4b7f68a4e8cc611926941d8ffdf06144c4c2b  equal to the file on disk
+  ../explore/independent_checks/T/tind_core.py                 23172 bytes sha256 d0d149ffc4793dac10d77b175d56a52e50de9eedc71d18abc74685f61e50a0a3  equal to the file on disk
+  ../explore/independent_checks/T2_T3/fast/t2/t2_core.py       29594 bytes sha256 a812edad32a149962dfed5c216b8a85191ce66205b951cef10ff26eecdb37d5c  equal to the file on disk
+command: ../explore/independent_checks/M/regress_mind.py expect=03bb7518468ef97835624d4bfb460be4afc8aeac0b48aa135a6f0b6f6f1a0e4f
+command: ../explore/independent_checks/M/run_mind.py 0.54 -0.08 6 0.005 0.3 0.005 0 230 --label r1 --parts 10
+command: ../explore/independent_checks/M/run_mind.py 0.54 -0.08 6 0.005 0.3 0.005 230 529 --label r2 --parts 10
+command: ../explore/independent_checks/M/run_mind.py 0.54 -0.08 6 0.005 0.3 0.005 529 877 --label r3 --parts 10
+command: ../explore/independent_checks/M/run_mind.py 0.54 -0.08 6 0.005 0.3 0.005 877 1166 --label r4 --parts 10
+command: ../explore/independent_checks/M/run_mind.py 0.54 -0.08 6 0.005 0.3 0.005 1166 1499 --label r5 --parts 10
+command: ../explore/independent_checks/M/run_mind.py 0.54 -0.08 6 0.005 0.3 0.005 1499 1750 --label r6 --parts 10
+command: ../explore/independent_checks/M/run_mind.py 0.54 -0.08 6 0.005 0.3 0.005 1750 2031 --label r7 --parts 10
+command: ../explore/independent_checks/M/run_mind.py 0.54 -0.08 6 0.005 0.3 0.005 2031 2316 --label r8 --parts 10
+command: ../explore/independent_checks/M/run_mind.py 0.54 -0.08 6 0.005 0.3 0.005 2316 2629 --label r9 --parts 10
+command: ../explore/independent_checks/M/run_mind.py 0.54 -0.08 6 0.005 0.3 0.005 2629 2948 --label r10 --parts 10
+command: ../explore/independent_checks/M/run_mind.py 0.54 -0.08 6 0.005 0.3 0.005 2948 3297 --label r11 --parts 10
+command: ../explore/independent_checks/M/run_mind.py 0.54 -0.08 6 0.005 0.3 0.005 3297 3690 --label r12 --parts 10
+command: ../explore/independent_checks/M/run_mind.py 0.54 -0.08 6 0.005 0.3 0.005 3690 4065 --label r13 --parts 10
+command: ../explore/independent_checks/M/run_mind.py 0.54 -0.08 6 0.005 0.3 0.005 4065 4561 --label r14 --parts 10
+command: ../explore/independent_checks/M/run_mind.py 0.54 -0.08 6 0.005 0.3 0.005 4561 5223 --label r15 --parts 10
+command: ../explore/independent_checks/M/run_mind.py 0.54 -0.08 6 0.005 0.3 0.005 5223 6528 --label r16 --parts 10
+command: ../explore/independent_checks/M/sum_mind.py 0.54 -0.08 6 0.005 0.005
+cores  = 32
+memory = 2048
+node: value     = "mlds-deepdish5"
+ARCHIVE MEMBERS EQUAL TO DISK

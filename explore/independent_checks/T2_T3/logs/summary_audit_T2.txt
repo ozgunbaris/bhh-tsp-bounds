@@ -1,0 +1,15 @@
+files: ['runs/audit_T2.jsonl']; cells: 60000; points: 600000
+
+[T2] cells 60000: production value <= 0 in 904 (exact value > 0 in 663 of them; negative values in 660, smallest -3.275e-316), positive in 59096
+   violations v > Fmin + err: 0;  doubtful (|v - Fmin| <= err): 0
+   ratio v/Fmin over cells with v > 0: max 0.999180523, quantiles 50% 0.992367, 90% 0.996856, 99% 0.998192, 99.9% 0.998875; min 2.386e-01
+   ratio v/F at the random points only: max 0.998307810
+   cells with ratio > 0.999: 18, > 0.99: 38072
+   largest relative quadrature error estimate at the minimizing points: 4.43e-12
+   largest ratios:
+     ratio 0.999180523 at c point; cell ix=511 ie=13 iz=33 zeta=[0.020625, 0.02125]; v=2.267955e-26; Fmin=2.26981467922e-26; err=0.0
+     ratio 0.999106023 at c point; cell ix=504 ie=6 iz=54 zeta=[0.03375, 0.034375]; v=1.135964e-09; Fmin=1.13698018352e-9; err=0.0
+     ratio 0.999090992 at c point; cell ix=509 ie=50 iz=87 zeta=[0.054375, 0.055]; v=3.920921e-04; Fmin=0.000392448830981; err=0.0
+     ratio 0.999083820 at c point; cell ix=504 ie=26 iz=20 zeta=[0.0125, 0.013125]; v=4.543593e-74; Fmin=4.54775913762e-74; err=0.0
+     ratio 0.999079047 at c point; cell ix=503 ie=23 iz=13 zeta=[0.008125, 0.00875]; v=1.647060e-178; Fmin=1.64857824837e-178; err=0.0
+     ratio 0.999069399 at c point; cell ix=501 ie=17 iz=82 zeta=[0.051250000000000004, 0.051875000000000004]; v=1.571425e-04; Fmin=0.000157288916758; err=0.0

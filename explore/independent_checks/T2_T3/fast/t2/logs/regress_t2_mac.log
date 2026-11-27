@@ -1,0 +1,11 @@
+GRID regression kxy=3 kappa=0.54 c=-0.08 h=2^-4 squares=67 zeta_cells=12 (step 0.05, first edge 0.0, last edge 0.6000000000000001) levels 0..11: used 11, skipped 1; cells 737; d=0.02 rings=192 blocks=256 threads=2
+PROGRESS chunk 1/1 levels 1..11 done (11/11 level cells): partial sum >= 0.002689684747248207457516520 (0x1.608ad80d4d644p-9), 3 s
+RESULT T2_lower regression kxy=3 kappa=0.54 c=-0.08 h=2^-4 squares=67 levels 0..11 used=11 cells=737 d=0.02 rings=192: 4 pi kappa sum >= 0.002689684747248207457516520 >= 0.0026896847472482072 = 0x1.608ad80d4d644p-9, seconds 3
+COUNTERS cells 737, positive 667, strips 3007, unions 1984, ring sums 5218, I7 calls 2463
+REGRESS kxy=3 zeta_step=0.05: 0x1.608ad80d4d644p-9 (Mac 0x1.608ad80d4d644p-9: equal; production on the Mac 0.002689684747247789 = 0x1.608ad80d4d280p-9)
+GRID regression kxy=4 kappa=0.54 c=-0.08 h=2^-5 squares=292 zeta_cells=46 (step 0.0125, first edge 0.0, last edge 0.5750000000000001) levels 0..45: used 45, skipped 1; cells 13140; d=0.02 rings=192 blocks=256 threads=2
+PROGRESS chunk 1/1 levels 1..45 done (45/45 level cells): partial sum >= 0.004591535341814455148452149 (0x1.2ce92e21ab60bp-8), 1 s
+RESULT T2_lower regression kxy=4 kappa=0.54 c=-0.08 h=2^-5 squares=292 levels 0..45 used=45 cells=13140 d=0.02 rings=192: 4 pi kappa sum >= 0.004591535341814455148452149 >= 0.004591535341814455 = 0x1.2ce92e21ab60bp-8, seconds 1
+COUNTERS cells 13140, positive 12824, strips 58704, unions 43994, ring sums 98124, I7 calls 57193
+REGRESS kxy=4 zeta_step=0.0125: 0x1.2ce92e21ab60bp-8 (Mac 0x1.2ce92e21ab60bp-8: equal; production on the Mac 0.00459153534181361 = 0x1.2ce92e21ab23dp-8)
+REGRESSION EQUAL

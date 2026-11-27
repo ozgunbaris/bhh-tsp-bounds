@@ -1,0 +1,4 @@
+machine arm64, python 3.13.9, numpy 2.3.5, numba 0.62.1, threads 2
+grid: kappa=0.555 c=-0.12 zeta cells 551 (first 0.003, growth 1.004, last edge np.float64(6.016078328438341)), split at edge index 551 (zeta np.float64(6.016078328438341)), h_fine 2^-7, h_coarse 2^-7, d=0.01
+RESULT T_lower mode=paper section7 kappa=0.555 c=-0.12 fine part: 551 cells x 4938 squares, 4 pi kappa sum = 0.01620668353566614 (918 s); coarse part: 0 cells x 0 squares, 4 pi kappa sum = -5e-324 (0 s); T >= 0.016206683535666136 = 0x1.0987c1f0c9a64p-6; unions 253125758, covered stops 5973121, seconds 918
+NUMBA_NUM_THREADS=2 OMP_NUM_THREADS=2 nice -n 15 python3 run_grid.py 0.555  6  1821.04s user 3.27s system 198% cpu 15:18.32 total

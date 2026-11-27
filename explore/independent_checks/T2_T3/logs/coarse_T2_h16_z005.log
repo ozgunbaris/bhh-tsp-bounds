@@ -1,0 +1,81 @@
+grid h=2^-4: 67 squares, 12 zeta cells (step 0.05); production T2p_lower_u2 = 0.002689684747247789 (0.2 s)
+square 1/67  running sum 3.167240591778e-05  6 s
+square 2/67  running sum 7.284059597444e-05  12 s
+square 3/67  running sum 1.201814928074e-04  18 s
+square 4/67  running sum 1.721027472586e-04  24 s
+square 5/67  running sum 2.271423996487e-04  30 s
+square 6/67  running sum 2.838958192419e-04  35 s
+square 7/67  running sum 3.412044395486e-04  41 s
+square 8/67  running sum 3.708573633158e-04  49 s
+square 9/67  running sum 4.103074163226e-04  57 s
+square 10/67  running sum 4.568041279899e-04  64 s
+square 11/67  running sum 5.080966946989e-04  71 s
+square 12/67  running sum 5.627367062079e-04  77 s
+square 13/67  running sum 6.192958192002e-04  83 s
+square 14/67  running sum 6.765612378989e-04  88 s
+square 15/67  running sum 7.036721060849e-04  97 s
+square 16/67  running sum 7.406267859094e-04  107 s
+square 17/67  running sum 7.855639490012e-04  115 s
+square 18/67  running sum 8.359121557730e-04  124 s
+square 19/67  running sum 8.898701243762e-04  131 s
+square 20/67  running sum 9.460607980667e-04  137 s
+square 21/67  running sum 1.003219027088e-03  142 s
+square 22/67  running sum 1.027673504127e-03  154 s
+square 23/67  running sum 1.061293264821e-03  165 s
+square 24/67  running sum 1.103342402568e-03  177 s
+square 25/67  running sum 1.151900718868e-03  186 s
+square 26/67  running sum 1.204718483078e-03  194 s
+square 27/67  running sum 1.260135139792e-03  202 s
+square 28/67  running sum 1.316938291915e-03  208 s
+square 29/67  running sum 1.339287986878e-03  218 s
+square 30/67  running sum 1.369395507031e-03  230 s
+square 31/67  running sum 1.407538294147e-03  245 s
+square 32/67  running sum 1.452843046107e-03  259 s
+square 33/67  running sum 1.503425196644e-03  270 s
+square 34/67  running sum 1.557595834473e-03  279 s
+square 35/67  running sum 1.613570955539e-03  286 s
+square 36/67  running sum 1.640714380721e-03  298 s
+square 37/67  running sum 1.674836922877e-03  314 s
+square 38/67  running sum 1.715779905973e-03  330 s
+square 39/67  running sum 1.762569969923e-03  345 s
+square 40/67  running sum 1.813816635674e-03  358 s
+square 41/67  running sum 1.867975050954e-03  368 s
+square 42/67  running sum 1.892465567645e-03  379 s
+square 43/67  running sum 1.923070903779e-03  394 s
+square 44/67  running sum 1.959729615000e-03  412 s
+square 45/67  running sum 2.001967016876e-03  430 s
+square 46/67  running sum 2.048726229897e-03  446 s
+square 47/67  running sum 2.098755974777e-03  459 s
+square 48/67  running sum 2.126118506222e-03  471 s
+square 49/67  running sum 2.158821425210e-03  488 s
+square 50/67  running sum 2.196498688300e-03  505 s
+square 51/67  running sum 2.238189143916e-03  521 s
+square 52/67  running sum 2.282556000591e-03  534 s
+square 53/67  running sum 2.306838510420e-03  544 s
+square 54/67  running sum 2.335715265735e-03  557 s
+square 55/67  running sum 2.368851140496e-03  572 s
+square 56/67  running sum 2.405507868142e-03  586 s
+square 57/67  running sum 2.444200261359e-03  598 s
+square 58/67  running sum 2.469317897493e-03  609 s
+square 59/67  running sum 2.497856194549e-03  621 s
+square 60/67  running sum 2.528948198281e-03  633 s
+square 61/67  running sum 2.561176227444e-03  644 s
+square 62/67  running sum 2.585082969112e-03  654 s
+square 63/67  running sum 2.610527286257e-03  664 s
+square 64/67  running sum 2.636117259591e-03  673 s
+square 65/67  running sum 2.656051323317e-03  682 s
+square 66/67  running sum 2.675442946750e-03  690 s
+square 67/67  running sum 2.689684747248e-03  698 s
+{
+ "kxy": 3,
+ "h": 0.0625,
+ "zeta_step": 0.05,
+ "zeta_cells": 12,
+ "squares": 67,
+ "cells": 737,
+ "independent_lower_sum": "0.00268968474724833819445018046147102",
+ "production": "0.002689684747247789",
+ "relative_difference": 2.041241048086612e-13,
+ "seconds_independent": 698,
+ "union_fallbacks": 0
+}

@@ -1,0 +1,42 @@
+samples per configuration: 10000000
+z=(0.3,0.5) zeta=0.1 r=0.8 O  k=1: formula 1.928382e-02  MC 1.930360e-02  (count 193036)  deviation +0.45 standard errors
+z=(0.3,0.5) zeta=0.1 r=0.8 O  k=2: formula 2.734520e-02  MC 2.734370e-02  (count 273437)  deviation -0.03 standard errors
+z=(0.3,0.5) zeta=0.1 r=0.8 O  k=3: formula 7.792526e-03  MC 7.737800e-03  (count 77378)  deviation -1.97 standard errors
+z=(0.3,0.5) zeta=0.1 r=0.8 Qh k=1: formula 4.696393e-03  MC 4.697200e-03  (count 46972)  deviation +0.04 standard errors
+z=(0.3,0.5) zeta=0.1 r=0.8 Qh k=2: formula 1.006844e-02  MC 1.006250e-02  (count 100625)  deviation -0.19 standard errors
+z=(0.3,0.5) zeta=0.1 r=0.8 Qh k=3: formula 8.930059e-04  MC 8.838000e-04  (count 8838)  deviation -0.97 standard errors
+z=(0.3,0.5) zeta=0.1 r=0.8 Ql k=1: formula 3.775489e-08  MC 1.000000e-07  (count 1)  deviation +1.01 standard errors
+z=(0.3,0.5) zeta=0.1 r=0.8 Ql k=2: formula 4.006797e-04  MC 4.060000e-04  (count 4060)  deviation +0.84 standard errors
+z=(0.3,0.5) zeta=0.1 r=0.8 Ql k=3: formula 1.208169e-08  MC 0.000000e+00  (count 0)  deviation -0.35 standard errors
+   [141 s]
+z=(0.1,0.25) zeta=0.08 r=1.0 O  k=1: formula 2.869819e-03  MC 2.884000e-03  (count 28840)  deviation +0.84 standard errors
+z=(0.1,0.25) zeta=0.08 r=1.0 O  k=2: formula 8.864084e-03  MC 8.836400e-03  (count 88364)  deviation -0.93 standard errors
+z=(0.1,0.25) zeta=0.08 r=1.0 O  k=3: formula 1.090679e-03  MC 1.082700e-03  (count 10827)  deviation -0.76 standard errors
+z=(0.1,0.25) zeta=0.08 r=1.0 Qh k=1: formula 6.539314e-04  MC 6.605000e-04  (count 6605)  deviation +0.81 standard errors
+z=(0.1,0.25) zeta=0.08 r=1.0 Qh k=2: formula 7.169017e-03  MC 7.123300e-03  (count 71233)  deviation -1.71 standard errors
+z=(0.1,0.25) zeta=0.08 r=1.0 Qh k=3: formula 1.103793e-04  MC 1.105000e-04  (count 1105)  deviation +0.04 standard errors
+z=(0.1,0.25) zeta=0.08 r=1.0 Ql k=1: formula 0.000000e+00  MC 0.000000e+00  (count 0)  deviation +0.00 standard errors
+z=(0.1,0.25) zeta=0.08 r=1.0 Ql k=2: formula 1.304234e-03  MC 1.304800e-03  (count 13048)  deviation +0.05 standard errors
+z=(0.1,0.25) zeta=0.08 r=1.0 Ql k=3: formula 0.000000e+00  MC 0.000000e+00  (count 0)  deviation +0.00 standard errors
+   [245 s]
+z=(0.45,0.8) zeta=0.15 r=0.6 O  k=1: formula 3.525578e-02  MC 3.525810e-02  (count 352581)  deviation +0.04 standard errors
+z=(0.45,0.8) zeta=0.15 r=0.6 O  k=2: formula 3.160369e-02  MC 3.163440e-02  (count 316344)  deviation +0.56 standard errors
+z=(0.45,0.8) zeta=0.15 r=0.6 O  k=3: formula 3.210456e-02  MC 3.207380e-02  (count 320738)  deviation -0.55 standard errors
+z=(0.45,0.8) zeta=0.15 r=0.6 Qh k=1: formula 5.095570e-03  MC 5.070000e-03  (count 50700)  deviation -1.14 standard errors
+z=(0.45,0.8) zeta=0.15 r=0.6 Qh k=2: formula 5.643177e-03  MC 5.584300e-03  (count 55843)  deviation -2.49 standard errors
+z=(0.45,0.8) zeta=0.15 r=0.6 Qh k=3: formula 4.510559e-03  MC 4.501100e-03  (count 45011)  deviation -0.45 standard errors
+z=(0.45,0.8) zeta=0.15 r=0.6 Ql k=1: formula 1.363291e-04  MC 1.343000e-04  (count 1343)  deviation -0.55 standard errors
+z=(0.45,0.8) zeta=0.15 r=0.6 Ql k=2: formula 2.925055e-04  MC 2.968000e-04  (count 2968)  deviation +0.79 standard errors
+z=(0.45,0.8) zeta=0.15 r=0.6 Ql k=3: formula 1.498753e-04  MC 1.531000e-04  (count 1531)  deviation +0.83 standard errors
+   [77 s]
+z=(0.4,0.3) zeta=0.25 r=0.4 O  k=1: formula 6.062000e-02  MC 6.076940e-02  (count 607694)  deviation +1.98 standard errors
+z=(0.4,0.3) zeta=0.25 r=0.4 O  k=2: formula 6.062000e-02  MC 6.065510e-02  (count 606551)  deviation +0.47 standard errors
+z=(0.4,0.3) zeta=0.25 r=0.4 O  k=3: formula 0.000000e+00  MC 0.000000e+00  (count 0)  deviation +0.00 standard errors
+z=(0.4,0.3) zeta=0.25 r=0.4 Qh k=1: formula 3.027946e-03  MC 3.039100e-03  (count 30391)  deviation +0.64 standard errors
+z=(0.4,0.3) zeta=0.25 r=0.4 Qh k=2: formula 3.027946e-03  MC 3.025500e-03  (count 30255)  deviation -0.14 standard errors
+z=(0.4,0.3) zeta=0.25 r=0.4 Qh k=3: formula 0.000000e+00  MC 0.000000e+00  (count 0)  deviation +0.00 standard errors
+z=(0.4,0.3) zeta=0.25 r=0.4 Ql k=1: formula 0.000000e+00  MC 0.000000e+00  (count 0)  deviation +0.00 standard errors
+z=(0.4,0.3) zeta=0.25 r=0.4 Ql k=2: formula 0.000000e+00  MC 0.000000e+00  (count 0)  deviation +0.00 standard errors
+z=(0.4,0.3) zeta=0.25 r=0.4 Ql k=3: formula 0.000000e+00  MC 0.000000e+00  (count 0)  deviation +0.00 standard errors
+   [36 s]
+largest deviation in standard errors: 2.49

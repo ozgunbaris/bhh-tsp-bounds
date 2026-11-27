@@ -1,0 +1,23 @@
+25/520 cells, 181 s
+50/520 cells, 302 s
+75/520 cells, 432 s
+100/520 cells, 527 s
+125/520 cells, 639 s
+150/520 cells, 748 s
+175/520 cells, 886 s
+200/520 cells, 973 s
+225/520 cells, 1098 s
+250/520 cells, 1223 s
+275/520 cells, 1353 s
+300/520 cells, 1480 s
+325/520 cells, 1601 s
+350/520 cells, 1730 s
+375/520 cells, 1873 s
+400/520 cells, 1994 s
+425/520 cells, 2099 s
+450/520 cells, 2208 s
+475/520 cells, 2308 s
+500/520 cells, 2399 s
+520 cells (20 extra cells with the largest ratio to production, 500 random, seed 20261202); 2483 s; cell_iv union fallbacks 0, choice (A) 0
+[high] cells with interval value > 0: 520; (interval - fast)/interval: min 1.509e-13, 1% 2.238e-13, 10% 7.211e-13, median 1.848e-12, 90% 3.780e-12, 99% 6.936e-12, max 1.000e+00; fast value above the interval value: 0 []
+[low] cells with interval value > 0: 397; (interval - fast)/interval: min 1.064e-12, 1% 1.113e-12, 10% 1.441e-12, median 2.694e-12, 90% 9.015e-12, 99% 4.281e-10, max 1.000e+00; fast value above the interval value: 0 []

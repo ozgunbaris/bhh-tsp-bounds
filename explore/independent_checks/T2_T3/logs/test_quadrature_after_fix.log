@@ -1,0 +1,1 @@
+RTOL 1e-10, n=10: worst relative difference to the reference 8.34e-13, 0.402 s per point {'leaves': 561, 'maxdepth_hit': 0, 'budget_hit': 0}

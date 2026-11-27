@@ -1,0 +1,1 @@
+W_lower kappa=0.54 c=-0.08 h=1/10 q=2 s=2 size_intervals=96 (first edge 0.12, ratio 1.03, last edge 2.049061) threads=4 coarse_cells=2169 positive=2123 fine_cells=28279 volume=1.204864 union_cases=[0, 4, 71, 109, 825, 0] value=7.965211206806972e-05 value_hex=0x1.4e15cdd954209p-14 seconds=0.22

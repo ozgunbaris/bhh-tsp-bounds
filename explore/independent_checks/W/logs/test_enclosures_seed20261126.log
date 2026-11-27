@@ -1,0 +1,10 @@
+constants: |B0 u B1| lower 5.054815608570827 (exact - lower = 2.51e-15), pi bounds ok True, pi^(3/2) lower ok True
+exp_neg: 4000 cases, failures so far 0, largest relative width 1.220e-14 
+acos_pt: 4000 cases, failures so far 0, largest width 1.199e-14 
+grid points and distance intervals: 5000 cases, failures so far 0,  
+lens_lo: 3000 cases, failures so far 0, largest relative loss 6.899e-10 (exact area > 1e-3) 
+u3_upper: 250 cases, failures so far 0, largest relative excess 6.471e-15 cases [one, two, C, L, G, none] [0, 0, 6, 22, 222, 0]
+area bound of coarse cells: 135 cases, failures so far 0, largest relative excess over U_4 at sampled shapes 1.745e-01 
+K_lo and pow_m72_lo: 1500 cases, failures so far 0, largest relative loss of K 9.213e-08 
+failures 0 [19 s]
+PASS

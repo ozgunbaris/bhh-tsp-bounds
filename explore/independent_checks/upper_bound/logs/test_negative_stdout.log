@@ -1,0 +1,20 @@
+spur tables: 24 rows, 256 thresholds, 6144 area enclosures ({'zero': 4774, 'full': 0, 'general': 1370}), 4.3 s
+upper pass: g_check=0.864162320271027 (0x1.ba737bcfffc39p-1), all 2605056 states, after 2.5 s
+date=2026-11-25T20:18:32 check=ub_check rule=late w=5 h2=5 h=2.23606797749979 Ng=2 Ny=4 sub=3 tail=12 frontier_live=159 states=2605056 dtype=float64 spur=1 spos=2 emax=1 ke=2 c0=0.1 step=0.01 K=256 spur_rows=24 g_check=0.864162320271027 g_check_quote=0.8641623202710271 g_check_hex=0x1.ba737bcfffc39p-1 r_min_check=0.864162320178 argmax_frontier=11012 argmax_y=3,0,0,0,3 argmax_g=0,0,1,1 spur_terms=793654 equal_weights=1 sec_classes=0.0 sec_cost_tables=1.5 sec_spur_tables=4.3 sec_load=0.0 sec_cert=2.5 sec_lower=0.0 sec_total=8.3 threads=2 chunks=128
+spur tables: 24 rows, 256 thresholds, 6144 area enclosures ({'zero': 4774, 'full': 0, 'general': 1370}), 4.3 s
+upper pass: g_check=3.145407025744258 (0x1.929cb28a17116p+1), all 2605056 states, after 0.2 s
+date=2026-11-25T20:18:37 check=ub_check rule=late w=5 h2=5 h=2.23606797749979 Ng=2 Ny=4 sub=3 tail=12 frontier_live=159 states=2605056 dtype=float64 spur=1 spos=2 emax=1 ke=2 c0=0.1 step=0.01 K=256 spur_rows=24 g_check=3.145407025744258 g_check_quote=3.1454070257442583 g_check_hex=0x1.929cb28a17116p+1 r_min_check=-1.417082385215 argmax_frontier=10012 argmax_y=3,0,0,0,3 argmax_g=0,0,1,0 spur_terms=804744 equal_weights=1 sec_classes=0.0 sec_cost_tables=0.4 sec_spur_tables=4.3 sec_load=0.0 sec_cert=0.2 sec_lower=0.0 sec_total=4.9 threads=2 chunks=128
+spur tables: 24 rows, 256 thresholds, 6144 area enclosures ({'zero': 4774, 'full': 0, 'general': 1370}), 4.3 s
+upper pass: g_check=3.0238481808724775 (0x1.830d750a754c1p+1), all 2605056 states, after 0.2 s
+date=2026-11-25T20:18:42 check=ub_check rule=late w=5 h2=5 h=2.23606797749979 Ng=2 Ny=4 sub=3 tail=12 frontier_live=159 states=2605056 dtype=float64 spur=1 spos=2 emax=1 ke=2 c0=0.1 step=0.01 K=256 spur_rows=24 g_check=3.0238481808724775 g_check_quote=3.023848180872478 g_check_hex=0x1.830d750a754c1p+1 r_min_check=-4.414326069521 argmax_frontier=30321 argmax_y=0,0,0,0,3 argmax_g=0,0,0,1 spur_terms=776578 equal_weights=1 sec_classes=0.0 sec_cost_tables=0.4 sec_spur_tables=4.3 sec_load=0.0 sec_cert=0.2 sec_lower=0.0 sec_total=4.9 threads=2 chunks=128
+spur tables: 12 rows, 256 thresholds, 3072 area enclosures ({'zero': 2122, 'full': 0, 'general': 950}), 2.9 s
+upper pass: g_check=0.869942076214327 (0x1.bd690c3d827edp-1), all 2605056 states, after 0.2 s
+date=2026-11-25T20:18:46 check=ub_check rule=late w=5 h2=5 h=2.23606797749979 Ng=2 Ny=4 sub=3 tail=12 frontier_live=159 states=2605056 dtype=float64 spur=1 spos=2 emax=1 ke=1 c0=0.1 step=0.01 K=256 spur_rows=12 g_check=0.869942076214327 g_check_quote=0.8699420762143271 g_check_hex=0x1.bd690c3d827edp-1 r_min_check=0.862237943788 argmax_frontier=31023 argmax_y=3,1,0,0,2 argmax_g=1,1,1,1 spur_terms=832810 equal_weights=1 sec_classes=0.0 sec_cost_tables=0.3 sec_spur_tables=2.9 sec_load=0.0 sec_cert=0.2 sec_lower=0.0 sec_total=3.5 threads=2 chunks=128
+upper pass: g_check=1.0693077236053934 (0x1.11be26a63ed0bp+0), all 2605056 states, after 0.1 s
+date=2026-11-25T20:18:46 check=ub_check rule=late w=5 h2=5 h=2.23606797749979 Ng=2 Ny=4 sub=3 tail=12 frontier_live=159 states=2605056 dtype=float64 spur=0 g_check=1.0693077236053934 g_check_quote=1.0693077236053936 g_check_hex=0x1.11be26a63ed0bp+0 r_min_check=0.864162320178 argmax_frontier=31023 argmax_y=0,3,0,0,0 argmax_g=1,1,0,1 spur_terms=0 equal_weights=1 sec_classes=0.0 sec_cost_tables=0.3 sec_spur_tables=0.0 sec_load=0.0 sec_cert=0.1 sec_lower=0.0 sec_total=0.5 threads=2 chunks=128
+base     g_check=0.864162320271027 engine=0.8641623202710315 difference -4.441e-15
+swapped  g_check=3.145407025744258 engine=0.8641623202710315 difference 2.281e+00
+shifted  g_check=3.0238481808724775 engine=0.8641623202710315 difference 2.160e+00
+ke1      g_check=0.869942076214327 engine=0.8641623202710315 difference 5.780e-03
+nospur   g_check=1.0693077236053934 engine=0.8641623202710315 difference 2.051e-01
+ALL PERTURBATIONS DETECTED

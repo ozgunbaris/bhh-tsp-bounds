@@ -1,0 +1,15 @@
+case=w5_2x4_ke2 tables=own max_r=0.864162320271027 engine_max=0.8641623202710315 per-state difference in spacings of the left side: min -81043.0 max -1.0, states equal 0 of 2605056
+case=w5_2x4_ke2 tables=eng_c max_r=0.8641623202710279 engine_max=0.8641623202710315 per-state difference in spacings of the left side: min -10.0 max -1.0, states equal 0 of 2605056
+case=w5_2x4_ke2 tables=eng_all max_r=0.8641623202710315 engine_max=0.8641623202710315 per-state difference in spacings of the left side: min 0.0 max 0.0, states equal 2605056 of 2605056
+case=w5_3x4_ke1 tables=own max_r=0.8546248383048974 engine_max=0.8546248383048992 per-state difference in spacings of the left side: min -82750.0 max 0.0, states equal 1196 of 13188096
+case=w5_3x4_ke1 tables=eng_c max_r=0.8546248383048979 engine_max=0.8546248383048992 per-state difference in spacings of the left side: min -10.0 max 0.0, states equal 3322 of 13188096
+case=w5_3x4_ke1 tables=eng_all max_r=0.8546248383048992 engine_max=0.8546248383048992 per-state difference in spacings of the left side: min 0.0 max 0.0, states equal 13188096 of 13188096
+case=w4_3x8_ke2 tables=own max_r=0.84882315046504 engine_max=0.8488231504650444 per-state difference in spacings of the left side: min -70120.0 max 0.0, states equal 1570 of 4534272
+case=w4_3x8_ke2 tables=eng_c max_r=0.8488231504650418 engine_max=0.8488231504650444 per-state difference in spacings of the left side: min -13.0 max 0.0, states equal 6157 of 4534272
+case=w4_3x8_ke2 tables=eng_all max_r=0.8488231504650444 engine_max=0.8488231504650444 per-state difference in spacings of the left side: min 0.0 max 0.0, states equal 4534272 of 4534272
+case=w5_3x4_d3e2 tables=own max_r=0.8545719951132363 engine_max=0.8545719951132377 per-state difference in spacings of the left side: min -82751.0 max 0.0, states equal 686 of 13188096
+case=w5_3x4_d3e2 tables=eng_c max_r=0.8545719951132363 engine_max=0.8545719951132377 per-state difference in spacings of the left side: min -10.0 max 0.0, states equal 1947 of 13188096
+case=w5_3x4_d3e2 tables=eng_all max_r=0.8545719951132377 engine_max=0.8545719951132377 per-state difference in spacings of the left side: min 0.0 max 0.0, states equal 13188096 of 13188096
+case=w5_2x8_ke2_f4 tables=own max_r=0.8528680667122047 engine_g_verified=0.8528680667138407 difference -1.636e-12 (-14736 spacings of g)
+case=w5_2x8_ke2_f4 tables=eng_c max_r=0.8528680667138345 engine_g_verified=0.8528680667138407 difference -6.217e-15 (-56 spacings of g)
+case=w5_2x8_ke2_f4 tables=eng_all max_r=0.8528680667138407 engine_g_verified=0.8528680667138407 difference 0.000e+00 (0 spacings of g)

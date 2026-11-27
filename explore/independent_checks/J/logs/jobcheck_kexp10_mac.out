@@ -1,0 +1,5 @@
+jind.py k=3 kappa=0.54 c=-0.08 kexp=10 threads=2 numpy 2.3.5 numba 0.62.1 python 3.13.9
+  rows 3072/3072  elapsed 5 s  estimated total 5 s
+Jind k=3 kappa=0.54 c=-0.08 grid=3072x2048 upper=0.5933641415303353 (0x1.2fcd6cbcfbdb1p-1) lower=0.5819970019698799 (0x1.29fb82d3a94f2p-1) theta_up=0.11951507676176332 g_up=0.47384906476857197 theta_lo=0.11795363194638592 g_lo=0.464043370023494 undecided_indicators_upper=6 lower=2 seconds_rows=5 seconds_combine=1 seconds=10 threads=2
+exact decimal upper sum 0.593364141530335315097957758689069534482941549934538261546758
+exact decimal lower sum 0.581997001969879927620889031895486235912024338188810538277204

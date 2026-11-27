@@ -1,0 +1,48 @@
+(a) whole sums
+  0.5,0.0,4,1,1: counters equal; W_indep 0.0 W_prod -5e-324 relative nan
+  0.5,0.0,4,1,2: counters equal; W_indep 0.0 W_prod -5e-324 relative nan
+  0.5,0.0,4,2,1: counters equal; W_indep 5.918154492882099e-06 W_prod 5.9181544928819485e-06 relative 2.560e-14
+  0.5,0.0,5,1,1: counters equal; W_indep 0.0 W_prod -5e-324 relative nan
+  0.5,0.0,6,1,1: counters equal; W_indep 0.0 W_prod -5e-324 relative nan
+  0.5,0.0,6,1,2: counters equal; W_indep 0.0 W_prod -5e-324 relative nan
+  0.5,0.0,6,2,1: counters equal; W_indep 5.1549484299006765e-05 W_prod 5.15494842990053e-05 relative 2.840e-14
+  0.5,0.0,8,1,1: counters equal; W_indep 8.02207377583489e-06 W_prod 8.02207377583456e-06 relative 4.138e-14
+  0.5,0.0,8,1,2: counters equal; W_indep 9.546329788827292e-06 W_prod 9.546329788826938e-06 relative 3.723e-14
+  0.5,0.0,8,2,1: counters equal; W_indep 9.929886082084983e-05 W_prod 9.92988608208469e-05 relative 2.952e-14
+  0.5,0.0,8,1,4: counters equal; W_indep 1.0198378529990811e-05 W_prod 1.0198378529990442e-05 relative 3.630e-14
+  0.5,0.0,8,2,2: counters equal; W_indep 0.00010176358711328028 W_prod 0.00010176358711327726 relative 2.972e-14
+  0.5,0.0,8,4,1: counters equal; W_indep 0.0001907501105300662 W_prod 0.00019075011053006056 relative 2.969e-14
+  0.5,0.0,10,1,4: counters equal; W_indep 3.619159564675853e-05 W_prod 3.619159564675745e-05 relative 3.001e-14
+  0.5,0.0,10,2,2: counters equal; W_indep 0.00014062610769142113 W_prod 0.0001406261076855294 relative 4.190e-11
+  0.5,0.0,12,1,1: counters equal; W_indep 6.0822482812412075e-05 W_prod 6.08224828109438e-05 relative 2.414e-11
+  0.54,-0.08,4,1,1,0.12,2.0,1.03: counters equal; W_indep 0.0 W_prod -5e-324 relative nan
+  0.54,-0.08,6,1,2,0.12,2.0,1.03: counters equal; W_indep 1.1928100276261012e-06 W_prod 1.1928100276258899e-06 relative 1.772e-13
+  0.54,-0.08,8,1,4,0.12,2.0,1.03: counters equal; W_indep 6.789061438026416e-06 W_prod 6.789061438025167e-06 relative 1.840e-13
+  0.54,-0.08,8,2,2,0.12,2.0,1.03: counters equal; W_indep 5.584068749550259e-05 W_prod 5.5840687495492936e-05 relative 1.729e-13
+  0.54,-0.08,10,1,2,0.12,2.0,1.03: counters equal; W_indep 1.9314356245976046e-05 W_prod 1.931435624569016e-05 relative 1.480e-11
+  0.54,-0.08,10,2,2,0.12,2.0,1.03: counters equal; W_indep 7.96521120725847e-05 W_prod 7.965211206806972e-05 relative 5.668e-11
+  0.54,-0.08,12,1,2,0.12,2.0,1.03: counters equal; W_indep 3.511504713157832e-05 W_prod 3.511504713071397e-05 relative 2.462e-11
+  0.54,-0.08,16,1,2,0.12,2.0,1.03: counters equal; W_indep 6.516901380414295e-05 W_prod 6.516901380372491e-05 relative 6.415e-12
+  0.5,0.0,8,1,4: counters equal; W_indep 1.0198378529990811e-05 W_prod 1.0198378529990442e-05 relative 3.630e-14
+  0.5,0.0,10,2,2: counters equal; W_indep 0.00014062610769142113 W_prod 0.0001406261076855294 relative 4.190e-11
+  0.5,0.0,16,1,4: counters equal; W_indep 0.00011529543830054566 W_prod 0.0001152954383001086 relative 3.791e-12
+  0.5,0.0,12,3,1: counters equal; W_indep 0.0002201184135726999 W_prod 0.0002201184135684962 relative 1.910e-11
+  0.5,0.0,10,1,4,0.12,2.0,1.03: counters equal; W_indep 3.617232778152153e-05 W_prod 3.617232778151869e-05 relative 7.865e-14
+  0.54,-0.08,8,1,4,0.12,2.0,1.03: counters equal; W_indep 6.789061438026416e-06 W_prod 6.789061438025167e-06 relative 1.840e-13
+  0.54,-0.08,10,2,2,0.12,2.0,1.03: counters equal; W_indep 7.96521120725847e-05 W_prod 7.965211206806972e-05 relative 5.668e-11
+  0.52,-0.03,12,1,3,0.12,2.0,1.03: counters equal; W_indep 7.748234903591148e-05 W_prod 7.748234903379448e-05 relative 2.732e-11
+  0.54,-0.08,4,1,1,0.08,2.5,1.015: counters equal; W_indep 0.0 W_prod -5e-324 relative nan
+  0.54,-0.08,25,4,2,0.08,2.5,1.015: counters equal; W_indep 0.000200571172336014 W_prod 0.00020057117233291514 relative 1.545e-11
+  0.54,-0.08,50,2,2,0.08,2.5,1.015: counters equal; W_indep 0.0002083651371650205 W_prod 0.0002083651371632469 relative 8.512e-12
+  0.54,-0.08,25,4,2,0.12,2.0,1.03: counters equal; W_indep 0.0001965017619460746 W_prod 0.0001965017619430597 relative 1.534e-11
+  grids with a positive value: 29, relative difference from 2.560e-14 to 5.668e-11
+(b) single fine cells
+  kappa=0.5 c=0.0 n=8 q=1 s=4: 933 fine cells, volume counts different 0, cells with a value 48, radii different 0; cell value (mine - prod)/prod from 1.237e-14 to 3.918e-13; area bound (mine - prod)/prod from -1.324e-14 to -2.837e-15
+  kappa=0.54 c=-0.08 n=8 q=2 s=2: 14928 fine cells, volume counts different 0, cells with a value 13275, radii different 0; cell value (mine - prod)/prod from -9.900e-13 to 7.336e-13; area bound (mine - prod)/prod from -1.418e-14 to -9.989e-16
+  kappa=0.54 c=-0.08 n=10 q=1 s=2: 1851 fine cells, volume counts different 0, cells with a value 1645, radii different 0; cell value (mine - prod)/prod from -2.787e-13 to 7.188e-08; area bound (mine - prod)/prod from -8.621e-09 to -7.028e-16
+(c) random fine cells of the production grids
+  n=100 q=4 s=2 edges (0.08, 2.5, 1.015): 3000 fine cells with M_F > 0, volume counts different 0, radii different 0, 3000 with a value; cell value (mine - prod)/prod from 1.857e-13 to 4.702e-13 (median 2.741e-13); area bound from -4.991e-14 to -7.028e-16
+  n=200 q=2 s=2 edges (0.08, 2.5, 1.015): 3000 fine cells with M_F > 0, volume counts different 0, radii different 0, 3000 with a value; cell value (mine - prod)/prod from 1.980e-13 to 1.004e-12 (median 2.746e-13); area bound from -1.052e-13 to -1.407e-15
+  n=100 q=4 s=2 edges (0.12, 2.0, 1.03): 3000 fine cells with M_F > 0, volume counts different 0, radii different 0, 3000 with a value; cell value (mine - prod)/prod from 1.010e-13 to 5.192e-13 (median 1.454e-13); area bound from -7.070e-14 to -8.270e-16
+failures 0 [266 s]
+PASS

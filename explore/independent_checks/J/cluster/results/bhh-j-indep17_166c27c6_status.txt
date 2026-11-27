@@ -1,0 +1,35 @@
+ID                  = 166c27c6-796c-5b02-c094-2b517e03127c
+Eval ID             = 92008507
+Name                = bhh-j-indep17.run[0]
+Node ID             = 5f0a86f1
+Node Name           = mlds-deepdish2
+Job ID              = bhh-j-indep17
+Job Version         = 0
+Client Status       = complete
+Client Description  = All tasks have completed
+Desired Status      = run
+Desired Description = <none>
+Created             = 11h55s ago
+Modified            = 6m14s ago
+
+Task "run" is "dead"
+Task Resources:
+CPU (6 cores)  Memory   Disk     Addresses
+24000 MHz      2.0 GiB  300 MiB  
+
+Task Events:
+Started At     = 2026-11-26T09:34:07Z
+Finished At    = 2026-11-26T20:28:41Z
+Total Restarts = 0
+Last Restart   = N/A
+
+Recent Events:
+Time                  Type        Description
+2026-11-26T20:28:41Z  Terminated  Exit Code: 0
+2026-11-26T09:34:07Z  Started     Task started by client
+2026-11-26T09:34:01Z  Driver      Downloading image
+2026-11-26T09:34:01Z  Task Setup  Building Task Directory
+2026-11-26T09:34:01Z  Received    Task received by client
+
+
+==> View allocation details in the Web UI: http://127.0.0.1:4646/ui/allocations/166c27c6-796c-5b02-c094-2b517e03127c

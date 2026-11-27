@@ -1,0 +1,120 @@
+bootstrap start 2026-11-26T18:39:59Z
+machine x86_64, python 3.12.16, reserved cores 16
+source archive sha256 de386658c62ad737d85fc8fd0cc9d159b697a46a20d8714ac91c5665ca9f41a4
+numpy 2.3.5, numba 0.62.1, llvmlite 0.45.1
+
+=== command: ../explore/independent_checks/T2_T3/fast/t3/run_t3.py high 0.54 -0.08 3 0.05 0.5 0.04 0.005 --label selftest | start 2026-11-26T18:40:04Z
+machine x86_64, python 3.12.16, numpy 2.3.5, numba 0.62.1, threads 16
+grid: part=high kappa=0.54 c=-0.08 h=2^-4 squares=67 level cells 0 to 9 (step 0.05, edges 0.0 to 0.5; cells used 1 to 9, 9 cells) dstep=0.04 dbin=0.005
+RESULT T3_high selftest kappa=0.54 c=-0.08 h=2^-4 squares=67 cells 1 to 9 (step 0.05) dstep=0.04 dbin=0.005: sum >= 0.000458041421779742828136596087295 (rounded down), double 0.0004580414217797428 = 0x1.e04a8ed3ff808p-12; positive cells 603, terms 51408, free areas 146104, unions 51408, bins 61240, stops 1219, strips 13366, radius failures 0, seconds 0, threads 16
+=== exit code 0 after 10 s | end 2026-11-26T18:40:14Z
+
+=== command: ../explore/independent_checks/T2_T3/fast/t3/run_t3.py low 0.54 -0.08 3 0.05 0.5 0.04 0.005 --label selftest | start 2026-11-26T18:40:14Z
+machine x86_64, python 3.12.16, numpy 2.3.5, numba 0.62.1, threads 16
+grid: part=low kappa=0.54 c=-0.08 h=2^-4 squares=67 level cells 0 to 9 (step 0.05, edges 0.0 to 0.5; cells used 1 to 9, 9 cells) dstep=0.04 dbin=0.005
+RESULT T3_low selftest kappa=0.54 c=-0.08 h=2^-4 squares=67 cells 1 to 9 (step 0.05) dstep=0.04 dbin=0.005: sum >= 0.00000181660355955451500294507822701 (rounded down), double 1.816603559554515e-06 = 0x1.e7a40bc9e3bedp-20; positive cells 314, terms 11654, free areas 25750, unions 11654, bins 14684, stops 1809, strips 0, radius failures 0, seconds 0, threads 16
+=== exit code 0 after 0 s | end 2026-11-26T18:40:15Z
+
+=== command: ../explore/independent_checks/T2_T3/fast/t3/run_t3.py high 0.54 -0.08 8 0.00125 0.5 0.04 0.005 --chunks 40 --label final --expect 0.00140884528 --out results/t3_high.json | start 2026-11-26T18:40:15Z
+machine x86_64, python 3.12.16, numpy 2.3.5, numba 0.62.1, threads 16
+grid: part=high kappa=0.54 c=-0.08 h=2^-9 squares=80142 level cells 0 to 399 (step 0.00125, edges 0.0 to 0.5; cells used 1 to 399, 399 cells) dstep=0.04 dbin=0.005
+  progress high: chunk 1/40, squares 2003/80142, partial sum 3.905640962387829e-05, 52 s
+  progress high: chunk 2/40, squares 4007/80142, partial sum 7.478411419512858e-05, 118 s
+  progress high: chunk 3/40, squares 6010/80142, partial sum 0.00010883119686561733, 203 s
+  progress high: chunk 4/40, squares 8014/80142, partial sum 0.00014234144004382143, 289 s
+  progress high: chunk 5/40, squares 10017/80142, partial sum 0.00017524489394110256, 377 s
+  progress high: chunk 6/40, squares 12021/80142, partial sum 0.00020781666651739197, 477 s
+  progress high: chunk 7/40, squares 14024/80142, partial sum 0.00024037839163541645, 583 s
+  progress high: chunk 8/40, squares 16028/80142, partial sum 0.0002727826657710933, 688 s
+  progress high: chunk 9/40, squares 18031/80142, partial sum 0.0003052651456719784, 799 s
+  progress high: chunk 10/40, squares 20035/80142, partial sum 0.0003379619427269632, 905 s
+  progress high: chunk 11/40, squares 22039/80142, partial sum 0.0003703753502462943, 1018 s
+  progress high: chunk 12/40, squares 24042/80142, partial sum 0.00040373084536420825, 1163 s
+  progress high: chunk 13/40, squares 26046/80142, partial sum 0.00043692130369248105, 1317 s
+  progress high: chunk 14/40, squares 28049/80142, partial sum 0.0004702756800794043, 1461 s
+  progress high: chunk 15/40, squares 30053/80142, partial sum 0.0005040459833314983, 1623 s
+  progress high: chunk 16/40, squares 32056/80142, partial sum 0.0005381353393189129, 1774 s
+  progress high: chunk 17/40, squares 34060/80142, partial sum 0.0005722248493704607, 1936 s
+  progress high: chunk 18/40, squares 36063/80142, partial sum 0.0006062700239014533, 2098 s
+  progress high: chunk 19/40, squares 38067/80142, partial sum 0.0006416355906566145, 2263 s
+  progress high: chunk 20/40, squares 40071/80142, partial sum 0.0006759201598049217, 2417 s
+  progress high: chunk 21/40, squares 42074/80142, partial sum 0.0007117664261292547, 2554 s
+  progress high: chunk 22/40, squares 44078/80142, partial sum 0.0007472616548972522, 2720 s
+  progress high: chunk 23/40, squares 46081/80142, partial sum 0.0007823412308431511, 2880 s
+  progress high: chunk 24/40, squares 48085/80142, partial sum 0.0008183730881253748, 3040 s
+  progress high: chunk 25/40, squares 50088/80142, partial sum 0.0008547193100254186, 3203 s
+  progress high: chunk 26/40, squares 52092/80142, partial sum 0.000891147836763223, 3342 s
+  progress high: chunk 27/40, squares 54095/80142, partial sum 0.0009276179786090895, 3501 s
+  progress high: chunk 28/40, squares 56099/80142, partial sum 0.0009641826716612861, 3636 s
+  progress high: chunk 29/40, squares 58102/80142, partial sum 0.0010007714591424989, 3782 s
+  progress high: chunk 30/40, squares 60106/80142, partial sum 0.0010374088165627617, 3932 s
+  progress high: chunk 31/40, squares 62110/80142, partial sum 0.0010740386713634015, 4076 s
+  progress high: chunk 32/40, squares 64113/80142, partial sum 0.001111672914921338, 4209 s
+  progress high: chunk 33/40, squares 66117/80142, partial sum 0.0011492480446157782, 4352 s
+  progress high: chunk 34/40, squares 68120/80142, partial sum 0.0011861011111912985, 4487 s
+  progress high: chunk 35/40, squares 70124/80142, partial sum 0.0012226443453765732, 4615 s
+  progress high: chunk 36/40, squares 72127/80142, partial sum 0.001260915326756616, 4742 s
+  progress high: chunk 37/40, squares 74131/80142, partial sum 0.0012978510600441559, 4862 s
+  progress high: chunk 38/40, squares 76134/80142, partial sum 0.0013348444533400033, 4970 s
+  progress high: chunk 39/40, squares 78138/80142, partial sum 0.0013727046572174224, 5067 s
+  progress high: chunk 40/40, squares 80142/80142, partial sum 0.0014088452811798799, 5172 s
+RESULT T3_high final kappa=0.54 c=-0.08 h=2^-9 squares=80142 cells 1 to 399 (step 0.00125) dstep=0.04 dbin=0.005: sum >= 0.00140884528117987977764045063848 (rounded down), double 0.0014088452811798797 = 0x1.715201a19418dp-10; positive cells 31627843, terms 3565120657, free areas 10029224159, unions 3619488333, bins 4071615113, stops 54413485, strips 1023298243, radius failures 0, seconds 5172, threads 16
+ACCEPTANCE PASS: T3_high sum >= 0.00140884528 in exact arithmetic (margin 1.17987E-12)
+=== exit code 0 after 5173 s | end 2026-11-26T20:06:27Z
+
+=== command: ../explore/independent_checks/T2_T3/fast/t3/run_t3.py low 0.54 -0.08 8 0.00125 0.5 0.04 0.005 --chunks 40 --label final --expect 0.00004546973 --out results/t3_low.json | start 2026-11-26T20:06:27Z
+machine x86_64, python 3.12.16, numpy 2.3.5, numba 0.62.1, threads 16
+grid: part=low kappa=0.54 c=-0.08 h=2^-9 squares=80142 level cells 0 to 399 (step 0.00125, edges 0.0 to 0.5; cells used 1 to 399, 399 cells) dstep=0.04 dbin=0.005
+  progress low: chunk 1/40, squares 2003/80142, partial sum 7.988026006985935e-06, 58 s
+  progress low: chunk 2/40, squares 4007/80142, partial sum 1.3568797677345044e-05, 113 s
+  progress low: chunk 3/40, squares 6010/80142, partial sum 1.7889076229750757e-05, 167 s
+  progress low: chunk 4/40, squares 8014/80142, partial sum 2.1355208957571323e-05, 215 s
+  progress low: chunk 5/40, squares 10017/80142, partial sum 2.4206030331840973e-05, 266 s
+  progress low: chunk 6/40, squares 12021/80142, partial sum 2.656990969631803e-05, 313 s
+  progress low: chunk 7/40, squares 14024/80142, partial sum 2.8539726590472002e-05, 357 s
+  progress low: chunk 8/40, squares 16028/80142, partial sum 3.023213047032113e-05, 402 s
+  progress low: chunk 9/40, squares 18031/80142, partial sum 3.167227823648143e-05, 445 s
+  progress low: chunk 10/40, squares 20035/80142, partial sum 3.290672918843412e-05, 486 s
+  progress low: chunk 11/40, squares 22039/80142, partial sum 3.401325601394944e-05, 536 s
+  progress low: chunk 12/40, squares 24042/80142, partial sum 3.492992460211851e-05, 585 s
+  progress low: chunk 13/40, squares 26046/80142, partial sum 3.5763926098136576e-05, 638 s
+  progress low: chunk 14/40, squares 28049/80142, partial sum 3.650383448636143e-05, 693 s
+  progress low: chunk 15/40, squares 30053/80142, partial sum 3.715566399146855e-05, 750 s
+  progress low: chunk 16/40, squares 32056/80142, partial sum 3.773694808057933e-05, 802 s
+  progress low: chunk 17/40, squares 34060/80142, partial sum 3.827417529189234e-05, 862 s
+  progress low: chunk 18/40, squares 36063/80142, partial sum 3.8769577672582744e-05, 923 s
+  progress low: chunk 19/40, squares 38067/80142, partial sum 3.918084664718815e-05, 983 s
+  progress low: chunk 20/40, squares 40071/80142, partial sum 3.960683839647099e-05, 1031 s
+  progress low: chunk 21/40, squares 42074/80142, partial sum 3.995299004635091e-05, 1095 s
+  progress low: chunk 22/40, squares 44078/80142, partial sum 4.0287636091787616e-05, 1166 s
+  progress low: chunk 23/40, squares 46081/80142, partial sum 4.06254573633604e-05, 1243 s
+  progress low: chunk 24/40, squares 48085/80142, partial sum 4.09238386056238e-05, 1307 s
+  progress low: chunk 25/40, squares 50088/80142, partial sum 4.119937149452955e-05, 1385 s
+  progress low: chunk 26/40, squares 52092/80142, partial sum 4.146587597731448e-05, 1456 s
+  progress low: chunk 27/40, squares 54095/80142, partial sum 4.172608255744213e-05, 1517 s
+  progress low: chunk 28/40, squares 56099/80142, partial sum 4.198231426462518e-05, 1570 s
+  progress low: chunk 29/40, squares 58102/80142, partial sum 4.223707587813306e-05, 1617 s
+  progress low: chunk 30/40, squares 60106/80142, partial sum 4.2492814187551146e-05, 1681 s
+  progress low: chunk 31/40, squares 62110/80142, partial sum 4.2753238801874605e-05, 1745 s
+  progress low: chunk 32/40, squares 64113/80142, partial sum 4.298223459723754e-05, 1805 s
+  progress low: chunk 33/40, squares 66117/80142, partial sum 4.3243084198776165e-05, 1864 s
+  progress low: chunk 34/40, squares 68120/80142, partial sum 4.352871534013532e-05, 1929 s
+  progress low: chunk 35/40, squares 70124/80142, partial sum 4.382997022464659e-05, 1988 s
+  progress low: chunk 36/40, squares 72127/80142, partial sum 4.4085576411704976e-05, 2049 s
+  progress low: chunk 37/40, squares 74131/80142, partial sum 4.441614028145868e-05, 2111 s
+  progress low: chunk 38/40, squares 76134/80142, partial sum 4.473315096331585e-05, 2185 s
+  progress low: chunk 39/40, squares 78138/80142, partial sum 4.507108362644478e-05, 2274 s
+  progress low: chunk 40/40, squares 80142/80142, partial sum 4.5469731518395705e-05, 2396 s
+RESULT T3_low final kappa=0.54 c=-0.08 h=2^-9 squares=80142 cells 1 to 399 (step 0.00125) dstep=0.04 dbin=0.005: sum >= 0.0000454697315183957022270342792248 (rounded down), double 4.54697315183957e-05 = 0x1.7d6d814217112p-15; positive cells 23528280, terms 1393812517, free areas 3067070806, unions 1439754032, bins 1629461387, stops 95925984, strips 0, radius failures 0, seconds 2396, threads 16
+ACCEPTANCE PASS: T3_low sum >= 0.00004546973 in exact arithmetic (margin 1.51839E-12)
+=== exit code 0 after 2397 s | end 2026-11-26T20:46:24Z
+
+=== command: ../explore/independent_checks/T2_T3/fast/t3/combine_t3.py results/t3_high.json results/t3_low.json | start 2026-11-26T20:46:24Z
+T3 high: independent sum 0.001408845281179879777640450 >= paper 0.00140884528 : True (margin 1.17987E-12)
+T3 high: (independent - production double 0.0014088452811669492) / production = 9.1781e-12 <= 1e-8 : True (independent - production = 1.29305E-14)
+T3 low: independent sum 0.00004546973151839570222703427 >= paper 0.00004546973 : True (margin 1.51839E-12)
+T3 low: (independent - production double 4.5469731517664424e-05) / production = 1.6083e-11 <= 1e-8 : True (independent - production = 7.31278E-16)
+T3 high + low: 0.001454315012698275479867484 >= paper Tj 0.0014543150 : True (margin 1.26982E-11)
+ACCEPTANCE PASS
+=== exit code 0 after 0 s | end 2026-11-26T20:46:24Z
+bootstrap end 2026-11-26T20:46:24Z, failed commands: 0

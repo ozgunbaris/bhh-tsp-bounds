@@ -1,0 +1,12 @@
+grid h2=5 6x8 m=3 T=12: 27 sub-classes, 6 classes, failures 0
+ALL PASS
+grid h2=5 2x4 m=3 T=12: 15 sub-classes, 2 classes, failures 0
+ALL PASS
+grid h2=5 2x8 m=3 T=12: 15 sub-classes, 2 classes, failures 0
+ALL PASS
+grid h2=5 3x4 m=3 T=12: 18 sub-classes, 3 classes, failures 0
+ALL PASS
+grid h2=5 3x8 m=3 T=24: 30 sub-classes, 3 classes, failures 0
+ALL PASS
+grid h2=5 4x6 m=3 T=24: 33 sub-classes, 4 classes, failures 0
+ALL PASS

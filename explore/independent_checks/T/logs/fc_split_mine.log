@@ -1,0 +1,5 @@
+machine arm64, python 3.13.9, numpy 2.3.5, numba 0.62.1, threads 2
+grid: kappa=0.54 c=-0.08 zeta cells 532 (first 0.003, growth 1.004, last edge np.float64(5.5218617659787625)), split at edge index 213 (zeta np.float64(1.0052625694683204)), h_fine 2^-7, h_coarse 2^-6, d=0.01
+RESULT T_lower mode=paper final_constants_split kappa=0.54 c=-0.08 fine part: 213 cells x 4938 squares, 4 pi kappa sum = 0.014988438368338597 (262 s); coarse part: 319 cells x 1212 squares, 4 pi kappa sum = 0.0021408730303737592 (171 s); T >= 0.01712931139871235 = 0x1.18a58a10ab888p-6; unions 119644714, covered stops 2179489, seconds 433
+RESULT T_upper_cells final_constants_split kappa=0.54 c=-0.08 squares meeting D 5112 / 1299, all 532 cells (levels above np.float64(5.5218617659787625) not included): 4 pi kappa sum <= 0.01954873819807201 = 0x1.404959cf4841fp-6, seconds 614
+RESULT T_upper final_constants_split kappa=0.54 c=-0.08: grid cells 0.01954873819807201 + levels 5.521862 to 40.3980 (200 cells, 1299 squares of side 2^-6, d=0.01) 2.6570901515785507e-05 + analytic tail beyond 40.3980 1.348069621022662e-07: T <= 0.01957544390654991 = 0x1.40b95cd88838ep-6, seconds 862

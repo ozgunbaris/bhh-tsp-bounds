@@ -1,0 +1,41 @@
+kappa = 0.54, c = -0.08, 15/8 kappa + c - 0.9325 = 6.495e-17
+  PASS  15/8 kappa + c >= 0.9325
+
+Final lower bound, Theorem thm:main: beta >= 15/8 kappa + c - J/2 + T + T2 + T3 + (1/2)E[A(o)]
+  production doubles: B2 >= 0.662237498905, B3 >= 0.663691813917, B4 >= 0.664225390737 (rounded down)
+  PASS  production B2, B3, B4 equal the paper's 0.662237498905, 0.663691813917, 0.664225390737
+  macro values: 13284507811/20000000000 (paper: 0.66422539055)
+  PASS  macro sum equals 0.66422539055 and is >= BvalFour 0.6642253 > Bshort 0.6642
+  PASS  Tj <= exact sum of the two logged doubles of T3
+  PASS  T3 part macros below their doubles
+  J: production 0.5877231542681512, independent 0.5877231542406642; either-program bound 0.5877231542681512
+  gap term: production 0.0005335768196326644, independent 0.0005335768218190691; either-program bound 0.0005335768196326644
+  PASS  Jval >= both upper bounds of J
+  PASS  independent lower sum of J <= both upper bounds
+  PASS  Aval <= both lower bounds of the gap term
+  PASS  independent gap enclosure: lower <= upper
+  PASS  Tthree, Ttwo, Tj below the production doubles (no independent value on the final grids)
+  B4 with the either-program bounds of J and of the gap term: 0.664225390737 (equals the production value: True)
+  B4 with the independent J and gap term and the production T, T2, T3: 0.664225390753; gain over production 1.593e-11
+  PASS  either-program B4 >= BvalFour
+
+Section 7, Proposition prop:first: beta >= 15/8 kappa + c - J/2 + T at (0.555, -0.12)
+  PASS  15/8 kappa + c >= 0.9206249999 for the doubles of 0.555 and -0.12
+  PASS  J <= 0.5615710289 under both programs
+  PASS  T >= 0.0161394929 under both programs
+  either-program bound 0.6559789785; macro sum 13119579567/20000000000
+  PASS  either-program bound >= 0.6559789785 > 0.6559
+
+Section 9, Proposition prop:d2: beta >= 3/2 kappa + c - J_2/2 at (0.6047, -0.0764)
+  3/2 kappa + c = 0.830650000000000; either-program bound 0.644216258340
+  PASS  J_2 <= 0.3728674834 under both programs
+  PASS  either-program bound > 0.6442
+
+Upper bound, Theorem ub:thm:main(b): beta <= g
+  engine g_verified 0.8355995493792606, checker g_check 0.8355995493705973, checker g_lower 0.8355995493703662
+  UBval - g_check = 5.062940e-08, UBval - g_verified = 5.062074e-08, g_verified - g_check = 8.663292e-12, g_check - g_lower = 2.311484e-13
+  PASS  UBval = 0.8355996 >= max(g_verified, g_check)
+  PASS  g_lower <= g_check <= g_verified
+  PASS  UBval < UBshort 0.8356
+
+0 checks failed

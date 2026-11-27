@@ -1,0 +1,16 @@
+machine arm64, python 3.13.9, numpy 2.3.5, numba 0.62.1, threads 2
+sha256 t2_core.py a812edad32a149962dfed5c216b8a85191ce66205b951cef10ff26eecdb37d5c, run_t2.py 53aba98b33f7e3e2cf2b09007ae9569c5ee7054aaf2b08f66353cdc60108853c, tind_core.py d0d149ffc4793dac10d77b175d56a52e50de9eedc71d18abc74685f61e50a0a3
+GRID  kappa=0.54 c=-0.08 h=2^-4 squares=67 zeta_cells=12 (step 0.05, first edge 0.0, last edge 0.6000000000000001) levels 0..11: used 11, skipped 1; cells 737; d=0.02 rings=192 blocks=256 threads=2
+PROGRESS chunk 1/1 levels 1..11 done (11/11 level cells): partial sum >= 0.002689684747248207457516520 (0x1.608ad80d4d644p-9), 0 s
+RESULT T2_lower  kappa=0.54 c=-0.08 h=2^-4 squares=67 levels 0..11 used=11 cells=737 d=0.02 rings=192: 4 pi kappa sum >= 0.002689684747248207457516520 >= 0.0026896847472482072 = 0x1.608ad80d4d644p-9, seconds 0
+COUNTERS cells 737, positive 667, strips 3007, unions 1984, ring sums 5218, I7 calls 2463
+ACCEPTANCE PASS: T2_lower >= 0.0026896847472482 in exact rational arithmetic, margin 0.00000000000000000745751
+exit code 0
+machine arm64, python 3.13.9, numpy 2.3.5, numba 0.62.1, threads 2
+sha256 t2_core.py a812edad32a149962dfed5c216b8a85191ce66205b951cef10ff26eecdb37d5c, run_t2.py 53aba98b33f7e3e2cf2b09007ae9569c5ee7054aaf2b08f66353cdc60108853c, tind_core.py d0d149ffc4793dac10d77b175d56a52e50de9eedc71d18abc74685f61e50a0a3
+GRID  kappa=0.54 c=-0.08 h=2^-4 squares=67 zeta_cells=12 (step 0.05, first edge 0.0, last edge 0.6000000000000001) levels 0..11: used 11, skipped 1; cells 737; d=0.02 rings=192 blocks=256 threads=2
+PROGRESS chunk 1/1 levels 1..11 done (11/11 level cells): partial sum >= 0.002689684747248207457516520 (0x1.608ad80d4d644p-9), 0 s
+RESULT T2_lower  kappa=0.54 c=-0.08 h=2^-4 squares=67 levels 0..11 used=11 cells=737 d=0.02 rings=192: 4 pi kappa sum >= 0.002689684747248207457516520 >= 0.0026896847472482072 = 0x1.608ad80d4d644p-9, seconds 0
+COUNTERS cells 737, positive 667, strips 3007, unions 1984, ring sums 5218, I7 calls 2463
+ACCEPTANCE FAIL: T2_lower < 0.0026896847472483, shortfall 0.0000000000000000925425
+exit code 3

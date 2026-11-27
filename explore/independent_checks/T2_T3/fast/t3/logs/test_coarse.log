@@ -1,0 +1,14 @@
+h = 2^-3: 14 squares, production enumeration 14, same squares: True
+h = 2^-4: 67 squares, production enumeration 67, same squares: True
+h = 2^-5: 292 squares, production enumeration 292, same squares: True
+h = 2^-6: 1212 squares, production enumeration 1212, same squares: True
+h = 2^-7: 4938 squares, production enumeration 4938, same squares: True
+h = 2^-8: 19946 squares, production enumeration 19946, same squares: True, paper 19946
+h = 2^-9: 80142 squares, production enumeration 80142, same squares: True, paper 80142
+h = 2^-10: 321296 squares, production enumeration 321296, same squares: True, paper 321296
+grid h=2^-4 step 0.05 cells 1..9 squares 67 part high: independent 0.00045804142177974282813 (double 0x1.e04a8ed3ff808p-12), production 0.0004580414217781149; independent - production = 1.6279e-15 (relative 3.554e-12); time production 0.7 s, independent 0.2 s (2 threads)
+grid h=2^-4 step 0.05 cells 1..9 squares 67 part low: independent 0.0000018166035595545150029 (double 0x1.e7a40bc9e3bedp-20), production 1.8166035595396485e-06; independent - production = 1.4867e-17 (relative 8.184e-12); time production 0.1 s, independent 0.1 s (2 threads)
+grid h=2^-5 step 0.00125 cells 1..399 squares 292 part high: independent 0.0011796350782814374430 (double 0x1.353bf854695cap-10), production 0.0011796350782778064; independent - production = 3.6311e-15 (relative 3.078e-12); time production 141.4 s, independent 59.1 s (2 threads)
+grid h=2^-5 step 0.00125 cells 1..399 squares 292 part low: independent 0.000019960180857633828486 (double 0x1.4ee052f20affap-16), production 1.9960180857504068e-05; independent - production = 1.2976e-16 (relative 6.501e-12); time production 41.6 s, independent 17.9 s (2 threads)
+grid h=2^-7 step 0.005 cells 1..99 squares 4938 part high: independent 0.0012849449435544926411 (double 0x1.50d73209f5e76p-10), production 0.0012849449435506865; independent - production = 3.8062e-15 (relative 2.962e-12); time production 604.9 s, independent 249.6 s (2 threads)
+grid h=2^-7 step 0.005 cells 1..99 squares 4938 part low: independent 0.000035571821839855940301 (double 0x1.2a65e7ddf6eb4p-15), production 3.557182183964108e-05; independent - production = 2.1486e-16 (relative 6.040e-12); time production 210.1 s, independent 89.1 s (2 threads)

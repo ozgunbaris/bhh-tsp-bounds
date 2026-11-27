@@ -1,0 +1,99 @@
+bootstrap start 2026-11-26T09:34:01Z
+machine x86_64, python 3.12.16, reserved cores 16
+source archive sha256 03779c131bb8b16747ac37412698e1dee4d81d7b303faf98e88d9c938786680c
+numpy 2.3.5, numba 0.62.1, llvmlite 0.45.1
+
+=== command: ../explore/independent_checks/T/regress_tind.py | start 2026-11-26T09:34:06Z
+T kappa=0.5 c=0.0 h=2^-5 zeta=(0.02,1.03,5.5) d=0.02: paper 0.01639086617976689 (0x1.0c8c468c7e575p-6) exact 0.016423396179856057 (0x1.0d14b75ed4b71p-6) production 0.01639086617976538 relative difference 9.208e-14
+T kappa=0.5 c=0.0 h=2^-6 zeta=(0.05,1.05,3.0) d=0.05: paper 0.015973675632185894 (0x1.05b6739bfa464p-6) exact 0.015988121214047572 (0x1.05f30a6f48cbep-6) production 0.015973675632184773 relative difference 7.015e-14
+T kappa=0.555 c=-0.12 h=2^-5 zeta=(0.02,1.03,5.5) d=0.02: paper 0.014069741746205006 (0x1.cd098c54e0ffdp-7) exact 0.014098025881056403 (0x1.cdf6d00c7449dp-7) production 0.014069741746185856 relative difference 1.361e-12
+T kappa=0.555 c=-0.12 h=2^-6 zeta=(0.05,1.05,3.0) d=0.05: paper 0.0128230333023031 (0x1.a42f66559eddap-7) exact 0.012834557986174104 (0x1.a490136794f5cp-7) production 0.012823033302293604 relative difference 7.405e-13
+consistent
+=== exit code 0 after 13 s | end 2026-11-26T09:34:19Z
+
+=== command: ../explore/independent_checks/T/run_grid.py 0.54 -0.08 8 7 1.0 0.00075 1.001 5.5 0.00125 --mode paper --chunks 40 --label final | start 2026-11-26T09:34:19Z
+machine x86_64, python 3.12.16, numpy 2.3.5, numba 0.62.1, threads 16
+grid: kappa=0.54 c=-0.08 zeta cells 2122 (first 0.00075, growth 1.001, last edge np.float64(5.504227495361902)), split at edge index 848 (zeta np.float64(1.000487306453591)), h_fine 2^-9, h_coarse 2^-8, d=0.00125
+  progress lower mode 0 fine: chunk 1/40, squares 2003/80142, partial sum 5.9260073415018604e-05, 1436 s
+  progress lower mode 0 fine: chunk 2/40, squares 4007/80142, partial sum 0.0001176804021434174, 2824 s
+  progress lower mode 0 fine: chunk 3/40, squares 6010/80142, partial sum 0.00017554504112520834, 4150 s
+  progress lower mode 0 fine: chunk 4/40, squares 8014/80142, partial sum 0.00023347701546511807, 5420 s
+  progress lower mode 0 fine: chunk 5/40, squares 10017/80142, partial sum 0.00029118940329971894, 6574 s
+  progress lower mode 0 fine: chunk 6/40, squares 12021/80142, partial sum 0.000348749697479116, 7690 s
+  progress lower mode 0 fine: chunk 7/40, squares 14024/80142, partial sum 0.0004062739214425589, 8828 s
+  progress lower mode 0 fine: chunk 8/40, squares 16028/80142, partial sum 0.00046369730563213814, 9890 s
+  progress lower mode 0 fine: chunk 9/40, squares 18031/80142, partial sum 0.0005210209224580501, 10952 s
+  progress lower mode 0 fine: chunk 10/40, squares 20035/80142, partial sum 0.0005783190836288307, 11990 s
+  progress lower mode 0 fine: chunk 11/40, squares 22039/80142, partial sum 0.0006352504830386068, 13016 s
+  progress lower mode 0 fine: chunk 12/40, squares 24042/80142, partial sum 0.0006926911372344334, 14021 s
+  progress lower mode 0 fine: chunk 13/40, squares 26046/80142, partial sum 0.0007498771238610134, 14989 s
+  progress lower mode 0 fine: chunk 14/40, squares 28049/80142, partial sum 0.0008069000229993623, 15957 s
+  progress lower mode 0 fine: chunk 15/40, squares 30053/80142, partial sum 0.0008639868537941231, 16884 s
+  progress lower mode 0 fine: chunk 16/40, squares 32056/80142, partial sum 0.0009209969521642688, 17781 s
+  progress lower mode 0 fine: chunk 17/40, squares 34060/80142, partial sum 0.0009777941344300762, 18708 s
+  progress lower mode 0 fine: chunk 18/40, squares 36063/80142, partial sum 0.0010345048833211516, 19591 s
+  progress lower mode 0 fine: chunk 19/40, squares 38067/80142, partial sum 0.0010917434471515274, 20482 s
+  progress lower mode 0 fine: chunk 20/40, squares 40071/80142, partial sum 0.0011481669077680699, 21369 s
+  progress lower mode 0 fine: chunk 21/40, squares 42074/80142, partial sum 0.001205275837580244, 22182 s
+  progress lower mode 0 fine: chunk 22/40, squares 44078/80142, partial sum 0.0012622141190463062, 22973 s
+  progress lower mode 0 fine: chunk 23/40, squares 46081/80142, partial sum 0.0013185038493835743, 23828 s
+  progress lower mode 0 fine: chunk 24/40, squares 48085/80142, partial sum 0.0013751767845703677, 24663 s
+  progress lower mode 0 fine: chunk 25/40, squares 50088/80142, partial sum 0.0014319333444324741, 25529 s
+  progress lower mode 0 fine: chunk 26/40, squares 52092/80142, partial sum 0.001488616467351377, 26369 s
+  progress lower mode 0 fine: chunk 27/40, squares 54095/80142, partial sum 0.0015451556523179326, 27223 s
+  progress lower mode 0 fine: chunk 28/40, squares 56099/80142, partial sum 0.0016016170358791068, 28068 s
+  progress lower mode 0 fine: chunk 29/40, squares 58102/80142, partial sum 0.0016579414589321059, 28905 s
+  progress lower mode 0 fine: chunk 30/40, squares 60106/80142, partial sum 0.0017141947461024561, 29731 s
+  progress lower mode 0 fine: chunk 31/40, squares 62110/80142, partial sum 0.0017703239518708583, 30521 s
+  progress lower mode 0 fine: chunk 32/40, squares 64113/80142, partial sum 0.0018270746638033083, 31277 s
+  progress lower mode 0 fine: chunk 33/40, squares 66117/80142, partial sum 0.0018834021854590257, 32046 s
+  progress lower mode 0 fine: chunk 34/40, squares 68120/80142, partial sum 0.0019391939172864084, 32809 s
+  progress lower mode 0 fine: chunk 35/40, squares 70124/80142, partial sum 0.0019948412049623178, 33660 s
+  progress lower mode 0 fine: chunk 36/40, squares 72127/80142, partial sum 0.002051536577475424, 34485 s
+  progress lower mode 0 fine: chunk 37/40, squares 74131/80142, partial sum 0.0021070542641133073, 35309 s
+  progress lower mode 0 fine: chunk 38/40, squares 76134/80142, partial sum 0.0021628580900616783, 36163 s
+  progress lower mode 0 fine: chunk 39/40, squares 78138/80142, partial sum 0.0022187770215477704, 36980 s
+  progress lower mode 0 fine: chunk 40/40, squares 80142/80142, partial sum 0.0022737369282936847, 37812 s
+  progress lower mode 0 coarse: chunk 1/40, squares 498/19946, partial sum 8.518336983604612e-06, 38420 s
+  progress lower mode 0 coarse: chunk 2/40, squares 997/19946, partial sum 1.6997029876010073e-05, 38987 s
+  progress lower mode 0 coarse: chunk 3/40, squares 1495/19946, partial sum 2.5446838367511193e-05, 39522 s
+  progress lower mode 0 coarse: chunk 4/40, squares 1994/19946, partial sum 3.3894690258146855e-05, 40060 s
+  progress lower mode 0 coarse: chunk 5/40, squares 2493/19946, partial sum 4.2315260841584725e-05, 40542 s
+  progress lower mode 0 coarse: chunk 6/40, squares 2991/19946, partial sum 5.072405047664701e-05, 41015 s
+  progress lower mode 0 coarse: chunk 7/40, squares 3490/19946, partial sum 5.914827902858843e-05, 41481 s
+  progress lower mode 0 coarse: chunk 8/40, squares 3989/19946, partial sum 6.759120663879739e-05, 41937 s
+  progress lower mode 0 coarse: chunk 9/40, squares 4487/19946, partial sum 7.5936415123255e-05, 42392 s
+  progress lower mode 0 coarse: chunk 10/40, squares 4986/19946, partial sum 8.437410915454718e-05, 42836 s
+  progress lower mode 0 coarse: chunk 11/40, squares 5485/19946, partial sum 9.277984601075905e-05, 43292 s
+  progress lower mode 0 coarse: chunk 12/40, squares 5983/19946, partial sum 0.00010112533391544796, 43727 s
+  progress lower mode 0 coarse: chunk 13/40, squares 6482/19946, partial sum 0.00010947192332746633, 44165 s
+  progress lower mode 0 coarse: chunk 14/40, squares 6981/19946, partial sum 0.00011785140335093126, 44610 s
+  progress lower mode 0 coarse: chunk 15/40, squares 7479/19946, partial sum 0.00012619375609181983, 45050 s
+  progress lower mode 0 coarse: chunk 16/40, squares 7978/19946, partial sum 0.00013458151329015673, 45501 s
+  progress lower mode 0 coarse: chunk 17/40, squares 8477/19946, partial sum 0.0001429735798250897, 45947 s
+  progress lower mode 0 coarse: chunk 18/40, squares 8975/19946, partial sum 0.00015131865161045017, 46398 s
+  progress lower mode 0 coarse: chunk 19/40, squares 9474/19946, partial sum 0.00015962653523151664, 46851 s
+  progress lower mode 0 coarse: chunk 20/40, squares 9973/19946, partial sum 0.00016791481946180448, 47319 s
+  progress lower mode 0 coarse: chunk 21/40, squares 10471/19946, partial sum 0.00017628513430367943, 47766 s
+  progress lower mode 0 coarse: chunk 22/40, squares 10970/19946, partial sum 0.00018459627843572416, 48239 s
+  progress lower mode 0 coarse: chunk 23/40, squares 11468/19946, partial sum 0.00019282241589529993, 48722 s
+  progress lower mode 0 coarse: chunk 24/40, squares 11967/19946, partial sum 0.00020120626801755742, 49175 s
+  progress lower mode 0 coarse: chunk 25/40, squares 12466/19946, partial sum 0.00020943193676001818, 49641 s
+  progress lower mode 0 coarse: chunk 26/40, squares 12964/19946, partial sum 0.0002177546227704842, 50108 s
+  progress lower mode 0 coarse: chunk 27/40, squares 13463/19946, partial sum 0.00022596927020080565, 50577 s
+  progress lower mode 0 coarse: chunk 28/40, squares 13962/19946, partial sum 0.0002342886111507509, 51032 s
+  progress lower mode 0 coarse: chunk 29/40, squares 14460/19946, partial sum 0.00024245321781128166, 51526 s
+  progress lower mode 0 coarse: chunk 30/40, squares 14959/19946, partial sum 0.00025077292688620274, 52058 s
+  progress lower mode 0 coarse: chunk 31/40, squares 15458/19946, partial sum 0.00025889338714571105, 52619 s
+  progress lower mode 0 coarse: chunk 32/40, squares 15956/19946, partial sum 0.00026718161838492477, 53131 s
+  progress lower mode 0 coarse: chunk 33/40, squares 16455/19946, partial sum 0.00027539101997736134, 53674 s
+  progress lower mode 0 coarse: chunk 34/40, squares 16954/19946, partial sum 0.000283530008299121, 54213 s
+  progress lower mode 0 coarse: chunk 35/40, squares 17452/19946, partial sum 0.000291777677750131, 54743 s
+  progress lower mode 0 coarse: chunk 36/40, squares 17951/19946, partial sum 0.0002999251470476612, 55300 s
+  progress lower mode 0 coarse: chunk 37/40, squares 18450/19946, partial sum 0.0003080287180545638, 55837 s
+  progress lower mode 0 coarse: chunk 38/40, squares 18948/19946, partial sum 0.00031623534851266295, 56357 s
+  progress lower mode 0 coarse: chunk 39/40, squares 19447/19946, partial sum 0.0003244033244550823, 56890 s
+  progress lower mode 0 coarse: chunk 40/40, squares 19946/19946, partial sum 0.0003323765307901314, 57447 s
+RESULT T_lower mode=paper final kappa=0.54 c=-0.08 fine part: 848 cells x 80142 squares, 4 pi kappa sum = 0.015429215297066243 (37812 s); coarse part: 1274 cells x 19946 squares, 4 pi kappa sum = 0.0022554540014888265 (19635 s); T >= 0.017684669298555063 = 0x1.21bee111c89c2p-6; unions 61812603872, covered stops 141066045, seconds 57447
+=== exit code 0 after 57447 s | end 2026-11-27T01:31:46Z
+bootstrap end 2026-11-27T01:31:46Z, failed commands: 0

@@ -1,0 +1,4 @@
+spur tables: 48 rows, 256 thresholds, 12288 area enclosures ({'zero': 6876, 'full': 0, 'general': 5412}), 14.0 s
+reference rows 12 x 256 thresholds: outside 0; largest relative excess of the upper doubles: 1-R 2.17e-16, R 2.15e-16, Theta 2.16e-16 (2.6 s, check tables 14.0 s)
+engine entries 37008: below the lower double of the check 0; engine upper double minus check upper double in spacings: 1-R [0, 1], R [0, 1], Theta [0, 1]
+ALL PASS

@@ -1,0 +1,6 @@
+base     g_check=0.864162320271027 engine=0.8641623202710315 difference -4.441e-15
+swapped  g_check=3.145407025744258 engine=0.8641623202710315 difference 2.281e+00
+shifted  g_check=3.0238481808724775 engine=0.8641623202710315 difference 2.160e+00
+ke1      g_check=0.869942076214327 engine=0.8641623202710315 difference 5.780e-03
+nospur   g_check=1.0693077236053934 engine=0.8641623202710315 difference 2.051e-01
+ALL PERTURBATIONS DETECTED

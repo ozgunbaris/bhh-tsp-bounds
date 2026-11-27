@@ -1,0 +1,12 @@
+W_indep start: machine arm64, python 3.13.9, numpy 2.3.5, numba 0.62.1, threads 4; files wind_core.py 63f24d8c4035a20e, run_w.py e24249eb30e83093, tind_core.py d0d149ffc4793dac
+PROGRESS chunk 1/8 units 16383 coarse_cells 2171112 positive 2164656 fine_cells 2164656 elapsed 25 s
+PROGRESS chunk 2/8 units 16383 coarse_cells 4342504 positive 4329396 fine_cells 4329396 elapsed 48 s
+PROGRESS chunk 3/8 units 16383 coarse_cells 6511707 positive 6492098 fine_cells 6492098 elapsed 72 s
+PROGRESS chunk 4/8 units 16383 coarse_cells 8684817 positive 8658697 fine_cells 8658697 elapsed 96 s
+PROGRESS chunk 5/8 units 16382 coarse_cells 10852472 positive 10819767 fine_cells 10819767 elapsed 118 s
+PROGRESS chunk 6/8 units 16382 coarse_cells 13018303 positive 12979021 fine_cells 12979021 elapsed 140 s
+PROGRESS chunk 7/8 units 16382 coarse_cells 15188930 positive 15143043 fine_cells 15143043 elapsed 164 s
+PROGRESS chunk 8/8 units 16382 coarse_cells 17354576 positive 17302066 fine_cells 17302066 elapsed 190 s
+W_indep kappa=0.54 c=-0.08 h=1/100 q=1 s=4 size_intervals=96 (first edge 0.12, ratio 1.03, last edge 2.049061) threads=4 squares=12416 rows=3104 units=131060 coarse_cells=17354576 positive=17302066 fine_cells=17302066 volume=1.338162 volume_count=34256943488 union_cases=[0, 4, 988045, 8752, 4170433, 0] value_decimal_down=0.000208347842348191880157827438693 value_double_down=0.00020834784234819188 value_hex=0x1.b4efe56915871p-13 seconds=190.3 cpu_seconds=742.2 compile_seconds=0 label=h100q1s4
+COMPARE production V=0.00020834784234318373 (0x1.b4efe568e86b1p-13): W_indep - V = 5.008148e-15, relative 2.403743e-11, limit 2e-7
+ACCEPTANCE PASS: (W_indep - V)/V <= 2e-7 in exact arithmetic, W_indep >= 0

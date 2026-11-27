@@ -1,0 +1,5 @@
+grid h=2^-4 squares 67 level cells 0 to 9 (step 0.05, edges 0.0 to 0.5); cells used 1 to 9, 603 cells per part; threads 2
+[high] production double 0.0004580414217781149 (1 s); exact sum of the production cell values 0.0004580414217781182880146891 (1 s, one thread; negative cell values 0); independent exact sum 0.0004580414217797428281365960 (0 s)
+[high] production summation loss (P - Pd)/Pd = 7.4185e-15; excess of the independent cell values (M - P)/P = 3.5467e-12; independent sum over production double (M - Pd)/Pd = 3.5541e-12; weighted level cell 0 (not used): production 0.000e+00
+[low] production double 1.8166035595396485e-06 (0 s); exact sum of the production cell values 0.000001816603559539670618483383 (0 s, one thread; negative cell values 0); independent exact sum 0.000001816603559554515002945078 (0 s)
+[low] production summation loss (P - Pd)/Pd = 1.2178e-14; excess of the independent cell values (M - P)/P = 8.1715e-12; independent sum over production double (M - Pd)/Pd = 8.1837e-12; weighted level cell 0 (not used): production 0.000e+00

@@ -1,0 +1,29 @@
+bootstrap start 2026-11-27T10:00:00Z
+machine x86_64, python 3.12.16, reserved cores 32
+source archive sha256 743e8fe9d298fd9086337315ca02793581636de948290c6327045afbeb8a1ba4
+numpy 2.3.5, numba 0.62.1, llvmlite 0.45.1
+
+=== command: ../explore/independent_checks/W/regress_w.py | start 2026-11-27T10:00:00Z
+kappa=0.5 c=0.0 n=8 q=1 s=4 rmode=0 intervals=0 value_decimal_down=0.00001019837852999081171487059 value_hex=0x1.5633678e6e657p-17 coarse_cells=933 positive=48 fine_cells=924 volume_count=1215920 union_cases=[0, 4, 4, 0, 123, 0] | production 1.0198378529990442e-05 relative excess 3.630e-14 counters equal
+kappa=0.5 c=0.0 n=10 q=2 s=2 rmode=0 intervals=0 value_decimal_down=0.0001406261076914211535876731 value_hex=0x1.26ea11126b4b8p-13 coarse_cells=2169 positive=1020 fine_cells=28279 volume_count=3084452 union_cases=[0, 4, 32, 39, 581, 0] | production 0.0001406261076855294 relative excess 4.190e-11 counters equal
+kappa=0.5 c=0.0 n=16 q=1 s=4 rmode=0 intervals=0 value_decimal_down=0.0001152954383005456727530167 value_hex=0x1.e39588c29f6c0p-14 coarse_cells=13237 positive=3186 fine_cells=13093 volume_count=21041200 union_cases=[0, 4, 81, 1, 2199, 0] | production 0.0001152954383001086 relative excess 3.791e-12 counters equal
+kappa=0.5 c=0.0 n=12 q=3 s=1 rmode=0 intervals=0 value_decimal_down=0.0002201184135726999214439752 value_hex=0x1.cd9f2c66becacp-13 coarse_cells=4134 positive=2588 fine_cells=250524 volume_count=1960864 union_cases=[0, 4, 112, 96, 1286, 0] | production 0.0002201184135684962 relative excess 1.910e-11 counters equal
+kappa=0.5 c=0.0 n=10 q=1 s=4 rmode=1 intervals=96 value_decimal_down=0.00003617232778152153403087305 value_hex=0x1.2f6f7b7fefdedp-15 coarse_cells=2169 positive=228 fine_cells=2137 volume_count=3084452 union_cases=[0, 4, 12, 0, 283, 0] | production 3.617232778151869e-05 relative excess 7.865e-14 counters equal
+kappa=0.54 c=-0.08 n=8 q=1 s=4 rmode=1 intervals=96 value_decimal_down=0.000006789061438026416270196923 value_hex=0x1.c79b2ff89f6f5p-18 coarse_cells=933 positive=728 fine_cells=924 volume_count=1215920 union_cases=[0, 4, 11, 42, 348, 0] | production 6.789061438025167e-06 relative excess 1.840e-13 counters equal
+kappa=0.54 c=-0.08 n=10 q=2 s=2 rmode=1 intervals=96 value_decimal_down=0.00007965211207258469881427239 value_hex=0x1.4e15cdd9a5763p-14 coarse_cells=2169 positive=2123 fine_cells=28279 volume_count=3084452 union_cases=[0, 4, 71, 109, 825, 0] | production 7.965211206806972e-05 relative excess 5.668e-11 counters equal
+kappa=0.52 c=-0.03 n=12 q=1 s=3 rmode=1 intervals=96 value_decimal_down=0.00007748234903591148557749812 value_hex=0x1.44fc09ed97afcp-14 coarse_cells=4134 positive=3415 fine_cells=4058 volume_count=1960864 union_cases=[0, 4, 122, 92, 1398, 0] | production 7.748234903379448e-05 relative excess 2.732e-11 counters equal
+REGRESSION EQUAL
+PRODUCTION REGRESSION PASS: counters equal and relative excess <= 2e-07 on all grids; largest relative excess 5.668e-11
+=== exit code 0 after 1 s | end 2026-11-27T10:00:01Z
+
+=== command: ../explore/independent_checks/W/run_w.py 0.54 -0.08 100 4 2 0.08 2.5 1.015 --count-only | start 2026-11-27T10:00:00Z
+W_indep_counts kappa=0.54 c=-0.08 h=1/100 q=4 s=2 squares=12484 rows=3121 coarse_cells=17520637 fine_cells=4333191587 volume=1.345988 volume_count=551316809108 seconds=40.0 cpu_seconds=40.0
+=== exit code 0 after 1 s | end 2026-11-27T10:00:01Z
+
+=== command: ../explore/independent_checks/W/run_w.py 0.54 -0.08 100 4 2 0.08 2.5 1.015 --chunks 40 --expect-prod 0x1.fad1be92ad000p-13 --limit 2e-7 --label grid2 | start 2026-11-27T10:00:00Z
+PROGRESS chunk 40/40 units 3305 coarse_cells 17520637 positive 17493392 fine_cells 4333191587 elapsed 4000 s
+W_indep kappa=0.54 c=-0.08 h=1/100 q=4 s=2 size_intervals=232 (first edge 0.08, ratio 1.015, last edge 2.530532) threads=32 squares=12484 rows=3121 units=132206 coarse_cells=17520637 positive=17493392 fine_cells=4333191587 volume=1.345988 volume_count=551316809108 union_cases=[0, 4, 1004225, 9225, 4252458, 0] value_decimal_down=0.000241670257320665501266088170950 value_double_down=0.0002416702573206655 value_hex=0x1.fad1bb405fc31p-13 seconds=4000.0 cpu_seconds=120000.0 compile_seconds=20 label=grid2
+=== exit code 0 after 1 s | end 2026-11-27T10:00:01Z
+
+disk at end: free 500.0 GB
+bootstrap end 2026-11-27T10:00:01Z, failed commands: 0

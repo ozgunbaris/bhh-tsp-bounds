@@ -1,0 +1,6 @@
+W_indep start: machine arm64, python 3.13.9, numpy 2.3.5, numba 0.62.1, threads 4; files wind_core.py 63f24d8c4035a20e, run_w.py e24249eb30e83093, tind_core.py d0d149ffc4793dac
+PROGRESS chunk 1/4 units 592 coarse_cells 18870 positive 18785 fine_cells 4315790 elapsed 18 s
+PROGRESS chunk 2/4 units 591 coarse_cells 37476 positive 37305 fine_cells 8442952 elapsed 35 s
+PROGRESS chunk 3/4 units 591 coarse_cells 56480 positive 56224 fine_cells 12749322 elapsed 54 s
+PROGRESS chunk 4/4 units 591 coarse_cells 75548 positive 75225 fine_cells 17070637 elapsed 76 s
+W_indep kappa=0.54 c=-0.08 h=1/25 q=4 s=2 size_intervals=232 (first edge 0.08, ratio 1.015, last edge 2.530532) threads=4 squares=816 rows=215 units=2365 coarse_cells=75548 positive=75225 fine_cells=17070637 volume=1.321890 volume_count=2115024064 union_cases=[0, 4, 4070, 763, 22816, 0] value_decimal_down=0.000200571172336014005058401461603 value_double_down=0.000200571172336014 value_hex=0x1.a4a0d405c378fp-13 seconds=76.1 cpu_seconds=298.5 compile_seconds=0

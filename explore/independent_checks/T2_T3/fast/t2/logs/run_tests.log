@@ -1,0 +1,11 @@
+start 10:20:56Z
+test_counts exit 0 COUNTS EQUAL
+test_enclosures exit 0 ALL ENCLOSURES HOLD
+regress_t2 exit 0 REGRESSION EQUAL
+test_expect 2 runs
+test_prod_cells exit 0
+test_exact_points exit 0 EXACT POINT TEST PASS
+timing sample exit 0
+test_coarse_sums exit 0
+test_cell_iv exit 0 CELL_IV TEST PASS
+end 11:11:26Z

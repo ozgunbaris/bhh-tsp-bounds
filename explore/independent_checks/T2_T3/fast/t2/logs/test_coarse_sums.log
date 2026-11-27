@@ -1,0 +1,21 @@
+threads 2
+   GRID coarse 3:0.05:0.575 kappa=0.54 c=-0.08 h=2^-4 squares=67 zeta_cells=12 (step 0.05, first edge 0.0, last edge 0.6000000000000001) levels 0..11: used 11, skipped 1; cells 737; d=0.02 rings=192 blocks=256 threads=2
+   PROGRESS chunk 1/1 levels 1..11 done (11/11 level cells): partial sum >= 0.002689684747248207457516520 (0x1.608ad80d4d644p-9), 0 s
+   RESULT T2_lower coarse 3:0.05:0.575 kappa=0.54 c=-0.08 h=2^-4 squares=67 levels 0..11 used=11 cells=737 d=0.02 rings=192: 4 pi kappa sum >= 0.002689684747248207457516520 >= 0.0026896847472482072 = 0x1.608ad80d4d644p-9, seconds 0
+   COUNTERS cells 737, positive 667, strips 3007, unions 1984, ring sums 5218, I7 calls 2463
+COARSE kxy=3 h=2^-4 squares=67 zeta_step=0.05 zeta_cells=12: t2_core 0.002689684747248207457516520 (0x1.608ad80d4d644p-9), production T2p_lower_u2 0.002689684747247789 (0x1.608ad80d4d280p-9), t2_core - production = 4.1829e-16 (relative 1.555e-13); seconds: t2_core 0.1, production 0.5
+   GRID coarse 4:0.0125:0.575 kappa=0.54 c=-0.08 h=2^-5 squares=292 zeta_cells=46 (step 0.0125, first edge 0.0, last edge 0.5750000000000001) levels 0..45: used 45, skipped 1; cells 13140; d=0.02 rings=192 blocks=256 threads=2
+   PROGRESS chunk 1/1 levels 1..45 done (45/45 level cells): partial sum >= 0.004591535341814455148452149 (0x1.2ce92e21ab60bp-8), 1 s
+   RESULT T2_lower coarse 4:0.0125:0.575 kappa=0.54 c=-0.08 h=2^-5 squares=292 levels 0..45 used=45 cells=13140 d=0.02 rings=192: 4 pi kappa sum >= 0.004591535341814455148452149 >= 0.004591535341814455 = 0x1.2ce92e21ab60bp-8, seconds 1
+   COUNTERS cells 13140, positive 12824, strips 58704, unions 43994, ring sums 98124, I7 calls 57193
+COARSE kxy=4 h=2^-5 squares=292 zeta_step=0.0125 zeta_cells=46: t2_core 0.004591535341814455148452149 (0x1.2ce92e21ab60bp-8), production T2p_lower_u2 0.00459153534181361 (0x1.2ce92e21ab23dp-8), t2_core - production = 8.4486e-16 (relative 1.840e-13); seconds: t2_core 1.4, production 5.2
+   GRID coarse 5:0.000625:0.575 kappa=0.54 c=-0.08 h=2^-6 squares=1212 zeta_cells=920 (step 0.000625, first edge 0.0, last edge 0.5750000000000001) levels 0..919: used 919, skipped 1; cells 1113828; d=0.02 rings=192 blocks=256 threads=2
+   PROGRESS chunk 1/1 levels 1..919 done (919/919 level cells): partial sum >= 0.005533330721567704405411734 (0x1.6aa1e27cb1a08p-8), 132 s
+   RESULT T2_lower coarse 5:0.000625:0.575 kappa=0.54 c=-0.08 h=2^-6 squares=1212 levels 0..919 used=919 cells=1113828 d=0.02 rings=192: 4 pi kappa sum >= 0.005533330721567704405411734 >= 0.005533330721567704 = 0x1.6aa1e27cb1a08p-8, seconds 132
+   COUNTERS cells 1113828, positive 1096961, strips 5151411, unions 4034531, ring sums 8467443, I7 calls 5368315
+COARSE kxy=5 h=2^-6 squares=1212 zeta_step=0.000625 zeta_cells=920: t2_core 0.005533330721567704405411734 (0x1.6aa1e27cb1a08p-8), production T2p_lower_u2 0.005533330721556896 (0x1.6aa1e27cae95bp-8), t2_core - production = 1.0808e-14 (relative 1.953e-12); seconds: t2_core 132.3, production 510.0
+   GRID coarse 6:0.0025:0.575 kappa=0.54 c=-0.08 h=2^-7 squares=4938 zeta_cells=230 (step 0.0025, first edge 0.0, last edge 0.5750000000000001) levels 0..229: used 229, skipped 1; cells 1130802; d=0.02 rings=192 blocks=256 threads=2
+   PROGRESS chunk 1/1 levels 1..229 done (229/229 level cells): partial sum >= 0.005630111758179555519121786 (0x1.70f999dfcbfb1p-8), 139 s
+   RESULT T2_lower coarse 6:0.0025:0.575 kappa=0.54 c=-0.08 h=2^-7 squares=4938 levels 0..229 used=229 cells=1130802 d=0.02 rings=192: 4 pi kappa sum >= 0.005630111758179555519121786 >= 0.005630111758179555 = 0x1.70f999dfcbfb1p-8, seconds 139
+   COUNTERS cells 1130802, positive 1114123, strips 5405226, unions 4271639, ring sums 8782818, I7 calls 5767499
+COARSE kxy=6 h=2^-7 squares=4938 zeta_step=0.0025 zeta_cells=230: t2_core 0.005630111758179555519121786 (0x1.70f999dfcbfb1p-8), production T2p_lower_u2 0.005630111758173621 (0x1.70f999dfca4f8p-8), t2_core - production = 5.9343e-15 (relative 1.054e-12); seconds: t2_core 139.4, production 558.0

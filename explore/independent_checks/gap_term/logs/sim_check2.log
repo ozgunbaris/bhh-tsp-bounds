@@ -1,0 +1,40 @@
+  50000 samples [7s]
+  100000 samples [14s]
+  150000 samples [21s]
+  200000 samples [28s]
+  250000 samples [35s]
+  300000 samples [42s]
+  350000 samples [49s]
+  400000 samples [56s]
+  450000 samples [62s]
+  500000 samples [68s]
+  550000 samples [75s]
+  600000 samples [82s]
+  650000 samples [89s]
+  700000 samples [96s]
+  750000 samples [103s]
+  800000 samples [109s]
+  850000 samples [116s]
+  900000 samples [123s]
+  950000 samples [131s]
+  1000000 samples [138s]
+5 cells with at least 3000 samples
+xi = 1/1024: mean z against Nbar(2^-6) -2.94, against Nbar(2^-8) -0.65; max z -1.75 / +0.59; mean estimate/Nbar 0.9474 / 0.9880; pooled (sum est - sum Nbar)/se -1.43
+   cell (9, 10, 11) hits 3430: estimate 7.916000e-03 +- 1.4e-04, Nbar(2^-6) 8.168521e-03, Nbar(2^-8) 7.830889e-03
+   cell (10, 11, 12) hits 3283: estimate 7.344000e-03 +- 1.4e-04, Nbar(2^-6) 7.761622e-03, Nbar(2^-8) 7.454323e-03
+   cell (8, 9, 10) hits 3191: estimate 7.460000e-03 +- 1.4e-04, Nbar(2^-6) 8.110878e-03, Nbar(2^-8) 7.744905e-03
+   cell (11, 12, 13) hits 3044: estimate 6.613000e-03 +- 1.3e-04, Nbar(2^-6) 6.993792e-03, Nbar(2^-8) 6.713212e-03
+   cell (7, 8, 9) hits 3002: estimate 7.138000e-03 +- 1.4e-04, Nbar(2^-6) 7.461886e-03, Nbar(2^-8) 7.167969e-03
+xi = 13/128: mean z against Nbar(2^-6) -1.17, against Nbar(2^-8) -0.13; max z -0.11 / +0.99; mean estimate/Nbar 0.9792 / 0.9977; pooled (sum est - sum Nbar)/se -0.27
+   cell (9, 10, 11) hits 3430: estimate 1.204700e-02 +- 2.1e-04, Nbar(2^-6) 1.207054e-02, Nbar(2^-8) 1.183882e-02
+   cell (10, 11, 12) hits 3283: estimate 1.144300e-02 +- 2.1e-04, Nbar(2^-6) 1.172199e-02, Nbar(2^-8) 1.149047e-02
+   cell (8, 9, 10) hits 3191: estimate 1.128300e-02 +- 2.0e-04, Nbar(2^-6) 1.171713e-02, Nbar(2^-8) 1.151246e-02
+   cell (11, 12, 13) hits 3044: estimate 1.043200e-02 +- 2.0e-04, Nbar(2^-6) 1.080746e-02, Nbar(2^-8) 1.057026e-02
+   cell (7, 8, 9) hits 3002: estimate 1.058800e-02 +- 2.0e-04, Nbar(2^-6) 1.065574e-02, Nbar(2^-8) 1.050196e-02
+xi = 39/128: mean z against Nbar(2^-6) -0.73, against Nbar(2^-8) -0.04; max z +0.32 / +1.03; mean estimate/Nbar 0.9870 / 0.9993; pooled (sum est - sum Nbar)/se -0.07
+   cell (9, 10, 11) hits 3430: estimate 1.717300e-02 +- 3.0e-04, Nbar(2^-6) 1.707582e-02, Nbar(2^-8) 1.686329e-02
+   cell (10, 11, 12) hits 3283: estimate 1.654900e-02 +- 3.0e-04, Nbar(2^-6) 1.674976e-02, Nbar(2^-8) 1.653842e-02
+   cell (8, 9, 10) hits 3191: estimate 1.598200e-02 +- 2.9e-04, Nbar(2^-6) 1.645798e-02, Nbar(2^-8) 1.626312e-02
+   cell (11, 12, 13) hits 3044: estimate 1.514200e-02 +- 2.8e-04, Nbar(2^-6) 1.561944e-02, Nbar(2^-8) 1.541428e-02
+   cell (7, 8, 9) hits 3002: estimate 1.492600e-02 +- 2.8e-04, Nbar(2^-6) 1.491582e-02, Nbar(2^-8) 1.474003e-02
+done [138s]

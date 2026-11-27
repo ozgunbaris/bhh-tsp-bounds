@@ -1,0 +1,52 @@
+archive sha256 7f447c5b7183f2733f17d0be477924531b81572c4522932f25b0542e61316868
+file sha256 77c6f73da07d76eee2f3e9fb08ca42dde690de0cacc1e779c21f10c12aacf641 ub_classes.py
+file sha256 545064f1e93c564fac91fb682c4e05a6510bfbcb2660499ca5e1128f5003abc3 ub_automaton.py
+file sha256 f0187a031748c5f1709e522cd710a2a1e07ddf8cdb605050c92b136f8293f119 ub_engine.py
+file sha256 4fc21daf2090bc3b0f3eae94603cdc647a3215da63df8194afa915d74258e5e1 run_ub.py
+file sha256 6d02666cf89704abee7a38124acc39c7b711d996f7c92cfc224adbca1a92777e check/ivfix.py
+file sha256 f781a27e1c51795738cbaafac4ff162c63dd4d0be21ba32667be62a6878203e8 check/automaton_check.py
+file sha256 ddad62f7a6aad99cb96353226f8f3b30260e235b90c56258495f0919bde0d659 check/classes_check.py
+file sha256 29f0c411c42b93d28313e0960414604065dd32ff945615f71bf25cada4440035 check/kernels_check.py
+file sha256 7a5e16730f0254e1b98c6459b20bede8088a478321cd085ba21b267fc8dceb86 check/ub_check.py
+file sha256 da4f5e69f69ddf30ba6fd93145914383f7ed4cfc2fcbe25322bb0c3f3bae00a6 check/compare_order.py
+file sha256 75ff07fbec10ac951171fc0f4210240228c49de0666dd7aeddbcd5e6b3908787 check/test_enclosures.py
+file sha256 693f67a1431de5c2ed0c0bb97fa9a3b9bea8dd72bd23e22aa85282254ebd3d3a check/delete_file.py
+=== command: check/compare_order.py . 4 2 5 2
+w=4 d=2: live states 41, allowed choices 113, states with a spur 11, start index 5 (engine 5): equal
+w=5 d=2: live states 159, allowed choices 587, states with a spur 41, start index 20 (engine 20): equal
+ORDER AND TABLES EQUAL
+=== exit code 0 after 0 s
+=== command: check/test_enclosures.py 300 5
+arith      cases   1500  outside 0  too wide 0
+asin       cases    600  outside 0  too wide 0
+asin_edge  cases     10  outside 0  too wide 0
+atan       cases    608  outside 0  too wide 0
+exp        cases   1210  outside 0  too wide 0
+ln2        cases      2  outside 0  too wide 0
+log        cases    600  outside 0  too wide 0
+log_exact  cases    600  outside 0  too wide 0
+pi         cases      2  outside 0  too wide 0
+sqrt       cases    600  outside 0  too wide 0
+ALL PASS
+=== exit code 0 after 1 s
+=== command: run_ub.py --rule late --w 5 --h2 5 --Ng 2 --Ny 4 --sub 3 --tail 12 --spur --spos 2 --emax 1 --ke 2 --c0 0.1 --step 0.01 --K 256 --dtype f8 --saveV V_smoke.npy --log results/ub_log.txt --tag smoke-w5-2x4
+date=2026-11-25T20:20:29 rule=late w=5 h2=5 h=2.23606797749979 Ng=2 Ny=4 ggrid=eq ygrid=eq sub=3 tail=12 frontier_live=159 states=2605056 dtype=f8 inplace=0 spur=1 sweeps=32 g_verified=0.8641623202710315 g_quote=0.8641623202710316 r_min=0.864162320248 r_max=0.864162320271 spos=2 emax=1 ke=2 c0=0.1 step=0.01 K=256 spur_rows=24 sec_vi=7.7 sec_float_pass=0.1 sec_verified=0.2 sec_tables=2.3 sec_spur_tables=0.4 sec_total=10.8 cpu_vi=10.3 cpu_verified=0.4 cpu_tables=2.4 table_MB=20.8 threads=2 tag=smoke-w5-2x4
+=== exit code 0 after 11 s
+=== command: check/ub_check.py --V V_smoke.npy --rule late --w 5 --h2 5 --Ng 2 --Ny 4 --sub 3 --tail 12 --spur --spos 2 --emax 1 --ke 2 --c0 0.1 --step 0.01 --K 256 --lower --engine-log results/ub_log.txt --log results/check_log.txt --tag smoke-w5-2x4
+spur tables: 24 rows, 256 thresholds, 6144 area enclosures ({'zero': 4774, 'full': 0, 'general': 1370}), 4.4 s
+upper pass: g_check=0.864162320271027 (0x1.ba737bcfffc39p-1), all 2605056 states, after 2.3 s
+lower pass: g_lower=0.8641623202710197 (0x1.ba737bcfffbf7p-1) after 2.7 s
+date=2026-11-25T20:20:41 check=ub_check rule=late w=5 h2=5 h=2.23606797749979 Ng=2 Ny=4 sub=3 tail=12 frontier_live=159 states=2605056 dtype=float64 spur=1 spos=2 emax=1 ke=2 c0=0.1 step=0.01 K=256 spur_rows=24 g_check=0.864162320271027 g_check_quote=0.8641623202710271 g_check_hex=0x1.ba737bcfffc39p-1 r_min_check=0.864162320178 argmax_frontier=11012 argmax_y=3,0,0,0,3 argmax_g=0,0,1,1 spur_terms=793654 equal_weights=1 g_lower=0.8641623202710197 g_lower_hex=0x1.ba737bcfffbf7p-1 g_check_minus_g_lower=7.327e-15 engine_g_verified=0.8641623202710315 diff_ulps=-40.0 diff=-4.441e-15 engine_r_max=0.864162320271 check_minus_engine_r_max=2.698e-14 check_ge_engine_r_max=1 sec_classes=0.0 sec_cost_tables=1.6 sec_spur_tables=4.4 sec_load=0.0 sec_cert=2.3 sec_lower=2.7 sec_total=11.1 threads=2 chunks=128 tag=smoke-w5-2x4
+=== exit code 0 after 11 s
+=== command: check/delete_file.py V_smoke.npy
+deleted V_smoke.npy (20840576 bytes)
+free disk space in /private/tmp/claude-501/-Users-ozgunbaris--claude-spares-spare-BgB8Xc/2b2f81d9-2b68-45b1-a1cc-4b6a343009d5/scratchpad/numba_cache/jobtest/work: 622.3 GB of 994.6 GB
+=== exit code 0 after 0 s
+stop before the main engine run: run_ub.py --rule late --w 5 --h2 5 --Ng 6 --Ny 8 --sub 3 --tail 12 --spur --spos 2 --emax 1 --ke 2 --c0 0.1 --step 0.01 --K 256 --dtype f4 --tol 1e-8 --maxseconds 60000 --saveV V_s5.npy --log results/ub_log.txt --tag s5-6x8-saveV
+=== results/ub_log.txt
+date=2026-11-25T20:20:29 rule=late w=5 h2=5 h=2.23606797749979 Ng=2 Ny=4 ggrid=eq ygrid=eq sub=3 tail=12 frontier_live=159 states=2605056 dtype=f8 inplace=0 spur=1 sweeps=32 g_verified=0.8641623202710315 g_quote=0.8641623202710316 r_min=0.864162320248 r_max=0.864162320271 spos=2 emax=1 ke=2 c0=0.1 step=0.01 K=256 spur_rows=24 sec_vi=7.7 sec_float_pass=0.1 sec_verified=0.2 sec_tables=2.3 sec_spur_tables=0.4 sec_total=10.8 cpu_vi=10.3 cpu_verified=0.4 cpu_tables=2.4 table_MB=20.8 threads=2 tag=smoke-w5-2x4
+
+=== results/check_log.txt
+date=2026-11-25T20:20:41 check=ub_check rule=late w=5 h2=5 h=2.23606797749979 Ng=2 Ny=4 sub=3 tail=12 frontier_live=159 states=2605056 dtype=float64 spur=1 spos=2 emax=1 ke=2 c0=0.1 step=0.01 K=256 spur_rows=24 g_check=0.864162320271027 g_check_quote=0.8641623202710271 g_check_hex=0x1.ba737bcfffc39p-1 r_min_check=0.864162320178 argmax_frontier=11012 argmax_y=3,0,0,0,3 argmax_g=0,0,1,1 spur_terms=793654 equal_weights=1 g_lower=0.8641623202710197 g_lower_hex=0x1.ba737bcfffbf7p-1 g_check_minus_g_lower=7.327e-15 engine_g_verified=0.8641623202710315 diff_ulps=-40.0 diff=-4.441e-15 engine_r_max=0.864162320271 check_minus_engine_r_max=2.698e-14 check_ge_engine_r_max=1 sec_classes=0.0 sec_cost_tables=1.6 sec_spur_tables=4.4 sec_load=0.0 sec_cert=2.3 sec_lower=2.7 sec_total=11.1 threads=2 chunks=128 tag=smoke-w5-2x4
+
+failed commands: 0

@@ -1,0 +1,110 @@
+=== 3 0.555 -0.12 13 start 2026-11-26T01:14:59Z
+jind.py k=3 kappa=0.555 c=-0.12 kexp=13 threads=2 numpy 2.3.5 numba 0.62.1 python 3.13.9
+  rows 1536/24576  elapsed 15 s  estimated total 239 s
+  rows 3072/24576  elapsed 30 s  estimated total 238 s
+  rows 4608/24576  elapsed 45 s  estimated total 242 s
+  rows 6144/24576  elapsed 58 s  estimated total 233 s
+  rows 7680/24576  elapsed 73 s  estimated total 233 s
+  rows 9216/24576  elapsed 92 s  estimated total 245 s
+  rows 10752/24576  elapsed 111 s  estimated total 253 s
+  rows 12288/24576  elapsed 128 s  estimated total 255 s
+  rows 13824/24576  elapsed 143 s  estimated total 254 s
+  rows 15360/24576  elapsed 158 s  estimated total 252 s
+  rows 16896/24576  elapsed 173 s  estimated total 251 s
+  rows 18432/24576  elapsed 188 s  estimated total 250 s
+  rows 19968/24576  elapsed 200 s  estimated total 246 s
+  rows 21504/24576  elapsed 212 s  estimated total 242 s
+  rows 23040/24576  elapsed 227 s  estimated total 242 s
+  rows 24576/24576  elapsed 243 s  estimated total 243 s
+Jind k=3 kappa=0.555 c=-0.12 grid=24576x16384 upper=0.5619127439283594 (0x1.1fb306f4c17f9p-1) lower=0.5605473587139426 (0x1.1f00103b12357p-1) theta_up=0.099968567341110787 g_up=0.46194417658724857 theta_lo=0.099798932096374665 g_lo=0.46074842661756793 undecided_indicators_upper=2 lower=4 seconds_rows=243 seconds_combine=4 seconds=251 threads=2
+exact decimal upper sum 0.561912743928359336460602119492411850532002648215324863279335
+exact decimal lower sum 0.560547358713942621151598059318413575722109567253178192531075
+=== 3 0.555 -0.12 13 end 2026-11-26T01:19:10Z exit 0
+=== 2 0.6047 -0.0764 13 start 2026-11-26T01:19:10Z
+jind.py k=2 kappa=0.6047 c=-0.0764 kexp=13 threads=2 numpy 2.3.5 numba 0.62.1 python 3.13.9
+  rows 1536/24576  elapsed 12 s  estimated total 191 s
+  rows 3072/24576  elapsed 27 s  estimated total 215 s
+  rows 4608/24576  elapsed 39 s  estimated total 209 s
+  rows 6144/24576  elapsed 52 s  estimated total 207 s
+  rows 7680/24576  elapsed 66 s  estimated total 210 s
+  rows 9216/24576  elapsed 80 s  estimated total 212 s
+  rows 10752/24576  elapsed 94 s  estimated total 216 s
+  rows 12288/24576  elapsed 111 s  estimated total 221 s
+  rows 13824/24576  elapsed 122 s  estimated total 217 s
+  rows 15360/24576  elapsed 133 s  estimated total 212 s
+  rows 16896/24576  elapsed 144 s  estimated total 209 s
+  rows 18432/24576  elapsed 158 s  estimated total 211 s
+  rows 19968/24576  elapsed 171 s  estimated total 210 s
+  rows 21504/24576  elapsed 183 s  estimated total 209 s
+  rows 23040/24576  elapsed 195 s  estimated total 208 s
+  rows 24576/24576  elapsed 208 s  estimated total 208 s
+Jind k=2 kappa=0.6047 c=-0.0764 grid=24576x16384 upper=0.3728674833161835 (0x1.7dd0f93a56debp-2) lower=0.3715555245474747 (0x1.7c790d2a51701p-2) theta_up=0.064902336490134965 g_up=0.30796514682604853 theta_lo=0.064785779342237518 g_lo=0.3067697452052372 undecided_indicators_upper=0 lower=0 seconds_rows=208 seconds_combine=3 seconds=214 threads=2
+exact decimal upper sum 0.372867483316183485673504355630191043032757102934965194582901
+exact decimal lower sum 0.371555524547474704262897581052210655245229508092310625065729
+=== 2 0.6047 -0.0764 13 end 2026-11-26T01:22:44Z exit 0
+=== 3 0.555 -0.12 14 start 2026-11-26T01:22:44Z
+jind.py k=3 kappa=0.555 c=-0.12 kexp=14 threads=2 numpy 2.3.5 numba 0.62.1 python 3.13.9
+  rows 3072/49152  elapsed 40 s  estimated total 644 s
+  rows 6144/49152  elapsed 90 s  estimated total 723 s
+  rows 9216/49152  elapsed 155 s  estimated total 829 s
+  rows 12288/49152  elapsed 229 s  estimated total 917 s
+  rows 15360/49152  elapsed 304 s  estimated total 972 s
+  rows 18432/49152  elapsed 369 s  estimated total 983 s
+  rows 21504/49152  elapsed 440 s  estimated total 1005 s
+  rows 24576/49152  elapsed 519 s  estimated total 1039 s
+  rows 27648/49152  elapsed 595 s  estimated total 1058 s
+  rows 30720/49152  elapsed 664 s  estimated total 1062 s
+  rows 33792/49152  elapsed 738 s  estimated total 1073 s
+  rows 36864/49152  elapsed 809 s  estimated total 1078 s
+  rows 39936/49152  elapsed 884 s  estimated total 1087 s
+  rows 43008/49152  elapsed 956 s  estimated total 1093 s
+  rows 46080/49152  elapsed 1027 s  estimated total 1095 s
+  rows 49152/49152  elapsed 1102 s  estimated total 1102 s
+Jind k=3 kappa=0.555 c=-0.12 grid=49152x32768 upper=0.5615710288309008 (0x1.1f863ce66b69ep-1) lower=0.5608884273717045 (0x1.1f2cc498885e0p-1) theta_up=0.09992613076756067 g_up=0.46164489806334014 theta_lo=0.099841313150851221 g_lo=0.46104711422085343 undecided_indicators_upper=2 lower=8 seconds_rows=1102 seconds_combine=11 seconds=1116 threads=2
+exact decimal upper sum 0.561571028830900815409212676330891574513547056595563783352710
+exact decimal lower sum 0.560888427371704630280369325513503555401819451211352719697428
+=== 3 0.555 -0.12 14 end 2026-11-26T01:41:20Z exit 0
+=== 3 0.54 -0.08 14 start 2026-11-26T01:41:20Z
+jind.py k=3 kappa=0.54 c=-0.08 kexp=14 threads=2 numpy 2.3.5 numba 0.62.1 python 3.13.9
+  rows 3072/49152  elapsed 67 s  estimated total 1065 s
+  rows 6144/49152  elapsed 142 s  estimated total 1135 s
+  rows 9216/49152  elapsed 217 s  estimated total 1159 s
+  rows 12288/49152  elapsed 290 s  estimated total 1161 s
+  rows 15360/49152  elapsed 365 s  estimated total 1167 s
+  rows 18432/49152  elapsed 441 s  estimated total 1177 s
+  rows 21504/49152  elapsed 521 s  estimated total 1190 s
+  rows 24576/49152  elapsed 599 s  estimated total 1199 s
+  rows 27648/49152  elapsed 677 s  estimated total 1203 s
+  rows 30720/49152  elapsed 753 s  estimated total 1204 s
+  rows 33792/49152  elapsed 830 s  estimated total 1207 s
+  rows 36864/49152  elapsed 903 s  estimated total 1204 s
+  rows 39936/49152  elapsed 975 s  estimated total 1200 s
+  rows 43008/49152  elapsed 1044 s  estimated total 1193 s
+  rows 46080/49152  elapsed 1112 s  estimated total 1186 s
+  rows 49152/49152  elapsed 1179 s  estimated total 1179 s
+Jind k=3 kappa=0.54 c=-0.08 grid=49152x32768 upper=0.587989779665498 (0x1.2d0cff141753ap-1) lower=0.5872793192278339 (0x1.2cafdffb66c0fp-1) theta_up=0.11878056253004531 g_up=0.46920921713545266 theta_lo=0.11868297271371593 g_lo=0.46859634651411808 undecided_indicators_upper=26 lower=6 seconds_rows=1179 seconds_combine=11 seconds=1195 threads=2
+exact decimal upper sum 0.587989779665497966560198310142729433128981313745880589256514
+exact decimal lower sum 0.587279319227833985368839589380033529299308274005831301872476
+=== 3 0.54 -0.08 14 end 2026-11-26T02:01:15Z exit 0
+=== 3 0.5 0.0 14 start 2026-11-26T02:01:15Z
+jind.py k=3 kappa=0.5 c=0.0 kexp=14 threads=2 numpy 2.3.5 numba 0.62.1 python 3.13.9
+  rows 3072/49152  elapsed 67 s  estimated total 1068 s
+  rows 6144/49152  elapsed 135 s  estimated total 1079 s
+  rows 9216/49152  elapsed 203 s  estimated total 1083 s
+  rows 12288/49152  elapsed 271 s  estimated total 1084 s
+  rows 15360/49152  elapsed 341 s  estimated total 1093 s
+  rows 18432/49152  elapsed 409 s  estimated total 1091 s
+  rows 21504/49152  elapsed 477 s  estimated total 1090 s
+  rows 24576/49152  elapsed 546 s  estimated total 1092 s
+  rows 27648/49152  elapsed 611 s  estimated total 1085 s
+  rows 30720/49152  elapsed 683 s  estimated total 1092 s
+  rows 33792/49152  elapsed 756 s  estimated total 1099 s
+  rows 36864/49152  elapsed 825 s  estimated total 1100 s
+  rows 39936/49152  elapsed 894 s  estimated total 1101 s
+  rows 43008/49152  elapsed 966 s  estimated total 1104 s
+  rows 46080/49152  elapsed 1037 s  estimated total 1106 s
+  rows 49152/49152  elapsed 1106 s  estimated total 1106 s
+Jind k=3 kappa=0.5 c=0.0 grid=49152x32768 upper=0.603589395208566 (0x1.3509ab5144342p-1) lower=0.6028750937396673 (0x1.34ac0b565e9edp-1) theta_up=0.15631104686054706 g_up=0.44727834834801888 theta_lo=0.15618897654614222 g_lo=0.44668611719352513 undecided_indicators_upper=28 lower=28 seconds_rows=1106 seconds_combine=11 seconds=1121 threads=2
+exact decimal upper sum 0.603589395208565932558807456707698640463829916547657948589769
+exact decimal lower sum 0.602875093739667342633829589676463083057034777555037071603420
+=== 3 0.5 0.0 14 end 2026-11-26T02:19:56Z exit 0

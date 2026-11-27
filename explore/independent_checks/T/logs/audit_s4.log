@@ -1,0 +1,11 @@
+machine arm64, numpy 2.3.5, numba 0.62.1, threads 2
+final grid: 2122 level cells, split index 848, used cells 847 + 1274, squares 80142 + 19946, used (square, cell) pairs 93291478; sample 25000 uniform + 5000 stratified, seed 4; enclosure m=2 mz=1 dsub=0.000625
+production cells: 30000 in 93 s, NaN (cell not used by production) 0
+independent cells: 30000 in 981 s (32.7 ms per cell with 2 threads)
+ERRORS: production above upper enclosure 0, independent above upper enclosure 0, lower enclosure above upper 0
+P / Xhi: max 0.993173, median 0.981636; M / Xhi: max 0.993173
+(Xhi - Xlo) / Xhi: median 1.7350e-02, 90th percentile 4.0636e-02, max 1.0000e+00
+|P - M| / M for cells with M > 1e-13 (28363 cells): median 8.169e-12, 99th percentile 1.128e-09, max 2.818e-08; P > M in 0 cells
+sums over the sample (x 4 pi kappa = contribution to T): P 5.449889099140e-06, M 5.449889099213e-06, Xlo 5.456684210433e-06, Xhi 5.545596428238e-06
+  part h=2^-9: cells 20130, max P/Xhi 0.993173, median width 1.570e-02
+  part h=2^-8: cells 9857, max P/Xhi 0.990308, median width 1.895e-02

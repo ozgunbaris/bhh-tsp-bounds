@@ -1,0 +1,15 @@
+machine arm64, python 3.13.9, numpy 2.3.5, numba 0.62.1, threads 2
+sha256 t2_core.py a812edad32a149962dfed5c216b8a85191ce66205b951cef10ff26eecdb37d5c, run_t2.py 53aba98b33f7e3e2cf2b09007ae9569c5ee7054aaf2b08f66353cdc60108853c, tind_core.py d0d149ffc4793dac10d77b175d56a52e50de9eedc71d18abc74685f61e50a0a3
+GRID timing-sample (square slice 0:321296:256 of 321296 squares) kappa=0.54 c=-0.08 h=2^-10 squares=1256 zeta_cells=920 (step 0.000625, first edge 0.0, last edge 0.5750000000000001) levels 0..919: used 919, skipped 1; cells 1154264; d=0.02 rings=192 blocks=256 threads=2
+PROGRESS chunk 1/10 levels 1..100 done (100/919 level cells): partial sum >= 0.00000004903848595811324481133474 (0x1.a53cc562cf077p-25), 10 s
+PROGRESS chunk 2/10 levels 101..200 done (200/919 level cells): partial sum >= 0.000005600301301257545280196258 (0x1.77d4719960620p-18), 25 s
+PROGRESS chunk 3/10 levels 201..300 done (300/919 level cells): partial sum >= 0.00001324275988617317617128710 (0x1.bc5a70f5173f3p-17), 49 s
+PROGRESS chunk 4/10 levels 301..400 done (400/919 level cells): partial sum >= 0.00001808345917136686228312446 (0x1.2f63dda11bcc4p-16), 72 s
+PROGRESS chunk 5/10 levels 401..500 done (500/919 level cells): partial sum >= 0.00002072599480120285274234506 (0x1.5bb97847f947bp-16), 93 s
+PROGRESS chunk 6/10 levels 501..600 done (600/919 level cells): partial sum >= 0.00002203537352451788230007140 (0x1.71b135699fd09p-16), 110 s
+PROGRESS chunk 7/10 levels 601..700 done (700/919 level cells): partial sum >= 0.00002260679509416730949789855 (0x1.7b477212a220fp-16), 124 s
+PROGRESS chunk 8/10 levels 701..800 done (800/919 level cells): partial sum >= 0.00002280552614992169382215044 (0x1.7e9cfd2dec683p-16), 135 s
+PROGRESS chunk 9/10 levels 801..900 done (900/919 level cells): partial sum >= 0.00002284333735405266402145637 (0x1.7f3f6309b9c30p-16), 143 s
+PROGRESS chunk 10/10 levels 901..919 done (919/919 level cells): partial sum >= 0.00002284356271357168354060946 (0x1.7f405ad2ca7eep-16), 144 s
+RESULT T2_lower timing-sample (square slice 0:321296:256 of 321296 squares) kappa=0.54 c=-0.08 h=2^-10 squares=1256 levels 0..919 used=919 cells=1154264 d=0.02 rings=192: 4 pi kappa sum >= 0.00002284356271357168354060946 >= 2.284356271357168e-05 = 0x1.7f405ad2ca7eep-16, seconds 144
+COUNTERS cells 1154264, positive 1137393, strips 5446575, unions 4508317, ring sums 8882991, I7 calls 6157910

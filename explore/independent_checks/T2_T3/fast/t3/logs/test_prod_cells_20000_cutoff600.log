@@ -1,0 +1,5 @@
+20000 random cells of the final grid (seed 20261201); results in runs/prod_cells_20000.jsonl
+[high] cells with both values > 0: 19741; independent/production - 1: min -3.007e-04, 1% 4.890e-13, 10% 1.209e-12, median 4.505e-12, 90% 2.709e-11, 99% 3.796e-06, max 9.397e-06; independent below production in 1 cells; production 0 and independent > 0: 0; independent 0 and production > 0: 29
+[high] time per cell, one thread: production 2.282 ms, independent 0.977 ms, ratio 0.428
+[low] cells with both values > 0: 14762; independent/production - 1: min -3.987e-09, 1% 9.559e-13, 10% 3.108e-12, median 1.099e-11, 90% 2.457e-10, 99% 6.951e-07, max 2.358e-05; independent below production in 1 cells; production 0 and independent > 0: 0; independent 0 and production > 0: 21
+[low] time per cell, one thread: production 0.828 ms, independent 0.356 ms, ratio 0.430

@@ -1,0 +1,2 @@
+cells 800 (tries 994), interval terms 27239 (10018 positive), largest reference - double 3.779e-15 absolute, 7.411e-11 relative (reference > 1e-6); points 3195, point comparisons 325095, smallest Delta** - reference bound -7.93477e-52; failures 0 [48 s]
+PASS

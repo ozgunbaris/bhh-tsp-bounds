@@ -1,0 +1,68 @@
+start 2026-11-25T20:01:39
+=== nice -n 15 python3 -B test_enclosures.py 3000 11 | 2026-11-25T20:01:39
+=== exit 0 | 2026-11-25T20:01:51
+=== nice -n 15 python3 -B automaton_check.py | 2026-11-25T20:01:51
+=== exit 0 | 2026-11-25T20:01:51
+=== nice -n 15 python3 -B test_moments.py 5 6 8 3 12 | 2026-11-25T20:01:51
+=== exit 0 | 2026-11-25T20:01:51
+=== nice -n 15 python3 -B test_moments.py 5 2 4 3 12 | 2026-11-25T20:01:51
+=== exit 0 | 2026-11-25T20:01:51
+=== nice -n 15 python3 -B test_moments.py 5 2 8 3 12 | 2026-11-25T20:01:51
+=== exit 0 | 2026-11-25T20:01:52
+=== nice -n 15 python3 -B test_moments.py 5 3 4 3 12 | 2026-11-25T20:01:52
+=== exit 0 | 2026-11-25T20:01:52
+=== nice -n 15 python3 -B test_moments.py 5 3 8 3 24 | 2026-11-25T20:01:52
+=== exit 0 | 2026-11-25T20:01:52
+=== nice -n 15 python3 -B test_moments.py 5 4 6 3 24 | 2026-11-25T20:01:52
+=== exit 0 | 2026-11-25T20:01:52
+=== nice -n 15 python3 -B compare_order.py ../../../upper/spur_final 2 1 2 2 3 2 3 3 4 2 4 3 4 4 5 1 5 2 5 3 5 4 5 5 | 2026-11-25T20:01:52
+=== exit 0 | 2026-11-25T20:01:53
+=== nice -n 15 python3 -B test_cost_tables.py 5 2 4 3 12 5 --engine --max-entries 200 | 2026-11-25T20:01:53
+=== exit 0 | 2026-11-25T20:02:32
+=== nice -n 15 python3 -B test_cost_tables.py 5 3 8 3 24 4 --engine --max-entries 160 | 2026-11-25T20:02:32
+=== exit 0 | 2026-11-25T20:02:45
+=== nice -n 15 python3 -B test_cost_tables.py 5 2 8 3 12 5 --engine --max-entries 200 | 2026-11-25T20:02:45
+=== exit 0 | 2026-11-25T20:03:25
+=== nice -n 15 python3 -B test_cost_tables.py 5 6 8 3 12 5 --engine --max-entries 120 | 2026-11-25T20:03:25
+=== exit 0 | 2026-11-25T20:04:37
+=== nice -n 15 python3 -B test_spur_check.py 5 2 4 2 2 1 0.1 0.01 256 --engine --rows 8 | 2026-11-25T20:04:37
+=== exit 0 | 2026-11-25T20:04:43
+=== nice -n 15 python3 -B test_spur_check.py 5 3 8 2 2 1 0.2 0.01 256 --engine --rows 10 | 2026-11-25T20:04:43
+=== exit 0 | 2026-11-25T20:05:01
+=== nice -n 15 python3 -B test_spur_check.py 5 6 8 2 2 1 0.1 0.01 256 --engine --rows 14 | 2026-11-25T20:05:01
+=== exit 0 | 2026-11-25T20:06:00
+=== nice -n 15 python3 -B test_vs_engine.py w5_2x4_ke1 --perstate --lower | 2026-11-25T20:06:00
+=== exit 0 | 2026-11-25T20:06:17
+=== nice -n 15 python3 -B test_vs_engine.py w5_2x4_ke2 --perstate --lower | 2026-11-25T20:06:17
+=== exit 0 | 2026-11-25T20:06:35
+=== nice -n 15 python3 -B test_vs_engine.py w5_3x4_ke1 --perstate --lower | 2026-11-25T20:06:35
+=== exit 0 | 2026-11-25T20:07:22
+=== nice -n 15 python3 -B test_vs_engine.py w5_3x4_ke2 --perstate --lower | 2026-11-25T20:07:22
+=== exit 0 | 2026-11-25T20:08:13
+=== nice -n 15 python3 -B test_vs_engine.py w4_3x8_ke2 --perstate --lower | 2026-11-25T20:08:13
+=== exit 0 | 2026-11-25T20:08:56
+=== nice -n 15 python3 -B test_vs_engine.py w4_4x6_ke2 --perstate --lower | 2026-11-25T20:08:56
+=== exit 0 | 2026-11-25T20:09:43
+=== nice -n 15 python3 -B test_vs_engine.py w5_3x4_d3e2 --perstate --lower | 2026-11-25T20:09:43
+=== exit 0 | 2026-11-25T20:10:41
+=== nice -n 15 python3 -B test_vs_engine.py w3_4x6_d2 --perstate --lower | 2026-11-25T20:10:41
+=== exit 0 | 2026-11-25T20:11:12
+=== nice -n 15 python3 -B test_vs_engine.py w5_2x8_ke2_f4 --lower | 2026-11-25T20:11:12
+=== exit 0 | 2026-11-25T20:13:17
+=== nice -n 15 python3 -B test_substitution.py w5_2x4_ke2 | 2026-11-25T20:13:17
+=== exit 0 | 2026-11-25T20:13:34
+=== nice -n 15 python3 -B test_substitution.py w5_3x4_ke1 | 2026-11-25T20:13:34
+=== exit 0 | 2026-11-25T20:14:20
+=== nice -n 15 python3 -B test_substitution.py w4_3x8_ke2 | 2026-11-25T20:14:20
+=== exit 0 | 2026-11-25T20:15:02
+=== nice -n 15 python3 -B test_substitution.py w5_3x4_d3e2 | 2026-11-25T20:15:02
+=== exit 0 | 2026-11-25T20:15:59
+=== nice -n 15 python3 -B test_substitution.py w5_2x8_ke2_f4 --maxonly | 2026-11-25T20:15:59
+=== exit 0 | 2026-11-25T20:18:19
+=== nice -n 15 python3 -B test_negative.py | 2026-11-25T20:18:19
+=== exit 0 | 2026-11-25T20:18:46
+=== nice -n 15 python3 -B time_prod.py 0.004 | 2026-11-25T20:18:46
+=== exit 0 | 2026-11-25T20:20:17
+=== nice -n 15 python3 -B test_job_locally.py bhh_ub_s5_check.nomad /private/tmp/claude-501/-Users-ozgunbaris--claude-spares-spare-BgB8Xc/2b2f81d9-2b68-45b1-a1cc-4b6a343009d5/scratchpad/numba_cache/jobtest | 2026-11-25T20:20:17
+=== exit 0 | 2026-11-25T20:20:41
+end 2026-11-25T20:20:41

@@ -1,0 +1,2 @@
+T3 quadrature estimate with n=8: 0.00153498420402  (high part 0.00148385882185, low part 5.11253821778e-5)  [382 s]
+T3 quadrature estimate with n=10: 0.00153504338486  (high part 0.00148391277508, low part 5.11306097807e-5)  [810 s]

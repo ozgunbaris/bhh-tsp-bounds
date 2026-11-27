@@ -1,0 +1,30 @@
+bootstrap start 2026-11-27T10:00:00Z
+machine x86_64, python 3.12.16, reserved cores 4
+source archive sha256 743e8fe9d298fd9086337315ca02793581636de948290c6327045afbeb8a1ba4
+numpy 2.3.5, numba 0.62.1, llvmlite 0.45.1
+
+=== command: ../explore/independent_checks/W/regress_w.py | start 2026-11-27T10:00:00Z
+kappa=0.5 c=0.0 n=8 q=1 s=4 rmode=0 intervals=0 value_decimal_down=0.00001019837852999081171487059 value_hex=0x1.5633678e6e657p-17 coarse_cells=933 positive=48 fine_cells=924 volume_count=1215920 union_cases=[0, 4, 4, 0, 123, 0] | production 1.0198378529990442e-05 relative excess 3.630e-14 counters equal
+kappa=0.5 c=0.0 n=10 q=2 s=2 rmode=0 intervals=0 value_decimal_down=0.0001406261076914211535876731 value_hex=0x1.26ea11126b4b8p-13 coarse_cells=2169 positive=1020 fine_cells=28279 volume_count=3084452 union_cases=[0, 4, 32, 39, 581, 0] | production 0.0001406261076855294 relative excess 4.190e-11 counters equal
+kappa=0.5 c=0.0 n=16 q=1 s=4 rmode=0 intervals=0 value_decimal_down=0.0001152954383005456727530167 value_hex=0x1.e39588c29f6c0p-14 coarse_cells=13237 positive=3186 fine_cells=13093 volume_count=21041200 union_cases=[0, 4, 81, 1, 2199, 0] | production 0.0001152954383001086 relative excess 3.791e-12 counters equal
+kappa=0.5 c=0.0 n=12 q=3 s=1 rmode=0 intervals=0 value_decimal_down=0.0002201184135726999214439752 value_hex=0x1.cd9f2c66becacp-13 coarse_cells=4134 positive=2588 fine_cells=250524 volume_count=1960864 union_cases=[0, 4, 112, 96, 1286, 0] | production 0.0002201184135684962 relative excess 1.910e-11 counters equal
+kappa=0.5 c=0.0 n=10 q=1 s=4 rmode=1 intervals=96 value_decimal_down=0.00003617232778152153403087305 value_hex=0x1.2f6f7b7fefdedp-15 coarse_cells=2169 positive=228 fine_cells=2137 volume_count=3084452 union_cases=[0, 4, 12, 0, 283, 0] | production 3.617232778151869e-05 relative excess 7.865e-14 counters equal
+kappa=0.54 c=-0.08 n=8 q=1 s=4 rmode=1 intervals=96 value_decimal_down=0.000006789061438026416270196923 value_hex=0x1.c79b2ff89f6f5p-18 coarse_cells=933 positive=728 fine_cells=924 volume_count=1215920 union_cases=[0, 4, 11, 42, 348, 0] | production 6.789061438025167e-06 relative excess 1.840e-13 counters equal
+kappa=0.54 c=-0.08 n=10 q=2 s=2 rmode=1 intervals=96 value_decimal_down=0.00007965211207258469881427239 value_hex=0x1.4e15cdd9a5763p-14 coarse_cells=2169 positive=2123 fine_cells=28279 volume_count=3084452 union_cases=[0, 4, 71, 109, 825, 0] | production 7.965211206806972e-05 relative excess 5.668e-11 counters equal
+kappa=0.52 c=-0.03 n=12 q=1 s=3 rmode=1 intervals=96 value_decimal_down=0.00007748234903591148557749812 value_hex=0x1.44fc09ed97afcp-14 coarse_cells=4134 positive=3415 fine_cells=4058 volume_count=1960864 union_cases=[0, 4, 122, 92, 1398, 0] | production 7.748234903379448e-05 relative excess 2.732e-11 counters equal
+REGRESSION EQUAL
+PRODUCTION REGRESSION PASS: counters equal and relative excess <= 2e-07 on all grids; largest relative excess 5.668e-11
+=== exit code 0 after 1 s | end 2026-11-27T10:00:01Z
+
+=== command: ../explore/independent_checks/W/run_w.py 0.54 -0.08 10 2 2 0.12 2.0 1.03 --chunks 3 --expect-prod 0x1.4e15cdd954209p-14 --limit 2e-7 --label small | start 2026-11-27T10:00:00Z
+W_indep start: machine arm64, python 3.13.9, numpy 2.3.5, numba 0.62.1, threads 4; files wind_core.py f3291262fa2fe9f8, run_w.py f3a66d1ebd5f3649, tind_core.py d0d149ffc4793dac
+PROGRESS chunk 1/3 units 60 coarse_cells 712 positive 692 fine_cells 8896 elapsed 0 s
+PROGRESS chunk 2/3 units 60 coarse_cells 1472 positive 1443 fine_cells 19208 elapsed 0 s
+PROGRESS chunk 3/3 units 60 coarse_cells 2169 positive 2123 fine_cells 28279 elapsed 0 s
+W_indep kappa=0.54 c=-0.08 h=1/10 q=2 s=2 size_intervals=96 (first edge 0.12, ratio 1.03, last edge 2.049061) threads=4 squares=136 rows=34 units=180 coarse_cells=2169 positive=2123 fine_cells=28279 volume=1.204864 volume_count=3084452 union_cases=[0, 4, 71, 109, 825, 0] value_decimal_down=0.0000106250520699896158799866893843 value_double_down=1.0625052069989615e-05 value_hex=0x1.64848097e650bp-17 seconds=0.0 cpu_seconds=0.2 compile_seconds=0 label=small
+COMPARE production V=7.965211206806972e-05 (0x1.4e15cdd954209p-14): W_indep - V = -6.902706e-05, relative -8.666068e-01, limit 2e-7
+ACCEPTANCE PASS: (W_indep - V)/V <= 2e-7 in exact arithmetic, W_indep >= 0
+=== exit code 0 after 1 s | end 2026-11-27T10:00:01Z
+
+disk at end: free 500.0 GB
+bootstrap end 2026-11-27T10:00:01Z, failed commands: 0

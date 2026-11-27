@@ -1,0 +1,6 @@
+T kappa=0.5 c=0.0 h=2^-5 zeta=(0.02,1.03,5.5) d=0.02: paper 0.016390866179766928 (0x1.0c8c468c7e580p-6) exact 0.016423396179856088 (0x1.0d14b75ed4b7ap-6) production 0.01639086617976538 relative difference 9.440e-14
+T kappa=0.5 c=0.0 h=2^-6 zeta=(0.05,1.05,3.0) d=0.05: paper 0.0159736756321858 (0x1.05b6739bfa449p-6) exact 0.015988121214047475 (0x1.05f30a6f48ca2p-6) production 0.015973675632184773 relative difference 6.429e-14
+T kappa=0.555 c=-0.12 h=2^-5 zeta=(0.02,1.03,5.5) d=0.02: paper 0.014069741746205035 (0x1.cd098c54e100ep-7) exact 0.014098025881056431 (0x1.cdf6d00c744adp-7) production 0.014069741746185856 relative difference 1.363e-12
+T kappa=0.555 c=-0.12 h=2^-6 zeta=(0.05,1.05,3.0) d=0.05: paper 0.012823033302303022 (0x1.a42f66559edadp-7) exact 0.01283455798617402 (0x1.a490136794f2cp-7) production 0.012823033302293604 relative difference 7.344e-13
+consistent
+env NUMBA_CACHE_DIR="$SCR/numba_T" PYTHONDONTWRITEBYTECODE=1   nice -n 15    34.71s user 0.29s system 175% cpu 19.955 total

@@ -1,0 +1,70 @@
+pi lower bound of this test: below pi within 1e-50
+CASE kappa=0.54 c=-0.08 h=2^-2 zstep=0.005 zmax=0.3 tstep=0.005
+  G1 pass: 30 upper squares (60 in the disk), weights, delta 0.1767766952966369, q3 1.8518518518518519, 60 levels, 205 bins (reference continues to 230) equal to the reference
+  G2 pass: 930 pairs of the Grid, 3600 ordered pairs as their images (all 3600 ordered pairs), factors [2, 4]: a partition
+  G3 pass: 930 items of length 1: 0 outside the reference interval or with other event counts, failures 0; events 2055 (Grid) / 2055 (reference, same pairs); largest loss below R_lo 3.23e-15 (allowed 1.19e-13)
+  G4 pass: 2670 images besides the pairs: 0 with another event count, 2657 with equal doubles in every level; largest relative difference of a pair sum 3.94e-05; asymmetry of the whole sum A/S = 4.23e-15 (limit 1e-10)
+  G5 pass: usable cells in the bins 206..230: 0
+  G6 pass: default items 30: T = 1.2154186464607263e-07, reference [1.2154186464607298e-07, 1.2154186464607324e-07] widened by eps and A, (T - S_lo)/S_lo = -2.70e-15; scaled 1.0309545785044085e-07; item lengths 1 and 256 agree: True
+  cells 49680000 evaluated by the reference in 17 s; Grid with item length 1 0 s; case 17 s
+CASE kappa=0.5 c=0.0 h=2^-2 zstep=0.01 zmax=0.3 tstep=0.0
+  G1 pass: 30 upper squares (60 in the disk), weights, delta 0.1767766952966369, q3 2.0, 30 levels, 1 bins (reference continues to 1) equal to the reference
+  G2 pass: 930 pairs of the Grid, 3600 ordered pairs as their images (all 3600 ordered pairs), factors [2, 4]: a partition
+  G3 pass: 930 items of length 1: 0 outside the reference interval or with other event counts, failures 0; events 25 (Grid) / 25 (reference, same pairs); largest loss below R_lo 8.60e-16 (allowed 1.55e-14)
+  G4 pass: 2670 images besides the pairs: 0 with another event count, 2669 with equal doubles in every level; largest relative difference of a pair sum 4.13e-15; asymmetry of the whole sum A/S = 2.06e-15 (limit 1e-10)
+  G5 pass: usable cells in the bins 2..1: 0
+  G6 pass: default items 30: T = 1.3126245875020196e-07, reference [1.3126245875020236e-07, 1.3126245875020236e-07] widened by eps and A, (T - S_lo)/S_lo = -2.93e-15; scaled 1.0309329402544193e-07; item lengths 1 and 256 agree: True
+  cells 108000 evaluated by the reference in 0 s; Grid with item length 1 0 s; case 0 s
+CASE kappa=0.54 c=-0.08 h=2^-3 zstep=0.02 zmax=0.3 tstep=0.02
+  G1 pass: 112 upper squares (224 in the disk), weights, delta 0.08838834764831845, q3 1.8518518518518519, 15 levels, 52 bins (reference continues to 58) equal to the reference
+  G2 pass: 12656 pairs of the Grid, 50176 ordered pairs as their images (all 50176 ordered pairs), factors [2, 4]: a partition
+  G3 pass: 12656 items of length 1: 0 outside the reference interval or with other event counts, failures 0; events 106224 (Grid) / 106224 (reference, same pairs); largest loss below R_lo 2.55e-15 (allowed 3.15e-14)
+  G4 pass: 37520 images besides the pairs: 0 with another event count, 32729 with equal doubles in every level; largest relative difference of a pair sum 6.77e-06; asymmetry of the whole sum A/S = 1.48e-14 (limit 1e-10)
+  G5 pass: usable cells in the bins 53..58: 0
+  G6 pass: default items 112: T = 6.4987246105452755e-05, reference [6.4987246105452471e-05, 6.4987246105452593e-05] widened by eps and A, (T - S_lo)/S_lo = 4.41e-15; scaled 5.5124132834319021e-05; item lengths 1 and 256 agree: True
+  G7 pass: run_mind.py on 0..55 and 56..111, sum_mind.py total 0.00005512413283431901785324137 inside the scaled reference interval
+  cells 43653120 evaluated by the reference in 16 s; Grid with item length 1 1 s; case 20 s
+CASE kappa=0.55 c=-0.12 h=2^-3 zstep=0.02 zmax=0.3 tstep=0.03
+  G1 pass: 112 upper squares (224 in the disk), weights, delta 0.08838834764831845, q3 1.8181818181818181, 15 levels, 35 bins (reference continues to 39) equal to the reference
+  G2 pass: 12656 pairs of the Grid, 50176 ordered pairs as their images (all 50176 ordered pairs), factors [2, 4]: a partition
+  G3 pass: 12656 items of length 1: 0 outside the reference interval or with other event counts, failures 0; events 75440 (Grid) / 75440 (reference, same pairs); largest loss below R_lo 2.82e-15 (allowed 2.40e-14)
+  G4 pass: 37520 images besides the pairs: 0 with another event count, 32704 with equal doubles in every level; largest relative difference of a pair sum 2.12e-04; asymmetry of the whole sum A/S = 1.31e-14 (limit 1e-10)
+  G5 pass: usable cells in the bins 36..39: 0
+  G6 pass: default items 112: T = 3.3734573420186604e-05, reference [3.3734573420186475e-05, 3.3734573420186516e-05] widened by eps and A, (T - S_lo)/S_lo = 3.84e-15; scaled 2.9144579207932034e-05; item lengths 1 and 256 agree: True
+  cells 29352960 evaluated by the reference in 12 s; Grid with item length 1 0 s; case 14 s
+CASE kappa=0.5 c=0.0 h=2^-3 zstep=0.01 zmax=0.3 tstep=0.0
+  G1 pass: 112 upper squares (224 in the disk), weights, delta 0.08838834764831845, q3 2.0, 30 levels, 1 bins (reference continues to 1) equal to the reference
+  G2 pass: 12656 pairs of the Grid, 50176 ordered pairs as their images (all 50176 ordered pairs), factors [2, 4]: a partition
+  G3 pass: 12656 items of length 1: 0 outside the reference interval or with other event counts, failures 0; events 28232 (Grid) / 28232 (reference, same pairs); largest loss below R_lo 4.38e-15 (allowed 1.55e-14)
+  G4 pass: 37520 images besides the pairs: 0 with another event count, 33155 with equal doubles in every level; largest relative difference of a pair sum 1.95e-05; asymmetry of the whole sum A/S = 1.30e-14 (limit 1e-10)
+  G5 pass: usable cells in the bins 2..1: 0
+  G6 pass: default items 112: T = 0.00013177751681950266, reference [0.00013177751681950228, 0.00013177751681950228] widened by eps and A, (T - S_lo)/S_lo = 2.87e-15; scaled 0.00010349781968711375; item lengths 1 and 256 agree: True
+  G7 pass: run_mind.py on 0..55 and 56..111, sum_mind.py total 0.0001034978196871137430039655 inside the scaled reference interval
+  cells 1505280 evaluated by the reference in 1 s; Grid with item length 1 0 s; case 4 s
+CASE kappa=0.54 c=-0.08 h=2^-3 zstep=0.005 zmax=0.3 tstep=0.005
+  G1 pass: 112 upper squares (224 in the disk), weights, delta 0.08838834764831845, q3 1.8518518518518519, 60 levels, 205 bins (reference continues to 230) equal to the reference
+  G2 pass: 12656 pairs of the Grid, 50176 ordered pairs as their images (all 50176 ordered pairs), factors [2, 4]: a partition
+  G3 pass: 12656 items of length 1: 0 outside the reference interval or with other event counts, failures 0; events 1994232 (Grid) / 1994232 (reference, same pairs); largest loss below R_lo 8.64e-15 (allowed 1.19e-13)
+  G4 pass: 37520 images besides the pairs: 0 with another event count, 32166 with equal doubles in every level; largest relative difference of a pair sum 7.46e-02; asymmetry of the whole sum A/S = 2.00e-14 (limit 1e-10)
+  G5 pass: usable cells in the bins 206..230: 0
+  G6 pass: default items 112: T = 0.00010143528180958221, reference [0.00010143528180958217, 0.00010143528180958301] widened by eps and A, (T - S_lo)/S_lo = 3.49e-16; scaled 8.6040450759904347e-05; item lengths 1 and 256 agree: True
+  cells 692428800 evaluated by the reference in 275 s; Grid with item length 1 13 s; case 304 s
+CASE kappa=0.54 c=-0.08 h=2^-4 zstep=0.005 zmax=0.3 tstep=0.005 first squares 200..203
+  G1 pass: 428 upper squares (856 in the disk), weights, delta 0.04419417382415922, q3 1.8518518518518519, 60 levels, 205 bins (reference continues to 230) equal to the reference
+  G2 pass: 1812 pairs of the Grid, 7232 ordered pairs as their images (range), factors [2, 4]: a partition
+  G3 pass: 1812 items of length 1: 0 outside the reference interval or with other event counts, failures 0; events 946837 (Grid) / 946837 (reference, same pairs); largest loss below R_lo 1.11e-14 (allowed 1.19e-13)
+  G4 pass: 5420 images besides the pairs: 0 with another event count, 2903 with equal doubles in every level; largest relative difference of a pair sum 4.19e-02; asymmetry of the whole sum A/S = 1.17e-14 (limit 1e-10)
+  G5 pass: usable cells in the bins 206..230: 0
+  G6 pass: default items 8: T = 2.5540168610333133e-05, reference [2.5540168610333303e-05, 2.5540168610333543e-05] widened by eps and A, (T - S_lo)/S_lo = -6.55e-15; scaled 2.1663937640970149e-05; item lengths 1 and 256 agree: True
+  G7 pass: run_mind.py on 200..201 and 202..203, sum_mind.py total 0.00002166393764097014925272645 inside the scaled reference interval
+  cells 99801600 evaluated by the reference in 58 s; Grid with item length 1 6 s; case 86 s
+CASE kappa=0.54 c=-0.08 h=2^-6 zstep=0.005 zmax=0.3 tstep=0.005 first squares 0..0
+  G1 pass: 6528 upper squares (13056 in the disk), weights, delta 0.011048543456039806, q3 1.8518518518518519, 60 levels, 205 bins (reference continues to 230) equal to the reference
+  G2 pass: 13056 pairs of the Grid, 52220 ordered pairs as their images (range), factors [2, 4]: a partition
+  G3 pass: 13056 items of length 1: 0 outside the reference interval or with other event counts, failures 0; events 12179496 (Grid) / 12179496 (reference, same pairs); largest loss below R_lo 1.20e-14 (allowed 1.19e-13)
+  G4 pass: 39164 images besides the pairs: 0 with another event count, 22358 with equal doubles in every level; largest relative difference of a pair sum 2.61e-01; asymmetry of the whole sum A/S = 2.05e-14 (limit 1e-10)
+  G5 pass: usable cells in the bins 206..230: 0
+  G6 pass: default items 51: T = 1.1888996886329109e-07, reference [1.1888996886329228e-07, 1.1888996886329404e-07] widened by eps and A, (T - S_lo)/S_lo = -1.00e-14; scaled 1.0084604024693733e-07; item lengths 1 and 256 agree: True
+  cells 720636000 evaluated by the reference in 578 s; Grid with item length 1 57 s; case 706 s
+8 cases, 1151 s
+ALL PASS

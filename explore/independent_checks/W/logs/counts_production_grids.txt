@@ -1,0 +1,4 @@
+W_indep_counts kappa=0.54 c=-0.08 h=1/100 q=1 s=4 squares=12416 rows=3104 coarse_cells=17354576 fine_cells=17302066 volume=1.338162 volume_count=34256943488 seconds=1.0 cpu_seconds=3.9
+W_indep_counts kappa=0.54 c=-0.08 h=1/100 q=4 s=2 squares=12484 rows=3121 coarse_cells=17520637 fine_cells=4333191587 volume=1.345988 volume_count=551316809108 seconds=18.8 cpu_seconds=74.7
+W_indep_counts kappa=0.54 c=-0.08 h=1/100 q=4 s=2 squares=12484 rows=3121 coarse_cells=17520637 fine_cells=4333191587 volume=1.345988 volume_count=551316809108 seconds=19.5 cpu_seconds=77.7
+W_indep_counts kappa=0.54 c=-0.08 h=1/200 q=2 s=2 squares=49424 rows=12356 coarse_cells=274441887 fine_cells=4332198844 volume=1.345988 volume_count=551316809108 seconds=28.4 cpu_seconds=111.9

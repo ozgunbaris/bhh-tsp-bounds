@@ -1,0 +1,21 @@
+k=3 kappa=0.555 c=-0.12 grid=6x4: exact upper 19.85476576595871681 jind upper excess 9.87e-15, exact lower 0.000088076654706201856285 jind lower deficit 2.41e-14, production excess 5.53e-14  ok
+k=3 kappa=0.54 c=-0.08 grid=6x4: exact upper 19.981074748346975671 jind upper excess 1.07e-14, exact lower 0.0001033476617675945864 jind lower deficit 2.49e-14, production excess 5.06e-14  ok
+k=3 kappa=0.5 c=0.0 grid=6x4: exact upper 20.276600335322486494 jind upper excess 1.02e-14, exact lower 0.000092072761938930973042 jind lower deficit 2.17e-14, production excess 5.25e-14  ok
+k=2 kappa=0.6047 c=-0.0764 grid=6x4: exact upper 14.886851040720061786 jind upper excess 7.53e-15, exact lower 0.000061274228326482005483 jind lower deficit 1.54e-14, production excess 4.89e-14  ok
+k=3 kappa=0.555 c=-0.12 grid=12x8: exact upper 5.4832805473845881862 jind upper excess 8.23e-15, exact lower 0.071442816393932690173 jind lower deficit 6.10e-15, production excess 1.74e-13  ok
+k=3 kappa=0.54 c=-0.08 grid=12x8: exact upper 5.5225008392416100162 jind upper excess 8.11e-15, exact lower 0.080524996716763688709 jind lower deficit 2.70e-04, production excess 1.86e-13  ok
+k=3 kappa=0.5 c=0.0 grid=12x8: exact upper 5.2990021318162783792 jind upper excess 7.91e-15, exact lower 0.092937804876302751025 jind lower deficit 2.29e-04, production excess 1.56e-13  ok
+k=2 kappa=0.6047 c=-0.0764 grid=12x8: exact upper 4.335641034050274009 jind upper excess 7.68e-15, exact lower 0.0327286370107913288 jind lower deficit 5.02e-15, production excess 1.68e-13  ok
+k=3 kappa=0.555 c=-0.12 grid=24x16: exact upper 2.0181138129498758055 jind upper excess 7.75e-15, exact lower 0.18428003921179629787 jind lower deficit 5.66e-15, production excess 6.16e-13  ok
+k=3 kappa=0.54 c=-0.08 grid=24x16: exact upper 2.0926242837409755272 jind upper excess 7.80e-15, exact lower 0.19777660352292008718 jind lower deficit 1.51e-03, production excess 3.40e-13  ok
+k=3 kappa=0.5 c=0.0 grid=24x16: exact upper 2.0521624939564601068 jind upper excess 7.20e-15, exact lower 0.21110859623344072646 jind lower deficit 2.19e-03, production excess 3.00e-13  ok
+k=2 kappa=0.6047 c=-0.0764 grid=24x16: exact upper 1.6483728603970736821 jind upper excess 7.32e-15, exact lower 0.093265592592381105469 jind lower deficit 4.56e-15, production excess 4.11e-13  ok
+k=3 kappa=0.555 c=-0.12 grid=48x32: exact upper 1.0776834254005724853 jind upper excess 7.42e-15, exact lower 0.31279375888577206333 jind lower deficit 2.76e-07, production excess 9.16e-13  ok
+k=3 kappa=0.54 c=-0.08 grid=48x32: exact upper 1.1399066207109202444 jind upper excess 7.26e-15, exact lower 0.33228952047293668302 jind lower deficit 1.54e-03, production excess 6.15e-13  ok
+k=3 kappa=0.5 c=0.0 grid=48x32: exact upper 1.1421211455700217507 jind upper excess 6.42e-15, exact lower 0.34747568929023490685 jind lower deficit 2.19e-03, production excess 6.01e-13  ok
+k=2 kappa=0.6047 c=-0.0764 grid=48x32: exact upper 0.85579899471667682764 jind upper excess 7.18e-15, exact lower 0.1686199848671050915 jind lower deficit 5.48e-15, production excess 9.47e-13  ok
+k=3 kappa=0.555 c=-0.12 grid=96x64: exact upper 0.78214143159725092165 jind upper excess 7.37e-15, exact lower 0.41679695533301282686 jind lower deficit 9.13e-07, production excess 1.16e-12  ok
+k=3 kappa=0.54 c=-0.08 grid=96x64: exact upper 0.81733423223428471415 jind upper excess 7.18e-15, exact lower 0.43862983503107505444 jind lower deficit 6.91e-04, production excess 9.10e-13  ok
+k=3 kappa=0.5 c=0.0 grid=96x64: exact upper 0.83055034954833420171 jind upper excess 6.12e-15, exact lower 0.45518626782020502278 jind lower deficit 9.43e-04, production excess 8.70e-13  ok
+k=2 kappa=0.6047 c=-0.0764 grid=96x64: exact upper 0.57768860748567421107 jind upper excess 7.26e-15, exact lower 0.24154931639201573113 jind lower deficit 6.29e-15, production excess 1.44e-12  ok
+all checks passed

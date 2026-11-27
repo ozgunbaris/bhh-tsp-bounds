@@ -1,0 +1,61 @@
+# Cluster jobs of the independent program for W (written 26 November 2026, not submitted)
+
+Program: `run_w.py` and `wind_core.py` in this folder, with the enclosures of `../T/tind_core.py`, written from `explore/g4_impl/draft_section_groups.tex`, `explore/joint_lemma/prover_B/joint_lemma.tex` (Proposition W and Section W) and Appendix A of `paper/bhh_bounds.tex`. Each job first runs `regress_w.py` (eight small grids against the Mac doubles and against production), then the enumeration of the grid (`--count-only`, under a minute), then the bound.
+
+## Job files
+
+All three were written by `cert/cluster/make_job.py` from this folder with
+
+    BHH_NODE=mlds-deepdish5 \
+    BHH_EXTRA_SOURCES=../explore/independent_checks/T/tind_core.py,../explore/independent_checks/W/wind_core.py,../explore/independent_checks/W/run_w.py,../explore/independent_checks/W/regress_w.py \
+    python3 -I -B ../../../cert/cluster/make_job.py <name> 32 2048 <tag> cluster/<file> <commands>
+
+They share the source archive 743e8fe9d298fd9086337315ca02793581636de948290c6327045afbeb8a1ba4 (14 members: the 10 cert/ files that make_job.py always packs, which are not imported, and the four files above). `job_check.py <job file> [<empty dir>]` prints the members, commands and resources and, with a directory, runs the regression and a small grid from the unpacked archive (`logs/job_check_w2_dryrun.log`: archive members equal to disk, REGRESSION EQUAL, PRODUCTION REGRESSION PASS, exit codes 0). After the change of accept_w.py and test_compare_prod.py on 26 November (neither is in the archive) the three job files have the same sha256 as before and all 14 archive members still equal the files on disk (`logs/job_check_w1_after_fix.log`, `logs/job_check_w2_after_fix.log`, `logs/job_check_w3_after_fix.log`).
+
+| Job | File | Grid (production run) | Main command |
+|---|---|---|---|
+| bhh-indep-w2 | `cluster/bhh_indep_w2.nomad` | grid 2: `run_g4j.py 0.54 -0.08 100 4 2 0.08 2.5 1.015` | `run_w.py 0.54 -0.08 100 4 2 0.08 2.5 1.015 --chunks 40 --expect-prod 0x1.fad1be92ad000p-13 --limit 2e-7 --label grid2` |
+| bhh-indep-w3 | `cluster/bhh_indep_w3.nomad` | grid 3: `run_g4j.py 0.54 -0.08 200 2 2 0.08 2.5 1.015` | `run_w.py 0.54 -0.08 200 2 2 0.08 2.5 1.015 --chunks 40 --label grid3` |
+| bhh-indep-w1 | `cluster/bhh_indep_w1.nomad` | grid 1: `run_g4j.py 0.54 -0.08 100 4 2 0.12 2.0 1.03` | `run_w.py 0.54 -0.08 100 4 2 0.12 2.0 1.03 --chunks 40 --expect-prod 0x1.f0c231044750ap-13 --limit 2e-7 --label grid1` |
+
+Resources: mlds-deepdish5, 32 cores, 2,048 MB (peak resident memory on the Mac 133 MB for n = 50, q = 2). For 16 cores, change only the line `cores = 32`; NUMBA_NUM_THREADS follows the reserved cores and the result does not depend on the thread count or on `--chunks` (checked with 1, 2, 3 and 4 threads and with 1, 3 and 7 chunks on the Mac). Every `nomad job run` needs the user's approval under the cluster rules. Grid 3 has no `--expect-prod`, because the production run of grid 3 had not finished at the snapshot of 13:36 UTC; its acceptance uses `accept_w.py` with the production log.
+
+## Run times (estimate)
+
+Method: on the Mac (4 threads, nice 15, another agent running) both programs ran the same grids: n = 25, q = 4, s = 2 and n = 50, q = 2, s = 2 with 232 intervals, and n = 25, q = 4, s = 2 with 96 intervals. A fit cpu = A x (fine cells) + B x (coarse cells) gives A = 36.6 us and B = 259 us for production and A = 17.1 us and B = 84 us for this program (232 intervals). Production took 228,488 cpu seconds for grid 2 on the node, 1.40 times its Mac fit; the same factor gives the node cpu time of this program. Wall time = cpu / (threads x u), with u = 0.75 to 0.95 for 16 threads and 0.6 to 0.9 for 32 threads (24 physical cores, other jobs on the node), 0.5 to 0.8 for 48 threads.
+
+| Grid | Production on the node (read) | This program, node cpu | 16 threads | 32 threads | 48 threads |
+|---|---|---|---|---|---|
+| 1 (96 intervals) | 28,100 s on 6 threads, cpu 133,198 s | 58,900 s | 1.1 to 1.4 h | 0.6 to 0.9 h | 0.4 to 0.7 h |
+| 2 (232 intervals) | 49,761 s on 6 threads, cpu 228,488 s | 106,000 s | 1.9 to 2.5 h | 1.0 to 1.5 h | 0.8 to 1.2 h |
+| 3 (232 intervals) | running; about 19.5 h on 6 threads (estimate from the fit), so an end near 20:45 UTC on 26 November | 136,000 s | 2.5 to 3.2 h | 1.3 to 2.0 h | 1.0 to 1.6 h |
+
+Add about 1 minute per job for pip, compilation, the regression and the enumeration.
+
+## Acceptance rules
+
+Check with `python3 -I -B accept_w.py <saved stdout> <production log> <n> <q> <s> <r_first> <r_last> <ratio> --archive 743e8fe9d298fd9086337315ca02793581636de948290c6327045afbeb8a1ba4 --cores 32`. It prints R1 to R5, then min(W_indep, W_prod) rounded down to ten decimals, then "ACCEPTANCE PASS" or "ACCEPTANCE FAIL" (exit code 3). The production log is the stdout of bhh-g4j-c08 (for grids 1 and 2 the snapshot `production_log_bhh-g4j-c08_snapshot_2026-11-26T1336Z.txt` suffices).
+
+Every value comparison in accept_w.py is two-sided: |W_indep - W_prod| <= 2e-7 W_prod in exact rational arithmetic, where W_indep is the printed exact decimal (rounded down) and W_prod the production double. The checks inside the job archive (regress_w.py and the `--expect-prod` check of run_w.py) test only the upper side W_indep - W_prod <= 2e-7 W_prod, so their PASS lines are required but do not decide the acceptance. The review of 26 November found this gap with its mutant m37: dropping the orbit factor leaves every counter equal and W about 85 percent below production, and both regress_w.py and the previous accept_w.py passed it. On ten assembled job logs (`test_accept_w.py`, `logs/test_accept_w.log`) the current accept_w.py fails the real outputs of m37 (R2 and R5) and values 3e-7 below and above production (R5), and it passes the real outputs of the unmodified program and a value 1e-7 below production; the previous version printed ACCEPTANCE PASS in 9 of the 10 cases, all except the value 3e-7 above production. The archive was left unchanged (Option 1 of the review), so the three job files stay valid.
+
+1. Header and exit codes (R1): "source archive sha256 743e8fe9d298fd9086337315ca02793581636de948290c6327045afbeb8a1ba4", "reserved cores 32", "numpy 2.3.5, numba 0.62.1"; three commands, each followed by "=== exit code 0"; the log ends with "failed commands: 0"; the allocation has no restart.
+2. Regression (R2): eight lines "kappa=... counters equal", then "REGRESSION EQUAL" (expected: the program has no fastmath and no libm calls other than sqrt and ldexp, and jind gave bit-identical doubles on arm64 and x86_64; a difference requires a written explanation) and "PRODUCTION REGRESSION PASS: counters equal and relative excess <= 2e-07 on all grids; largest relative excess 5.668e-11" (required). accept_w.py also reads the eight lines itself: their counters and printed production doubles must equal the table PROD of regress_w.py, and each value must satisfy |W_indep - W_prod| <= 2e-7 W_prod (on the Mac the eight differences are 3.6e-14 to 5.7e-11).
+3. Enumeration line, exactly up to " seconds=":
+   - grids 1 and 2: `W_indep_counts kappa=0.54 c=-0.08 h=1/100 q=4 s=2 squares=12484 rows=3121 coarse_cells=17520637 fine_cells=4333191587 volume=1.345988 volume_count=551316809108` (equal to the production counters of grids 1 and 2);
+   - grid 3: `W_indep_counts kappa=0.54 c=-0.08 h=1/200 q=2 s=2 squares=49424 rows=12356 coarse_cells=274441887 fine_cells=4332198844 volume=1.345988 volume_count=551316809108` (Mac run; the production line of grid 3 must show coarse_cells=274441887 fine_cells=4332198844 volume=1.345988).
+4. Main line (R3): 40 PROGRESS lines, the last beginning "PROGRESS chunk 40/40 units 3305" (grids 1, 2) or "PROGRESS chunk 40/40 units 25722" (grid 3), then one line beginning
+   - grid 2: `W_indep kappa=0.54 c=-0.08 h=1/100 q=4 s=2 size_intervals=232 (first edge 0.08, ratio 1.015, last edge 2.530532) threads=32 squares=12484 rows=3121 units=132206 coarse_cells=17520637`
+   - grid 1: the same with `size_intervals=96 (first edge 0.12, ratio 1.03, last edge 2.049061)`
+   - grid 3: `W_indep kappa=0.54 c=-0.08 h=1/200 q=2 s=2 size_intervals=232 (first edge 0.08, ratio 1.015, last edge 2.530532) threads=32 squares=49424 rows=12356 units=1028904 coarse_cells=274441887`
+5. Counters equal to production (R4): positive, fine_cells, volume and union_cases of the main line equal those of the production line. Grids 1 and 2: positive=17493392 fine_cells=4333191587 volume=1.345988 union_cases=[0, 4, 1004225, 9225, 4252458, 0].
+6. Value (R5): W_prod > 0, W_indep >= 0, value_hex at or below value_decimal_down, and |W_indep - W_prod| <= 2e-7 W_prod in exact rational arithmetic. For grids 1 and 2 run_w.py also prints its own comparison in the job: "COMPARE production V=0.00024167028148769365 (0x1.fad1be92ad000p-13): ..." and "ACCEPTANCE PASS: (W_indep - V)/V <= 2e-7 in exact arithmetic, W_indep >= 0" (grid 2), or V=0.0002368729402712283 (0x1.f0c231044750ap-13) (grid 1). That line tests the upper side only; m37 printed it with a relative difference of -0.867 (`logs/acceptcheck/m37_n10.out`).
+
+Why 2e-7 on both sides: both programs evaluate the same cell sum, so a correct pair differs by rounding and enclosure width only.
+- Upper side (W_indep above W_prod). (a) Every running sum rounds each addition down, which loses at most one unit in the last place per addition: for one running sum over all coarse cells at most (number of coarse cells) x 2^-52, that is 3.9e-9 (grids 1, 2) and 6.1e-8 (grid 3) relative. (b) Near internal tangency of two enlarged disks the arccosine form of eq. (lens) loses up to about the square root of 2^-52 relative in the lens area: production's area bounds were up to 8.6e-9 relative above this program's and its cell values up to 7.2e-8 below (test_compare_prod.py, part (b)); the code review g4_rev2_code (R3) found up to 2.7e-8 in the lens area. (a) plus (b) stays below 2e-7.
+- Lower side (W_indep below W_prod). Along the path from a fine-cell term to a unit sum this program rounds at most q^4 + 1 times in S[t] (S[t] = dn(S[t] + dn(M_F r))), at most 233 times in the sum over the size intervals and at most 2n times in the sum over l, each time by at most 1.5 units in the last place, and it adds the unit sums exactly. That is at most 690 x 1.5 x 2^-52 = 2.3e-13 relative for grid 2 (554 roundings for grid 1, 650 for grid 3). Rounding inside production only lowers W_prod. In the compared fine cells this program's values were at most 9.9e-13 relative below production's (17,712 cells in part (b), 18,000 random cells of grids 1 to 3 in part (c)), and on all 29 compared grids with a positive value W_indep was above W_prod. A correct pair therefore stays within about 1e-12 below production, 2e5 times inside the limit.
+
+The Mac tests compare in the same way: test_compare_prod.py fails when a whole sum, a cell value or an area bound differs from production by more than 2e-7 relative in either direction. With the single-line changes of m37 and m11 rebuilt by `mutcheck/make_mutants.py`, it fails 26 of 26 grids with a positive value for m37 (counters equal, -0.82 to -0.87) and, for m11, 23 grids in part (a) (9 of them with equal counters) and 134 cells in part (b) (`logs/mutcheck_m37_test_compare_prod.log`, `logs/mutcheck_m11_test_compare_prod.log`). The previous one-sided version (sha256 1de114bf...) printed PASS with 0 failures on m37 (`logs/mutcheck_m37_test_compare_prod_one_sided.log`).
+
+Expected values (outside the acceptance rules): W_indep - W_prod between 0 and 1e-10 relative. On the 36 grids compared through the production interface (n from 4 to 50, 29 of them with a positive value) the excess was 2.6e-14 to 5.7e-11, largest on grids with tangent cells (`logs/test_compare_prod.log`); among them n = 25, q = 4 and n = 50, q = 2 with 232 intervals gave 1.6e-11 and 8.5e-12. On n = 100, q = 1, s = 4 with 96 intervals (production line of the Mac in `explore/g4j_final/run_h100_q1_s4_A_2.out`) all counters were equal and the excess was 2.4e-11 (`logs/run_h100_q1_s4.txt`). On 18,000 random fine cells of grids 1, 2 and 3 (seeds 1 and 20261126) the cell excess was 1.0e-13 to 4.3e-12.
+
+The paper can state min(W_indep, W_prod) rounded down (accept_w.py prints it with ten decimals); it is a lower bound of W when either program is correct.

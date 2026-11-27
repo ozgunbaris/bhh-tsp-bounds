@@ -1,0 +1,5 @@
+h = 2^-10: 321296 squares (paper: 321296)
+h = 2^-9: 80142 squares (paper: 80142)
+T2  kxy=3: cell sum np.float64(0.0026896847472478104)  production routine 0.002689684747247791  rel diff 7.26e-15
+T3 high kxy=3: cell sum np.float64(0.0004580414217781177)  production routine 0.0004580414217781149  rel diff 6.15e-15
+T3 low kxy=3: cell sum np.float64(1.81660355953967e-06)  production routine 1.8166035595396485e-06  rel diff 1.19e-14

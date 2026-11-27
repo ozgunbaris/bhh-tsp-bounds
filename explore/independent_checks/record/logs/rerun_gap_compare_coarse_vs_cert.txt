@@ -1,0 +1,15 @@
+ lev   cand    pos               prod b_j  mine L_j - prod  U_j(A) - prod tail prod/mine-1
+   1  12256  12256|  7225   7225 8.601510878416308e-03 +1.043e-11 +1.461e-11 +1.53e-08
+   2   7225   7225|  7059   7059 7.063756738027598e-03 +7.271e-12 +1.010e-11 +7.99e-09
+   3   7059   7059|  6912   6912 5.826865451902183e-03 +6.143e-12 +8.512e-12 +4.37e-09
+   4   6912   6912|  6812   6812 4.815852139786090e-03 +4.771e-12 +6.597e-12 +7.99e-09
+   5   6812   6812|  6678   6678 3.995452983377020e-03 +4.052e-12 +5.590e-12 +4.37e-09
+  20   4946   4946|  4843   4843 2.254007292665058e-04 +2.248e-13 +3.069e-13 +1.31e-08
+  40   2730   2730|  2640   2640 2.487993617007529e-06 +3.214e-15 +4.253e-15 +1.09e-08
+  60    868    868|   782    782 1.064924318020203e-08 +1.401e-17 +1.896e-17 +1.60e-08
+  72     79     79|    42     42 1.103654344093734e-11 +7.666e-20 +1.030e-19 +1.46e-09
+  73     42     42|     3      3 1.538302653551083e-12 +4.051e-21 +5.676e-21 +1.60e-08
+  74      3      3|     0      0 0.000000000000000e+00 +0.000e+00 +1.482e-323 +1.46e-09
+levels 74; errors 0; levels with differing counts 0 (first None); levels with production b_j above the independent lower bound 0; max relative difference of b_j 6.95e-09
+production total (recomputed from its b_j, rounded down) 0.0003861445146136201
+independent lower bound after the same levels np.float64(0.0003861445150222726), upper bound on the same cells np.float64(0.0003861445151787049), upper bound on the superset np.float64(0.00038614453482963283)

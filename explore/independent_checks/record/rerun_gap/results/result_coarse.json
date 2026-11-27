@@ -1,0 +1,14 @@
+{
+ "tag": "coarse",
+ "hexp": 6,
+ "schedule": "1/128",
+ "hfexp": 6,
+ "lower": 0.0003861445150222726,
+ "lower_hex": "0x1.94e6e1044d77cp-12",
+ "upper_same_cells": 0.0003861445151787049,
+ "upper_superset": 0.00038614453482963283,
+ "lower_superset": 0.00038614453467300687,
+ "exact_lower_sum": 0.0003861445150222763,
+ "levels": 74,
+ "seconds": 40.03476905822754
+}

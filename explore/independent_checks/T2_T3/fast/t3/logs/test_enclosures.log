@@ -1,0 +1,8 @@
+constants: 0 failures
+atan: 8660 arguments, 0 failures so far, largest relative width 1.991e-15, median 3.747e-16
+atan2_iv: 4000 boxes, 0 failures so far, largest relative width 5.720e-15
+Gamma(9/2), Gamma(11/2): 4014 arguments, I9/I11: 4000 cases, 0 failures so far; largest relative widths (x < 700) 4.603e-14, 3.825e-14; I9 (values above 1e-250) 4.680e-13
+pair_geom: 4000 pairs, 0 failures so far, largest absolute width of phi 5.462e-14
+free_angle: 4000 cases, 0 failures so far, largest absolute width 2.487e-14
+lam_hat: 12000 cases, union_hi: 4000, ring_lo: 12000; 0 failures so far; lam_hat largest absolute width 6.484e-14 (median 1.033e-15), relative width for areas above 1e-6 1.720e-08 (median 5.441e-14); union_hi relative excess median 2.906e-15, max 1.512e-14
+ALL PASS

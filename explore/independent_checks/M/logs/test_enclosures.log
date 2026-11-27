@@ -1,0 +1,10 @@
+1 exp_neg: 8010 arguments, failures so far 0, max relative width 1.108e-15
+2 gamma_inc: 1258 arguments x 8 orders, failures so far 0, max relative width 6.352e-13
+3 size integrals: 8000 cases, failures so far 0, max relative width 1.723e+11
+4 atan2_iv: 4000 vectors, failures so far 0, max relative width 2.673e-15
+5 acos_lo/hi: 6503 arguments, failures so far 0, max absolute width 3.109e-15
+6 union_test: 7000 unions, failures so far 0, max relative width 3.033e-09, median 5.878e-15; reference areas from the strip integral (guard): 0
+7 msum: 200 cases x 2 directions, failures so far 0
+8 degenerate unions: 12810 unions, failures so far 0, max relative width 4.776e-01, median 1.127e-14; union_info differs from the strip integral in 337 (information)
+failures 0; 224 s
+ALL PASS

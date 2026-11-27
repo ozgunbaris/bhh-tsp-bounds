@@ -1,0 +1,23 @@
+job file sha256 27ccf0c0a7a03243052b407e2a5ac2bcf97d6691db07213231fd7df0488dd7f2
+archive sha256 743e8fe9d298fd9086337315ca02793581636de948290c6327045afbeb8a1ba4 (header: 743e8fe9d298fd9086337315ca02793581636de948290c6327045afbeb8a1ba4)
+  verified.py                                            30039 bytes sha256 0d70b4f55b97e24f  equal to the file on disk
+  verified_ext.py                                        22418 bytes sha256 cdaed315e36a2d57  equal to the file on disk
+  verified_union.py                                      16572 bytes sha256 614d6f9541301ae6  equal to the file on disk
+  verified_ext_u.py                                      11001 bytes sha256 9a50d8710a731956  equal to the file on disk
+  verified_ext_u2.py                                      6907 bytes sha256 8f643da5ab93d699  equal to the file on disk
+  run_ext.py                                              2490 bytes sha256 ca0143a91ddc20a8  equal to the file on disk
+  run_ext_u.py                                            3461 bytes sha256 e94075cd109164de  equal to the file on disk
+  run_ext_u2.py                                           2983 bytes sha256 3dd0eb1afeb76d79  equal to the file on disk
+  regress_u.py                                            2014 bytes sha256 3b5cd24a1273670e  equal to the file on disk
+  regress_u2.py                                           2744 bytes sha256 1733b5f261ada5ef  equal to the file on disk
+  ../explore/independent_checks/T/tind_core.py           23172 bytes sha256 d0d149ffc4793dac  equal to the file on disk
+  ../explore/independent_checks/W/wind_core.py           47091 bytes sha256 49d12605dc992f33  equal to the file on disk
+  ../explore/independent_checks/W/run_w.py               11728 bytes sha256 f3a66d1ebd5f3649  equal to the file on disk
+  ../explore/independent_checks/W/regress_w.py            4894 bytes sha256 81534c0e0b1fb3f7  equal to the file on disk
+command: ../explore/independent_checks/W/regress_w.py
+command: ../explore/independent_checks/W/run_w.py 0.54 -0.08 100 4 2 0.12 2.0 1.03 --count-only
+command: ../explore/independent_checks/W/run_w.py 0.54 -0.08 100 4 2 0.12 2.0 1.03 --chunks 40 --expect-prod 0x1.f0c231044750ap-13 --limit 2e-7 --label grid1
+cores  = 32
+memory = 2048
+node: value     = "mlds-deepdish5"
+ARCHIVE MEMBERS EQUAL TO DISK

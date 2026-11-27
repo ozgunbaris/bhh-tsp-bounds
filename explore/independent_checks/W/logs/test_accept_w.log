@@ -1,0 +1,16 @@
+G2_rel_plus_5.7e-11          (largest excess seen on small grids): new accept_w.py PASS (exit 0; R1=PASS R2=PASS R3=PASS R4=PASS R5=PASS; R5 relative 5.668000e-11); old accept_w.py PASS (exit 0)
+G2_rel_minus_0.8457          (value of the mutant m37 relative to production): new accept_w.py FAIL (exit 3; R1=PASS R2=PASS R3=PASS R4=PASS R5=FAIL; R5 relative -8.457000e-01); old accept_w.py PASS (exit 0)
+    R2 regression against production: PASS 8 lines with counters equal to PROD of regress_w.py 81534c0e0b1fb3f7, (W_indep - W_prod)/W_prod from 3.630e-14 to 5.668e-11, limit L = 2e-07 on both sides; REGRESSION EQUAL
+    R5 value: FAIL W_indep (decimal) = 0.0000372897244335511302004704248247, W_prod = 0.00024167028148769365 (0x1.fad1be92ad000p-13), W_indep - W_prod = -2.043806e-04, relative -8.457000e-01, limit -2e-7 to +2e-7; double of W_indep at or below its decimal: True
+G2_rel_plus_3e-7             (above the upper limit): new accept_w.py FAIL (exit 3; R1=PASS R2=PASS R3=PASS R4=PASS R5=FAIL; R5 relative 3.000000e-07); old accept_w.py FAIL (exit 3)
+G2_rel_minus_3e-7            (below the lower limit): new accept_w.py FAIL (exit 3; R1=PASS R2=PASS R3=PASS R4=PASS R5=FAIL; R5 relative -3.000000e-07); old accept_w.py PASS (exit 0)
+G2_rel_minus_1e-7            (inside the lower limit): new accept_w.py PASS (exit 0; R1=PASS R2=PASS R3=PASS R4=PASS R5=PASS; R5 relative -1.000000e-07); old accept_w.py PASS (exit 0)
+G2_regression_of_m37         (regression lines of m37 (85 percent low, counters equal)): new accept_w.py FAIL (exit 3; R1=PASS R2=FAIL R3=PASS R4=PASS R5=PASS; R5 relative 5.668000e-11); old accept_w.py PASS (exit 0)
+G2_regression_line_missing   (seven of the eight regression lines): new accept_w.py FAIL (exit 3; R1=PASS R2=FAIL R3=PASS R4=PASS R5=PASS; R5 relative 5.668000e-11); old accept_w.py PASS (exit 0)
+E_unmodified_n10             (real output of the program): new accept_w.py PASS (exit 0; R1=PASS R2=PASS R3=PASS R4=PASS R5=PASS; R5 relative 5.668367e-11); old accept_w.py PASS (exit 0)
+E_m37_n10                    (real output of the mutant m37): new accept_w.py FAIL (exit 3; R1=PASS R2=FAIL R3=PASS R4=PASS R5=FAIL; R5 relative -8.666068e-01); old accept_w.py PASS (exit 0)
+    R2 regression against production: FAIL line 1: (W_indep - W_prod)/W_prod = -8.457e-01 outside [-L, L]; line 2: (W_indep - W_prod)/W_prod = -8.676e-01 outside [-L, L]; line 3: (W_indep - W_prod)/W_prod = -8.715e-01 outside [-L, L]; line 4: (W_indep - W_prod)/W_prod = -8.702e-01 outside [-L, L]; line 5: (W_indep - W_prod)/W_prod = -8.631e-01 outside [-L, L]; line 6: (W_indep - W_prod)/W_prod = -8.52
+    R5 value: FAIL W_indep (decimal) = 0.0000106250520699896158799866893843, W_prod = 7.965211206806972e-05 (0x1.4e15cdd954209p-14), W_indep - W_prod = -6.902706e-05, relative -8.666068e-01, limit -2e-7 to +2e-7; double of W_indep at or below its decimal: True
+E_m37_main_only_n10          (regression of the program, main run of m37): new accept_w.py FAIL (exit 3; R1=PASS R2=PASS R3=PASS R4=PASS R5=FAIL; R5 relative -8.666068e-01); old accept_w.py PASS (exit 0)
+cases 10, unexpected verdicts 0
+PASS

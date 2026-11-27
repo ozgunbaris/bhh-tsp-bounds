@@ -1,0 +1,84 @@
+bootstrap start 2026-11-26T04:34:00Z
+machine x86_64, python 3.12.16, reserved cores 6
+source archive sha256 b5174f29f622f0ae4fa7c687c697e381f45ae2fd4c52c827733edf1f08a672b1
+numpy 2.3.5, numba 0.62.1, llvmlite 0.45.1
+
+=== command: ../explore/independent_checks/J/jind.py 3 0.54 -0.08 10 --chunks 1 | start 2026-11-26T04:34:05Z
+jind.py k=3 kappa=0.54 c=-0.08 kexp=10 threads=6 numpy 2.3.5 numba 0.62.1 python 3.12.16
+  rows 3072/3072  elapsed 2 s  estimated total 2 s
+Jind k=3 kappa=0.54 c=-0.08 grid=3072x2048 upper=0.5933641415303353 (0x1.2fcd6cbcfbdb1p-1) lower=0.5819970019698799 (0x1.29fb82d3a94f2p-1) theta_up=0.11951507676176332 g_up=0.47384906476857197 theta_lo=0.11795363194638592 g_lo=0.464043370023494 undecided_indicators_upper=6 lower=2 seconds_rows=2 seconds_combine=1 seconds=8 threads=6
+exact decimal upper sum 0.593364141530335315097957758689069534482941549934538261546758
+exact decimal lower sum 0.581997001969879927620889031895486235912024338188810538277204
+=== exit code 0 after 8 s | end 2026-11-26T04:34:13Z
+
+=== command: ../explore/independent_checks/J/jind.py 3 0.54 -0.08 16 --chunks 64 | start 2026-11-26T04:34:13Z
+jind.py k=3 kappa=0.54 c=-0.08 kexp=16 threads=6 numpy 2.3.5 numba 0.62.1 python 3.12.16
+  rows 3072/196608  elapsed 74 s  estimated total 4739 s
+  rows 6144/196608  elapsed 156 s  estimated total 4991 s
+  rows 9216/196608  elapsed 241 s  estimated total 5148 s
+  rows 12288/196608  elapsed 328 s  estimated total 5253 s
+  rows 15360/196608  elapsed 417 s  estimated total 5337 s
+  rows 18432/196608  elapsed 507 s  estimated total 5403 s
+  rows 21504/196608  elapsed 597 s  estimated total 5458 s
+  rows 24576/196608  elapsed 688 s  estimated total 5504 s
+  rows 27648/196608  elapsed 780 s  estimated total 5544 s
+  rows 30720/196608  elapsed 872 s  estimated total 5578 s
+  rows 33792/196608  elapsed 964 s  estimated total 5608 s
+  rows 36864/196608  elapsed 1054 s  estimated total 5621 s
+  rows 39936/196608  elapsed 1144 s  estimated total 5633 s
+  rows 43008/196608  elapsed 1235 s  estimated total 5646 s
+  rows 46080/196608  elapsed 1330 s  estimated total 5676 s
+  rows 49152/196608  elapsed 1421 s  estimated total 5685 s
+  rows 52224/196608  elapsed 1512 s  estimated total 5694 s
+  rows 55296/196608  elapsed 1604 s  estimated total 5702 s
+  rows 58368/196608  elapsed 1695 s  estimated total 5710 s
+  rows 61440/196608  elapsed 1787 s  estimated total 5717 s
+  rows 64512/196608  elapsed 1889 s  estimated total 5757 s
+  rows 67584/196608  elapsed 1980 s  estimated total 5761 s
+  rows 70656/196608  elapsed 2072 s  estimated total 5766 s
+  rows 73728/196608  elapsed 2164 s  estimated total 5769 s
+  rows 76800/196608  elapsed 2255 s  estimated total 5774 s
+  rows 79872/196608  elapsed 2347 s  estimated total 5778 s
+  rows 82944/196608  elapsed 2439 s  estimated total 5782 s
+  rows 86016/196608  elapsed 2531 s  estimated total 5786 s
+  rows 89088/196608  elapsed 2623 s  estimated total 5789 s
+  rows 92160/196608  elapsed 2715 s  estimated total 5793 s
+  rows 95232/196608  elapsed 2807 s  estimated total 5796 s
+  rows 98304/196608  elapsed 2900 s  estimated total 5799 s
+  rows 101376/196608  elapsed 2992 s  estimated total 5803 s
+  rows 104448/196608  elapsed 3084 s  estimated total 5806 s
+  rows 107520/196608  elapsed 3177 s  estimated total 5809 s
+  rows 110592/196608  elapsed 3270 s  estimated total 5812 s
+  rows 113664/196608  elapsed 3362 s  estimated total 5815 s
+  rows 116736/196608  elapsed 3455 s  estimated total 5819 s
+  rows 119808/196608  elapsed 3548 s  estimated total 5822 s
+  rows 122880/196608  elapsed 3641 s  estimated total 5825 s
+  rows 125952/196608  elapsed 3733 s  estimated total 5827 s
+  rows 129024/196608  elapsed 3826 s  estimated total 5830 s
+  rows 132096/196608  elapsed 3918 s  estimated total 5832 s
+  rows 135168/196608  elapsed 4011 s  estimated total 5834 s
+  rows 138240/196608  elapsed 4103 s  estimated total 5836 s
+  rows 141312/196608  elapsed 4196 s  estimated total 5838 s
+  rows 144384/196608  elapsed 4289 s  estimated total 5840 s
+  rows 147456/196608  elapsed 4382 s  estimated total 5843 s
+  rows 150528/196608  elapsed 4475 s  estimated total 5845 s
+  rows 153600/196608  elapsed 4568 s  estimated total 5847 s
+  rows 156672/196608  elapsed 4662 s  estimated total 5850 s
+  rows 159744/196608  elapsed 4755 s  estimated total 5852 s
+  rows 162816/196608  elapsed 4848 s  estimated total 5854 s
+  rows 165888/196608  elapsed 4941 s  estimated total 5855 s
+  rows 168960/196608  elapsed 5033 s  estimated total 5857 s
+  rows 172032/196608  elapsed 5126 s  estimated total 5858 s
+  rows 175104/196608  elapsed 5219 s  estimated total 5860 s
+  rows 178176/196608  elapsed 5312 s  estimated total 5861 s
+  rows 181248/196608  elapsed 5405 s  estimated total 5863 s
+  rows 184320/196608  elapsed 5498 s  estimated total 5864 s
+  rows 187392/196608  elapsed 5590 s  estimated total 5865 s
+  rows 190464/196608  elapsed 5683 s  estimated total 5867 s
+  rows 193536/196608  elapsed 5776 s  estimated total 5868 s
+  rows 196608/196608  elapsed 5869 s  estimated total 5869 s
+Jind k=3 kappa=0.54 c=-0.08 grid=196608x131072 upper=0.5877231542406642 (0x1.2cea0c9d21988p-1) lower=0.5875455390019468 (0x1.2cd2c4d5d91dap-1) theta_up=0.11874395683865455 g_up=0.46897919740200961 theta_lo=0.11871955938501765 g_lo=0.46882597961692929 undecided_indicators_upper=14 lower=8 seconds_rows=5869 seconds_combine=35 seconds=5910 threads=6
+exact decimal upper sum 0.587723154240664128133051480079077313769993415269870176203475
+exact decimal lower sum 0.587545539001946926551704900966306592115927242479348794000246
+=== exit code 0 after 5910 s | end 2026-11-26T06:12:43Z
+bootstrap end 2026-11-26T06:12:43Z, failed commands: 0
