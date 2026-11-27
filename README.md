@@ -81,8 +81,10 @@ folders by these names.
   them `cert/certificate.py`, which four cited tests of `cert` import); no production routine, runner or
   second-program runner imports it.
 - The commands use plain `python3`, as the paper does.
-  Under `python3 -I` Python leaves the folder of the script off `sys.path`, and 173 of the 333 Python files of the
-  record import a module of their own folder, so such a run stops at that import.
+  Under `python3 -I` Python leaves the folder of the script off `sys.path`, so a script that imports a module of its
+  own folder stops at that import unless it puts that folder on `sys.path` itself.
+  Of the 333 Python files of the record, 218 contain an `import` or `from ... import` statement that names a `.py`
+  file of their own folder (static count with the module `ast`; 207 of them at the top level of the file).
   `python3 -B -E -s` keeps the folder of the script on `sys.path`, writes no bytecode and ignores the `PYTHON*`
   variables and the user site folder.
 - `NUMBA_NUM_THREADS` sets the number of threads.
@@ -214,6 +216,23 @@ python3 regress_deg.py                                     # digest 8d2df7b82c5d
 On x86-64, `regress_deg.py` prints another digest, because five of its union lines change: the Mac computes the radii
 0.2 + 1.4u of the disks with one fused multiply-add (Section S5 of the supplement).
 
+Tests whose outputs the supplement names, in `cert`:
+
+```sh
+R=../explore/review_tour/lower-computations
+python3 test_verified.py      | diff - $R/test_verified_rerun.out        # no output (4 s)
+python3 test_triangle_term.py | diff - $R/test_triangle_term_rerun.out   # no output (9 s)
+python3 test_union.py         | diff - $R/test_union_rerun.out           # no output (8 s)
+python3 test_ext.py           | diff - $R/test_ext_rerun.out             # no output (7 s)
+python3 test_ext_u2.py        | diff - $R/test_ext_u2_rerun.out          # no output (6 s); equal to results/test_ext_u2.out
+python3 test_deg_union.py     | diff - ../explore/deg_final_fix/test_deg_union.out   # no output (14 s)
+python3 test_deg_sum.py
+    # the lines of ../explore/deg_final_fix/test_deg_sum_full.out with other times, ending with RESULT: PASS
+    # (257 s; the file records 931 s)
+python3 test_deg_fixes.py     | diff - ../explore/deg_final_fix/test_deg_fixes.out
+    # only line 54 differs, because it prints the absolute path of the folder cert (31 s)
+```
+
 Second programs, each line from the top folder:
 
 ```sh
@@ -232,6 +251,27 @@ Second programs, each line from the top folder:
                                                                            # no output (below 1 s)
 (cd explore/Ao_term/impl && python3 aouser.py)
     # last line: (1e-7/200) sum = 0.0002763810; nonzero differences: 0 (36 s)
+```
+
+First commands of the jobs of the second programs for T_2, T_3, Mbar, W and J, in `cert` as the jobs ran them:
+
+```sh
+python3 ../explore/independent_checks/T2_T3/fast/t2/regress_t2.py
+    # explore/independent_checks/T2_T3/fast/t2/logs/regress_t2_mac.log with other seconds; its REGRESS lines and
+    # REGRESSION EQUAL are lines 11, 16 and 17 of the job log bhh-indep-t2_4ee8660d_stdout.txt (6 s)
+python3 ../explore/independent_checks/T2_T3/fast/t3/run_t3.py high 0.54 -0.08 3 0.05 0.5 0.04 0.005 --label selftest
+python3 ../explore/independent_checks/T2_T3/fast/t3/run_t3.py low 0.54 -0.08 3 0.05 0.5 0.04 0.005 --label selftest
+    # RESULT lines with the doubles 0x1.e04a8ed3ff808p-12 and 0x1.e7a40bc9e3bedp-20, equal to lines 9 and 15 of the
+    # job log bhh-indep-t3_5e431b73_stdout.txt except the fields seconds and threads (6 s for both)
+python3 ../explore/independent_checks/M/regress_mind.py \
+    expect=03bb7518468ef97835624d4bfb460be4afc8aeac0b48aa135a6f0b6f6f1a0e4f
+    # explore/independent_checks/M/logs/regress_mind_mac_2threads.log with other seconds, then
+    # REGRESSION EQUAL (20 s); the job printed the node digest 7445a39c... (see above)
+python3 ../explore/independent_checks/W/regress_w.py | diff - ../explore/independent_checks/W/logs/regress_w_mac.log
+    # no output; the same ten lines are lines 7 to 16 of the job log bhh-indep-w3_a0475dc8_stdout.txt (8 s)
+python3 ../explore/independent_checks/J/jind.py 3 0.54 -0.08 10 --chunks 1
+    # explore/independent_checks/J/logs/jobcheck_kexp10_mac.out with other seconds; its doubles upper= and lower=
+    # equal those of line 9 of the job log bhh-j-indep17_166c27c6_stdout.txt (6 s)
 ```
 
 Upper bound, the smoke grid 2 × 4 of the check job, from the top folder (14 s):
@@ -306,9 +346,17 @@ repository leaves out; each step below recreates them, so the script runs unchan
    `logs/mutation.tsv` and `logs/mutation_summary.txt` hold the result of each of the 79 changes.
 6. `explore/ub_w5_spur_check/compare_per_state.py`, `compare_chain.py` and `sim_rule.py` read saved tables V.
    Recreate them in `upper/spur` with the options of the log lines in `logs/engine_2x4_ke1.out`, `engine_2x4_ke2.out`
-   and `engine_3x4_ke1.out`, for example
-   `python3 run_ub.py --rule late --w 5 --h2 5 --Ng 2 --Ny 4 --sub 3 --tail 12 --spur --spos 2 --emax 1 --ke 1 --c0 0.1 --step 0.01 --K 256 --dtype f8 --saveV $TMP/V_2x4_ke1.npy --log $TMP/ub_log.txt --tag w5-2x4-ke1`,
+   and `engine_3x4_ke1.out` and with `--tol 1e-11`, for example
+   `python3 run_ub.py --rule late --w 5 --h2 5 --Ng 2 --Ny 4 --sub 3 --tail 12 --spur --spos 2 --emax 1 --ke 1 --c0 0.1 --step 0.01 --K 256 --dtype f8 --tol 1e-11 --saveV $TMP/V_2x4_ke1.npy --log $TMP/ub_log.txt --tag w5-2x4-ke1`,
    and pass the file names to the three scripts, for example `python3 compare_per_state.py 2 4 1 $TMP/V_2x4_ke1.npy`.
+   The log lines record no tolerance; with `--tol 1e-11` the three runs reproduce the logged `sweeps=34` and
+   `g_verified` bit for bit (3 to 12 s each), whereas the default 1e-10 stops after 32 sweeps on the grid 2 × 4 with
+   `--ke 1` and gives another table.
+   On the three tables, `compare_per_state.py` prints `logs/compare_per_state_2x4_ke1.log`,
+   `compare_per_state_2x4_ke2.log` and `compare_per_state_3x4_ke1.log` byte for byte; with other times,
+   `compare_chain.py 2 4 1 $TMP/V_2x4_ke1.npy 0.8641579443933064` prints `logs/compare_2x4_ke1.log`, and
+   `sim_rule.py 2 4 1 $TMP/V_2x4_ke1.npy 0.8641579443933064 1200000 1` prints the lines of `logs/sim_rule.log` under
+   the heading "== grid 2x4 ke 1 seed 1".
    `check_automaton_w5.py` and `check_optimality_w5.py` take the program folder as their first argument:
    `../../upper/spur`.
 7. `explore/independent_checks/T/audit_combine.py` reads `logs/<tag>.npz`, which `audit.py` writes.
@@ -390,9 +438,12 @@ repository leaves out; no verified number depends on them.
   `cert/cluster/bhh_deg_c08.nomad`, whose hash `explore/deg_final_fix/sha256_final.txt` lists, is the reviewed
   16-core job file of Mbar, which never ran (the 8-core file `bhh_deg_c08_8c.nomad` ran), and the job of
   `cert/cluster/bhh_g4_c08.nomad` stopped while it waited for memory and saved no log.
-- Backups: `upper_bound/bhh_ub_s5_check.before_acceptance.nomad` (sha256 0a8b1292..., archive 7f447c5b...),
-  `upper_bound/ub_check.before_acceptance.py` and `cert/results/cluster_log.before_j17.txt`, replaced by the files
-  that ran or that the assembly scripts read.
+- Backups of earlier versions: `upper_bound/bhh_ub_s5_check.before_acceptance.nomad` (sha256 0a8b1292..., archive
+  7f447c5b...), `upper_bound/ub_check.before_acceptance.py`, `upper_bound/make_job_check.before_acceptance.py` and
+  `cert/results/cluster_log.before_j17.txt`.
+  The repository holds their successors: the job file `bhh_ub_s5_check.nomad` and the checker `ub_check.py` of the
+  check job, `make_job_check.py`, which wrote that job file, and `cert/results/cluster_log.txt`, which the assembly
+  scripts read.
 - Cluster access scripts: `cert/cluster/poll_job.sh` and `upper/cluster/poll_pending.sh`, which log in to the cluster.
 - Review folders: `explore/independent_checks/job_review` except `accept_j17.py`, `cert/cluster/review_j17` except
   `review/dryrun/dryrun_stdout.txt` (`SUBMITTED_JOBS.md` names its file `review/extrapolate.out`) and
@@ -408,6 +459,8 @@ repository leaves out; no verified number depends on them.
   hold their results.
 - Files of other exploration folders that `JOB_W.md` names: `explore/g4_impl/draft_section_groups.tex`,
   `explore/joint_lemma/prover_B/joint_lemma.tex` and `explore/g4j_final/run_h100_q1_s4_A_2.out`.
+- `explore/Ao_term/design/sim_store.py`, which writes the sample file that `explore/Ao_term/impl/test_sim.py` takes;
+  Section S3 (Computations of the lower bound) of the supplement states that it is not among the saved files.
 - `explore/review_tour/followup_1`: only its folder `logs` stays.
   The seven scripts that wrote these logs (`check_bitwise.py`, `own_ctab.py`, `own_r.py`, `rev_automaton.py`,
   `rev_costs.py`, `rev_ctab_prod.py`, `rev_sim.py`), the program copies `engine/` and `engine_nofast/` (the second
@@ -416,7 +469,8 @@ repository leaves out; no verified number depends on them.
 - Saved tables V (for example `V_s5.npy`, 27.0 GB) and other large run outputs, among them the four choice tables
   `gap_term/results/choice_coarse.npy`, `choice_mid.npy`, `choice_final.npy` and
   `record/rerun_gap/results/choice_coarse.npy` (1.09 MB, read by no script), which `run_gap.py` and `rerun_gap.py`
-  write again; `run_ub.py --saveV` and the scripts of section "Setup steps" recreate the tables.
+  write again and `.gitignore` lists; `run_ub.py --saveV` and the scripts of section "Setup steps" recreate the
+  tables.
 - `explore/independent_checks/PLAN.md`, `record/draft_independent_implementations.tex` and
   `M/mw_workflow_result.json`: a plan, a draft and a workflow output.
 - The paper version c13bcbc4 that `RESULTS.md` describes, and the sources of the paper and the supplement.

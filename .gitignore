@@ -27,4 +27,9 @@ numba_cache/
 # Saved tables and program copies that explore/independent_checks/upper_bound/run_mac_tests.sh writes.
 /explore/independent_checks/upper_bound/tables/
 
+# Choice tables that gap_term/run_gap.py and record/rerun_gap.py of explore/independent_checks write; the repository
+# leaves them out (README, section "Files that the record names and the repository leaves out").
+/explore/independent_checks/gap_term/results/choice_*.npy
+/explore/independent_checks/record/rerun_gap/results/choice_*.npy
+
 .DS_Store
