@@ -32,4 +32,11 @@ numba_cache/
 /explore/independent_checks/gap_term/results/choice_*.npy
 /explore/independent_checks/record/rerun_gap/results/choice_*.npy
 
+# LaTeX output of the two texts in paper/.
+/paper/*.aux
+/paper/*.log
+/paper/*.out
+/paper/*.pdf
+/paper/*.synctex.gz
+
 .DS_Store

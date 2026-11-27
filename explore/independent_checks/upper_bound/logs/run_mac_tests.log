@@ -63,6 +63,6 @@ start 2026-11-25T20:01:39
 === exit 0 | 2026-11-25T20:18:46
 === nice -n 15 python3 -B time_prod.py 0.004 | 2026-11-25T20:18:46
 === exit 0 | 2026-11-25T20:20:17
-=== nice -n 15 python3 -B test_job_locally.py bhh_ub_s5_check.nomad /private/tmp/claude-501/-Users-ozgunbaris--claude-spares-spare-BgB8Xc/2b2f81d9-2b68-45b1-a1cc-4b6a343009d5/scratchpad/numba_cache/jobtest | 2026-11-25T20:20:17
+=== nice -n 15 python3 -B test_job_locally.py bhh_ub_s5_check.nomad <scratch>/scratchpad/numba_cache/jobtest | 2026-11-25T20:20:17
 === exit 0 | 2026-11-25T20:20:41
 end 2026-11-25T20:20:41

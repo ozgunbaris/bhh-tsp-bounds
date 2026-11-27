@@ -1,4 +1,4 @@
-/Users/ozgunbaris/Documents/Northwestern/Second_Year/Bora's_problem/explore/independent_checks/W/job_check.py:67: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.
+<project>/explore/independent_checks/W/job_check.py:67: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.
   tarfile.open(fileobj=io.BytesIO(raw), mode="r:gz").extractall(work)
 job file sha256 b46a8d08f449f345cec79729a507bf7e22debaa3785c6f4b8ac2d57b819e2a90
 archive sha256 743e8fe9d298fd9086337315ca02793581636de948290c6327045afbeb8a1ba4 (header: 743e8fe9d298fd9086337315ca02793581636de948290c6327045afbeb8a1ba4)

@@ -1,12 +1,11 @@
 # Bounds 0.6656 <= beta <= 0.8356 for the Euclidean TSP constant: programs and record
 
 This repository holds the programs, logs and cluster job files behind the verified numbers of the paper
-"Bounds 0.6656 ≤ β ≤ 0.8356 for the Euclidean traveling salesman constant" (draft of 27 November 2026, LaTeX
-source `bhh_bounds.tex` with SHA-256 `c6b8fccb1ba84a6d0640994b9007ad2ee1db1d9f57fa7ae254d28d5de80b5e8b`) and of
+"Bounds 0.6656 ≤ β ≤ 0.8356 for the Euclidean traveling salesman constant" (draft of 27 November 2026) and of
 its computational supplement, "Computational record for Bounds 0.6656 ≤ β ≤ 0.8356 for the Euclidean traveling
-salesman constant".
-The two texts are kept outside the repository; Appendix B (Files and commands) of this version of the paper and
-Section S8 (Files of the archive) of the supplement list the files that it holds.
+salesman constant", together with the LaTeX sources of both texts in `paper`.
+Both texts cite this repository at the tag `v1.0`, and Section S8 (Files of the archive) of the supplement lists
+the files of the record.
 
 The lower bound 0.6656 is B_5 ≥ 0.66562728386664149, which `cert/final_bound_b5.py` computes in exact rational
 arithmetic from the logged values.
@@ -34,7 +33,8 @@ Three examples: the second programs reach `cert` as `../../../cert`; `cert/resul
 checks; the archives of the second-program jobs name their members `../explore/independent_checks/...` relative to
 `cert`.
 Every file outside `tools` and the four top-level files is a byte-for-byte copy of the project file at the same
-path, so the SHA-256 hashes that logs, job files and the two texts cite hold here.
+path, except the 17 files of section "Local paths", so the SHA-256 hashes that logs, job files and the two texts
+cite hold here.
 
 | Folder | Content |
 |---|---|
@@ -62,7 +62,9 @@ path, so the SHA-256 hashes that logs, job files and the two texts cite hold her
 | `explore/ub_w5_spur_check` | checks of the automaton with spurs, of r(s) and of the spur tables for w = 5 |
 | `explore/ub_lab_other` | `c2_repo_grid.py`, a reimplementation of the dynamic programme behind the formalized upper bound 0.8549326 (reference [OK] of the paper), with the modules it imports, its queue script `run_c2.sh` and the logs of its two runs; `FILES.txt` lists the other files of the project folder, which the repository leaves out |
 | `explore/ub_sources_check` | `source_checks_log.txt`, the record of the files read on 23 November 2026 from the repository behind the upper bound 0.8549326 |
+| `paper` | `bhh_bounds.tex` (the paper, 83 pages) and `bhh_supplement.tex` (the supplement, 36 pages); each builds alone with three runs of `pdflatex` next to `bhh_values.tex`, which both read, and their references to each other are printed as text |
 | `paper/round_ub` | `make_table_ub.py`, which prints the table of g from the logs |
+| `paper/review_fix/code` | reruns on 24 November 2026 of `test_u3_areas.py` and `test_u3_cell.py` of `explore/j2_impl` with the final routine file of `cert` (Section S3.6 of the supplement): the copies in `t2_tests`, the script `t2_run_tests.sh` and its logs `t2_test_u3_*.log`; `t2_archive_check.out` compares the archive of `cert/cluster/bhh_t3_c08.nomad` with `cert` |
 | `tools` | `check_archives.py`, which checks the program archives of the 29 job files |
 
 The folder names `explore`, `review_*` and `*_rev_*` come from the project; the paper and the supplement cite these
@@ -236,9 +238,10 @@ python3 test_deg_fixes.py     | diff - ../explore/deg_final_fix/test_deg_fixes.o
 Second programs, each line from the top folder:
 
 ```sh
-(cd explore/independent_checks/J && python3 compare_small.py 10 10)
+(cd explore/independent_checks/J &&
+    NUMBA_CACHE_DIR=$TMP/numba PYTHONDONTWRITEBYTECODE=1 python3 compare_small.py 10 10)
     # the four value lines of explore/independent_checks/record/logs/rerun_J_compare_small_kexp10.log,
-    # with other times (45 s)
+    # with other times (45 to 80 s; the script requires both variables)
 (cd explore/independent_checks/T && python3 regress_tind.py)               # last line: consistent (14 s)
 (cd explore/independent_checks/gap_term &&
     python3 compare.py coarse ../../../cert/results/levels_coarse_cert.npy 6 | diff - logs/compare_coarse.txt)
@@ -324,7 +327,7 @@ repository leaves out; each step below recreates them, so the script runs unchan
 3. `explore/deg_rev_code/rev_mutate.py` makes its changed copies from `orig_copy/`: copy the folder
    `explore/deg_impl` with all its files to `explore/deg_rev_code/orig_copy`, and in the clone set the interpreter
    path `PY` of line 11, which names `/opt/anaconda3/bin/python3`, to the local `python3`.
-   `python3 rev_mutate.py list` prints the 40 changes and `python3 rev_mutate.py <first> <last>` runs them, appending
+   `python3 rev_mutate.py list` prints the reference entry 0 and the 40 changes 1 to 40, and `python3 rev_mutate.py <first> <last>` runs them, appending
    to `mutation_results.jsonl`; `git checkout -- explore/deg_rev_code/rev_mutate.py` restores the line.
 4. `explore/g4j_final_review/make_mutants.py` makes its 13 changed copies from `work/`: copy `verified.py`,
    `verified_ext.py`, `verified_union.py`, `verified_g4.py`, `verified_g4j.py`, `regress_g4j.py` and `run_g4j.py`
@@ -332,8 +335,8 @@ repository leaves out; each step below recreates them, so the script runs unchan
    `mutants/<name>`.
    For `work` and each `mutants/<name>`, the driver `run_mutants.sh` ran `python3 indep_cells.py <folder> 300 7 stop`
    and `python3 <folder>/regress_g4j.py`, and `mutation_runs.log` holds their results.
-   The driver names the absolute path of the project folder on the authors' machine in line 3, so it runs only after
-   that line is changed, and it also ran `explore/g4j_final/test_cells_g4j.py`, which the repository leaves out.
+   The driver names `<project>` in line 3 (section "Local paths"), so it runs only after that line names the clone,
+   and it also ran `explore/g4j_final/test_cells_g4j.py`, which the repository leaves out.
    The logged copies in `work` differ from `cert/verified_g4j.py` and `cert/regress_g4j.py` in two docstrings, so
    the new copies differ from the logged ones in these docstrings only.
    For `cert` itself, the cited test is `python3 indep_cells.py ../../cert 2000 101` (95 s, log
@@ -425,12 +428,40 @@ the 16-core copies `T/cluster/bhh_indep_t_dd5_16.nomad`, `T2_T3/fast/t2/cluster/
 `T2_T3/fast/t3/bhh_indep_t3_dd5_16.nomad`, and `fast/t3/make_job_t3.sh` writes the 32-core file
 `bhh_indep_t3.nomad`, which the repository leaves out.
 
+## Local paths
+
+In the 17 files below, `<project>` replaces the path of the project folder on the authors' machine and `<scratch>`
+the path of a scratch folder; no SHA-256 that a log, a job file or a text cites covers these files, and every other
+copied file is byte-identical to the project file.
+The scripts `explore/g4j_final_review/run_mutants.sh` and `paper/review_fix/code/t2_run_tests.sh` run after
+`<project>` is replaced by the path of the clone.
+The program archives of `cert/cluster/bhh_regress.nomad` and `cert/cluster/bhh_t2_half.nomad` record a local user
+name in their tar headers; they stay unchanged, because their hashes are cited.
+
+- `explore/deg_final_fix/test_deg_fixes.out`
+- `explore/deg_rev_code/mut_run_1.log`
+- `explore/deg_rev_code/mutation_results.jsonl`
+- `explore/g4j_final_review/run_mutants.sh`
+- `explore/independent_checks/M/logs/job_check_dryrun.log`
+- `explore/independent_checks/M/logs/production_regress_deg_on_mac.log`
+- `explore/independent_checks/T2_T3/fast/t2/logs/job_check_dryrun.log`
+- `explore/independent_checks/T2_T3/fast/t3/logs/job_dryrun_t3.log`
+- `explore/independent_checks/W/logs/job_check_w2_dryrun.log`
+- `explore/independent_checks/upper_bound/logs/run_mac_tests.log`
+- `explore/independent_checks/upper_bound/logs/test_job_locally.log`
+- `explore/independent_checks/upper_bound/logs/test_job_locally_acceptance.log`
+- `explore/spur_rev_code/logs/check_spur_engine_full.log`
+- `explore/spur_rev_code/logs/check_spur_tables_full.log`
+- `upper/spur_final/logs/final_test_h_spur_replica.log`
+- `upper/spur_final/logs/final_test_i_spur_table_enclosures.log`
+- `paper/review_fix/code/t2_run_tests.sh`
+
 ## Files that the record names and the repository leaves out
 
 `SUBMITTED_JOBS.md`, `RESULTS.md`, `T2_T3/fast/t3/JOB_T3.md`, `W/JOB_W.md` and the two texts name files that the
 repository leaves out; no verified number depends on them.
 
-- Job files that never ran, whose hashes the records cite: `T/cluster/bhh_indep_t.nomad`,
+- Job files that never ran, whose names or hashes the records cite: `T/cluster/bhh_indep_t.nomad`,
   `T/cluster/bhh_indep_t_upper.nomad`, `T2_T3/bhh_t2t3_audit.nomad` (with `make_job_audit.py` and
   `audit_parallel.py`), `T2_T3/fast/t2/cluster/bhh_indep_t2.nomad`, `T2_T3/fast/t3/bhh_indep_t3.nomad`,
   `W/cluster/bhh_indep_w1.nomad`, `bhh_indep_w2.nomad`, `bhh_indep_w3.nomad` and `J/cluster/bhh_j_indep.nomad`.
@@ -453,7 +484,10 @@ repository leaves out; no verified number depends on them.
 - Changed copies and reviewer copies of the single-change checks: the folders `mutants` and `work` of
   `explore/g4j_final_review`, `mut`, `orig_copy` and `rundeg_copy` of `explore/deg_rev_code`, and `src`, `base`, `mut`,
   `tests_copy` and `tests_mut` of `explore/spur_rev_code`.
-  The scripts that make them and the result files stay, and section "Setup steps" recreates them.
+  The scripts that make `mutants`, `work`, `mut`, `orig_copy`, `src` and `base` stay, and section "Setup steps"
+  recreates these folders; no kept script reads the reviewer copies `rundeg_copy`, `tests_copy` and `tests_mut`, so
+  the logs `explore/spur_rev_code/logs/author_tests_on_mutants_1.log` and `_2.log`, which record runs in
+  `tests_mut`, cannot be regenerated from the repository.
   Of `explore/spur_rev_code/logs`, the 79 per-change logs `mut_*.log`, which `rev/mut_summary.py` reads and which
   contain absolute local paths, stay out: no text names them, and `logs/mutation.tsv` and `logs/mutation_summary.txt`
   hold their results.
@@ -473,7 +507,7 @@ repository leaves out; no verified number depends on them.
   tables.
 - `explore/independent_checks/PLAN.md`, `record/draft_independent_implementations.tex` and
   `M/mw_workflow_result.json`: a plan, a draft and a workflow output.
-- The paper version c13bcbc4 that `RESULTS.md` describes, and the sources of the paper and the supplement.
+- The paper version c13bcbc4 that `RESULTS.md` describes; `paper` holds the final texts.
 - Files that existed only inside job containers (`results/ub_log.txt`, `results/check_log.txt`,
   `results/t3_high.json`, `results/t3_low.json`, `V_s5.npy`, `V_smoke.npy`); the saved job logs hold their output.
 - `cert/results/run_g4j_log.txt`, which the argument `nolog` of `run_g4j.py` suppressed.

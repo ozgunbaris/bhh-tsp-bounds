@@ -40,7 +40,7 @@ date=2026-11-25T20:20:41 check=ub_check rule=late w=5 h2=5 h=2.23606797749979 Ng
 === exit code 0 after 11 s
 === command: check/delete_file.py V_smoke.npy
 deleted V_smoke.npy (20840576 bytes)
-free disk space in /private/tmp/claude-501/-Users-ozgunbaris--claude-spares-spare-BgB8Xc/2b2f81d9-2b68-45b1-a1cc-4b6a343009d5/scratchpad/numba_cache/jobtest/work: 622.3 GB of 994.6 GB
+free disk space in <scratch>/scratchpad/numba_cache/jobtest/work: 622.3 GB of 994.6 GB
 === exit code 0 after 0 s
 stop before the main engine run: run_ub.py --rule late --w 5 --h2 5 --Ng 6 --Ny 8 --sub 3 --tail 12 --spur --spos 2 --emax 1 --ke 2 --c0 0.1 --step 0.01 --K 256 --dtype f4 --tol 1e-8 --maxseconds 60000 --saveV V_s5.npy --log results/ub_log.txt --tag s5-6x8-saveV
 === results/ub_log.txt

@@ -1,0 +1,51 @@
+% bhh_values.tex: value macros of the paper and the supplement (base lines 41-88), written by split.py (Phase 1).
+% constants of the final bound (Section 8); the runs used the doubles nearest to these numbers
+\newcommand{\kfin}{0.54}
+\newcommand{\cfin}{-0.08}
+% verified values of the final bound at kappa = 0.54, c = -0.08;
+% each value is rounded in the direction that keeps its inequality valid
+\newcommand{\Jval}{0.5876787417}% upper bound for J (job bhh-c08-j17, 393,216 x 262,144 cells)
+\newcommand{\Tthree}{0.0176846692}% lower bound for T (job bhh-c08-t-finer)
+\newcommand{\Ttwo}{0.0059144067}% lower bound for T_2
+% lower bound for T_3: high bins, low bins, and the sum of the two logged doubles
+\newcommand{\TjHigh}{0.00140884528}
+\newcommand{\TjLow}{0.00004546973}
+\newcommand{\Tj}{0.0014543150}
+% lower bounds for (1/2)E^o[A(o)] of Section 8.5 (label sec:gaps): the cells with h = 2^-8 (logged double
+% 0x1.17bf77ebfb99dp-11 = 0.000533576819632664...), and one empty disk at each level (Section S3.7 of the supplement, label sup:emptydisk)
+\newcommand{\Aval}{0.0005335768}
+\newcommand{\AvalDisk}{0.0002763810}
+% lower bounds for the degree term Mbar of Section 8.6 (label sec:degree; sum of job bhh-deg-c08, logged double
+% 0.0011358506500696653) and for the group term W of Section 8.7 (label sec:groups4; job bhh-g4j-c08, logged double
+% 0x1.ff5c8bf859a1dp-13 = 0.000243836169612169593...), rounded downward
+\newcommand{\Mval}{0.0011358506}
+\newcommand{\Wval}{0.0002438361}
+% values of the second programs for Mbar and W (Section S7 of the supplement, label sup:second)
+\newcommand{\MindVal}{0.0011358507830755086}% job bhh-indep-m, field total_double_down = 0x1.29c1a7dda3d63p-10
+\newcommand{\WindVal}{0.00024383616965395916}% job bhh-indep-w3, field value_double_down = 0x1.ff5c8bf9d20a0p-13
+% \BvalTwo is the bound B_2 without T_3, \Bval the bound B_3 with T_3, \BvalFour the bound B_4
+% with the gaps and \BvalFive the bound B_5 with Mbar and W (Theorem 8.49, label thm:B5), all rounded downward; the macros
+% above give 0.66225970505, 0.66371402005, 0.66424759685 and 0.66562728355, and the exact recombinations of the
+% logged doubles are 0.662259705214, 0.663714020227, 0.664247597046 and 0.665627283866; \BshortThree, \BshortFour
+% and \Bshort are \Bval, \BvalFour and \BvalFive, rounded downward to four decimals
+\newcommand{\BvalTwo}{0.6622597}
+\newcommand{\Bval}{0.6637140}
+\newcommand{\BvalFour}{0.6642475}
+\newcommand{\BvalFive}{0.6656272}
+\newcommand{\BshortThree}{0.6637}
+\newcommand{\BshortFour}{0.6642}
+\newcommand{\Bshort}{0.6656}
+% verified upper bound of Section 9 (label ub:sec:upper), job bhh-ub-s5a (window 5, spurs, grid 6 x 8, node
+% mlds-deepdish2, archive 1f96e3b2 of upper/spur): \UBlog and \UBquote are the logged fields g_verified and g_quote,
+% \UBval is the double g_verified rounded upward to seven decimals (the same digits as g_quote rounded upward),
+% \UBshort is \UBval rounded upward to four decimals, and \UBseconds is the field sec_total = 12091.9
+\newcommand{\UBshort}{0.8356}
+\newcommand{\UBval}{0.8355996}
+\newcommand{\UBlog}{0.8355995493792606}
+\newcommand{\UBquote}{0.8355995493792607}
+\newcommand{\UBstates}{6{,}752{,}305{,}152}
+\newcommand{\UBseconds}{12{,}092}
+% upper bound stated in the repository [OK]
+\newcommand{\OKval}{0.8549326}
+% location of the code archive; a placeholder until the archive record exists
+\newcommand{\SuppArchive}{\url{https://github.com/ozgunbaris/bhh-tsp-bounds}, tag \texttt{v1.0}}

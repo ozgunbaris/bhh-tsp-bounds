@@ -1,0 +1,1307 @@
+% The numbers of the paper in this file are printed text, written by freeze_refs.py from the joint build of
+% bhh_bounds_unfrozen.tex and bhh_supplement_unfrozen.tex (build_final.sh); this file inputs only bhh_values.tex.
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\cX}{\mathcal{X}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\erfc}{\operatorname{erfc}}
+\newcommand{\Poi}{\operatorname{Poi}}
+\newcommand{\len}{\operatorname{len}}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\cF}{\mathcal{F}}
+% symbols of Section 9 (label ub:sec:upper): \kb is the cost bound of an edge
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cR}{\mathcal{R}}
+\newcommand{\kb}{\Xi}
+\newcommand{\dir}{\operatorname{dir}}
+\hypersetup{pdftitle={Computational record for Bounds 0.6656 <= beta <= 0.8356 for the Euclidean traveling salesman constant},
+  pdfauthor={\"Ozg\"un Bar\i\c{s} K\i r, Bora \c{C}etin}}
+\input{bhh_values}
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thetable}{S\arabic{table}}
+
+\title{Computational record for ``Bounds $\Bshort\le\beta\le\UBshort$ for the\\ Euclidean traveling salesman constant''}
+\author{\"Ozg\"un Bar{\i}\c{s} K{\i}r\thanks{Department of Industrial Engineering and Management Sciences, Northwestern University.}
+\and Bora \c{C}etin\thanks{The Wharton School, University of Pennsylvania.}}
+\date{Draft of 27 November 2026\\[2pt] Code archive: \SuppArchive}
+
+\begin{document}
+\maketitle
+
+\setcounter{section}{-1}
+
+\section{Conventions, archive and software}\label{sup:conventions}
+
+The paper~\cite{Paper} reduces the bounds $\Bshort\le\beta\le\UBshort$ to inequalities between exact quantities and finite sums, and programs evaluate these sums in double precision with directed rounding, in which each rounding moves the result to the side that keeps the inequality.
+Every definition, statement and proof that the two theorems use is in the paper, and for each verified number this supplement records the implementation and the rounding beyond the paper, the run with its job, machine and log, the tests and the commands.
+For the numbers of both theorems and of Propositions~7.1 and~7.2 it also gives the value of a second program, a program written from the statements of the paper (Section~\ref{sup:second}).
+Table~\ref{sup:index-tab} in Section~\ref{sup:index} lists the verified numbers with the places of their statements and records.
+
+\paragraph{Conventions.}
+Numbers with the prefix S refer to sections, tables and equations of this supplement, and numbers without it to the paper.
+A double is a floating-point number of the IEEE~754 double format, with $53$ significant binary digits, and a logged double is the decimal or hexadecimal string that a program printed for a double.
+In a hexadecimal string such as \texttt{0x1.ff5c8bf859a1dp-13} the digits after \texttt{0x} are digits in base $16$ and \texttt{p-13} stands for multiplication by $2^{-13}$, so the string gives the double exactly.
+Commands run in the folder \code{cert} unless another folder is named.
+A job is a run on a computing cluster, and the job files of the runs that gave the values of the paper are in \code{cert/cluster} and \code{upper/cluster}; each carries the program files as an archive with its SHA-256 hash, a checksum computed from the content of the archive, and the outputs of these jobs are in the folders \code{results} next to the job files.
+The machines Mac, node, deepdish2 and deepdish4 are those of Table~\ref{sup:machines-tab}.
+
+\paragraph{Archive.}
+The code archive holds the folders \code{cert}, \code{upper}, \code{explore} and \code{paper/round\_ub}, and the reruns of the tests of $T_3$ in \code{paper/review\_fix/code} (Section~\ref{sup:T3}).
+In \code{cert} are the verified routines of the lower bound with their runners, regression scripts and tests, the logs (\code{cert/results}) and the job files and job outputs (\code{cert/cluster}).
+The upper-bound program lies in \code{upper}: without spurs in \code{upper/engine}, with spurs in \code{upper/spur} and with spurs and one added input check in \code{upper/spur\_final}, with its job files and job outputs in \code{upper/cluster}.
+Second programs are in \code{explore/\allowbreak independent\_checks}, the rest of \code{explore} holds further tests, simulations, quadratures and single changes of the routines, and \code{paper/round\_ub} holds the script that prints the rows of Table~\ref{sup:ubruns} from the logs.
+Tables~\ref{sup:files-lb} to~\ref{sup:files-ub} list the files.
+
+\paragraph{Software.}
+All programs are written in Python and compiled by Numba~\cite{Numba} with NumPy, and Table~\ref{sup:machines-tab} lists the machines and the versions.
+The program of the upper bound also uses the interval arithmetic of mpmath (each operation returns an interval that contains the exact result) for the class data.
+
+\section{Index of the verified numbers}\label{sup:index}
+
+The bounds of Theorems~1.1 and~1.2 of the paper rest on the verified numbers of Table~\ref{sup:index-tab}.
+For each number the table gives the statement of the paper that makes the computed value a bound, the section of the paper with its grid and value, the subsection of this supplement with its record, and the run that computed it.
+
+\begin{table}[ht]
+\centering\footnotesize\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}llllllrl@{}}
+\toprule
+Quantity & Verified bound & Statement & Paper & Record & Run (cores) & Seconds & Archive \\
+\midrule
+\multicolumn{8}{@{}l}{\emph{First version, $\kappa=0.555$, $c=-0.12$}} \\
+$J$ & $\le 0.5615710289$ & Prop.~5.3 & \S7 & \ref{sup:first} & Mac (10) & $845$ & \\
+$T$ & $\ge 0.0161394929$ & Prop.~6.7 & \S7 & \ref{sup:first} & Mac (10) & $710$ & \\
+\multicolumn{8}{@{}l}{\emph{Potentials with $d_2$, $\kappa=0.6047$, $c=-0.0764$}} \\
+$J_2$ & $\le 0.3728674834$ & proof of Prop.~7.2 & \S7 & \ref{sup:J2} & Mac & $183$ & \\
+\multicolumn{8}{@{}l}{\emph{Final bound, $\kappa=\kfin$, $c=\cfin$}} \\
+$J$ & $\le\Jval$ & Prop.~5.3 & \S8.9 & \ref{sup:J} & \code{bhh-c08-j17} (16) & $48{,}462$ & \code{fade88ba} \\
+$T$ & $\ge\Tthree$ & Prop.~6.7 & \S8.9 & \ref{sup:T} & \code{bhh-c08-t-finer} (32) & $52{,}434$ & \code{fade88ba} \\
+$T_2$ & $\ge\Ttwo$ & Prop.~8.12 & \S8.3 & \ref{sup:T2} & \code{bhh-c08-fine} (32) & $13{,}959$ & \code{fade88ba} \\
+$T_3$, high bins & $\ge\TjHigh$ & Prop.~8.18 & \S8.4 & \ref{sup:T3} & \code{bhh-t3-c08} (32) & $4{,}917$ & \code{dab185a4} \\
+$T_3$, low bins & $\ge\TjLow$ & Prop.~8.18 & \S8.4 & \ref{sup:T3} & \code{bhh-t3-c08} (32) & $2{,}257$ & \code{dab185a4} \\
+$\tfrac12\E^o[A(o)]$ & $\ge\Aval$ & Prop.~8.24 & \S8.5 & \ref{sup:gap} & Mac (2) & $3{,}647$ & \code{923b69f7} \\
+$\overline M$ & $\ge\Mval$ & Prop.~8.32 & \S8.6 & \ref{sup:deg} & \code{bhh-deg-c08} (8) & $151{,}041$ & \code{bb121c29} \\
+$W$ & $\ge\Wval$ & Prop.~8.47 & \S8.7 & \ref{sup:W} & \code{bhh-g4j-c08} (6) & $73{,}867$ & \code{d27a1af4} \\
+$B_2(\kappa,c)$ & $\ge\BvalTwo$ & proof of Thm.~1.1 & \S8.9 & \ref{sup:T2} & \code{final\_bound\_u2.py} & & \\
+$B_3(\kappa,c)$ & $\ge\Bval$ & proof of Thm.~1.1 & \S8.9 & \ref{sup:T3} & \code{final\_bound\_u2.py} & & \\
+$B_4(\kappa,c)$ & $\ge\BvalFour$ & proof of Thm.~1.1 & \S8.9 & \ref{sup:gap} & \code{final\_bound\_gaps.py} & & \\
+$B_5(\kappa,c)$ & $\ge\BvalFive$ & proof of Thm.~1.1 & \S8.9 & \ref{sup:final} & \code{final\_bound\_b5.py} & & \\
+\multicolumn{8}{@{}l}{\emph{Upper bound}} \\
+$g$, Thm.~9.1(b) & $\le\UBval$ & Thm.~9.11 & \S9.9 & \ref{sup:ub-run} & \code{bhh-ub-s5a} (6) & $\UBseconds$ & \code{1f96e3b2} \\
+$g$, other runs & Table~\ref{sup:ubruns} & Thm.~9.1(a), 9.11 & \S9.1 & \ref{sup:ub-all} & Table~\ref{sup:ubruns} & & \\
+\bottomrule
+\end{tabular}
+\caption{Verified numbers of the paper. ``Statement'' names the proposition or proof of the paper that makes the computed value a bound, ``Paper'' the section with its grid and value, and ``Record'' the subsection of this supplement with its implementation, run, tests and commands; for $B_2$ to $B_5$ it is the subsection with the command of the script. ``Run'' names the job with the number of cores that it reserved, or the machine with the number of its cores or threads; all jobs for the lower bound ran on the machine node and the job for $g$ on deepdish2, and the log of $J_2$ records no number of cores. ``Seconds'' is the wall-clock time of the run, for $\overline M$ the sum of the $16$ runs of Section~\ref{sup:deg} and for $W$ the time of the final grid. ``Archive'' gives the first eight hexadecimal digits of the SHA-256 hash of the program archive in the job file, and for the gap term, which ran on the Mac without a job, of the routine file \code{aoverified.py} that its result line in \code{cert/\allowbreak results/\allowbreak gaps\_log.txt} records. Table~\ref{sup:indep-tab} gives the logged doubles of the final values, and Sections~\ref{sup:first} and~\ref{sup:J2} those of the first version and of $J_2$.}\label{sup:index-tab}\label{sup:ext-copy}
+\end{table}
+
+\paragraph{Order of a rerun.}
+The runs for $J$, $T$, $T_2$, $T_3$, the gap term, $\overline M$ and $W$ use no output of each other, and three scripts combine their logged values.
+Of these scripts, \code{final\_bound\_u2.py} reads the logged values of $J$, $T$ and $T_2$ and prints $B_2$, and with the option \code{-{}-with-T3} it adds the two parts of $T_3$ and prints $B_3$.
+From this value of $B_3$ and the logged gap term the script \code{final\_bound\_gaps.py} computes $B_4$, to which \code{final\_bound\_b5.py} adds $\overline M$ and $W$ to print $B_5$.
+A full rerun of the lower bound can therefore follow the rows of Table~\ref{sup:index-tab} from top to bottom, and the computations of the upper bound in Section~\ref{sup:upper} use no output of the lower bound.
+
+\section{Arithmetic and area routines}\label{sup:arith}
+
+Every verified number of the lower bound depends on the rounding steps, the elementary functions and the area routines that the sums of Section~\ref{sup:lower} share.
+Section~7 and Appendix~A of the paper state the rules that make their results bounds of the exact values: a step to the adjacent double after every inexact operation except in the strip bound and in one halving of the routine for $W$, series with bounds for the omitted terms, and an area formula only for a case that the rounded data prove.
+The files \code{cert/\allowbreak verified.py}, \code{cert/\allowbreak verified\_union.py}, \code{cert/\allowbreak verified\_ext\_u3.py} and \code{cert/\allowbreak verified\_deg.py} implement these rules.
+
+\paragraph{Rounding steps.}
+Every rounding step of the lower-bound routines goes through the functions \code{up} and \code{dn} of \code{cert/\allowbreak verified.py}, which call \code{np.nextafter} towards $+\infty$ and $-\infty$ and so return the adjacent double above or below their argument.
+Numba compiles these two functions into every routine that calls them, and the other routine files of \code{cert} import them.
+In the routines of Section~7 of the paper, no library function other than the square root and \code{nextafter} is called.
+For the upper bound, \code{ub\_engine.py} defines the same function \code{up}, and \code{ub\_classes.py} turns each end of an interval of mpmath into a double with \code{math.nextafter}: it takes the first double at or beyond that end and then, unless the end is $0$, one more step outward.
+This extra step makes the double independent of errors of the interval functions that are far below the distance between adjacent doubles.
+Section~\ref{sup:ub-pass} describes the widening of the interval logarithm, exponential and sine of mpmath.
+
+\paragraph{Elementary functions.}
+The runs with $c<0$ reach the case $x>700$ of the exponential function of Appendix~A in the functions $I$ and $I_7$, where the argument $U\bar r^2$ is large for small $\zeta$.
+For arguments up to $6$ the code computes $\erfc$ as one minus the error function, so its enclosure has an absolute width of up to $3\cdot 10^{-13}$ there.
+The relative width of the bounds for $\Gamma(\tfrac52,x)$ and $\Gamma(\tfrac72,x)$ therefore grows with $x$, although the bounds remain valid.
+Items (d) and (e) of the paragraph \emph{Rounding} of Section~\ref{sup:deg} give the enclosures of the incomplete gamma functions, the error function, the arctangent and the arccosine in \code{cert/\allowbreak verified\_deg.py}, with the lengths of the series and the bounds of the omitted terms.
+
+\paragraph{Strip bound.}
+The strip bound of Appendix~A is the routine \code{union3\_upper\_fast} of \code{cert/\allowbreak verified.py}, and the routine \code{T\_lower} of the first version calls it for every union of three disks.
+When the three radii are at most $8$, the third centre lies in the unit square and at least one strip is requested, the routine \code{union3\_upper\_any} of \code{cert/\allowbreak verified\_union.py} returns this bound, and otherwise the sum of upper bounds for the three disk areas.
+A slower routine with \code{nextafter} after every operation, \code{union3\_upper} of \code{cert/\allowbreak verified.py}, gives the same values within a relative difference of $6\cdot 10^{-6}$.
+
+\paragraph{Routines for Lemma~A.2.}
+In \code{cert/\allowbreak verified\_union.py} the routine \code{union3\_upper\_exact} computes lower and upper bounds for $\ell_{ij}$, $\ell_{ij}^2$, $\omega_i$, $\varphi_{ij}$ and for the coordinates of the inner and outer points.
+The points of the pair $(1,2)$ are $(t,\pm u)$ with $t=\tfrac12(1+r_1^2-r_2^2)$ and $u=\sqrt{r_1^2-t^2}$, and the other pairs use the same formulas along the line of their centres.
+After the removals by (N), the routine returns the area of (N) for one or two remaining disks.
+For three remaining disks it requires that directed rounding proves the crossing of the three pairs.
+It then tests the hypotheses of (G), (C) and (L) in this order.
+For (G) it compares bounds for the squared distances from the inner and outer points to the third centre with bounds for the squared radius.
+It evaluates \textup{(A.3)} with upper bounds for $r_i^2$, for $E_i$ and for the terms in the coordinates.
+When no case is proven, it returns the value of \code{union3\_upper\_any}.
+The routine \code{union3\_both\_exact} of \code{cert/\allowbreak verified\_ext\_u3.py} returns a lower and an upper bound for the area of a union of three disks.
+It uses the case analysis of \code{union3\_upper\_exact}, and its lower bound evaluates the same formulas with every rounding reversed.
+When no case is proven it returns no bound, and the routines for $T_3$ then use choice (A) of Proposition~8.18(vii) (Section~\ref{sup:T3}).
+
+\paragraph{Routine for Lemma~A.1.}\label{sup:union-of}
+The routine \code{union\_of} of \code{cert/\allowbreak verified\_deg.py} receives $B(o,1)$ and at most one disk at each of the points $a_1$, $a_2$, $a_3$ of Proposition~8.32.
+It first removes every disk $B_i$ for which directed rounding proves $r_k\ge r_i+d_{ik}$ for another remaining disk $B_k$; of two disks with the same centre it removes the smaller one, and of two equal disks the first.
+For each remaining pair it sets $L_{ik}=0$ when the upper bound of $r_i^2-t_{ik}^2$ is not positive.
+The measure $\Theta_i$ is $2\pi$ minus the measure of a union of at most three arcs, and the measure of a union of intervals is computed after sorting, with directed rounding of the sum.
+By Lemma~A.1(c), $L_{ik}$ is $2\ell_{ik}$ times the length of the set of the parameters $s\in[0,1]$ with $(1-s)f_m(z^-)+sf_m(z^+)\ge 0$ for all $m\ne i,k$.
+For three circles through two common points the two forms of the right side of \textup{(A.2)} differ by up to the sum of $d_{ik}\ell_{ik}$ over the pairs concerned.
+Near such configurations the lower and the upper bound of the area can differ by up to this sum, which lowers the value of a cell with such an enclosure or makes it $0$.
+
+\section{Computations of the lower bound}\label{sup:lower}
+
+\subsection{First version of the bound}\label{sup:first}
+
+Proposition~7.1 proves $\beta\ge0.6559$ from Theorem~4.1 and the bounds $J\le0.5615710289$ and $T\ge0.0161394929$ of Table~2 at the doubles nearest to $\kappa=0.555$ and $c=-0.12$; $J$ enters $B(\kappa,c)$ with the factor $-\tfrac12$ and $T$ with the factor $1$, so the program needs an upper bound for $J$ and a lower bound for $T$.
+The routines \code{J\_upper} and \code{T\_lower} of \code{cert/\allowbreak verified.py} evaluate the sums of Propositions~5.3 and~6.7 in double precision with the directed rounding of Section~7, which steps after each inexact operation to the adjacent double on the side that keeps the inequality.
+
+\paragraph{Rounding.}\label{sup:first-rounding}
+The code computes the numbers (i) to (vi) of Proposition~6.7 in floating point, each from the rounded values of the earlier numbers.
+It rounds $\bar\lambda$, $\bar\mu$, $\bar a$, $\tau^+$, $b^{\,j}_{i,n}$, $b^{\,k}_{i,n}$, $\bar\psi$, $\bar\omega$, $\bar r$, $\delta$, the radius at $v_3$ increased by $\delta$ and all union areas upward.
+Downward rounding applies to $\underline\lambda$, $s_{i,0}$, $\theta_{i,n}$ and $\underline\Delta_{i,n}$.
+Each strip end $s_{i,n}$ with $n\ge 1$ is the larger of $\bar\mu_i$ and the difference $s_{i,n-1}-d$ rounded downward.
+Lemma~6.1 uses only that these strip ends decrease strictly and are at least $\bar\mu_i$.
+All conditions of Lemma~6.1 and Definition~6.4 are inequalities that these directions preserve, where $\bar\tau$ is defined from the rounded numbers $\bar a$.
+The rounded numbers are therefore admissible data for every point of the cell.
+In $\Psi_{Z,l}$ the code replaces each added value of $I$ by a lower bound and each subtracted value of $I$ by an upper bound.
+
+\paragraph{Squares of $D$.}
+Every routine for $T$, $T_2$ and $T_3$ keeps the square $[x_0,x_0+h]\times[e_0,e_0+h]$, where $x_0$ and $e_0$ are multiples of $h$ and $e_0\ge0$, when $x_0+h\le\tfrac12$ and the upward-rounded value of $(1-x_0)^2+(e_0+h)^2$ is at most $1$; the corner $(x_0,e_0+h)$ is the point of the square farthest from $(1,0)$, so the square lies in the set $D$ of Section~6.
+The second programs test these conditions exactly and find the same numbers of squares, so the rounding removes no square of $D$.
+
+\paragraph{Union area.}
+The strip bound of Appendix~A, which bounds the area $U_{\hat z}$ of a union of three disks from above, uses a different scheme from the directed rounding of Section~7.
+Its error analysis requires all radii to be at most $8$.
+In the run all radii stay below $7.9$: the numbers $\tau^+_i$ and $s_{i,n}$ are at most $\zeta_{n_\zeta}+1/\kappa+0.02<7.84$.
+The union area is evaluated only for steps with $\theta_{i,n}>0$, and $\theta_{i,n}>0$ forces $b^{\,j}_{i,n}<s_{i,n}+\underline\lambda_{ij}$.
+The number $b^{\,j}_{i,n}$ equals $\bar a_{ij}-s_{i,n}$ or $\bar\mu_j$, and in the first case the two relations give $b^{\,j}_{i,n}<\tfrac12(\bar a_{ij}+\underline\lambda_{ij})<7.5$.
+
+\paragraph{Grid and run.}
+The routine \code{J\_upper} evaluates the sum of Proposition~5.3 for $\rho_i = 6i/M$ and $\sigma_j=j/K$ with $M = 3\cdot 2^{14}$ and $K=2^{15}$.
+The routine \code{T\_lower} evaluates the sum of Proposition~6.7 with $h=2^{-7}$ and $d=0.01$.
+The set $\mathcal Z$ has $4{,}938$ squares, and the sum has about $2.5\cdot 10^{8}$ terms.
+Both runs used the Mac with ten cores (Table~\ref{sup:machines-tab}): $J$ took $845$~s and $T$ took $710$~s; their log lines are in \code{cert/\allowbreak results/\allowbreak verified\_log.txt}, and the logs of runs on the Mac record no memory use.
+
+\paragraph{Tests.}
+The test scripts of Section~\ref{sup:files} compare the verified routines of the lower bound with independent values.
+In \code{test\_verified.py} and \code{test\_triangle\_term.py}, the enclosures of $e^{-x}$, $\arctan$, $\arccos$, $\operatorname{erf}$, $\erfc$ and of the intersection area of two disks were compared with values of $40$ digits on $20{,}000$ random inputs each.
+Bounds for $\Gamma(\tfrac52,\cdot)$ and for the function $I$ of \textup{(6.4)} were compared with values of $30$ or $40$ digits on $2{,}000$ to $3{,}000$ inputs.
+For $\Theta$ the reference was a quadrature with $40$ digits at $5$ points.
+References in double precision were used for \code{G\_upper}, the angle bounds and the ring-area bound on $20{,}000$ inputs each, and for the union bounds on $300$ to $3{,}000$ inputs.
+Every reference value lay on the correct side of its bound, up to the accuracy of the reference.
+These scripts do not call \code{J\_upper} and \code{T\_lower}, whose results Table~2 compares with quadratures.
+Both scripts run in the folder \code{cert} without arguments, and their seeds and numbers of inputs are fixed in the code.
+No output of the reported runs is recorded; reruns with the present files on 24 November 2026 passed and wrote \code{test\_verified\_rerun.out} and \code{test\_triangle\_term\_rerun.out} in \code{explore/\allowbreak review\_tour/\allowbreak lower-computations}.
+
+\paragraph{Second programs.}
+Section~\ref{sup:second} describes the second programs, which lie in the folders \code{J}, \code{T} and \code{T2\_T3} of \code{explore/\allowbreak independent\_checks}; the paths below that begin with these names are relative to that folder.
+The program for $J$ evaluates the sum of Proposition~5.3 and a lower sum that evaluates every cell at the opposite ends of its intervals, which is at most $J$ by the monotonicity used in the proof of that proposition.
+For Table~2 its upper sum on the Mac is $0.5615710288309008$.
+The program for $T$ evaluates the sum of Proposition~6.7 with its own bound for the area of a union of three disks, computed from Green's formula along the arcs that bound the union.
+On the grid of Table~2 it gives $0.0162066835$, which exceeds the value of that table by $0.42$ percent, because the routine \code{T\_lower} bounds union areas by the strip bound of Appendix~A; the routine \code{T3\_lower\_u} with exact union bounds gives the same value to ten decimal places on this grid.
+
+\paragraph{Commands.}
+Table~2 comes from the first three of the following commands.
+In both runners $0.555$ and $-0.12$ are $\kappa$ and $c$, and in the first command \code{J} selects the integral $J$ and $3$ the potentials with $d_3$.
+The last argument $14$ of the first command sets $M=3\cdot 2^{14}$ and $K=2^{15}$.
+The third argument $6$ of the second command sets $h=2^{-7}$.
+The next five arguments are the first step, the ratio and the end of the grid in $\zeta$, the step $d$ and the number of strips.
+In the folder \code{J}, the fourth command computes both sums of the second program for $J$ on this grid with the arguments of the first command after \code{J}.
+\begin{verbatim}
+python3 run_verified.py J 3 0.555 -0.12 14
+python3 run_T.py 0.555 -0.12 6 0.003 1.004 6.0 0.01 1000
+python3 final_bound.py
+python3 jind.py 3 0.555 -0.12 14
+\end{verbatim}
+In \code{final\_bound.py} and \code{final\_bound\_u2.py}, each printed lower bound is rounded downward and each printed upper bound upward, starting from its exact value.
+Although \code{cert/\allowbreak verified.py} and \code{cert/\allowbreak run\_T.py} changed after the logged runs, a later rerun of the first two commands printed the logged doubles $0.5615710288383299$ and $0.01613949299374354$ bit for bit.
+Each routine adds its row sums in a fixed order after the parallel loop, so the two threads of this rerun on the Mac give the same doubles as more threads.
+The command of the second program for $T$ on this grid is not recorded; its log \code{T/\allowbreak logs/\allowbreak section7\_paper.log} gives the grid and the result.
+
+\subsection{The integral \texorpdfstring{$J_2$}{J2}}\label{sup:J2}
+
+Proposition~7.2 proves $\beta\ge0.6442$ for the potentials $y(x)=\kappa\,d_2(x)+c/2$ without triangle terms, from $\beta\ge\tfrac32\kappa+c-\tfrac12J_2$ and the upper bound $J_2\le0.3728674834$ at $\kappa=0.6047$ and $c=-0.0764$.
+This bound is the sum of Proposition~5.3 with the changes stated in that proof.
+
+\paragraph{Implementation.}
+The routine \code{J\_upper} takes the index $k$ of the potentials $\kappa\,d_k(x)+c/2$; for $k=2$ it uses the limits $n_1=1-\ind\{s^->\rho_i\}$ and $n_2=1-\ind\{t^->\rho_i\}$ and an upper bound of $\Theta(a)=\tfrac12\erfc(\sqrt\pi\,a)$, the changes of the proof of Proposition~7.2.
+
+\paragraph{Grid and run.}
+For $\kappa = 0.6047$ and $c=-0.0764$ the routine \code{J\_upper} gives $J_2\le 0.3728674834$ on $24{,}576\times 16{,}384$ cells.
+The run on the Mac took $183$~s, and its line in \code{cert/\allowbreak results/\allowbreak verified\_log.txt} gives the double $0.37286748331875574$.
+Although \code{cert/\allowbreak verified.py} changed after the logged run (Section~\ref{sup:first}), a rerun of the first command below on the Mac with the present files printed the same double bit for bit in $449$~s.
+
+\paragraph{Tests and second program.}
+The tail bound for $k=2$ uses the enclosure of $\erfc$ that the tests of Section~\ref{sup:first} check.
+For Proposition~7.2 the upper sum of the second program for $J$ on the Mac is $0.3728674833161835$.
+
+\paragraph{Commands.}
+In the proof of Proposition~7.2, the bound for $J_2$ comes from the first of the following commands, in which the argument $2$ selects the potentials with $d_2$ and $13$ sets $M=3\cdot2^{13}$ and $K=2^{14}$; the second command, run in the folder \code{J}, computes the sums of the second program.
+\begin{verbatim}
+python3 run_verified.py J 2 0.6047 -0.0764 13
+python3 jind.py 2 0.6047 -0.0764 13
+\end{verbatim}
+
+\subsection{The integral \texorpdfstring{$J$}{J} at the final constants}\label{sup:J}
+
+Theorem~1.1 uses $J\le\Jval$ at the doubles nearest to $\kappa=\kfin$ and $c=\cfin$ (Table~3), where $J$, the integral \textup{(4.2)} of the pair excess, enters $B_5(\kappa,c)$ with the factor $-\tfrac12$.
+The bound is the sum of Proposition~5.3 for $M=3\cdot2^{17}$ and $K=2^{18}$.
+
+\paragraph{Routines.}
+All routines use the directed rounding of Section~7, and Section~\ref{sup:files} lists their files.
+The routine \code{J\_upper} of Section~\ref{sup:first} is used unchanged.
+
+\paragraph{Grid and run.}
+On the node, with $16$ cores and $2{,}048$~MB reserved, the job \code{bhh-c08-j17} evaluated the sum on $393{,}216\times 262{,}144$ cells, eight times as many in each direction as in Section~\ref{sup:first}, in $48{,}462$~s and logged the double $0.5876787416494741$.
+The job file \code{cert/\allowbreak cluster/\allowbreak bhh\_c08\_j17.nomad} of the job \code{bhh-c08-j17} contains the source archive of the job \code{bhh-c08-fine} (SHA-256 hash beginning with \code{fade88ba}).
+All ten files of this archive are byte-identical to the files of the same names in the folder \code{cert}.
+
+\paragraph{Tests.}
+Before its main run, the job \code{bhh-c08-j17} evaluated \code{J\_upper} on $3{,}072\times2{,}048$ cells at the final constants and printed the double $0.5933641415315482$, which the Mac also printed.
+The line of the job is in \code{cert/\allowbreak cluster/\allowbreak results/\allowbreak bhh-c08-j17\_ebbde33d\_stdout.txt}, and that of the Mac in \code{cert/\allowbreak cluster/\allowbreak review\_j17/\allowbreak review/\allowbreak dryrun/\allowbreak dryrun\_stdout.txt}, the output of a dry run of the first two commands of the job.
+
+\paragraph{Second program.}
+In the job \code{bhh-j-indep17} (deepdish2, $6$ cores and $2{,}048$~MB reserved, archive \code{b5174f29}, $39{,}251$~s), the second program for $J$ gave on the same grid the upper sum $0.587678741595299$ and the lower sum $0.5875899322060827$ (Table~\ref{sup:indep-tab}).
+
+\paragraph{Commands.}
+The first of the following commands reproduces the value of $J$ in Table~3.
+With the argument $17$ it uses $M=3\cdot2^{17}$ and $K=2^{18}$, the grid of the job \code{bhh-c08-j17}, and the job ran it first with $10$ in place of $17$, which gives the $3{,}072\times2{,}048$ cells of the test above.
+The job \code{bhh-j-indep17} ran the second command with the script \code{jind.py} of the folder \code{J}, after the same command with $10$ in place of $17$ and \code{-{}-chunks 1}; the option \code{-{}-chunks} only splits the rows for the progress output.
+\begin{verbatim}
+python3 run_ext.py J 0.54 -0.08 17
+python3 jind.py 3 0.54 -0.08 17 --chunks 128
+\end{verbatim}
+The script \code{final\_bound\_u2.py} of Section~\ref{sup:T2} reads the value that each runner appends to the file \code{cert/\allowbreak results/\allowbreak verified\_log.txt}, and for the runs of $J$, $T$ and $T_2$ in Table~3, which were jobs on the node, it reads the log lines in \code{cert/\allowbreak results/\allowbreak cluster\_log.txt}.
+
+\subsection{The integral \texorpdfstring{$T$}{T} at the final constants}\label{sup:T}
+
+Theorem~1.1 uses $T\ge\Tthree$ (Table~3), where $T$, the integral \textup{(4.3)} of the triangle terms of closed triples, enters $B_5(\kappa,c)$ with the factor $1$.
+The bound is the sum of Proposition~6.7 with squares of side $2^{-9}$ for the cells in $\zeta$ up to $1.00049$ and of side $2^{-8}$ above, computed in a fine and a coarse part whose sum is rounded downward.
+
+\paragraph{Implementation.}
+The routine \code{T3\_lower\_u} for $T$ evaluates the sum of Proposition~6.7 as \code{T\_lower} does, with one change.
+It bounds every union area by the routine \code{union3\_upper\_exact} of Section~\ref{sup:arith}, which evaluates the exact formulas of Lemma~A.2 with directed rounding.
+For $c<0$ the routines for $T$ and $T_2$ omit the cell $[0,\zeta_1]$ and round $\bar r=-c/(2\kappa\zeta_{l-1})$ upward.
+They then bound $I(U,\bar r)$ and $I_7(U,\bar r)$ by the enclosures of $\Gamma(\tfrac52,\cdot)$ and $\Gamma(\tfrac72,\cdot)$ of Appendix~A.
+The runs have $c<0$ and take this branch in every cell.
+The runners refuse grids for which $\zeta_{n_\zeta}+1/\kappa+0.1>8$ in $T$ or $4\zeta_{n_\zeta}+1/\kappa+0.1>8$ in $T_2$, because the strip bound requires radii of at most $8$.
+For the runs these two numbers are $7.456$ and $4.252$.
+The routine \code{union3\_upper\_exact} also tests this limit itself, so no bound depends on the test of the runners.
+
+\paragraph{Grid and run.}
+The fine part uses the $847$ cells with $\zeta_l\le1.00049$ other than $[0,0.00075]$ and $80{,}142$ squares, and the coarse part the $1{,}274$ cells above and $19{,}946$ squares.
+In the job \code{bhh-c08-t-finer} (node, $32$ cores and $8{,}192$~MB reserved, archive \code{fade88ba}) the two parts took $31{,}697$~s and $20{,}738$~s.
+The two parts of the sum are $0.01542921529$ and $0.00225545400$ (logged doubles $0.01542921529663542$ and $0.0022554540014479672$), and their sum, rounded downward, is the logged double $0.017684669298083384$, which gives $T\ge\Tthree$.
+
+\paragraph{Tests.}
+The routine \code{union3\_upper\_exact} was compared with a formula for the area from the boundary arcs on $600{,}000$ random configurations.
+No bound was below the double-precision reference value by more than a relative $10^{-12}$.
+On $3{,}000$ further configurations every bound was at least the area computed with $30$ digits.
+These comparisons come from the script \code{test\_union.py}, which runs in the folder \code{cert} without arguments; no output of the reported run is recorded, and a rerun with the present files on 24 November 2026 wrote \code{test\_union\_rerun.out} in \code{explore/\allowbreak review\_tour/\allowbreak lower-computations}.
+Section~\ref{sup:T2} reports the tests of the routines for $T$ and $T_2$.
+
+\paragraph{Second program.}
+On the same grid the second program for $T$ gave $T\ge0.017684669298555063$, a relative $2.7\cdot10^{-11}$ above the production double (job \code{bhh-indep-t} on the node, $16$ cores and $2{,}048$~MB reserved, archive \code{03779c13}, $57{,}447$~s).
+
+\paragraph{Commands.}
+In the first of the following commands, the argument \code{T3} selects the routine \code{T3\_lower\_u} for the integral $T$ of closed triples.
+Its arguments $8$ and $7$ set $h_l=2^{-9}$ and $h_l=2^{-8}$ in Proposition~6.7, below and above the first edge of the grid in $\zeta$ that exceeds $1.0$.
+The numbers $0.00075$ and $1.001$ are the first cell and the growth factor of the grid in $\zeta$, and $0.00125$ is the step $d$.
+This grid ends at the first edge at or above $5.5$, and $1000$ is the number of strips of the strip bound.
+In the job \code{bhh-indep-t}, the script \code{regress\_tind.py} of the folder \code{T} first compared the second program with the production values on the four small grids of \code{cert/\allowbreak regress\_u.py} and printed \texttt{consistent}, which requires agreement to a relative $10^{-11}$.
+The job then ran the second command, the second program \code{run\_grid.py} of the folder \code{T} with the same numbers without the number of strips.
+Of its options, \code{-{}-mode paper} selects the cell data of Proposition~6.7, \code{-{}-chunks 40} splits the squares of each part into $40$ chunks with a progress line after each, and \code{-{}-label final} names the result line.
+{\small
+\begin{verbatim}
+python3 run_ext_u.py T3 0.54 -0.08 8 7 1.0 0.00075 1.001 5.5 0.00125 1000
+python3 run_grid.py 0.54 -0.08 8 7 1.0 0.00075 1.001 5.5 0.00125 --mode paper \
+    --chunks 40 --label final
+\end{verbatim}
+}
+
+\subsection{The integral \texorpdfstring{$T_2$}{T2}}\label{sup:T2}
+
+Theorem~1.1 uses $T_2\ge\Ttwo$ (Table~3), where $T_2$, the integral \textup{(8.3)} of the terms of the triples with two closed vertices and $j_S=1$, enters $B_2(\kappa,c)$ to $B_5(\kappa,c)$ with the factor $1$.
+The bound is the sum of Proposition~8.12.
+
+\paragraph{Implementation.}
+The routine \code{T2p\_lower\_u2} for $T_2$ evaluates the sum of Proposition~8.12 with the union bound of Section~\ref{sup:T}.
+As an argument, it takes the coefficient of $\zeta_l$ in the threshold $\bar A_e$, and the value $2$ gives Proposition~8.12.
+Section~\ref{sup:T} gives its treatment of the first cell, of $\bar r$, of $I_7$ and of the radii.
+
+\paragraph{Rounding.}
+The code computes the numbers (i) to (vii) of Proposition~8.12 in floating point, each from the rounded values of the earlier numbers.
+It rounds $\bar\lambda_{ij}$, $\bar\mu_i$, $\bar a$, $\bar A_f$, $\bar A_e$, $\bar r$, $s_0$, $b_j$, $\delta$, the radius at $v_3$ increased by $\delta$, the upper bounds for $\psi$ and $\omega$, and all union areas upward.
+Downward rounding applies to $\underline\lambda_{ij}$, $\underline\mu_i$, $\underline\omega_i$, the entry $\psi''$ of (vii), the uncovered angles, the free areas, $\underline\Delta_j$, $\underline\Lambda^{\mathrm{ring}}_j$, the cell weights $h^2(\zeta_l-\zeta_{l-1})$ and all sums.
+The strip ends $s_j$ with $j\ge 1$ are the larger of $\bar A_e$ and the difference $s_{j-1}-d$ rounded downward, so they decrease strictly to $s_n=\bar A_e$.
+In (v) the code rounds $\rho_0$, the ring width and each ring edge downward, so the last edge $\rho_{n_\rho}$ is at most $\underline\mu_k$.
+All conditions used in the proof of Proposition~8.12 are inequalities that these directions preserve, so the rounded numbers satisfy the hypotheses of Proposition~8.9 at every point of the cell.
+In $\Psi_{Z,l,k}$ each added value of $I_7$ is replaced by a lower bound and each subtracted value of $I_7$ by an upper bound.
+
+\paragraph{Grid and run.}
+The grid has $920$ cells in $\zeta$, of which the $919$ cells after $[0,0.000625]$ are used, and the set $\mathcal Z$ has $321{,}296$ squares for $h=2^{-10}$.
+In the job \code{bhh-c08-fine} (node, $32$ cores and $12{,}288$~MB reserved, archive \code{fade88ba}), the last command computed the sum in $13{,}959$~s and logged the double $0.005914406741295985$.
+
+\paragraph{Tests.}
+For the routines for $T$ and $T_2$, the bounds for $\Gamma(\tfrac72,\cdot)$ and $I_7$ were checked on $4{,}000$ inputs and the angle bounds on $80{,}000$ inputs.
+The bounds of Lemmas~8.10 and~8.11 were checked on $4{,}000$ random cells each, against exact areas at random points of the cells.
+In these checks every true value lay on the correct side of its bound.
+The bracket of Proposition~8.9 was compared with a quadrature of the exact integrand on $1{,}500$ random cells for each of three pairs $(\kappa,c)$.
+No cell value exceeded the quadrature value by more than the tolerance of the script, a relative $2\cdot 10^{-4}$.
+The three pairs are $(\tfrac12,0)$, $(0.515,-0.03)$ and $(0.555,-0.12)$, so the scripts do not use the final constants.
+These checks come from the scripts \code{test\_ext.py} and \code{test\_ext\_u2.py}, which run in the folder \code{cert}, the first without arguments and the second with the number of cells per pair of constants ($1{,}500$ when it is omitted).
+The output of the reported run of \code{test\_ext\_u2.py} is \code{cert/\allowbreak results/\allowbreak test\_ext\_u2.out}, and no output of the reported run of \code{test\_ext.py} is recorded.
+Reruns with the present files on 24 November 2026 wrote \code{test\_ext\_rerun.out} and \code{test\_ext\_u2\_rerun.out} in \code{explore/\allowbreak review\_tour/\allowbreak lower-computations}, and the second equals \code{test\_ext\_u2.out}.
+
+\paragraph{Second program.}
+The second program for $T_2$ evaluates the sum of Proposition~8.12 with its own cell routines.
+On the same grid it gave $T_2\ge0.005914406741469887$, a relative $2.9\cdot10^{-11}$ above the production double (job \code{bhh-indep-t2} on the node, $16$ cores and $4{,}096$~MB reserved, archive \code{323a6b95}, $8{,}129$~s).
+
+\paragraph{Commands.}
+In the first of the following commands, the first argument $2$ is the coefficient of $\zeta$ in $A_e$ and $9$ sets $h=2^{-10}$.
+The next arguments are the cell width and the end of the grid in $\zeta$, the step $d$, the number of strips of the strip bound and the number of rings.
+The second command reads the logged values of $J$, $T$ and $T_2$ and prints the bound $B_2$.
+In the job \code{bhh-indep-t2}, the script \code{regress\_t2.py} of the folder \code{T2\_T3/\allowbreak fast/\allowbreak t2} first evaluated the second program on two small grids and printed \texttt{REGRESSION EQUAL}, because both doubles equal those of the Mac.
+The job then ran the third command, the second program \code{run\_t2.py} of that folder with the numbers of the first command without the coefficient and the number of strips.
+Of its options, \code{-{}-chunk-levels 23} prints a progress line after every $23$ level cells, \code{-{}-per-level} prints one line per level cell, \code{-{}-label final} names the result line, and with \code{-{}-expect} the program compares its result with the value of Table~3 in exact arithmetic.
+{\small
+\begin{verbatim}
+python3 run_ext_u2.py 2 0.54 -0.08 9 0.000625 0.575 0.02 1000 192
+python3 final_bound_u2.py 0.54 -0.08
+python3 run_t2.py 0.54 -0.08 9 0.000625 0.575 0.02 192 --chunk-levels 23 \
+    --per-level --label final --expect 0.0059144067
+\end{verbatim}
+}
+
+\subsection{The integral \texorpdfstring{$T_3$}{T3}}\label{sup:T3}
+
+Theorem~1.1 uses $T_3\ge\Tj$ (Table~3), where $T_3$, the integral \textup{(8.4)} of the terms of the triples with two closed vertices and $j_S\ge2$, enters $B_3(\kappa,c)$ to $B_5(\kappa,c)$ with the factor $1$.
+The bound is the sum of Proposition~8.18, whose parts over $\Psi^{\mathrm{hi}}$ and over $\Psi^{\mathrm{lo}}$ two routines compute in separate runs; their values $\TjHigh$ and $\TjLow$ are added with downward rounding.
+
+\paragraph{Implementation.}
+Two routines evaluate the sums over $\Psi^{\mathrm{hi}}$ and over $\Psi^{\mathrm{lo}}$ of Proposition~8.18, and both have an option \code{umode}.
+With \code{umode}${}=1$ they use choice (A) of Proposition~8.18(vii), the union bound \code{union3\_upper\_exact}, and the closed forms of $I_9$ and $I_{11}$ for $\bar r=0$.
+The functions \code{I9lo\_any}, \code{I9hi\_any} and \code{I11lo\_any} of \code{cert/\allowbreak verified\_ext\_u3.py} take these closed forms only when $\bar r=0$, which needs $c=0$, so the runs with $c<0$ use the general enclosures of $I_9$ and $I_{11}$ in every cell.
+For \code{umode}${}=2$ only the choice in (vii) differs from \code{umode}${}=1$: the routines use choice (B), which calls the routine \code{union3\_both\_exact} of Section~\ref{sup:arith}.
+In choice (B) the code evaluates the formulas of Lemma~A.2 for a lower bound of the area that is added and for an upper bound of the area that is subtracted.
+When it cannot prove a case of Lemma~A.2 for one of these unions, it uses choice (A).
+With \code{umode}${}=0$ they use choice (A), the strip bound for union areas, and the general enclosures of $I_9$ and $I_{11}$.
+The run of $T_3$ uses \code{umode}${}=2$.
+The routines evaluate the union bound for an area of Proposition~8.18(vi) or (ix) only for a term with a positive weight.
+A positive weight requires $\underline R>0$, hence $x<\rho^{+}+\bar\lambda_{ek}$ and $y<\rho^{+}+\bar\lambda_{fk}$ for the pair of radii $(x,y)$ of (vii).
+For larger $x$ or $y$ the disk $B(v_k,\rho^{+})$ lies in one of the two disks, for every triangle of the cell and in the configuration of choice (B).
+Both choices of (vii) then give $\underline R=0$.
+Here $\rho^{+}\le\underline\mu_k\le 1$ and $\bar\lambda_{ij}\le 1+\delta$, because the sides are at most $1$ on $D$ and the centre $\hat z$ lies in $D$.
+In the union the radii at $v_e$ and $v_f$ are at most $x$ and $y$, and the radius at $v_k$ is at most $\bar\mu_k\le 1+\delta$.
+With the increase by $\delta$ at $v_3$ every radius is at most $2+2\delta$ up to rounding steps, hence below $2+3\delta$.
+The test $2+3\delta\le 8$ of the runner holds for every grid that it accepts.
+
+\paragraph{Rounding and omitted terms.}\label{sup:T3-rounding}
+The code rounds $\bar a$, $\bar r$, $\delta$, $\bar\sigma$, $\bar\sigma'$, all thresholds, $s^i_0$, $s'^{\,i}$, $b^i_j$, $\bar\vartheta_i$, $g'_i+\bar\sigma'$, the increased radius at $v_3$ and all union areas of (vi) upward.
+It rounds $\underline L$, $\underline R$, $\underline\Delta$, the weights $\Upsilon$ and all sums downward.
+In $\Psi^{\mathrm{hi}}$ and $\Psi^{\mathrm{lo}}$ it replaces each added value of $I_9$ or $I_{11}$ by a lower bound and each subtracted value of $I_9$ by an upper bound.
+The edges $g_i$ and $g'_i$ and the strip ends $s^i_j$ with $j\ge 1$ are doubles chosen by the code.
+The proof uses that they are ordered, that $g_0=\bar\lambda_{ek}$, $g_n=\underline\mu_k$ and $g'_m=\underline\lambda_{ek}$, that $g'_0>0$, and that $s^i_j\ge\bar A^i_e$.
+By construction the code sets $g_0$, $g_n$ and $g'_m$ to these numbers, keeps only edges $g'_i>0$, and replaces a strip end below $\bar A^i_e$ by $\bar A^i_e$.
+In choice (B) the code enlarges the radii $x_e^{+}$ and $x_f^{+}$ by upward rounding.
+It stops each of the two loops over the bins at the first bin, counted from the largest edge, with $\bar A_f-\bar\lambda_{fk}\ge\rho^{+}$.
+For this bin and for all lower bins of the same loop the disk $B(v_k,\rho^{+})$ lies in $B(v_f,\bar A_f)$, so their terms are $0$.
+The thresholds $\bar A_f$ do not decrease and the radii $\rho^{+}$ decrease from one bin to the next lower bin.
+
+\paragraph{Grid and run.}
+The level grid has $400$ cells.
+Because $c<0$, the first cell $[0,0.00125]$ is not used, which leaves $399$ cells, and the set $\mathcal Z$ has $80{,}142$ squares for $h=2^{-9}$.
+The job \code{bhh-t3-c08} (node, $32$ cores and $8{,}192$~MB reserved) computed the high bins in $4{,}917$~s and the low bins in $2{,}257$~s and logged the doubles $0.0014088452811669492$ and $0.000045469731517664424$.
+Its job file carries a source archive (SHA-256 hash beginning with \code{dab185a4}) with the ten files of the archive \code{fade88ba} and \code{verified\_ext\_u3.py}, \code{run\_ext\_u3.py} and \code{regress\_u3.py}, all byte-identical to the files in \code{cert}.
+
+\paragraph{Tests.}
+For the routines for $T_3$, the bounds for $\Gamma(\tfrac92,x)$, $\Gamma(\tfrac{11}2,x)$, $I_9$, $I_{11}$ and the closed forms for $\bar r=0$ held against values of $40$ digits on $6{,}000$ inputs each.
+On $800{,}000$ random configurations of three disks, the area in double precision lay between the two bounds of \code{union3\_both\_exact} up to a relative $10^{-12}$.
+The free-area bounds of Proposition~8.18(vii) were compared with exact areas at $24{,}000$ points of $6{,}000$ random cells, and every bound was at most the exact area plus $10^{-11}$.
+For each of the pairs $(\kappa,c)=(0.5,0)$, $(0.52,-0.03)$ and $(0.545,-0.08)$, the cell values $\Psi^{\mathrm{hi}}$ and $\Psi^{\mathrm{lo}}$ were compared at $5{,}000$ points of $2{,}500$ random cells, with all three values of \code{umode}.
+The reference for $\Psi^{\mathrm{hi}}$ is the part of the exact inner integrand of Proposition~8.15 for the high bins, and for $\Psi^{\mathrm{lo}}$ its quadrant part for the low bins.
+No cell value exceeded its reference by more than a relative $2\cdot10^{-4}$ plus $10^{-13}$, the tolerance of the script.
+The exact integrand comes from a program in ordinary floating-point arithmetic that shares no code with the verified routines.
+Copies of \code{test\_u3\_areas.py} and \code{test\_u3\_cell.py} that import the final routine file from the folder \code{cert}, the file used by the runs of $T_3$, passed again on the same random inputs.
+The script \code{test\_u3\_enclosures.py} ran with an earlier copy of that file, which differs from it only in the cell routines and in two input checks.
+All three scripts run in the folder \code{explore/\allowbreak j2\_impl} and import the routine files from its subfolder \code{cert\_copy}: \code{test\_u3\_enclosures.py} without arguments, \code{test\_u3\_areas.py} with the number of cells ($6{,}000$ when it is omitted) and \code{test\_u3\_cell.py} with $\kappa$, $c$, the number of cells $2{,}500$ and the seed $7$, $8$ or $9$ for the three pairs.
+Their outputs are the logs \code{test\_u3\_*.log} of that folder.
+Reruns of the copies of \code{test\_u3\_areas.py} and \code{test\_u3\_cell.py} with the final routine file printed the result lines of the logs, except the number of cells in which \code{umode}${}=1$ gives a smaller value than \code{umode}${}=0$: $37$ and $122$ for $(\kappa,c)=(0.52,-0.03)$ and $(0.545,-0.08)$ in the logs and $0$ in the reruns.
+These copies are in \code{paper/\allowbreak review\_fix/\allowbreak code/\allowbreak t2\_tests}, and the script \code{t2\_run\_tests.sh} of \code{paper/\allowbreak review\_fix/\allowbreak code} ran them and wrote the logs \code{t2\_test\_u3\_*.log} of that folder.
+
+\paragraph{Second program.}
+The second program for $T_3$ evaluates the two sums of Proposition~8.18 with its own cell routines.
+On the same grid it gave $0.0014088452811798797$ for the high bins and $0.0000454697315183957$ for the low bins, a relative $9.2\cdot10^{-12}$ and $1.6\cdot10^{-11}$ above the production doubles (job \code{bhh-indep-t3} on the node, $16$ cores and $2{,}048$~MB reserved, archive \code{de386658}, $5{,}172$~s and $2{,}396$~s).
+
+\paragraph{Commands.}
+The first two of the following commands give the two parts of $T_3$ (Section~8.4).
+In them, $8$ sets $h=2^{-9}$, and $0.00125$ and $0.5$ are the width of the level cells and the end of the level grid.
+The next four arguments are the strip width $d$, the bin width $d_\vartheta$, the number of strips of the strip bound and the number of rings of choice (A).
+With the option \code{umode=2} the routines use choice (B) where Lemma~A.2 proves a case, and the option \code{part=high} or \code{part=low} selects the sum over $\Psi^{\mathrm{hi}}$ or over $\Psi^{\mathrm{lo}}$.
+{\small
+\begin{verbatim}
+python3 run_ext_u3.py 0.54 -0.08 8 0.00125 0.5 0.04 0.005 1000 48 umode=2 part=high
+python3 run_ext_u3.py 0.54 -0.08 8 0.00125 0.5 0.04 0.005 1000 48 umode=2 part=low
+python3 final_bound_u2.py 0.54 -0.08 --with-T3
+\end{verbatim}
+}
+With the option \code{-{}-with-T3}, \code{final\_bound\_u2.py} adds these two values to $B_2$ in exact rational arithmetic and prints $B_3\ge 0.66371402022732700$, rounded downward (Section~\ref{sup:final}).
+The job \code{bhh-indep-t3} first ran the second program \code{run\_t3.py} of the folder \code{T2\_T3/\allowbreak fast/\allowbreak t3} for both parts on squares of side $2^{-4}$ and level cells of width $0.05$ with the label \code{selftest}, and both runs printed the doubles of a run on the Mac.
+It then ran the following commands with the first seven arguments of the production commands.
+In these commands, \code{-{}-chunks 40} splits the squares into $40$ chunks with a progress line after each, \code{-{}-label final} names the result line, \code{-{}-out} names the file of the exact lower bound that \code{combine\_t3.py} reads, and with \code{-{}-expect} each run compares its result with the value of Table~3 in exact arithmetic.
+The script \code{combine\_t3.py} compares each result with the production double and their sum with $\Tj$.
+{\small
+\begin{verbatim}
+python3 run_t3.py high 0.54 -0.08 8 0.00125 0.5 0.04 0.005 --chunks 40 \
+    --label final --expect 0.00140884528 --out results/t3_high.json
+python3 run_t3.py low 0.54 -0.08 8 0.00125 0.5 0.04 0.005 --chunks 40 \
+    --label final --expect 0.00004546973 --out results/t3_low.json
+python3 combine_t3.py results/t3_high.json results/t3_low.json
+\end{verbatim}
+}
+
+\subsection{The gap term}\label{sup:gap}
+
+Theorem~1.1 uses $\tfrac12\E^o[A(o)]\ge\Aval$ (Table~3), where $A(o)$ is the sum of the two smallest gaps $z(o,x)=\bigl(|o-x|-y(o)-y(x)\bigr)_+$ at the origin $o$.
+Each point of a tour lies on two tour edges, whose gaps sum to at least $A$ at that point, so $\tfrac12\E^o[A(o)]$ enters $B_4(\kappa,c)$ and $B_5(\kappa,c)$ with the factor $1$ (Theorem~8.49).
+The bound is the right side of \textup{(8.15)}, a sum over levels $\xi_j$ and over cells $C$, which are boxes for the distances $d_1(o)<d_2(o)<d_3(o)$ from $o$ to its three nearest points.
+In each cell, $\underline P(C)$ bounds $\PP^o(C)$ from below, and $\overline N_\xi(C)$ of Proposition~8.24 bounds the mean number of points with a gap to $o$ below $\xi$ from above.
+
+\paragraph{Routines of the gap term.}
+With \textup{(8.12)} and Lemma~8.23, the routines \code{cell\_probs\_v} and \code{level\_E\_v} of \code{aoverified.py} bound $\PP^o(C)$ and the first sum of \textup{(8.14)}.
+The routine \code{tail\_hi} bounds its last term, and the runner \code{run\_ao.py} forms the sum \textup{(8.15)} (Section~\ref{sup:files}).
+
+\paragraph{Choice of the cells.}
+The code evaluates the inner sum of \textup{(8.15)} over a subset of the cells, which keeps the inequality because the terms are nonnegative.
+At the first level it takes the cells with floating-point values $\PP^o(C)>10^{-12}$ and $\PP^o(C)-\tfrac12\overline N_{\xi_1}(C)>-10^{-9}$, where $\overline N_{\xi_1}(C)$ omits the last term of \textup{(8.14)}.
+These values use $h=2^{-6}$ for the run with $h=2^{-6}$ and $h=2^{-7}$ for the other two runs.
+Each later level uses the cells with a positive verified value at the previous level.
+
+\paragraph{Rounding.}
+The code uses the directed rounding of Section~7 and the enclosures of the exponential function and of \textup{(A.1)} from Appendix~A.
+All lengths are integer multiples of $2^{-30}$, so exact comparisons of integers decide the special cases of \textup{(A.1)} and the indicators of Lemma~8.23.
+Each area of Lemma~8.23 is a difference of values of $\Lambda$ and of areas of disks, which gives its lower and upper bounds.
+The sum in \textup{(8.13)} increases in each area, because it is a polynomial with nonnegative coefficients in the areas.
+Since $e^{-U}$ decreases in $U$, an upper bound of $e^{-U}$ times the sum at upper bounds of the areas bounds $G$ from above, while the opposite bounds give a lower bound of $G$.
+In each alternating sum an upper bound adds the upper bounds of the terms with sign $+$ and subtracts the lower bounds of the terms with sign $-$.
+The code rounds the weights $\pi((l+h)^2-l^2)$, the last term of \textup{(8.14)} and $\overline N_\xi(C)$ upward, and $\underline P(C)$, the cell values and the sums of \textup{(8.15)} downward.
+Because the last term of \textup{(8.14)} decreases in $g$, the code evaluates it at a lower bound of $g$.
+
+\paragraph{Grids and runs.}
+We call the intervals $[l,l+h]$ of Proposition~8.24 $\rho$-cells and its intervals $(\sigma_{i-1},\sigma_i]$ bins.
+All cell edges, bin edges and ends of $\rho$-cells are multiples of $2^{-12}$, so they and their squares are doubles.
+The cells have their edges at the multiples of $1/16$, with $a'\le2.5$, $b'\le2.75$ and $s'\le3$.
+Since $d_1(o)<d_2(o)<d_3(o)$, only the $19{,}080$ cells with $a<b'$, $b<s'$ and $a<s'$ have positive probability.
+In every run the bins have the width $h$ of the $\rho$-cells.
+Each threshold $(l-c-\xi)/\kappa-\varepsilon-\sigma_i$, with $\varepsilon=2^{-20}$, is computed in exact rational arithmetic from the doubles $\kappa$ and $c$, rounded downward to a multiple of $2^{-30}$, and replaced by $0$ when negative.
+For the cells with a given edge $s'$, the number $\bar\rho$ is the smallest multiple of $h$ with $\bar\rho\ge s'$ at which the last term of \textup{(8.14)} is below $10^{-14}$ in floating point.
+The code adds this term, which depends on the cell only through $s'$, to the bound $\overline N_\xi(C)$ of every cell.
+In all runs the verified bound of this term is below $10^{-14}$.
+The final run has $h=2^{-8}$, and its levels have the steps $2^{-10}$ up to $2^{-5}$, $2^{-9}$ up to $2^{-3}$ and $2^{-8}$ above.
+It stops after $199$ levels, at the first level at which no cell has a positive value.
+Its result line in \code{cert/\allowbreak results/\allowbreak gaps\_log.txt} records the machine Mac with two threads, the run time $3{,}647$~s and the SHA-256 hashes of \code{aoverified.py} and of the full log \code{explore/\allowbreak Ao\_term/\allowbreak impl/\allowbreak logs/\allowbreak run\_h16\_k16\_w256\_sched\_r2.log}, which begin with \code{923b69f7} and \code{87f544a0}.
+The copies of \code{aoverified.py} in \code{cert} and in \code{explore/\allowbreak Ao\_term/\allowbreak impl} and the saved log have these hashes.
+With $h=2^{-6}$ and level steps $2^{-7}$ the same routines give $0.0003861445$ after $74$ levels in $74$ seconds.
+The grid with $h=2^{-7}$ and the steps of the final run gives $0.0004913237$ after $198$ levels in $910$ seconds.
+Both coarser runs also used the Mac with two threads, and none of the three logs records memory use.
+Simulations give the estimate $\tfrac12\E^o[A(o)]\approx0.00436$.
+Sample cell frequencies and sample means of $N_\xi\ind_C$ from $2\cdot10^6$ simulated points, in the place of $\underline P(C)$ and $\overline N_\xi(C)$, estimate the right side of \textup{(8.15)} with level steps $2^{-7}$ up to $\tfrac12$.
+The estimate is $0.00048$ when the cells are chosen on one half of the sample and evaluated on the other half, whereas choosing and evaluating them on the same points gives $0.00056$.
+Most of the difference between $0.00436$ and these two estimates comes from Lemma~8.21(c), which uses $N_\xi$ in each cell only through its mean.
+
+\paragraph{Tests.}
+For the routines of this subsection, \code{test\_mp.py} compares the enclosures with values of $40$ digits.
+The enclosures of $\Lambda$ held on $4{,}000$ inputs, those of \textup{(8.13)} on $1{,}000$ inputs against a sum over the Poisson counts, and those of $\PP^o(C)$ on $333$ cells against a triple integral.
+On $6$ small configurations the upper sums of Proposition~8.24 exceeded the same sums computed with $40$ digits by relative amounts from $1.4\cdot10^{-11}$ to $4.8\cdot10^{-10}$.
+A recomputation of the first level of the grid with $h=2^{-6}$ in exact rational arithmetic selected the same $7{,}225$ cells and exceeded the verified level value by $5.7\cdot10^{-15}$.
+In $84$ cases, $6$ of them from this recomputation, the tail bound lay between $1.000$ and $1.987$ times the integral computed with $40$ digits.
+Besides containing the reference values, the enclosures of corner values above $10^{-12}$ must have relative widths below $10^{-8}$, and those of $\PP^o(C)$ absolute widths below $10^{-10}$.
+The upper sums may exceed their references by a relative amount of at most $10^{-6}$, and the level value may lie at most $10^{-12}$ below the exact sum.
+In $30$ random cases the tail bounds must stay below $1.1$ times the integral, and in $48$ cases with $s'\le1/8$ below $2.5$ times.
+The script \code{test\_mutation.py} enlarged each of the $100$ directed-rounding steps of \code{aoverified.py} in its own direction, and none of $419$ outputs moved in the unsafe direction.
+For each of the $17$ changes of the formulas of \code{aoverified.py} that \code{test\_semantic.py} makes one at a time, \code{test\_mp.py} reported failures.
+In \code{test\_sim.py}, $8$ tori with $250{,}000$ uniform points each (squares of area $250{,}000$ whose opposite sides are treated as adjacent) test the upper sums.
+For $12$ cells at three levels, the sample means of $N_\xi\ind_C$ exceeded the upper sums by at most $2.1$ standard errors, below the tolerance $3.5$ of the script.
+These counts come from the logs \code{test\_mp\_r2.log}, \code{test\_mutation\_r2.log}, \code{test\_semantic\_r2.log} and \code{test\_sim\_r2.log} in the folder \code{logs} of \code{explore/\allowbreak Ao\_term/\allowbreak impl}, whose routine and test files equal those of \code{cert}.
+In that folder \code{test\_mp.py} takes the number of random cases, which the counts above determine as $1{,}000$ and which the log does not record, and \code{test\_semantic.py} runs it with $120$ cases on each changed copy of \code{aoverified.py}.
+Both \code{test\_mutation.py} and \code{test\_semantic.py} take a folder for the changed copies, and \code{test\_sim.py} takes a sample file written by \code{explore/\allowbreak Ao\_term/\allowbreak design/\allowbreak sim\_store.py}, which is not among the saved files.
+
+\paragraph{One empty disk.}\label{sup:emptydisk}
+No result of the paper uses the following weaker lower bound, which the routines of this subsection also compute.
+The single event $\{d_1(o)>R\}$, which says that $B(o,R)$ contains no point of $\cP$, gives $f(\xi)\ge e^{-\pi R^2}\bigl(1-\tfrac12\E^o[N_\xi\mid d_1(o)>R]\bigr)$ in Lemma~8.21(c).
+With the levels $\xi_j=j/200$ for $j\le35$ and radii $R_j$ from $1.02$ to $1.62$, this gives $\tfrac12\E^o[A(o)]\ge\AvalDisk$.
+The program \code{aouser.py} of Section~\ref{sup:files} computes these $35$ level values with the routines of this subsection on $\rho$-cells of width $h=0.004$ and bins of width $0.005$ for $d_3(o)$ from $R_j$ to $3.1$.
+For each conditional mean it follows the proof of Proposition~8.24 with $u$ moved to the midpoint of its $\rho$-cell, which changes $d_3(o)$ and $d_3(u)$ by at most $h/2$ each.
+So each threshold subtracts $h$ in the place of $\varepsilon$, which allows bin edges that are not multiples of $h$.
+Two further tails cover the events $d_3(o)>3.1$ and $|u|\ge4.1$.
+
+\paragraph{Second program.}
+A second program for the gap term bounds every cell value of \textup{(8.15)} from below and from above, with its own enclosures of \textup{(A.1)} and of $\PP^o(C)$.
+It chose the same numbers of candidate cells and of positive cells as \code{run\_ao.py} at every level of the three grids above, and every logged level value lies below the lower bound of the second program for the same level, by a relative $9.6\cdot10^{-10}$ to $5.4\cdot10^{-8}$.
+The script \code{compare.py} of its folder made these comparisons, and its outputs are the files \code{logs/\allowbreak compare\_*.txt}.
+On the cells of the final run it gave $\tfrac12\E^o[A(o)]\ge0.0005335768218190691$, a relative $4.1\cdot10^{-9}$ above the production double, and the upper bound $0.0005335768226671162$ of the sum \textup{(8.15)} (Table~\ref{sup:indep-tab}).
+Its runs on the grids with $h=2^{-8}$, $2^{-7}$ and $2^{-6}$ used the Mac with two threads and took $1{,}518$~s, $302$~s and $20$~s.
+
+\paragraph{Commands.}
+Three commands reproduce the value of $\tfrac12\E^o[A(o)]$ in Table~3, the value of the grid with $h=2^{-6}$ and the bound $B_4$.
+For \code{run\_ao.py}, the first five arguments are $h$, the width of the bins and the widths of the cells in $d_1$, $d_2$ and $d_3$, in units of $2^{-12}$.
+Then follow the level steps, the largest number of levels, the value of $h$ of the floating-point run that chooses the cells, and a tag for the file of level values in \code{cert/results}.
+The argument \code{1/32:1/1024,1/8:1/512,1:1/256} gives the steps $2^{-10}$ up to $2^{-5}$, $2^{-9}$ up to $2^{-3}$ and $2^{-8}$ up to $1$.
+{\small
+\begin{verbatim}
+python3 run_ao.py 16 16 256 256 256 1/32:1/1024,1/8:1/512,1:1/256 304 32 mac_h16_r2
+python3 run_ao.py 64 64 256 256 256 1/128 128 64 coarse_cert
+python3 final_bound_gaps.py
+\end{verbatim}
+}
+Each run of \code{run\_ao.py} prints every level value and the running total as decimal and hexadecimal doubles, and the exact rational sum of the level terms.
+The first command ran in \code{explore/Ao\_term/impl} with the same files and ended with the double \texttt{0x1.17bf77ebfb99dp-11}, whose result line is in \code{cert/results/gaps\_log.txt}.
+This double and the value of $B_3$ that \code{final\_bound\_u2.py} prints are the inputs of the script \code{final\_bound\_gaps.py}.
+It adds the two numbers in exact rational arithmetic and prints $B_4\ge0.66424759704695966$, rounded downward (Section~\ref{sup:final}).
+A rerun of the second command in \code{cert} printed the logged double $0.0003861445146136201$ bit for bit.
+For the grid with $h=2^{-7}$ the header of its log records the arguments of the first command with \code{32 32} in the place of \code{16 16} and the tag \code{mac\_h32\_r2}.
+The command \code{python3 aouser.py}, run in the folder \code{explore/Ao\_term/impl}, computes the $35$ level values of the bound with one empty disk.
+In the folder \code{explore/\allowbreak independent\_checks/\allowbreak gap\_term} the second program ran once for each grid, with the exponent of $h$, the level steps, the largest number of levels, the exponent of the value of $h$ that chooses the cells and a tag of the output files as arguments; the cells of width $1/16$ are fixed in the program.
+{\small
+\begin{verbatim}
+python3 run_gap.py 8 1/32:1/1024,1/8:1/512,1:1/256 304 7 final
+python3 run_gap.py 7 1/32:1/1024,1/8:1/512,1:1/256 304 7 mid
+python3 run_gap.py 6 1/128 128 6 coarse
+\end{verbatim}
+}
+The file \code{record/\allowbreak RESULTS.md} of \code{explore/\allowbreak independent\_checks} lists the first command, and the logs of the other two runs record their arguments.
+
+\subsection{The degree term \texorpdfstring{$\overline M$}{Mbar}}\label{sup:deg}
+
+Theorem~1.1 uses $\overline M\ge\Mval$ (Table~3), where $\overline M=\E^o[M(o)]$, the mean of the degree term $M$ of Definition~8.25, enters $B_5(\kappa,c)$ with the factor $1$.
+The bound is the sum \textup{(8.23)} of Proposition~8.32 over cells $(Z_1,Z_2,l,b)$ formed by two squares, a level cell and a size bin.
+On $16$ disjoint ranges of first squares the routine \code{M\_lower} evaluates this sum with directed rounding, and the $16$ values, added with a step downward after each addition, give the bound.
+
+\paragraph{The routine.}\label{sup:deg-impl}
+The routine \code{M\_lower} of \code{cert/verified\_deg.py} evaluates the right side of \textup{(8.23)} for a power of two $h$ and $\delta$ rounded upward.
+Its level edges $\eta_l$ are the products of $l$ and the double nearest to a step, rounded to the nearest double, and for $c<0$ its bins are $D_b=-c/(2\kappa b\vartheta)$, $b=1,2,\dots$, with a step $\vartheta>0$, so that $\bar\tau_b=2b\vartheta$ up to rounding.
+The list of the routine consists of the squares of $\mathcal Z$ in the upper half-plane with $\mu_Z>0$.
+For such a square $\mu_Z=h^2$ when directed rounding proves $Z\subset B(o,1)$; otherwise $\mu_Z$ is $(h/8)^2$ times the number of the $64$ squares of side $h/8$ in $Z$ for which directed rounding proves that they lie in $B(o,1)$.
+For a first square $Z_1$ of the list the second square runs over the squares $Z_2$ of the list that do not come before $Z_1$ and over their mirror images in the first axis.
+A visited pair has the factor $4$ when the square $Z_2$ of the list differs from $Z_1$ and the factor $2$ when it equals $Z_1$.
+This factor is the number of pairs in the class of the visited pair in Proposition~8.32, and every pair of squares $Z$ with $\mu_Z>0$ lies in the class of exactly one visited pair.
+For each level the routine stops the loop over the bins at the first bin in which $\bar r_j\le 0$, $\bar r_j<r_j$ or $k_j<0$ for some $j$, and when this happens in the first bin it also stops the loop over the levels.
+These stops omit no usable cell, because $r_j$ does not decrease and $k_j$ does not increase with $b$, and $r_j$ does not decrease and $\bar r_j$ does not increase with the level.
+A run may restrict the first square to a range of the list.
+The routine adds the parts of the first squares of the range after its parallel loop and multiplies the sum by a lower bound of $\pi\kappa/2$, so runs on disjoint ranges that cover the list may be added.
+
+\paragraph{Rounding.}\label{sup:deg-rounding}
+The code follows the conventions of Section~7.
+\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=2pt]
+\item It rounds $\delta$, $\bar\rho_j$, $\bar\lambda_{ij}$, $s_j$, $r_j$ and $\bar\tau_b$ upward, and $\underline\rho_j$, $\underline\lambda_{ij}$, $\underline\theta_{ij}$, $\bar r_j$ and $D_b$ downward.
+The bins are the intervals between the computed doubles $D_b$, and $\bar\tau_b$ is computed from the computed $D_b$.
+The bound of Lemma~8.31 uses interval enclosures of $e_{ij}$ and $e_i$.
+These numbers satisfy the inequalities at the end of the proof of Proposition~8.32, and the counts of (iv) and the test (v) use them.
+\item Each union area has a lower and an upper bound (Section~\ref{sup:union-of}).
+From them the areas $\alpha^\epsilon_{\mathcal I}$ are formed by the formulas for the areas $\alpha_{\mathcal I}$ in Section~8.6, with the bounds of opposite direction for the subtracted areas, and negative bounds are replaced by $0$.
+The terms with even $|\epsilon|$ use the lower bounds of the $\alpha^\epsilon_{\mathcal I}$ and the upper bound of $U_\epsilon$, and the terms with odd $|\epsilon|$ use the opposite bounds.
+This is valid because each term is a polynomial with nonnegative coefficients in the $\alpha^\epsilon_{\mathcal I}$ times the difference $I_{2n+7}(U,D_b)-I_{2n+7}(U,D_{b-1})$ with $n=|m|$, which is nonnegative and decreases in $U$.
+\item The code encloses this difference at the upper bound of $U$ and adds $12$ times the width of the enclosure of $U$ to the upper bound.
+Its derivative in $U$ has absolute value at most $I_{2n+9}(U,0)=\Gamma(n+\tfrac92)\,U^{-n-9/2}\le\Gamma(\tfrac{21}2)\,3^{-21/2}<11.1$, because $U\ge\pi$ and $n\le k_1+k_2+k_3\le 6$.
+\item The incomplete gamma functions come from the formula for $\Gamma(\tfrac72,x)$ of Appendix~A and the recursion $\Gamma(s+1,x)=s\,\Gamma(s,x)+x^se^{-x}$.
+For the error function, the series of Appendix~A is summed until the ratio of consecutive terms is at most $\tfrac12$ and the last term is below $10^{-18}$ times the sum, and the remaining terms are bounded by twice the first omitted term; for $x>36$ the code uses $0\le\erfc(\sqrt x)\le e^{-x}$.
+An interval encloses the argument $UD_b^2$, and the code evaluates $\Gamma(n+\tfrac72,\cdot)$ at its lower end and lowers the lower bound by the width of the interval times an upper bound of $\max_{x>0}x^{n+5/2}e^{-x}=\bigl((n+\tfrac52)/e\bigr)^{n+5/2}$.
+\item The arctangent and the arccosine use the reduction of Appendix~A, continued down to arguments of at most $\tfrac1{16}$.
+For the arctangent, the lower bound sums the series up to the term $z^{15}/15$ and the upper bound up to the term $z^{13}/13$; these partial sums are bounds because the terms alternate in sign and decrease in absolute value.
+\item A cell whose signed sum has a lower bound that is not positive contributes $0$, and so does a cell for which a routine reports a failure.
+\end{enumerate}
+
+\paragraph{Grid and run.}
+For the doubles nearest to $\kfin$ and $\cfin$, the $16$ runs below give lower bounds for parts of the right side of \textup{(8.23)}, and the sum of their values with a step downward after each addition is the double \texttt{0x1.29c1a594ac91fp-10}, which prints as $0.0011358506500696653$; hence $\overline M\ge\Mval$.
+In the job \code{bhh-deg-c08}, the runner \code{cert/run\_deg.py} evaluated $26{,}426{,}462{,}080$ usable cells on $16$ disjoint ranges of the list that cover it.
+The script \code{cert/sum\_ranges\_deg.py} checks that every log line reports that all first squares of its range completed their loop and carries the SHA-256 hashes (checksums of the file contents) of \code{cert/verified\_deg.py} and of the three files that it imports, and that the ranges are disjoint and cover the list.
+It adds the $16$ logged doubles with a step downward after every addition and prints $0.0011358506500696653$, which lies below their exact sum $0.0011358506500696666$.
+The job ran on the node with $8$ cores and $2{,}048$~MB reserved, and the wall-clock times in the log lines of its $16$ runs add up to $151{,}041$~s.
+Its output reports one failed command, the regression script \code{regress\_deg.py}, whose hash on the node differs from the hash on the Mac for the reason given in Section~\ref{sup:machines}; the $16$ runs and the summation ended with exit code $0$.
+Simulations of \textup{(8.16)} with $10^8$ to $3.7\cdot 10^8$ points each and quadratures of \textup{(8.21)} give estimates of $\overline M$ between $0.0016228$ and $0.0016281$.
+
+\paragraph{Tests.}
+For the routines of this subsection, \code{cert/test\_deg\_union.py} compared the union bounds of Section~\ref{sup:union-of} with areas of $40$ digits from boundary arcs on $2{,}155$ configurations and on $12{,}112$ unions of $1{,}080$ cells, and every area lay between its bounds.
+Of these configurations, $175$ are degenerate or within $3$ units in the last place (steps between adjacent doubles) of a degenerate one: concentric, equal, tangent and nested disks and circles through one or two common points.
+The script \code{cert/test\_deg\_sum.py} sums the values of single cells, in exact rational arithmetic with exact weights, over the pairs that \code{M\_lower} visits and over all ordered pairs of squares, and compares both sums with \code{M\_lower} on the grids with $h=2^{-2}$ and $h=2^{-3}$; it also checks the squares, the weights, the level edges and the bins of the final grid.
+The completion counts and the checks of \code{run\_deg.py} and \code{sum\_ranges\_deg.py} are tested by \code{cert/test\_deg\_fixes.py}.
+In \code{explore/deg\_impl}, \code{test\_cells\_mp.py} compared $3{,}226$ single cells with values of $40$ digits, \code{test\_elementary.py} compared the enclosures of the elementary functions with values of $40$ digits, and \code{test\_cell\_domination.py} found no point with $\PP(E')>p$ among $118{,}471$ points of $6{,}000$ cells.
+A separate program of Table~\ref{sup:files-tests}, written from the statement of Proposition~8.32, found no value of $\PP(E')$ above $p$ at $662{,}628$ points of $40{,}000$ usable cells.
+Of $40$ single changes of the routines, each an error inserted on purpose to see whether a test detects it, $30$ changed a value that a test detects and $2$ changed no value; each of the other $8$ reverses one rounding direction or omits one series term, remainder or correction, and the code at these $8$ places was checked by reading.
+The three scripts of \code{cert} run in that folder without arguments, and \code{explore/\allowbreak deg\_final\_fix} holds their outputs \code{test\_deg\_union.out}, \code{test\_deg\_sum\_full.out} and \code{test\_deg\_fixes.out}, which give these counts for the current files of \code{cert}.
+In \code{explore/\allowbreak deg\_impl} the three scripts test the copy of \code{verified\_deg.py} of that folder, of which \code{cert/verified\_deg.py} is a copy with two corrections that change no computed value, and their outputs are \code{test\_cells\_mp\_n400\_seed2611.log}, from the arguments $400$ and $2611$, \code{test\_elementary.log} and \code{test\_cell\_domination.log} in its folder \code{logs}, where the last two logs do not record their arguments.
+The separate program is \code{cell\_check.py} of \code{explore/\allowbreak deg\_rev\_proof} with $20{,}000$ cells for each of two pairs $(\kappa,c)$ (output \code{logs/\allowbreak cell\_check.log}), and \code{mutation\_results.jsonl} and \code{mut\_run\_1.log} to \code{mut\_run\_5.log} in \code{explore/\allowbreak deg\_rev\_code} hold the results of the $40$ changes.
+
+\paragraph{Second program.}
+The program for $\overline M$ evaluates the sum of Proposition~8.32 on the grid of Section~8.6, and the job \code{bhh-indep-m} gave $\overline M\ge\MindVal$, a relative $1.2\cdot10^{-7}$ above the production value, with the same number of events in each of the $16$ ranges; the difference comes from the enclosure of the size integrals, which the production routine computes less tightly for $c<0$.
+Its regression test prints, on the node, $7$ of its $12$ union lines with other last bits than on the Mac, because \code{numpy} computes the random radii of these tests with a fused multiply-add on the Mac and with two roundings on the node; from the radii of the node the routine gives the node's $12$ lines on the Mac as well.
+On the node with $32$ cores and $2{,}048$~MB reserved, the wall-clock times in the $16$ result lines of this job add up to $26{,}120$~s, and its only failed command is this regression test.
+Its job file \code{explore/\allowbreak independent\_checks/\allowbreak M/\allowbreak cluster/\allowbreak bhh\_indep\_m.nomad} carries the program files as an archive with a SHA-256 hash beginning with \code{f4754e4d}, which the job printed at its start, and the $16$ files of this archive are byte-identical to those in \code{cert} and \code{explore/\allowbreak independent\_checks} at the same paths.
+
+\paragraph{Commands.}
+Reproducing the value of $\overline M$ in Section~8.6 takes three commands.
+The arguments of \code{run\_deg.py} are $\kappa$, $c$, the exponent $6$ of $h=2^{-6}$, the level step, the end $0.3$ of the level grid, the bin step $\vartheta$ and a range of first squares.
+In the job \code{bhh-deg-c08}, the second command ran for the $16$ ranges between the consecutive cuts $0$, $230$, $529$, $877$, $1166$, $1499$, $1750$, $2031$, $2316$, $2629$, $2948$, $3297$, $3690$, $4065$, $4561$, $5223$ and $6528$.
+The third command takes $\kappa$, $c$, the exponent, the level step and the bin step of the second command.
+\begin{verbatim}
+python3 regress_deg.py
+python3 run_deg.py 0.54 -0.08 6 0.005 0.3 0.005 0 230
+python3 sum_ranges_deg.py 0.54 -0.08 6 0.005 0.005 \
+    cluster/results/bhh-deg-c08_610d9370_stdout.txt
+\end{verbatim}
+On the Mac the first command prints the SHA-256 hash
+\begin{center}\code{8d2df7b82c5d772ae5178838138b914fc71d8f0be0a5460b8295a6ed96b1eaa2},\end{center}
+and Section~\ref{sup:machines} explains the different hash, beginning with \code{314e795b}, that it printed on the node.
+In the job the first command had the argument \code{expect=} followed by this hash of the Mac, with which \code{regress\_deg.py} exits with code~$1$ when the hash that it prints differs from it.
+The third command reads the saved output of the job and prints the logged sum $0.0011358506500696653$ and the note that the ranges cover all $6{,}528$ first squares.
+The job file \code{cert/cluster/bhh\_deg\_c08\_8c.nomad} carries the program files as an archive with the SHA-256 hash
+\begin{center}\code{bb121c293e348e039c02cf09c56f86b8a35344f943cafaaa63135ed26912d39d},\end{center}
+which the job printed at its start, and its $14$ files are byte-identical to the files of the same names in \code{cert}.
+In the job \code{bhh-indep-m} the second program ran with the following commands in the folder \code{cert}, the second of them for each of the same $16$ ranges with the labels \code{r1} to \code{r16}.
+Its runner and its summation script take the arguments of \code{run\_deg.py} and \code{sum\_ranges\_deg.py}, the option \code{-{}-parts 10} sets the number of progress lines, and with the argument \code{expect=} the regression script exits with code~$1$ when its digest differs from the given digest of the Mac.
+{\small
+\begin{verbatim}
+python3 ../explore/independent_checks/M/regress_mind.py \
+    expect=03bb7518468ef97835624d4bfb460be4afc8aeac0b48aa135a6f0b6f6f1a0e4f
+python3 ../explore/independent_checks/M/run_mind.py 0.54 -0.08 6 0.005 0.3 0.005 \
+    0 230 --label r1 --parts 10
+python3 ../explore/independent_checks/M/sum_mind.py 0.54 -0.08 6 0.005 0.005
+\end{verbatim}
+}
+
+\subsection{The group term \texorpdfstring{$W$}{W}}\label{sup:W}
+
+Theorem~1.1 uses $W\ge\Wval$ (Table~3), where $W$, the integral \textup{(8.26)} of the terms $\Delta'(G)-M(G)$ of the closed groups $G$ of four points, enters $B_5(\kappa,c)$ with the factor $1$.
+The bound is the sum \textup{(8.32)} of Proposition~8.47 over the coarse cells $C$ of shapes, the fine cells $F\subset C$ and the size intervals $[r_{\tau-1},r_\tau]$, which the routine \code{V4\_core} evaluates with directed rounding.
+
+\paragraph{The routine and its rounding.}\label{sup:W-impl}
+The routine \code{V4\_core} of \code{cert/verified\_g4j.py}, which in this file returns a lower bound for $W$, evaluates \textup{(8.32)} with the directed rounding of Section~7.
+On a fine cell and a size interval its routine \code{delta\_cell} computes $\underline\Delta_{F,\tau}$ with \code{delta\_lo}, subtracts the upper bound \code{mdeg\_hi} of $\widehat M^{*}_{F,\tau}$, rounds the difference downward and adds it only when it is positive.
+\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=2pt]
+\item The grid points $i/n$ are enclosed by the two doubles adjacent to the rounded quotient, the rectangles of Proposition~8.47(i) are these enclosures, and all interval ends are rounded outward.
+\item Computed midpoints of the enclosing rectangles of the coarse squares serve as $\hat v$ and $\hat z$, and $\delta,\delta'$ are upward-rounded bounds of the distance from the midpoint to the corners.
+\item The routine \code{union3\_upper\_exact} of Lemma~A.2 bounds the areas $\hat U_v$ and $\hat U_z$ from above, after the reflections of Lemma~8.44 have moved the centre to $\{y\ge0\}$ and, when its first coordinate lies in $(\tfrac12,1]$, to $\{x<\tfrac12\}$.
+Lower bounds of the areas of the intersections of two disks come from the enclosure of \textup{(A.1)} at an upper bound of the distance of the centres, and for two equal centres from the area of the smaller disk.
+\item Lemma~8.45 needs only comparisons of integers.
+\item $\mathcal R$ consists of the cells whose index $(i,j,k,l)$ is the smallest of its orbit in the order of the dictionary, and $|\Sigma C|$ is the number of different images of the index.
+\item In the minimum over the paths the routine first evaluates the path with the smallest sum of the numbers $\underline w_e$.
+It skips a later path when the sum of the $3-|\mathcal T|$ smallest numbers $\underline w_e$ of that path, rounded downward, is at least the current minimum.
+By Lemma~8.35(b) this sum is at most the maximum over the selections for that path, so the minimum does not change.
+The maximum over the selections starts at $0$, which is valid because $\underline\Delta_{\mathcal T}\ge0$.
+\item For $\tau\ge2$ the routine skips the interval $\tau$ when at most two pairs have $\underline a_e>\varsigma^{+}$.
+Then some path avoids all pairs with $\underline w_e>0$, so $\underline\Delta=0$ and the term is $0$.
+For two pairs $\{p_1,p_2\}$ and $\{p_1,p_3\}$ of the points $p_1,\dots,p_4$ the path $p_2,p_3,p_4,p_1$ avoids them, and for $\{p_1,p_2\}$ and $\{p_3,p_4\}$ the path $p_1,p_3,p_2,p_4$.
+\item At an edge $r_\tau$ one enclosure $[\underline\epsilon,\bar\epsilon]$ of $e^{-x^-}$, where $[x^-,x^+]$ encloses $\overline U_C\,r_\tau^2$, gives the upper bound $\bar\epsilon$ of $e^{-x}$ for $x\ge x^-$ and the lower bound $\underline\epsilon\,(1-(x^+-x^-))$ for $x\le x^+$.
+Because $\Gamma(3,\cdot)$ decreases, $\Gamma(3,x)$ for $x\in[x^-,x^+]$ lies between the lower bound at $x^+$ and the upper bound at $x^-$ that these two bounds of $e^{-x}$ give.
+\item In \code{mdeg\_hi} every difference and every sum is rounded upward.
+Halving the positive minimum of the differences at a point is exact when the minimum is at least $2^{-1021}$.
+For a smaller minimum the error of the halving is at most $2^{-1075}$, and the upward rounding of the following addition returns at least $2^{-1075}$ more than the exact sum of its operands, which covers this error.
+\item Downward rounding applies to the factor $\pi/2$, and $(nqs)^4$ is exact because the routine requires $nqs\le8192$.
+\end{enumerate}
+
+\paragraph{Grid and run.}
+For the value of the paper the runner \code{cert/run\_g4j.py} of the job \code{bhh-g4j-c08} called \code{V4\_core} with $n=200$, $q=2$ and $s=2$, so the coarse squares have side $1/200$, the fine squares side $1/400$ and the sub-squares side $1/800$.
+Its size edges are $r_0=0.08$ and $r_\tau=r_{\tau-1}\cdot1.015$, each product rounded to the nearest double, up to the first edge at or above $2.5$, which gives $n_r=232$ and $r_{232}=2.530532$ to six decimals.
+Below $r_0$ and above $r_{232}$ the parts of the size integral are omitted.
+The sum used $274{,}441{,}887$ coarse cells of $\mathcal R$, of which $274{,}019{,}930$ gave a positive value, and $4{,}332{,}198{,}844$ fine cells with $\nu_F>0$.
+In every call the union routine proved a case of Lemma~A.2, so the strip bound was not used.
+The routine returned
+\[
+W\;\ge\;\texttt{0x1.ff5c8bf859a1dp-13}\;\ge\;\Wval ,
+\]
+where the last number is the double rounded downward to ten decimals.
+With $6$ cores and $2{,}048$~MB reserved on the node, the job ran the regression scripts \code{regress\_u2.py} and \code{regress\_g4j.py} and two coarser grids with $n=100$ and $q=4$ before the final grid, which took $73{,}867$~s (output \code{cert/\allowbreak cluster/\allowbreak results/\allowbreak bhh-g4j-c08\_fecbb961\_stdout.txt}).
+Monte Carlo quadratures of \textup{(8.29)}, which average the integrand over $6.4\cdot10^{7}$ random shapes in ordinary floating-point arithmetic, give the estimate $W\approx0.0002637$, and the verified value is $92.5$ percent of it.
+
+\paragraph{Tests.}
+For the routines of this subsection, the script \code{indep\_cells.py} computes $\Delta'(G)-M(G)$ with $50$ digits from the definitions, without the code of the project.
+In $478{,}244$ comparisons at $12{,}964$ shapes of $2{,}000$ random fine cells, no bound of the routine \code{delta\_cell} exceeded this value, and no cell value exceeded the integral over its size grid.
+Each of $13$ single changes of \code{cert/verified\_g4j.py} changed at least one of the eight values of \code{regress\_g4j.py}.
+The script \code{indep\_cells.py} of \code{explore/\allowbreak g4j\_final\_review} takes a folder with the routines, the number of cells and a seed, and its output with $2{,}000$ cells and the seed $101$ is the file \code{indep\_2000\_seed101.log} of that folder.
+There \code{mutation\_runs.log} holds the output of \code{run\_mutants.sh} for $13$ changed copies in the folder \code{mutants}, and the unchanged copy of the routines in the folder \code{work} differs from \code{cert/verified\_g4j.py} and \code{cert/regress\_g4j.py} only in docstrings.
+The archive leaves out both folders, and \code{make\_mutants.py} of the same folder writes the $13$ changed copies again from copies of the files of \code{cert} placed in \code{work}.
+
+\paragraph{Second program.}
+For $W$ the job \code{bhh-indep-w3} evaluated the sum of Proposition~8.47 on the final grid of Section~8.7 with a second program and gave $W\ge\WindVal$, a relative $1.7\cdot10^{-10}$ above the production value, with the same numbers of coarse, positive and fine cells.
+This job reserved $14$ cores and $2{,}048$~MB on the node, and its main command took $13{,}147$~s.
+Its job file \code{explore/\allowbreak independent\_checks/\allowbreak W/\allowbreak cluster/\allowbreak bhh\_indep\_w3\_dd5\_14.nomad} carries the program files as an archive with a SHA-256 hash beginning with \code{743e8fe9}, which the job printed at its start, and the $14$ files of this archive are byte-identical to those in \code{cert} and \code{explore/\allowbreak independent\_checks} at the same paths.
+
+\paragraph{Commands.}
+The value of $W$ in Section~8.7 comes from the following two commands.
+For \code{run\_g4j.py} the arguments are $\kappa$, $c$, the numbers $n$, $q$ and $s$ of Proposition~8.47, the first size edge $r_0$, the end $2.5$ and the ratio $1.015$ of the size grid, and the last argument suppresses the log file \code{results/run\_g4j\_log.txt}.
+\begin{verbatim}
+python3 regress_g4j.py
+python3 run_g4j.py 0.54 -0.08 200 2 2 0.08 2.5 1.015 nolog
+\end{verbatim}
+The job file \code{cert/cluster/bhh\_g4j\_c08.nomad} carries the program files as an archive with the SHA-256 hash
+\begin{center}\code{d27a1af4ae4e3a5b94f5cf9c511bed614d431948ded601bc42eb7a6716775808},\end{center}
+which the job printed at its start, and the files of this archive are byte-identical to those of the folder \code{cert}.
+In the job \code{bhh-indep-w3} the second program ran with the following commands in the folder \code{cert}, with the first eight arguments of \code{run\_g4j.py}.
+Its option \code{-{}-count-only} only counts the cells, \code{-{}-chunks 40} divides the work into $40$ parts with a progress line after each, and \code{-{}-label} adds a name to the result line.
+{\small
+\begin{verbatim}
+python3 ../explore/independent_checks/W/regress_w.py
+python3 ../explore/independent_checks/W/run_w.py 0.54 -0.08 200 2 2 0.08 2.5 1.015 \
+    --count-only
+python3 ../explore/independent_checks/W/run_w.py 0.54 -0.08 200 2 2 0.08 2.5 1.015 \
+    --chunks 40 --label grid3
+\end{verbatim}
+}
+
+\subsection{Final sums and the choice of the constants}\label{sup:final}
+
+Theorem~1.1 follows from Theorem~8.49 at the doubles nearest to $\kappa=\kfin$ and $c=\cfin$, and its proof adds the printed values of Table~3, which gives $B_2(\kappa,c)\ge\BvalTwo$, $B_3(\kappa,c)\ge\Bval$, $B_4(\kappa,c)\ge\BvalFour$ and $B_5(\kappa,c)\ge\BvalFive$.
+In exact rational arithmetic the logged doubles give
+\[
+0.662259705214,\quad 0.663714020227,\quad 0.664247597046\quad\text{and}\quad 0.665627283866
+\]
+for $B_2(\kappa,c)$, $B_3(\kappa,c)$, $B_4(\kappa,c)$ and $B_5(\kappa,c)$, rounded downward.
+These sums, with $17$ decimals, are printed by \code{final\_bound\_u2.py} (Sections~\ref{sup:T2} and~\ref{sup:T3}), \code{final\_bound\_gaps.py} (Section~\ref{sup:gap}) and \code{final\_bound\_b5.py} (below).
+Section~\ref{sup:second} shows that the bounds for $B_4(\kappa,c)$ and $B_5(\kappa,c)$ in this display hold if, for each term, one of its two programs is correct.
+
+\paragraph{Omitted parts.}
+Levels $0.3<\eta<\tfrac12$ are not in the grid of $\overline M$; in a simulation they contribute an estimated share of $4\cdot 10^{-7}$ of $\overline M$.
+The sum for $T_3$ omits the levels between $0.5$, where its grid ends, and $0.5741$ (Section~8.9).
+A quadrature in ordinary floating-point arithmetic gives an estimate of about $6.9\cdot 10^{-8}$ for the omitted part, which is $0.0045$ percent of $T_3$.
+The omitted first cells contain less than $10^{-300}$ of $T$, of $T_2$ and of $T_3$.
+At a level $\zeta\le\zeta_1$ a positive term of $T$ or $T_2$ needs $r\ge r_{\min}(\zeta_1)$, which exceeds $98$ for $T$ and $118$ for $T_2$, and a disk of radius $r$ without points of $\cP$, which has probability $e^{-\pi r^2}$.
+For $T_3$ a positive term at a level $\zeta\le 0.00125$ needs $r\ge r_{\min}(0.00125)>59$ and a disk of radius $r$ around a closed vertex without points of $\cP$.
+
+\paragraph{Choice of the constants.}
+The pair $(\kappa,c)=(0.555,-0.12)$ is close to the numerical maximizer $(0.553,-0.117)$ of a weaker version of $B$ with a simpler triangle term.
+Without the term $T$ the same constants give $0.6398$.
+For the final bound, a quadrature estimate of $B_2$ at ten pairs $(\kappa,c)$ gives $0.66255$ at $(\kfin,\cfin)$.
+At $(\tfrac12,0)$, $(0.53,-0.08)$, $(0.55,-0.08)$, $(\kfin,-0.06)$ and $(\kfin,-0.10)$ its value is lower than at $(\kfin,\cfin)$ by $0.0007$ to $0.0014$.
+It is lower by $0.00002$ to $0.00006$ at $(0.53,-0.06)$, $(0.535,-0.07)$ and $(0.55,-0.10)$, and higher by $0.00003$ at $(0.545,-0.085)$.
+The maximizers of $B$, $B_2$ and $B_5$ were not computed, and the degree term and the closed groups did not enter the choice of the constants.
+
+\paragraph{Command.}
+The command
+\begin{verbatim}
+python3 final_bound_b5.py
+\end{verbatim}
+takes $B_4$ from the last line that \code{final\_bound\_gaps.py} prints, and $\overline M$ and $W$ from the lines of the jobs \code{bhh-deg-c08} and \code{bhh-g4j-c08} that \code{cert/results/merge\_terms\_log.txt} copies from their saved outputs.
+It checks that the $16$ ranges of $\overline M$ cover the $6{,}528$ first squares once, that the code fields of their lines equal the SHA-256 hashes of the files in \code{cert} and that their sum with downward steps equals the sum printed by \code{sum\_ranges\_deg.py}.
+Of the three lower bounds for $W$ that the job \code{bhh-g4j-c08} logged, it takes the largest, which is the value of Section~8.7; the other two come from earlier grids.
+The script adds $B_4$, $\overline M$ and $W$ in exact rational arithmetic and prints $B_5\ge0.66562728386664149$, rounded downward.
+
+\section{Computations of the upper bound}\label{sup:upper}
+
+Theorem~9.1(b) of the paper proves $\beta\le\UBval$: one table $V\ge0$ on the $\UBstates$ states of a rule with spurs satisfies the inequality \textup{(9.3)} for every state with $g=\UBval$, and Theorem~9.11 turns the table with these inequalities, the certificate, into the bound.
+The production program in \code{upper/spur} (in \code{upper/engine} for rules without spurs) computes $V$ by value iteration, the repeated update $V(s)\leftarrow V(s)+r(s)-\text{const}$ of all states with $r(s)$ of Section~9.9, in ordinary floating-point arithmetic.
+A verified pass with upward rounding then computes the double $\hat g$, and only this pass enters the proof, because it gives a bound for every table $V\ge0$.
+
+\subsection{The run of the final upper bound}\label{sup:ub-run}
+
+Part~(b) of Theorem~9.1 rests on one run: the late-decision family with spurs for $w=5$, the double $h$ nearest to $\sqrt5$, the grid $6\times8$ with $m=3$ and $T=12$, $d=2$, $E=1$, $k_e=2$ and the thresholds $\theta_j=0.1+0.01\,j$, $j=1,\dots,256$.
+Its verified pass (Section~\ref{sup:ub-pass}) returned the double $\hat g$, and $\UBval$ is $\hat g$ rounded upward to seven decimals.
+
+\paragraph{Run.}
+In the job \code{bhh-ub-s5a} of 25 November 2026 the run used $6$ threads of the host \code{mlds-\allowbreak deepdish2} of a computing cluster under Linux (machine deepdish2 of Table~\ref{sup:machines-tab}) with $6$ cores and $73{,}728$~MB of memory reserved, and took $\UBseconds$ seconds.
+The job file \code{upper/cluster/\allowbreak bhh\_ub\_s5a.nomad} carries the four program files as an archive with the SHA-256 hash
+\begin{center}\code{1f96e3b2f5a2ba6135a8bf459581c9f62c8e2c49ada1b49135b96406997b93d1},\end{center}
+which the job printed at its start, and the four files of this archive are byte-identical to those of \code{upper/spur}.
+The run did not save its table $V$, which takes $27.0$~GB in single precision.
+A rerun needs more than $54$~GB of memory, because the value iteration keeps two such tables.
+The runner logs $\hat g$ in the field \code{g\_verified} as the shortest decimal string that converts back to the same double, here $\UBlog$, a decimal number that can lie below the double by at most half the spacing of doubles, $5.6\cdot10^{-17}$ for the values of Table~\ref{sup:ubruns}.
+In the field \code{g\_quote}, here $\UBquote$, the runner logs the decimal string of the next larger double, which is larger than $\hat g$, because it differs from the next larger double by at most half the spacing.
+The scripts \code{make\_table.py} and \code{make\_table\_ub.py} of Section~\ref{sup:ub-all} compute the rounding upward to seven decimals in Table~\ref{sup:ubruns} exactly from the binary value of the double with the \code{decimal} module, and \code{make\_table\_ub.py} stops when the rounding of \code{g\_quote} gives other digits.
+
+\paragraph{Tests and second program.}
+The job file \code{upper/cluster/\allowbreak bhh\_ub\_s5b.nomad} runs the same command with the four files of \code{upper/spur\_final} (Section~\ref{sup:ub-pass}), whose archive has the SHA-256 hash
+\begin{center}\code{9528e90726af37c1047a19b0e2776367d2942bbfe108d57b978690e8ac838661}.\end{center}
+This job has not run, so no number of the paper comes from it.
+Its four files ran on 26 November 2026 in the check job \code{bhh-ub-s5-check} on \code{mlds-deepdish2}, where the command below with the option \code{-{}-saveV} printed the same value $\UBlog$ in the field \code{g\_verified}, and on the table that this rerun saved the second program of Section~\ref{sup:ub-check} confirms \textup{(9.3)} with $g=\UBval$.
+
+\paragraph{Command.}
+In the folder \code{upper/spur}, the following command gave the double with the logged decimal string $\UBlog$ for Theorem~9.1(b).
+\begin{verbatim}
+python3 run_ub.py --rule late --w 5 --h2 5 --Ng 6 --Ny 8 --sub 3 \
+    --tail 12 --spur --spos 2 --emax 1 --ke 2 --c0 0.1 --step 0.01 \
+    --K 256 --dtype f4 --tol 1e-8 --maxseconds 60000
+\end{verbatim}
+Its options \code{-{}-rule late} and \code{-{}-spur} select the late-decision family with spurs, \code{-{}-w}, \code{-{}-Ng} and \code{-{}-Ny} set $w$, $N_g$ and $N_y$, and \code{-{}-h2 5} sets $h$ to the square root of $5$ computed by \code{math.sqrt}, the double nearest to $\sqrt5$ under assumption~(A1) of Section~10.
+The options \code{-{}-sub} and \code{-{}-tail} set the numbers $m$ and $T$ of sub-classes of Section~9.2, and without \code{-{}-tail} the program sets $T=8m$ for $m>1$ and $T=0$ for $m=1$.
+For the spurs, the options \code{-{}-spos}, \code{-{}-emax} and \code{-{}-ke} set $d$, $E$ and $k_e$, and the thresholds $c_0+j\Delta$, $j=1,\dots,N_\theta$, come from \code{-{}-c0}, \code{-{}-step} and \code{-{}-K}.
+With \code{-{}-dtype f4} the table $V$ is stored in single precision, and \code{-{}-tol} and \code{-{}-maxseconds} set the tolerance and the time limit in seconds of the value iteration (Section~\ref{sup:ub-pass}).
+The number of threads is the value of the environment variable \code{NUMBA\_NUM\_THREADS}, which every job sets to the number of its reserved cores, and the listing omits the options \code{-{}-log} and \code{-{}-tag}, which name the log file and a tag of the log line.
+
+\subsection{All runs of the upper-bound program}\label{sup:ub-all}
+
+Table~\ref{sup:ubruns} gives the rows of Table~4 of the paper with the data of their runs, and for $w=4$, $h^2=4.5$ and the grid $6\times6$ it adds the run on the Mac.
+Each row comes from one log line of \code{run\_ub.py}, and Theorem~1.2 uses only the last row, the run of Section~\ref{sup:ub-run}.
+
+\begin{table}[ht]
+\centering\footnotesize\setlength{\tabcolsep}{2.5pt}
+% rows printed by paper/round_ub/make_table_ub.py from the logs of the jobs bhh-ub-w4c, -w5a, -w5c, -s4a, -s4b, -s5a
+% in upper/cluster/results, upper/engine/logs/run_ub.log and upper/spur/logs/values.log
+\begin{tabular}{ccccccrcrcrll}
+\toprule
+$w$ & $h^2$ & $N_g\times N_y$ & $(m,T)$ & $(d,E,k_e,c_0)$ & $V$ & states & tol & sweeps & verified $g$ & seconds & machine & program\\
+\midrule
+2 & 3.5 & $6\times8$ & $(2,16)$ & none & d & 1{,}152 & $10^{-10}$ & 23 & 0.8950330 & 6 & node & \code{a2bf6626}\\
+3 & 4.25 & $4\times6$ & $(3,24)$ & none & d & 38{,}016 & $10^{-10}$ & 25 & 0.8684839 & $<1$ & node & \code{a2bf6626}\\
+4 & 4.5 & $3\times4$ & $(2,8)$ & none & d & 283{,}392 & $10^{-10}$ & 28 & 0.8666893 & $<1$ & node & \code{a2bf6626}\\
+4 & 4.5 & $6\times6$ & $(3,24)$ & none & d & 11{,}477{,}376 & $10^{-10}$ & 29 & 0.8527703 & 16 & Mac & \code{engine}\\
+4 & 4.5 & $6\times6$ & $(3,24)$ & none & d & 11{,}477{,}376 & $10^{-10}$ & 29 & 0.8527703 & 6 & node & \code{a2bf6626}\\
+4 & 5 & $12\times16$ & $(3,24)$ & none & s & 4{,}643{,}094{,}528 & $10^{-8}$ & 28 & 0.8457829 & 2{,}153 & node & \code{a2bf6626}\\
+5 & 5 & $4\times6$ & $(3,12)$ & none & s & 316{,}514{,}304 & $10^{-8}$ & 28 & 0.8469353 & 58 & node & \code{a2bf6626}\\
+5 & 5 & $5\times7$ & $(3,12)$ & none & s & 1{,}670{,}195{,}625 & $10^{-8}$ & 31 & 0.8436912 & 341 & node & \code{a2bf6626}\\
+5 & 5 & $6\times8$ & $(3,12)$ & none & s & 6{,}752{,}305{,}152 & $10^{-8}$ & 31 & 0.8417207 & 8{,}633 & deepdish2 & \code{a2bf6626}\\
+\addlinespace
+4 & 5 & $4\times6$ & $(3,24)$ & $(2,1,2,0.1)$ & d & 3{,}400{,}704 & $10^{-10}$ & 29 & 0.8488281 & 44 & deepdish4 & \code{1f96e3b2}\\
+4 & 5 & $3\times8$ & $(3,24)$ & $(2,1,2,0.2)$ & d & 4{,}534{,}272 & $10^{-10}$ & 29 & 0.8488232 & 9 & Mac & \code{spur}\\
+4 & 5 & $12\times16$ & $(3,24)$ & $(2,1,5,0.1)$ & s & 4{,}643{,}094{,}528 & $10^{-8}$ & 27 & 0.8381243 & 20{,}153 & deepdish2 & \code{1f96e3b2}\\
+5 & 5 & $6\times8$ & $(3,12)$ & $(2,1,2,0.1)$ & s & \UBstates & $10^{-8}$ & 28 & \UBval & \UBseconds & deepdish2 & \code{1f96e3b2}\\
+\bottomrule
+\end{tabular}
+\caption{Verified values of $g$ in \textup{(9.1)} and \textup{(9.3)} for the late-decision family, rounded upward to seven decimals.
+Every value is an upper bound for $\beta$, by Theorem~9.1(a) for the rules without spurs and by Theorem~9.11 for the rules with spurs, under the assumptions of Section~10.
+The strip height is the double that the program computes as the square root of the entry $h^2$.
+Each grid has $N_g$ gap classes and $N_y$ height classes, and $m$ and $T$ are the numbers of sub-classes of Section~9.2.
+For a rule with spurs, $(d,E,k_e,c_0)$ are the designated index, the extension number, the number of side classes and the number $c_0$ in the thresholds $\theta_j=c_0+0.01\,j$, $j=1,\dots,256$, of Section~9.6.
+In the column $V$, d and s mark a table $V$ stored in double and in single precision, and the column ``states'' is $|\cS|$.
+The column ``tol'' is the tolerance of the value iteration, and the seconds are the wall-clock time of the whole run (log field \code{sec\_total}).
+For the two Mac rows the column ``tol'' gives the default $10^{-10}$ of \code{run\_ub.py}, because their logs do not record the tolerance.
+Table~\ref{sup:machines-tab} describes the machines.
+For a job on a node, the column ``program'' gives the first eight hexadecimal digits of the SHA-256 hash of the source archive in its job file (Section~\ref{sup:files}).
+On the Mac it gives the folder in \code{upper} that contains the program.
+The last row is the run of Theorem~9.1(b).}\label{sup:ubruns}
+\end{table}
+
+\paragraph{Implementation and runs.}
+The four program files of \code{upper/engine} computed the rows without spurs and those of \code{upper/spur} the rows with spurs, and the archives \code{a2bf6626} and \code{1f96e3b2} of the job files contain these files byte for byte.
+Jobs \code{bhh-ub-w4c} for $w\le4$ and \code{bhh-ub-w5a} for $w=5$ ($8$ cores and $49{,}152$ and $40{,}960$~MB reserved) gave the node rows, \code{bhh-ub-w5c}, \code{bhh-ub-s4b} and \code{bhh-ub-s5a} ($6$ cores and $69{,}632$, $49{,}152$ and $73{,}728$~MB) the deepdish2 rows, and \code{bhh-ub-s4a} ($5$ cores and $26{,}624$~MB) the deepdish4 row.
+The cluster no longer returns the output file of \code{bhh-ub-s4a}, so its row comes from the copy \code{bhh-ub-s4a\_da6fa1f4\_\allowbreak stdout\_partial\_2259.txt}, taken while the job ran.
+Both Mac rows come from the logs \code{upper/engine/\allowbreak logs/\allowbreak run\_ub.log} and \code{upper/spur/\allowbreak logs/\allowbreak values.log}, which record the options of each run but not its command.
+
+\paragraph{Tests and second program.}
+Section~\ref{sup:machines} compares the values of five rows on two machines.
+On the tables of Mac reruns of the rows with spurs, $w=4$ and the grids $3\times8$ and $4\times6$, the checker of Section~\ref{sup:ub-check} gives $0.8488231504650391$ and $0.8488280063008614$ (script \code{test\_vs\_engine.py}), and no log records a run of the checker for a rule without spurs.
+
+\paragraph{Commands.}
+In the folder \code{upper/engine}, the following command gave the value $0.8457829$ of Table~\ref{sup:ubruns} for $w=4$ and the grid $12\times16$ on the node (job \code{bhh-ub-w4c}).
+\begin{verbatim}
+python3 run_ub.py --rule late --w 4 --sub 3 --dtype f4 --tol 1e-8 \
+    --maxseconds 90000 --h2 5 --Ng 12 --Ny 16
+\end{verbatim}
+On another processor type or with other software versions, the command can return a double other than the logged $0.8457828531664832$ (Section~\ref{sup:machines}).
+The run did not save the table $V$.
+With the option \code{-{}-saveV} and a file name, the program writes $V$ to that file, about $18.6$~GB in single precision.
+A rerun needs more than $37$~GB of memory, because the value iteration keeps two such tables.
+The command of each of the other rows is \code{run\_ub.py -{}-rule late} with \code{-{}-w}, \code{-{}-h2}, \code{-{}-Ng}, \code{-{}-Ny}, \code{-{}-sub} and \code{-{}-tail} set to the entries of its row; for the two Mac rows these are the options in their logs.
+A row with spurs adds \code{-{}-spur -{}-spos 2 -{}-emax 1 -{}-ke} $k_e$ \code{-{}-c0} $c_0$ \code{-{}-step 0.01 -{}-K 256}, and a row with $V$ in single precision adds \code{-{}-dtype f4 -{}-tol 1e-8} and the time limit \code{-{}-maxseconds} $90{,}000$ in the job \code{bhh-ub-w5a} and $30{,}000$ in the jobs \code{bhh-ub-w5c} and \code{bhh-ub-s4b}.
+The command \code{python3 make\_table.py -{}-tex}, run in the same folder, prints the six rows of Table~\ref{sup:ubruns} without spurs for $w\le4$ with $g$ rounded upward to seven decimals, and it reads the output of the job \code{bhh-ub-w4c} in \code{upper/cluster/results} and the file \code{upper/engine/\allowbreak logs/\allowbreak run\_ub.log}.
+In the folder \code{paper/round\_ub}, the command \code{python3 make\_table\_ub.py} prints all rows of Table~\ref{sup:ubruns}, and it reads the outputs of the jobs \code{bhh-ub-w4c}, \code{-w5a}, \code{-w5c}, \code{-s4a}, \code{-s4b} and \code{-s5a} in \code{upper/cluster/results} and the logs \code{upper/engine/\allowbreak logs/\allowbreak run\_ub.log} and \code{upper/spur/\allowbreak logs/\allowbreak values.log}.
+
+\subsection{Automaton tables}\label{sup:ub-automaton}
+
+The certificate has one inequality for each state, a pair of a live frontier state and a class configuration, so the bound needs the live frontier states, the allowed choices and the allowed spurs that Sections~9.5 and~9.6 of the paper define.
+At the start of every run the function \code{build} of \code{ub\_automaton.py} computes these tables, and assumptions (A4) and (A4$'$) of Section~10 state that they are correct.
+
+\paragraph{Implementation.}
+From the start state, \code{build} collects the frontier states that choices and spurs reach, removes repeatedly every state none of whose choices leads to a remaining state, and keeps the remaining states that the start reaches through remaining states, with the choices and spurs that lead to kept states as the allowed ones.
+The log line of every run gives the number of live frontier states in the field \code{frontier\_live}, $3$, $11$, $41$ and $159$ for $w=2$, $3$, $4$ and $5$, and for every designated index $d\ge2$, $11$ of the $41$ states for $w=4$ and $41$ of the $159$ for $w=5$ allow a spur (logs \code{check\_automaton.log} of \code{explore/\allowbreak ub\_w5\_spur\_check} and \code{compare\_order.log} of the checker).
+For the early-decision family the log \code{upper/\allowbreak engine/\allowbreak logs/\allowbreak test\_a\_automaton.log} of \code{test\_automaton.py} gives the same numbers $3$, $11$, $41$ and $159$ of live states.
+
+\paragraph{Tests.}
+Six scripts in \code{upper/engine} test assumptions (A4) and (A5).
+Their logs in \code{upper/engine/\allowbreak logs} record that all cases pass.
+These scripts check the transition tables against an exhaustive search for $w\le4$, and the class data against numerical integration at $40$ digits.
+Eleven scripts in \code{upper/spur}, six of them the scripts of \code{upper/engine}, test assumptions (A4$'$) and (A5$'$), and their logs record that all cases pass.
+The five scripts of \code{upper/spur} that are not in \code{upper/engine} compare the automaton with spurs with an exhaustive search over spurred sets and paths for $w\le4$, and the spur tables with numerical integration.
+They also compare $\hat g$ with an interval evaluation of the smallest left side of \textup{(9.3)} for every state in $15$ small cases with $w\le4$.
+For $w=5$, a separate program in \code{explore/\allowbreak ub\_w5\_spur\_check} built the automaton with spurs from explicit graphs.
+Its live states, allowed choices and spur transitions equal those of \code{ub\_automaton.py} for $d=2,\dots,5$, and for $d=1$ the file \code{ub\_automaton.py} lists $56$ further states that occur only right after a spur.
+In $600$ random instances with $6$ to $12$ points for each $d=1,\dots,5$, the automaton and an exhaustive search over spurred sets and paths of bandwidth $5$ gave the same minimum.
+
+\paragraph{Second program and commands.}
+The checker of Section~\ref{sup:ub-check} builds the automaton with spurs a second time from the definitions of the paper.
+Each test script of this subsection and of Section~\ref{sup:ub-pass} runs in its folder as \code{python3} followed by the file name, in some cases with numbers of instances or points and a seed, and its output is in the folder \code{logs} next to it.
+
+\subsection{The verified pass as implemented}\label{sup:ub-pass}
+
+Every value of Table~\ref{sup:ubruns} rests on the verified pass of Section~9.9 of the paper, which is the function \code{verified\_pass} of \code{ub\_engine.py}.
+The table $V$ comes from the function \code{value\_iteration} of the same file, which uses ordinary floating-point arithmetic.
+
+\paragraph{Implementation.}
+The verified pass follows the convention of Section~7: every floating-point operation is followed by a step to the next larger double (\code{np.nextafter}).
+Every result of the interval logarithm and the interval exponential of mpmath (step~(1) of Section~9.9) is widened outward by the relative amount $2^{-190}$ (functions \code{iv\_log}, \code{iv\_exp} and \code{\_widen}).
+The function \code{verified\_pass} raises an error when the maximum over all groups is not a finite number.
+For every row $\rho$ and every $J\le N_\theta$, the function \code{make\_spur} of \code{ub\_classes.py} encloses $1-R_J(\rho)$, $R_J(\rho)$ and $\Theta_J(\rho)$ by interval arithmetic with $200$ bits.
+The interval arcsine is not part of mpmath, so the program takes candidates for its two ends from \code{mpmath.asin} and moves them outward.
+A candidate is accepted only after a check with the interval sine, which is increasing on $[0,\pi/2]$.
+An upper candidate whose upper end is at or above the lower end of the interval value of $\pi/2$ is replaced by the upper end of this interval (Section~9.9, paragraph \emph{Spur tables}).
+The interval sine and the interval exponential are widened by the relative amount $2^{-190}$, as in step~(1).
+For the run of Theorem~9.1(b) the tables have $168$ rows (log field \code{spur\_rows}).
+These are the $6$ rows with $e=0$ and the $36$ rows with $e=1$ for each of the $4$ height classes with $\dir(b)\ne0$.
+
+\paragraph{Value iteration.}
+The table is computed by the iteration $V(s)\leftarrow V(s)+r(s)-\text{const}$ for all states $s$, where $r$ belongs to the table before the step.
+The iteration stops when $\max_s r(s)-\min_s r(s)$ is below a tolerance (option \code{-{}-tol}, default $10^{-10}$).
+It also stops when this difference is below $10^{-3}$ and six successive sweeps have not brought it below $0.7$ times a reference value.
+The reference value, initially infinite, becomes the current difference whenever the difference falls below $0.7$ times the reference value.
+Limits on the number of sweeps and on the run time end the iteration as well (options \code{-{}-maxsweeps} and \code{-{}-maxseconds}, defaults $5{,}000$ and $1{,}500$~s).
+Finally the minimum of $V$ is subtracted, so that $V\ge0$.
+For a table that is not fully converged, $\hat g$ is still a valid bound; it is only larger.
+The six runs of Table~\ref{sup:ubruns} with a single-precision table did not reach their tolerance $10^{-8}$.
+Their logged differences $\max_sr(s)-\min_sr(s)$ lie between $1.87\cdot10^{-6}$ and $2.34\cdot10^{-6}$, and the largest belongs to the run of Theorem~9.1(b).
+These iterations ended by the second criterion.
+
+\paragraph{Memory layout.}
+A state is stored at the index $(c,f)$, where $c$ is the mixed-radix number with the digits $y_w,g_{w-1},y_{w-1},\dots,g_1,y_1$.
+The values of all frontier states of one class configuration are adjacent in memory.
+For fixed $(y_{w-1},g_{w-2},\dots,g_1,y_1)$ the next states for all $(a,b)$ and all frontier states form one contiguous block.
+The parallel loop runs over these groups.
+The table may be stored in single precision, which halves the memory.
+For $w=4$, the grid $6\times8$, $h^2=5$, $m=3$ and $T=24$, a single-precision table gave $\hat g=0.8496777257081584$ and a double-precision table $\hat g=0.8496770325453352$.
+Both values are upper bounds for $\beta$, because the verified pass gives \textup{(9.1)} for every table $V\ge0$.
+
+\paragraph{Tests.}
+The pass is tested by four of the six scripts of \code{upper/engine}, namely \code{test\_kernel.py}, \code{test\_cert\_iv.py}, \code{test\_sim.py} and \code{test\_w1.py}.
+In $18$ cases the parallel sweep and a plain reference sweep give the same verified maximum of $r$, bit for bit.
+An interval recomputation of $\max_s r(s)$ in $25$ cases, on grids up to $4\times4$ with $m\le2$ and $T\le4$, never exceeds the verified value.
+In $11$ simulations of the certified rule with $2\cdot10^{7}$ points each, the mean path length per point is at most the verified value plus half a standard error.
+For $w=1$ the verified value exceeds a direct sum over the classes by less than $10^{-13}$.
+In a separate run with $w=4$ on the grid $6\times8$ with $h^2=5$, $m=3$, $T=24$ and a single-precision table, the reference sweep returned the double of the verified pass.
+The folder \code{explore/\allowbreak ub\_w5\_spur\_check} also contains a recomputation of $r(s)$ in double precision for three runs with $w=5$, $d=2$, $E=1$ and $T=12$.
+These runs, with $18{,}398{,}208$ states in all, use the grid $2\times4$ with $k_e=1$ and with $k_e=2$ and the grid $3\times4$ with $k_e=1$.
+In every state the verified value of the program exceeds this recomputation by $1.4\cdot10^{-15}$ to $8.5\cdot10^{-11}$.
+Two scripts in \code{upper/spur\_final} compare the program with code in \code{upper/\allowbreak spur\_final/\allowbreak review\_lib}, whose replica routines repeat the rounding steps of the program so that the doubles can be compared bit for bit, and whose enclosures use exact integer interval arithmetic with $320$ binary digits.
+The script \code{test\_spur\_replica.py} runs $23$ small cases with $w=2$ to $5$, each with four tables $V$.
+A replica of the verified pass in Python floats returns the double of the pass in $24{,}742$ states.
+In $8{,}566$ of them an enclosure of the left side of \textup{(9.3)} minus $V(s)$ lies at or below that double.
+The script \code{test\_spur\_table\_enclosures.py} checks $431{,}940$ entries of the spur tables of $18$ grids, among them all $129{,}024$ entries of the run of Theorem~9.1(b).
+Every entry lies at or above its exact value, and every entry with a positive exact value is one step above the smallest double that is at least the upper end of its enclosure.
+Of $79$ single changes of the program with spurs, the checks from which the two scripts are adapted detected $73$.
+None of the other six changes alters a verified double or a table entry above $10^{-50}$.
+The folder \code{upper/spur\_final} holds the four program files of \code{upper/spur} with one added input check.
+In it, the constructor of the class \code{Problem} refuses spur tables whose stored values of $h$, $N_g$, $N_y$ and of the two grids differ from those of the classes.
+Since the runner \code{run\_ub.py} computes the classes and the spur tables from the same options, this check changes no logged value.
+For the grids $3\times8$ and $4\times6$ with $w=4$ and $3\times4$ and $2\times8$ with $w=5$, the two folders print the same log lines apart from the date and the run times.
+
+\subsection{Comparison with the formalized certificate}\label{sup:ub-OK}
+
+Section~9.1 of the paper compares the certificate of Theorem~9.1(b) with the certificate behind the bound $\beta\le\OKval$ of \cite{OK}, a formalization in the proof assistant Lean~4, and no bound of the paper depends on this comparison.
+Its facts about \cite{OK} come from a reading of the Lean files and the README of the repository and from a reimplementation of its dynamic programme in ordinary floating-point arithmetic.
+
+\paragraph{Reading of the repository.}
+The statements about the certificate behind the value $\OKval$ of \cite{OK} in the paper and in this supplement come from the files of the repository that the log \code{explore/\allowbreak ub\_sources\_check/\allowbreak source\_checks\_log.txt} records as read on 23 November 2026 from the branch main at commit \code{68893eb2b4b0}.
+The entry \cite{OK} names this commit and version 2.0.0, the preceding commit \code{2a42a4b} of the same day; no log compares the files of the two commits.
+The repository lists $56$ states and $140$ transitions of its automaton on the labels of the four most recent points, and Section~9.5 counts $56$ lists of such labels.
+In \cite{OK} an entry of a cost table is the mean of $256$ bounds on sub-cells.
+The largest gap class of the edge is divided into $16$ sub-classes of equal probability, and each of the two height classes into $4$ sub-classes.
+In the cost tables of the paper, for $m=3$ and $T=24$ an entry for an edge over four gaps has up to $24^4=331{,}776$ combinations of gap sub-classes.
+In the run of Theorem~9.1(b), with $m=3$ and $T=12$, an entry for an edge over five gaps has up to $12^5=248{,}832$ such combinations.
+The table of \cite{OK} has $56\cdot4^3\cdot6^4=4{,}644{,}864$ entries.
+In the paper the state set contains only live frontier states, so $|\cS|=41\,N_g^3N_y^4$ for $w=4$ and $|\cS|=159\,N_g^4N_y^5$ for $w=5$.
+These numbers are $3{,}400{,}704$ for $w=4$ and the grid $4\times6$, and $\UBstates$ for $w=5$ and the grid $6\times8$.
+On walks that return to the initial state, the automaton of the repository has $41$ states and $113$ transitions.
+For $w=4$ the late-decision family of the paper has $41$ live states and $113$ allowed choices, and for $w=5$ it has $159$ live states and $587$ allowed choices.
+The potential table is recomputed inside the check by $22$ sweeps of value iteration from the zero table, and the check is one further sweep.
+The check runs as compiled code, which the Lean kernel does not check and which Lean records as an axiom; the upper bound uses five such computations.
+The README reports about $2.5$ hours on one thread of an i9-14900K processor for this check.
+
+\paragraph{Reimplementation and commands.}
+With a cost table computed by the method of \cite{OK} in ordinary floating-point arithmetic, the dynamic programme in the reading of Section~9.1 gives the estimate $0.8549324$ for $w=4$, $h=11/5$ and the grid $4\times6$, which is $1.9\cdot10^{-7}$ below the value $\OKval$ of \cite{OK}.
+The chain of the late-decision family gives the estimate $0.8546327$ with the same cost table.
+Both come from the script \code{c2\_repo\_grid.py} of \code{explore/ub\_lab\_other}, which fixes $w=4$, $h=11/5$ and the grid $4\times6$, run on one thread of the Mac with the arguments \code{fwd okeefe} (the operator of \cite{OK} on the early-decision automaton) and \code{late okeefe} (the late-decision chain), and their logs are \code{c2\_fwd\_okeefe\_w4\_m1.log} and \code{c2\_late\_okeefe\_w4\_m1.log}.
+
+\paragraph{Lower bound of \cite{OK}.}
+The triangles of \cite{OK} are closed triples that have no outside point within a distance $R$ of any vertex.
+For each of $2{,}923$ boxes of triangle sizes and shapes (products of intervals), \cite{OK} fixes an increasing list of $1$ to $14$ such radii $R$, all larger than the longest side, and the triangle term increases in steps with the largest radius of the list for which this condition holds.
+
+\subsection{Checker of the certificate}\label{sup:ub-check}
+
+The certificate of Theorem~9.1(b) holds if the production program or the second program of this subsection, the checker, is correct (Section~10).
+Written from the statements of the paper, the checker shares no arithmetic routine with the production program and takes only the saved table $V$ from it.
+
+\paragraph{Implementation.}
+The checker of the upper bound rebuilds the classes, the automaton with spurs, the spur tables and the cost bounds from Section~9, and for $w=5$, $d=2$ and eleven other pairs $(w,d)$ its automaton has the live states, allowed choices and spur transitions of \code{ub\_automaton.py}.
+For a table $V$ saved by \code{run\_ub.py}, it refuses a negative entry and bounds the maximum over all states of the left side of \textup{(9.3)} minus $V(s)$ with upward rounding.
+It reads the entries of $V$ in the order of the paragraph ``Memory layout'' of Section~\ref{sup:ub-pass}, and with the option \code{-{}-lower} it also computes a lower bound of the smallest value of $g$ that a rule of the family certifies with the same table.
+
+\paragraph{Run.}
+The job \code{bhh-ub-s5-check} ran on \code{mlds-deepdish2} on 26 November 2026 with $6$ cores, $73{,}728$~MB of memory and $30{,}000$~MB of disk reserved, from an archive with a SHA-256 hash beginning with \code{4503ef9a}.
+It reran the command of Theorem~9.1(b) and saved the table (Section~\ref{sup:ub-run}), and the log line of this rerun equals that of \code{bhh-ub-s5a} in every field other than the date, the tag and the times.
+On this table the checker gives $0.8355995493705973$, so the table satisfies \textup{(9.3)} with $g=\UBval$ also by the second program.
+This value lies $8.7\cdot10^{-12}$ below that of the production program, because the cost bounds of the production program exceed values with $40$ digits by up to $3.3\cdot10^{-11}$ relative and those of the checker by at most $1.2\cdot10^{-14}$.
+The lower bound of the option \code{-{}-lower} is $0.8355995493703662$, and the checker took $3{,}998$~s.
+
+\paragraph{Tests.}
+The tests of \code{run\_mac\_tests.sh} on the Mac found the values of mpmath with $40$ and $110$ digits inside the enclosures of the checker in $57{,}032$ random cases, and on nine small grids with spurs the value of the checker below that of the production program and above its lower bound.
+With the tables of the production program in place of its own, the checker returned the values of the production program in every state of four grids, and a wrong order of the frontier states, a wrong layout of $V$, $k_e=1$ or the omission of spurs raised its value on a table of the grid $2\times4$ by $5.8\cdot10^{-3}$ to $2.3$.
+
+\paragraph{Commands.}
+In a folder with the four files of \code{upper/spur\_final} and the checker files in the folder \code{check}, the job ran \code{compare\_\allowbreak order.py}, \code{test\_\allowbreak enclosures.py} and both programs on the grid $2\times4$, then the command of Section~\ref{sup:ub-run} with the option \code{-{}-saveV V\_s5.npy}, and then the following command.
+{\small
+\begin{verbatim}
+python3 check/ub_check.py --V V_s5.npy --rule late --w 5 --h2 5 --Ng 6 --Ny 8 \
+    --sub 3 --tail 12 --spur --spos 2 --emax 1 --ke 2 --c0 0.1 --step 0.01 \
+    --K 256 --lower --engine-log results/ub_log.txt --bound 0.8355996 \
+    --expect-g 0.8355995493792606
+\end{verbatim}
+}
+The options that \code{run\_ub.py} also has set the same parameters, \code{-{}-V} names the saved table, and the check passes when its value is at most the number given by \code{-{}-bound} in exact rational arithmetic, the log of \code{-{}-engine-log} holds the line of the rerun and the lower bound is at most both values.
+With \code{-{}-expect-g} the checker only compares the value of the rerun with $\UBlog$, and the job then deleted the table of $27{,}009{,}220{,}736$ bytes.
+As in Section~\ref{sup:ub-run}, the listing omits the options \code{-{}-log} and \code{-{}-tag} of the job, which name the log file and the tag of the log line.
+
+\section{Machines and software}\label{sup:machines}
+
+Assumptions (a) and (b) of Section~10 of the paper concern the processor and the compiler of the lower bound, and (A1) and (A2) those of the upper bound.
+Table~\ref{sup:machines-tab} lists the machine and the software of every computation.
+For the same inputs the routines for $J$, $T$, $T_2$, $T_3$, $\overline M$ and $W$ returned the same doubles on the Mac and on the node, which tests (a) and (b).
+Upper-bound values of two machines differ in the last digits on some grids, and each of them is a bound for the table $V$ of its own run.
+
+Numba compiles floating-point code without value-changing optimizations unless the option \code{fastmath} is set, and the code of the lower bound does not set it.
+This option permits the compiler to reorder operations and to use fused multiply-add instructions, which compute $ab+c$ with a single rounding.
+No directed-rounding routine is compiled with this option.
+Apart from the exceptions of Section~7 and the halving of item~(i) of Section~\ref{sup:W-impl}, every inexact operation of the lower-bound routines whose result enters an inequality is followed by \code{nextafter}, directly or after a minimum, maximum or absolute value, so the compiler cannot merge two such operations into one.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{lp{0.25\textwidth}p{0.30\textwidth}l}
+\toprule
+Machine & Processor and system & Computations & Python, NumPy, Numba \\
+\midrule
+Mac & Apple M5, macOS & Section~7, ten cores & 3.13, 2.3, 0.62 \\
+ & & Section~8.5, two threads & 3.13.9, 2.3.5, 0.62.1 \\
+ & & rows ``Mac'' of Table~\ref{sup:ubruns}, three threads & 3.13.9, 2.3.5, 0.62.1 \\
+ & & second program for the gap term (Table~\ref{sup:indep-tab}), two threads & 3.13.9, 2.3.5, 0.62.1 \\
+node & AMD Ryzen Threadripper 7960X, Linux & $J$, $T$, $T_2$, $T_3$, $\overline M$ and $W$ at the final constants, $6$ to $32$ threads (Table~\ref{sup:index-tab}) & 3.12.16, 2.3.5, 0.62.1 \\
+ & & second programs for $T$, $T_2$, $T_3$, $\overline M$ and $W$ (Table~\ref{sup:indep-tab}), $14$, $16$ or $32$ threads & 3.12.16, 2.3.5, 0.62.1 \\
+ & & rows ``node'' of Table~\ref{sup:ubruns}, eight threads & 3.12.16, 2.3.5, 0.62.1 \\
+deepdish2 & Intel Core i7-6850K, Linux & rows ``deepdish2'' of Table~\ref{sup:ubruns}, six threads & 3.12.14, 2.3.5, 0.62.1 \\
+ & & check \code{bhh-ub-s5-check} of Table~\ref{sup:indep-tab}, six threads & 3.12.14, 2.3.5, 0.62.1 \\
+ & & second program for $J$ in the job \code{bhh-j-indep17} (Table~\ref{sup:indep-tab}), six threads & 3.12.16, 2.3.5, 0.62.1 \\
+deepdish4 & x86-64, Linux & row ``deepdish4'' of Table~\ref{sup:ubruns}, five threads & 3.12.16, 2.3.5, 0.62.1 \\
+\bottomrule
+\end{tabular}
+\caption{Machines and software versions. The runs of Table~\ref{sup:ubruns} and the check \code{bhh-ub-s5-check} also used mpmath~1.3.0. Jobs on the machines node, deepdish2 and deepdish4 ran on the hosts \code{mlds-deepdish5}, \code{mlds-deepdish2} and \code{mlds-deepdish4} of one computing cluster, in the Linux container image \code{python:3.12-slim}. No job log records a processor model; the processor names of node and deepdish2 are those that the command \code{nomad node status} printed for \code{mlds-deepdish5} and \code{mlds-deepdish2} on 5 November 2026. For Section~8.5 and for the second program of the gap term the logs record no versions, so these two rows give the versions of the same Python installation on the Mac, which the rerun from the folder \code{cert} recorded.}\label{sup:machines-tab}
+\end{table}
+
+\paragraph{Comparison of the machines.}
+The node ran the regression script for $T_2$ before the runs of $T_2$ (job \code{bhh-c08-fine}), of $T$ (job \code{bhh-c08-t-finer}), of $J$ on $393{,}216\times262{,}144$ cells (job \code{bhh-c08-j17}) and of $W$ (job \code{bhh-g4j-c08}) at the final constants.
+In these four jobs it returned the same $24$ doubles as on the Mac.
+For the two runs of $T_3$, the node first ran \code{regress\_u2.py} and \code{regress\_u3.py}, which printed the same lines as on the Mac.
+So the routines for $T_3$ returned the same $36$ doubles on both processor types.
+This equality tests assumptions (a) and (b).
+The script \code{cert/regress\_u.py}, which calls the routine \code{T3\_lower\_u} for $T$, also printed the same lines on both machines (job \code{bhh-regress}).
+In the job \code{bhh-g4j-c08} the script \code{cert/regress\_g4j.py}, which evaluates \code{V4\_core} on eight grids with $8\le n\le16$ in the notation of Proposition~8.47, printed the eight doubles of the Mac.
+The script \code{cert/regress\_deg.py} prints $50$ values of the routines of \code{cert/verified\_deg.py} ($8$ sums of \code{M\_lower} on grids with $h=2^{-5}$ to $h=2^{-2}$, three of them at the final constants, $24$ single cells, $12$ enclosures of union areas and the enclosures of the size integrals for $6$ parameter sets) and the SHA-256 hash of these lines.
+In the job \code{bhh-deg-c08} this hash differs from the hash on the Mac, so the script reported a failure.
+Of the $12$ union lines, counted from $1$, exactly lines $3$, $4$, $8$, $9$ and $10$ differ, because the Mac computes the radii $0.2+(1.6-0.2)\,u$ of the disks from uniform doubles $u$ of NumPy with one fused multiply-add, which rounds once.
+For the radii rounded separately after the product and after the sum, the Mac gives the five node lines, and the other $45$ lines are equal on both machines, so in all $50$ cases the routines returned the same doubles on both processor types for the same inputs.
+The routines in \code{cert} computed the values of $J$, $T$, $T_2$, $T_3$, $\overline M$ and $W$ in Table~3 on the node alone; these routines and those in \code{upper} are called production routines below.
+The value of $\tfrac12\E^o[A(o)]$ comes from the Mac alone, where a rerun of the grid with $h=2^{-6}$ from the folder \code{cert} printed the logged double $0.0003861445146136201$ bit for bit.
+For the upper bound, the grids $6\times6$ with $w=4$ and $4\times6$ with $w=3$ give the same double on the Mac and the node, with the logged strings $0.8527702894805779$ and $0.8684838114389787$.
+The grids $6\times8$ with $w=2$ and $3\times4$ with $w=4$ give values that differ in the last digits.
+The node gives $0.8950329566447511$ and $0.8666892272465497$, and the Mac gives $0.8950329566447507$ and $0.8666892272465475$.
+With spurs, the grid $4\times6$ with $w=4$ of Table~\ref{sup:ubruns} gives $0.8488280063008654$ on deepdish4 and $0.8488280063008667$ on the Mac.
+Such differences can arise in the value iteration, which adds the terms of $r(s)$ in the function \code{wsum}.
+This function is compiled with the option \code{fastmath}, so the compiler may reorder the additions.
+Two machines can therefore end the value iteration with tables $V$ that differ in the last digits, and the verified pass then bounds $\max_sr(s)$ for different tables.
+Each value is a valid bound for its own table.
+In \code{ub\_engine.py} of \code{upper/engine} and of \code{upper/spur} the option \code{fastmath} occurs only in the function \code{wsum}, and the verified pass does not call \code{wsum}.
+On the Mac, a copy of the program with \code{wsum} compiled without the option gives $0.8950329566447498$ for the grid $6\times8$ and $0.8666892272465475$ for the grid $3\times4$.
+The second value equals the Mac value with the option, so the source of the difference for the grid $3\times4$ was not isolated.
+For a single-precision table with $w=4$ on the grid $6\times8$ with $h^2=5$, $m=3$ and $T=24$, the copy without the option changed the verified value by $6.9\cdot10^{-9}$.
+This change is smaller than the difference $5.1\cdot10^{-8}$ between $\UBval$ and the logged value $\UBlog$ of the run for Theorem~9.1(b) (Section~\ref{sup:ub-run}).
+
+\section{Checks of the tour inequalities and of \texorpdfstring{$\pi$}{pi}}\label{sup:crosschecks}
+
+The proofs of the paper give the inequalities for tours of Theorem~8.38, Lemma~8.37 and Lemma~8.48, and the last part of assumption (A3$'$) of Section~10 states that the interval value of $\pi$ in mpmath at $200$ bits contains $\pi$.
+This section tests these statements on finite inputs, and no proof or verified number uses its checks.
+
+The inequality $\sum_{e\notin H}w(e)\ge\sum_{S\in\cF^{+}_X}\gamma_S+\sum_{u\in V_X}M(u)$ follows from Theorem~8.38 and Lemma~8.37.
+Brute-force checks found no violation of it at the tour of largest weight of each of $378{,}000$ weighted sets (script \code{test\_tours.py}), on $12{,}020{,}388$ weighted sets of $5$ to $9$ points and on $333{,}543{,}470$ integer weight matrices.
+The script \code{joint\_all\_terms\_bf.py} writes \textup{(8.33)} with \textup{(8.11)} as an inequality for $\sum_{e\notin H}w(e)+\sum_{e\in H}z(e)$ and checks it for all tours $H$ by dynamic programming (an exact minimization over all tours by a recursion over the subsets of the points), with excesses and gaps from potentials and with independent random excesses and gaps; in $2{,}400{,}000$ sets of $5$ to $11$ points it found no violation.
+
+A comparison with an enclosure of $\pi$ from Machin's formula $\pi=16\arctan\frac15-4\arctan\frac1{239}$ in integer interval arithmetic confirms the last part of (A3$'$) (script \code{lib\_probe.py} in \code{explore/\allowbreak spur\_rev\_code/\allowbreak rev}).
+
+\section{Second programs}\label{sup:second}
+
+Second programs recompute the verified numbers of Theorems~1.1 and~1.2 on the grids of the paper, and Table~\ref{sup:indep-tab} lists their values next to those of the production routines.
+The production value is the larger of the two upper bounds for $J$ and the smaller of the two lower bounds for $T$, $T_2$, $T_3$, the gap term, $\overline M$ and $W$.
+So the bound $B_4(\kappa,c)\ge0.664247597046$ of Section~\ref{sup:final} holds if, for each of $J$, $T$, $T_2$, $T_3$ and the gap term, one of its two programs is correct, and $B_5(\kappa,c)\ge0.665627283866$ holds if this is also true for $\overline M$ and $W$.
+The certificate of Theorem~9.1(b) holds if the production program of Section~\ref{sup:upper} or the checker of Section~\ref{sup:ub-check} is correct.
+
+\paragraph{Construction of the programs.}
+The second programs were written from the statements of the paper, those for $\overline M$ and $W$ from its drafts of Sections~8.6 and~8.7.
+None of them shares an arithmetic routine with the folders \code{cert} and \code{upper}, except that the program for $T_2$ copies the routine \code{uniform\_grid} of \code{cert/verified\_ext.py}, which builds its level grid.
+The programs for $T_2$, $T_3$, $\overline M$ and $W$ import routines of the program for $T$, and the program for $\overline M$ also imports the arctangent and arccosine enclosures of the program for $T_2$.
+From the production code the programs used file formats, grid parameters and call interfaces, and the file \code{RESULTS.md} and the headers of the program files (Table~\ref{sup:files-tests}) record the parts of the production code that each program read.
+In the programs that produce bounds, every inexact operation on doubles is followed by \code{np.nextafter}, and the other operations use interval arithmetic (each step returns an interval that contains the exact result), exact rational numbers or decimal numbers rounded in the direction of the bound.
+Series with remainder bounds, written for these programs, enclose the exponential, the arctangent and the other elementary functions, and in tests every value computed with $40$ digits lay inside these enclosures.
+The paragraphs on the second programs in Sections~\ref{sup:first} to~\ref{sup:W} give the values and the jobs of the programs for $J$, $T$, $T_2$, $T_3$, the gap term, $\overline M$ and $W$.
+All six job files of the programs for $J$, $T$, $T_2$, $T_3$, $\overline M$ and $W$ were written by \code{cert/\allowbreak cluster/\allowbreak make\_job.py}, which packs the ten files of the archive \code{fade88ba} (Section~\ref{sup:J}) into every job file; the second programs do not import these files, and the other files of each archive are those of the program.
+Every file of the six archives is byte-identical to the file of the same name in \code{cert} or in \code{explore/\allowbreak independent\_checks}.
+Section~\ref{sup:ub-check} gives the checker of the upper bound with its job, tests and commands.
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\begin{tabular}{llll}
+\toprule
+Quantity & Production routine & Second program & Job \\
+\midrule
+$J$, upper bound & $0.5876787416494741$ & $0.587678741595299$ & \code{bhh-j-indep17} \\
+$J$, lower bound & & $0.5875899322060827$ & \code{bhh-j-indep17} \\
+$T$, lower bound & $0.017684669298083384$ & $0.017684669298555063$ & \code{bhh-indep-t} \\
+$T_2$, lower bound & $0.005914406741295985$ & $0.005914406741469887$ & \code{bhh-indep-t2} \\
+$T_3$, high bins, lower bound & $0.0014088452811669492$ & $0.0014088452811798797$ & \code{bhh-indep-t3} \\
+$T_3$, low bins, lower bound & $0.000045469731517664424$ & $0.0000454697315183957$ & \code{bhh-indep-t3} \\
+$\tfrac12\E^o[A(o)]$, lower bound & $0.0005335768196326644$ & $0.0005335768218190691$ & Mac \\
+sum \textup{(8.15)}, upper bound & & $0.0005335768226671162$ & Mac \\
+$\overline M$, lower bound & $0.0011358506500696653$ & $\MindVal$ & \code{bhh-indep-m} \\
+$W$, lower bound & $0.0002438361696121696$ & $\WindVal$ & \code{bhh-indep-w3} \\
+$g$ of Theorem~9.1(b) & $0.8355995493792606$ & $0.8355995493705973$ & \code{bhh-ub-s5-check} \\
+\bottomrule
+\end{tabular}
+\caption{Logged doubles of the production routines and of the second programs on the grids of Sections~8.3 to~8.9, on the cells of the logged run with $h=2^{-8}$ of Section~8.5 for the gap term, and on the table $V$ of the job \code{bhh-ub-s5-check} for $g$.
+The production value of $g$ comes from the job \code{bhh-ub-s5a}, and the rerun in \code{bhh-ub-s5-check} returned the same double.}\label{sup:indep-tab}
+\end{table}
+
+\section{Files of the archive}\label{sup:files}
+
+A rerun or a check of a verified number needs the files of its routines, runner, job, tests and second program.
+Tables~\ref{sup:files-lb}, \ref{sup:files-tests} and~\ref{sup:files-ub} list the files of the verified routines, of their runners, logs and job files, of their tests and of the second programs, with paths from the top folder of the archive.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.52\textwidth}}
+\toprule
+File & Content \\
+\midrule
+\code{cert/verified.py} & directed-rounding routines, \code{J\_upper}, \code{T\_lower} \\
+\code{cert/verified\_ext.py} & helper routines of Section~8 \\
+\code{cert/verified\_union.py} & routine \code{union3\_upper\_exact}, exact bound for the union of three disks (Lemma~A.2) \\
+\code{cert/verified\_ext\_u.py} & routine \code{T3\_lower\_u} for $T$ \\
+\code{cert/verified\_ext\_u2.py} & routine \code{T2p\_lower\_u2} for $T_2$ \\
+\code{cert/verified\_ext\_u3.py} & routines \code{T3j\_lower\_u} and \code{T3j\_low\_lower\_u} for $T_3$, with their enclosures and the routine \code{union3\_both\_exact} \\
+\code{cert/run\_verified.py}, \code{cert/run\_T.py} & runners of Section~7 \\
+\code{cert/run\_ext.py}, \code{cert/run\_ext\_u.py}, \code{cert/run\_ext\_u2.py}, \code{cert/run\_ext\_u3.py} & runners for $J$, $T$, $T_2$ and $T_3$ at the final constants \\
+\code{cert/aoverified.py}, \code{cert/aogrid.py} & routines of Section~8.5: cell probabilities, upper sums of Proposition~8.24, tails and thresholds \\
+\code{cert/aofloat.py}, \code{cert/run\_ao.py} & floating-point routines that choose the cells, and the runner of Section~8.5 \\
+\code{cert/verified\_deg.py}, \code{cert/run\_deg.py}, \code{cert/sum\_ranges\_deg.py} & routine \code{M\_lower} for the sum \textup{(8.23)} with the union bounds of Section~\ref{sup:union-of}, its runner, and the sum of the logged values of disjoint ranges \\
+\code{cert/verified\_g4j.py}, \code{cert/run\_g4j.py} & routine \code{V4\_core} for the sum \textup{(8.32)} and its runner \\
+\code{final\_bound.py}, \code{final\_bound\_u2.py}, \code{final\_bound\_gaps.py}, \code{final\_bound\_b5.py} in \code{cert} & sums of the logged bounds for $B$, for $B_2$ and $B_3$, for $B_4$ and for $B_5$ \\
+\code{cert/results/cluster\_log.txt}, \code{cert/results/merge\_terms\_log.txt}, \code{cert/cluster/results} & log lines and full output of the runs of Table~3 on the node and of the job \code{bhh-regress} \\
+\code{cert/cluster/review\_j17/review/dryrun} & output of a dry run of the first two commands of the job \code{bhh-c08-j17} on the Mac (Section~\ref{sup:J}) \\
+\code{bhh\_c08\_fine.nomad}, \code{bhh\_c08\_t\_finer.nomad}, \code{bhh\_t3\_c08.nomad}, \code{bhh\_c08\_j17.nomad}, \code{bhh\_deg\_c08\_8c.nomad}, \code{bhh\_g4j\_c08.nomad}, \code{bhh\_regress.nomad}, \code{make\_job.py} in \code{cert/cluster} & job files of the runs of Table~3 on the node and of the regression job \code{bhh-regress} of Section~\ref{sup:machines}, which contain the source archives, and the script that writes job files \\
+\code{cert/results/gaps\_log.txt}, \code{explore/Ao\_term/impl/logs} & result line and full logs of the runs of Section~\ref{sup:gap} on the Mac \\
+\code{cert/regress\_u.py} & $24$ values of \code{T3\_lower\_u} for $T$ and of earlier routines on small grids \\
+\code{cert/regress\_u2.py} & $24$ values of the routines for $T_2$ on small grids \\
+\code{cert/regress\_u3.py} & $36$ values of the two routines for $T_3$ on three coarse grids \\
+\code{cert/regress\_deg.py}, \code{cert/regress\_g4j.py} & $50$ values of the routines of \code{cert/verified\_deg.py} with their SHA-256 hash, and $8$ values of \code{V4\_core} on grids with $8\le n\le16$ \\
+\bottomrule
+\end{tabular}
+\caption{Files of the verified routines of the lower bound, their runners, logs, job files and regression scripts.}\label{sup:files-lb}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.52\textwidth}}
+\toprule
+File & Content \\
+\midrule
+\code{cert/test\_verified.py}, \code{cert/test\_triangle\_term.py} & tests of the routines of Section~7 \\
+\code{cert/test\_ext.py}, \code{cert/test\_ext\_u2.py}, \code{cert/results/test\_ext\_u2.out} & tests of the routines for $T$ and $T_2$, and the output of the second test \\
+\code{cert/test\_union.py} & test of \code{union3\_upper\_exact} \\
+\code{test\_verified\_rerun.out}, \code{test\_triangle\_term\_rerun.out}, \code{test\_union\_rerun.out}, \code{test\_ext\_rerun.out}, \code{test\_ext\_u2\_rerun.out} in \code{explore/\allowbreak review\_tour/\allowbreak lower-computations} & outputs of reruns of the tests of Sections~\ref{sup:first}, \ref{sup:T} and~\ref{sup:T2} with the present files, 24 November 2026 \\
+\code{test\_u3\_enclosures.py}, \code{test\_u3\_areas.py}, \code{test\_u3\_cell.py} and their logs \code{test\_u3\_*.log} in \code{explore/j2\_impl} & tests of the routines for $T_3$ and their outputs \\
+\code{t2\_*} in \code{paper/review\_fix/code} & reruns of the tests of $T_3$ with the final routine file \\
+\code{cert/test\_mp.py}, \code{cert/test\_mutation.py}, \code{cert/mut\_harness.py}, \code{cert/test\_semantic.py} & tests of the routines of Section~8.5 \\
+\code{aouser.py}, \code{test\_sim.py} in \code{explore/Ao\_term/impl} & computation of the bound $\AvalDisk$ of Section~\ref{sup:emptydisk} and simulation test of Section~8.5 \\
+\code{test\_mp\_r2.log}, \code{test\_mutation\_r2.log}, \code{test\_semantic\_r2.log}, \code{test\_sim\_r2.log} in \code{explore/\allowbreak Ao\_term/\allowbreak impl/\allowbreak logs} & outputs of the tests of Section~\ref{sup:gap} \\
+\code{cert/test\_deg\_union.py}, \code{cert/test\_deg\_sum.py}, \code{cert/test\_deg\_fixes.py} & tests of the union bounds, of \code{M\_lower} against an exact sum and of the checks of the runner and of the sum \\
+\code{test\_deg\_union.out}, \code{test\_deg\_sum\_full.out}, \code{test\_deg\_fixes.out}, \code{sha256\_final.txt} in \code{explore/\allowbreak deg\_final\_fix} & outputs of these three tests for the current files of \code{cert}, and the SHA-256 hashes of these files \\
+\code{test\_tours.py}, \code{test\_cells\_mp.py}, \code{test\_elementary.py}, \code{test\_cell\_domination.py}, \code{sim\_M.py}, \code{quad\_M.py} and the folder \code{logs} in \code{explore/deg\_impl} & tests of the inequality for tours with degree terms and of the cell values, and simulation and quadrature of $\overline M$, with their outputs \\
+\code{cell\_check.py}, \code{logs/cell\_check.log} and further programs in \code{explore/deg\_rev\_proof}; single changes, \code{mutation\_results.jsonl} and \code{mut\_run\_1.log} to \code{mut\_run\_5.log} in \code{explore/deg\_rev\_code} & second checks of the inequality for tours with degree terms and of $\PP(E')\le p$, and single changes of the routines of Section~8.6 with their results \\
+\code{indep\_cells.py}, \code{indep\_2000\_seed101.log}, \code{make\_mutants.py}, \code{run\_mutants.sh} and \code{mutation\_runs.log} in \code{explore/g4j\_final\_review}; \code{quad\_W.py} in \code{explore/joint\_lemma/prover\_B} & test of the cell bounds of \code{V4\_core} with $50$ digits and its output, and single changes of \code{cert/verified\_g4j.py} with their results; Monte Carlo quadrature of \textup{(8.29)} \\
+\code{joint\_all\_terms\_bf.py} in \code{explore/\allowbreak review\_\allowbreak 2026-11-26/\allowbreak merge} & check of \textup{(8.33)} for all tours by dynamic programming \\
+\code{J}, \code{T}, \code{T2\_T3}, \code{gap\_term}, \code{M}, \code{W}, \code{record} and \code{SUBMITTED\_JOBS.md} in \code{explore/\allowbreak independent\_checks} & second programs of Table~\ref{sup:indep-tab} with their tests, job files and outputs; in \code{record}, \code{RESULTS.md} with the parts of the production code that the programs for $J$, $T$, the gap term and $g$ read and, except in its table of cluster jobs, the state of 26 November 2026, 08:45 UTC; in \code{SUBMITTED\_JOBS.md}, the acceptance rules and results of the cluster jobs, among them the values of Table~\ref{sup:indep-tab} that come from these jobs \\
+\bottomrule
+\end{tabular}
+\caption{Files of the tests and of the second programs of the lower bound.}\label{sup:files-tests}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.52\textwidth}}
+\toprule
+File & Content \\
+\midrule
+\code{upper/engine/ub\_classes.py} & classes, sub-classes and their moments in interval arithmetic \\
+\code{upper/engine/ub\_automaton.py} & frontier states and transition tables of the rules \\
+\code{upper/engine/ub\_engine.py} & cost tables, value iteration and verified pass \\
+\code{upper/engine/run\_ub.py} & runner of the upper bound \\
+\code{upper/engine/make\_table.py} & rows of Table~\ref{sup:ubruns} without spurs for $w\le4$, with $g$ rounded upward \\
+\code{test\_automaton.py}, \code{test\_classes.py}, \code{test\_kernel.py}, \code{test\_cert\_iv.py}, \code{test\_w1.py}, \code{test\_sim.py} in \code{upper/engine} & tests of the upper-bound program, logs in \code{upper/engine/logs} \\
+\code{explore/review\_tour/followup\_1/logs} & logs of the runs with $w=4$ on the grid $6\times8$ with $h^2=5$, $m=3$ and $T=24$ \\
+\code{ub\_classes.py}, \code{ub\_automaton.py}, \code{ub\_engine.py}, \code{run\_ub.py} in \code{upper/spur} & program with spurs of the runs with spurs in Table~\ref{sup:ubruns}: spur tables (\code{make\_spur}), allowed spurs and the spur step of the verified pass \\
+\code{test\_spur\_automaton.py}, \code{test\_spur\_tables.py}, \code{test\_spur\_cert\_iv.py}, \code{test\_spur\_kernel.py}, \code{test\_spur\_sim.py} in \code{upper/spur} & tests of the program with spurs, logs in \code{upper/spur/logs} \\
+\code{upper/spur\_final} & the four program files of \code{upper/spur} with the input check of Section~\ref{sup:ub-pass}, the eleven tests of \code{upper/spur} and two new tests \\
+\code{test\_spur\_replica.py}, \code{test\_spur\_table\_enclosures.py} and the folder \code{review\_lib} in \code{upper/spur\_final} & test of the verified pass with spurs state by state, and of the spur tables against enclosures; logs in \code{upper/spur\_final/logs} \\
+\code{explore/ub\_w5\_spur\_check} & checks of the automaton with spurs, of $r(s)$ and of the spur tables for $w=5$ \\
+\code{explore/spur\_rev\_code} & the $79$ single changes of the program with spurs \\
+\code{upper/cluster/make\_job\_ub.py}, \code{upper/cluster/bhh\_ub\_*.nomad}, \code{upper/cluster/results} & script that writes job files, job files of the runs of Table~\ref{sup:ubruns} on the nodes with their source archives, and the output of the jobs \\
+\code{paper/round\_ub/make\_table\_ub.py} & all rows of Table~\ref{sup:ubruns} from the logged runs, with $g$ rounded upward \\
+\code{c2\_repo\_grid.py}, its queue script \code{run\_c2.sh}, \code{c2\_fwd\_okeefe\_w4\_m1.log}, \code{c2\_late\_okeefe\_w4\_m1.log} and \code{FILES.txt} in \code{explore/\allowbreak ub\_lab\_other} & reimplementation of the dynamic programme of \cite{OK} and the logs of its two runs of Section~\ref{sup:ub-OK}; \code{FILES.txt} lists the other scripts and logs of the folder \\
+\code{explore/\allowbreak ub\_sources\_check/\allowbreak source\_checks\_log.txt} & log of the reading of the README and the Lean files of the repository of \cite{OK} (Section~\ref{sup:ub-OK}) \\
+\code{explore/\allowbreak independent\_checks/\allowbreak upper\_bound} & checker of \textup{(9.3)} for a saved table (\code{ub\_check.py}, \code{ivfix.py}, \code{automaton\_check.py}, \code{classes\_check.py}, \code{kernels\_check.py}), its tests, the job file \code{bhh\_ub\_s5\_check.nomad} and, in \code{results}, the output of the job \code{bhh-ub-s5-check} \\
+\bottomrule
+\end{tabular}
+\caption{Files of the upper-bound program, its runners, logs, job files and tests, and of its second program.}\label{sup:files-ub}
+\end{table}
+
+\clearpage
+\section*{Use of AI tools}
+
+AI tools by Anthropic (Claude) were used to augment this work.
+The authors bear full responsibility for its intellectual content.
+
+\begin{thebibliography}{99}
+
+\bibitem{Paper} \"O. B. K{\i}r, B. \c{C}etin, Bounds $\Bshort\le\beta\le\UBshort$ for the Euclidean traveling salesman constant, draft of 27 November 2026.
+
+\bibitem{Numba} S. K. Lam, A. Pitrou, S. Seibert, Numba: a LLVM-based Python JIT compiler, in \emph{Proc. Second Workshop on the LLVM Compiler Infrastructure in HPC}, 2015.
+
+\bibitem{OK} D. O'Keefe, BHHBounds: end-to-end formalized two-sided bounds for the planar Euclidean TSP constant, Lean~4 software, version 2.0.0 (commit 2a42a4b) and the following commit 68893eb2b4b0, both of 23 November 2026, \url{https://github.com/devinokeefe/travelling-salesman-constant-bounds/tree/v2.0.0}.
+
+\end{thebibliography}
+
+\end{document}

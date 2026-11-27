@@ -1,4 +1,4 @@
-/Users/ozgunbaris/Documents/Northwestern/Second_Year/Bora's_problem/explore/independent_checks/M/job_check_m.py:70: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.
+<project>/explore/independent_checks/M/job_check_m.py:70: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.
   tarfile.open(fileobj=io.BytesIO(raw), mode="r:gz").extractall(work)
 job file sha256 eb71dc11624959058b962bed7a9050f7aa5df8e62a2ffcf54c077f8d05654c3b
 archive sha256 f4754e4d01bc41e56deb2a65c078ada93715a0c75443c3e74c6d864579abb57a (header: f4754e4d01bc41e56deb2a65c078ada93715a0c75443c3e74c6d864579abb57a)
@@ -94,7 +94,7 @@ digest 03bb7518468ef97835624d4bfb460be4afc8aeac0b48aa135a6f0b6f6f1a0e4f
 threads 4, 25 s
 REGRESSION EQUAL
 exit code 0
-running ../explore/independent_checks/M/run_mind.py 0.54 -0.08 6 0.005 0.3 0.005 6520 6528 --label dryrun --parts 2 --log /private/tmp/claude-501/-Users-ozgunbaris--claude-spares-spare-BgB8Xc/2b2f81d9-2b68-45b1-a1cc-4b6a343009d5/scratchpad/jobdry2/dry.log
+running ../explore/independent_checks/M/run_mind.py 0.54 -0.08 6 0.005 0.3 0.005 6520 6528 --label dryrun --parts 2 --log <scratch>/scratchpad/jobdry2/dry.log
 GRID label=dryrun kappa=0.54 c=-0.08 h=2^-6 squares=6528 zeta_cells=60 (step 0.005, last edge 0.3) tstep=0.005 bins=205 delta=0.011048543456039806 first_squares=6520..6527 items=8 item_len=256 threads=4
 PROGRESS part 1/2: items 4/8, events 16408, elapsed 0 s
 PROGRESS part 2/2: items 8/8, events 32809, elapsed 0 s

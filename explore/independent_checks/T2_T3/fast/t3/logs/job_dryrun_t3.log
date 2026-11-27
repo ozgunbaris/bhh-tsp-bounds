@@ -15,7 +15,7 @@ archive sha256 de386658c62ad737d85fc8fd0cc9d159b697a46a20d8714ac91c5665ca9f41a4
   ../explore/independent_checks/T2_T3/fast/t3/t3_cells.py          18355 bytes sha256 dab0c32319743c45 equal to the file on disk
   ../explore/independent_checks/T2_T3/fast/t3/run_t3.py            10204 bytes sha256 9f7419c5e0d6140f equal to the file on disk
   ../explore/independent_checks/T2_T3/fast/t3/combine_t3.py         4881 bytes sha256 7ea926059571541b equal to the file on disk
-/Users/ozgunbaris/Documents/Northwestern/Second_Year/Bora's_problem/explore/independent_checks/T2_T3/fast/t3/job_dryrun_t3.py:39: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.
+<project>/explore/independent_checks/T2_T3/fast/t3/job_dryrun_t3.py:39: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.
   tarfile.open(fileobj=io.BytesIO(raw), mode="r:gz").extractall(work)
 === command: ../explore/independent_checks/T2_T3/fast/t3/run_t3.py high 0.54 -0.08 3 0.05 0.5 0.04 0.005 --label selftest
 machine arm64, python 3.13.9, numpy 2.3.5, numba 0.62.1, threads 2

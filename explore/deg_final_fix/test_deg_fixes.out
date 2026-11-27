@@ -51,7 +51,7 @@ infinite value           -> stop: first squares 0..2: the value inf is not a fin
 negative value           -> stop: first squares 0..2: the value -1e-09 is not a finite number >= -1e-300
 value below -1e-300      -> stop: first squares 0..2: the value -1.0000000000000002e-300 is not a finite number >= -1e-300
 other code field         -> stop: the lines carry 2 different sets of SHA-256 values of the code:
-code not of this folder  -> stop: the code field of the lines differs from the SHA-256 values of the code files in /Users/ozgunbaris/Documents/Northwestern/Second_Year/Bora's_problem/cert:
+code not of this folder  -> stop: the code field of the lines differs from the SHA-256 values of the code files in <project>/cert:
 code not expect_code=    -> stop: the code field of the lines differs from the code field given by expect_code=:
 wrong completion count   -> stop: first squares 0..2: 2 completed first squares instead of 3
 overlap                  -> stop: ranges overlap at first square 6

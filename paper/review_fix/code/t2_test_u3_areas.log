@@ -1,0 +1,13 @@
+=== python3 test_u3_areas.py | start 2026-11-24 19:27:42
+6000 random cells, 24000 points: every bound is at most the exact area plus 1e-11
+   free_exact_LR certified in 6000 cells, not certified in 0 cells
+   ratio bound / exact at the first point (shift 0):
+      ring_free_lo, ring area above 1e-4          : mean 0.8911, min 0.0000, max 0.999957 (1670 cases)
+      free_LR umode 1, ring (4 sub-rings)         : mean 0.9081, min 0.0000, max 0.999914 (1670 cases)
+      free_exact_LR, ring                         : mean 0.9475, min 0.0000, max 1.000000 (1670 cases)
+      free_LR umode 1, disk B(v_k, ra) above 1e-3 : mean 0.9007, min 0.0000, max 0.997553 (1521 cases)
+      free_exact_LR, disk B(v_k, ra)              : mean 0.9289, min 0.0000, max 1.000000 (1521 cases)
+      free_LR umode 1, disk B(v_k, rb) (bin 0)    : mean 0.8989, min 0.0000, max 0.997541 (1645 cases)
+      free_LR umode 2, disk B(v_k, rb) (bin 0)    : mean 0.9274, min 0.0000, max 1.000000 (1645 cases)
+all tests passed
+=== exit code 0 after 9 s | end 2026-11-24 19:27:51

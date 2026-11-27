@@ -1,6 +1,6 @@
 #!/bin/bash
 # sequential mutation runs; one process at a time
-R="/Users/ozgunbaris/Documents/Northwestern/Second_Year/Bora's_problem"
+R="<project>"
 cd "$R/explore/g4j_final_review"
 export NUMBA_NUM_THREADS=2 OMP_NUM_THREADS=2
 unset NUMBA_CACHE_DIR

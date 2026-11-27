@@ -1,0 +1,16 @@
+job file cert/cluster/bhh_t3_c08.nomad: archive sha256 dab185a416d2b624bda9478a6739653276c9b428d655adaf8bd54d5cbeebfe7c
+header line: # Written by cert/cluster/make_job.py.  Source archive sha256: dab185a416d2b624bda9478a6739653276c9b428d655adaf8bd54d5cbeebfe7c
+stdout of the job records: source archive sha256 dab185a416d2b624bda9478a6739653276c9b428d655adaf8bd54d5cbeebfe7c
+verified.py            archive 0d70b4f55b97e24f  cert 0d70b4f55b97e24f  equal
+verified_ext.py        archive cdaed315e36a2d57  cert cdaed315e36a2d57  equal
+verified_union.py      archive 614d6f9541301ae6  cert 614d6f9541301ae6  equal
+verified_ext_u.py      archive 9a50d8710a731956  cert 9a50d8710a731956  equal
+verified_ext_u2.py     archive 8f643da5ab93d699  cert 8f643da5ab93d699  equal
+run_ext.py             archive ca0143a91ddc20a8  cert ca0143a91ddc20a8  equal
+run_ext_u.py           archive e94075cd109164de  cert e94075cd109164de  equal
+run_ext_u2.py          archive 3dd0eb1afeb76d79  cert 3dd0eb1afeb76d79  equal
+regress_u.py           archive 3b5cd24a1273670e  cert 3b5cd24a1273670e  equal
+regress_u2.py          archive 1733b5f261ada5ef  cert 1733b5f261ada5ef  equal
+verified_ext_u3.py     archive 68bc14ba34b866c7  cert 68bc14ba34b866c7  equal
+run_ext_u3.py          archive d938ce0cdfb52d62  cert d938ce0cdfb52d62  equal
+regress_u3.py          archive 286227b708950e6d  cert 286227b708950e6d  equal

@@ -1,0 +1,22 @@
+=== python3 test_u3_cell.py 0.5 0 2500 7 | start 2026-11-24 19:27:51
+   250 cells done [31s]
+   500 cells done [59s]
+   750 cells done [77s]
+   1000 cells done [96s]
+   1250 cells done [115s]
+   1500 cells done [134s]
+   1750 cells done [151s]
+   2000 cells done [169s]
+   2250 cells done [187s]
+   2500 cells done [205s]
+kappa=0.5 c=0.0 seed=7: 2500 random cells, 5000 points; every cell value is at most the exact integrand (relative tolerance 0.0002, absolute 1e-13)
+   cells with value 0 in all modes: 0;  cells where umode 1 is below umode 0: 0
+   high part, umode 0: ratio cell value / exact integrand where the integrand exceeds 1e-6: mean 0.8470, median 0.8577, max 0.973309 (5000 points)
+   high part, umode 1: ratio cell value / exact integrand where the integrand exceeds 1e-6: mean 0.8520, median 0.8628, max 0.979044 (5000 points)
+   high part, umode 2: ratio cell value / exact integrand where the integrand exceeds 1e-6: mean 0.8809, median 0.8927, max 0.987145 (5000 points)
+   low part,  umode 0: ratio cell value / exact quadrant part where it exceeds 1e-7: mean 0.6523, median 0.6721, max 0.927878 (4175 points)
+   low part,  umode 1: ratio cell value / exact quadrant part where it exceeds 1e-7: mean 0.6571, median 0.6770, max 0.934661 (4175 points)
+   low part,  umode 2: ratio cell value / exact quadrant part where it exceeds 1e-7: mean 0.6977, median 0.7185, max 0.956224 (4175 points)
+   time 205s
+all tests passed
+=== exit code 0 after 206 s | end 2026-11-24 19:31:17

@@ -1,4 +1,4 @@
-file under test: /Users/ozgunbaris/Documents/Northwestern/Second_Year/Bora's_problem/explore/spur_rev_code/src/ub_classes.py
+file under test: <project>/explore/spur_rev_code/src/ub_classes.py
 T1 iv_asin: 4000 arguments, enclosures that do not contain the arcsine: 0, largest width 2.6e-28
 T1 iv_rect_disc_area: 3000 arguments (402 empty, 486 full, 2112 partial cuts), enclosures that do not contain the area: 0, largest width 5.2e-29
 T2 h2=3.00 3x4 d=2 E=1 ke=2 c0=0.5 step=0.25 K=24: rows 48 (checked 48), entries 3456, doubles above the smallest valid double: 1:2952 zero:504, largest R_K 0.8889  OK  (0s)
