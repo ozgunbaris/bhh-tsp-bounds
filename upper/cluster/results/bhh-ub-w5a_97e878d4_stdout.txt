@@ -1,0 +1,14 @@
+bootstrap start 2026-11-24T17:28:05Z
+machine x86_64, python 3.12.16, reserved cores 8
+source archive sha256 a2bf66266d36ad491139ab515dcd8d8cfea65e56da392b27d25fe7bb12627f65
+numpy 2.3.5, numba 0.62.1, llvmlite 0.45.1
+
+=== command: run_ub.py --rule late --w 5 --h2 5 --Ng 4 --Ny 6 --sub 3 --tail 12 --dtype f4 --tol 1e-8 --maxseconds 90000 --log results/ub_log.txt --tag w5-4x6 | start 2026-11-24T17:28:11Z
+date=2026-11-24T17:29:09 rule=late w=5 h2=5 h=2.23606797749979 Ng=4 Ny=6 ggrid=eq ygrid=eq sub=3 tail=12 frontier_live=159 states=316514304 dtype=f4 inplace=0 sweeps=28 g_verified=0.8469352752833911 g_quote=0.8469352752833912 r_min=0.846933401281 r_max=0.846935275283 sec_vi=35.9 sec_float_pass=4.9 sec_verified=10.4 sec_tables=6.5 sec_total=57.8 cpu_vi=252.4 cpu_verified=81.8 cpu_tables=12.5 table_MB=1266.1 threads=8 tag=w5-4x6
+=== exit code 0 after 58 s | end 2026-11-24T17:29:09Z
+
+=== command: run_ub.py --rule late --w 5 --h2 5 --Ng 5 --Ny 7 --sub 3 --tail 12 --dtype f4 --tol 1e-8 --maxseconds 90000 --log results/ub_log.txt --tag w5-5x7 | start 2026-11-24T17:29:09Z
+date=2026-11-24T17:34:50 rule=late w=5 h2=5 h=2.23606797749979 Ng=5 Ny=7 ggrid=eq ygrid=eq sub=3 tail=12 frontier_live=159 states=1670195625 dtype=f4 inplace=0 sweeps=31 g_verified=0.843691176966452 g_quote=0.8436911769664521 r_min=0.843688986123 r_max=0.843691176966 sec_vi=241.5 sec_float_pass=8.9 sec_verified=79.1 sec_tables=11.0 sec_total=341.2 cpu_vi=1899.2 cpu_verified=624.7 cpu_tables=27.4 table_MB=6680.8 threads=8 tag=w5-5x7
+=== exit code 0 after 341 s | end 2026-11-24T17:34:50Z
+
+=== command: run_ub.py --rule late --w 5 --h2 5 --Ng 6 --Ny 8 --sub 3 --tail 12 --dtype f4 --tol 1e-8 --maxseconds 90000 --inplace --log results/ub_log.txt --tag w5-6x8 | start 2026-11-24T17:34:50Z

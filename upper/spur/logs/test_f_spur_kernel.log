@@ -1,0 +1,23 @@
+1. late  w=2 Ng=4 Ny=4 h2=3.00 sub=1 tail=0 spos=1 emax=0 ke=1 K=20 states=    256 sweeps= 23  max float difference 8.88e-16  verified maximum identical (reference and masked kernel): True
+1. late  w=2 Ng=5 Ny=6 h2=4.00 sub=2 tail=6 spos=1 emax=0 ke=3 K=80 states=    720 sweeps= 26  max float difference 8.88e-16  verified maximum identical (reference and masked kernel): True
+1. late  w=2 Ng=5 Ny=4 h2=4.00 sub=2 tail=6 spos=2 emax=1 ke=2 K=80 states=    240 sweeps= 26  max float difference 4.44e-16  verified maximum identical (reference and masked kernel): True
+1. late  w=3 Ng=3 Ny=4 h2=3.50 sub=1 tail=0 spos=2 emax=1 ke=2 K=40 states=   6336 sweeps= 24  max float difference 1.78e-15  verified maximum identical (reference and masked kernel): True
+1. late  w=3 Ng=4 Ny=5 h2=5.00 sub=2 tail=4 spos=2 emax=0 ke=2 K=40 states=  22000 sweeps= 29  max float difference 8.88e-16  verified maximum identical (reference and masked kernel): True
+1. late  w=3 Ng=4 Ny=3 h2=5.00 sub=2 tail=4 spos=3 emax=2 ke=1 K=40 states=   4752 sweeps= 27  max float difference 8.88e-16  verified maximum identical (reference and masked kernel): True
+1. late  w=3 Ng=3 Ny=4 h2=4.25 sub=2 tail=4 spos=1 emax=0 ke=1 K=40 states=   8640 sweeps= 26  max float difference 8.88e-16  verified maximum identical (reference and masked kernel): True
+1. late  w=4 Ng=3 Ny=4 h2=4.50 sub=2 tail=8 spos=3 emax=2 ke=1 K=64 states= 283392 sweeps= 30  max float difference 1.78e-15  verified maximum identical (reference and masked kernel): True
+1. late  w=4 Ng=3 Ny=4 h2=4.50 sub=1 tail=0 spos=2 emax=1 ke=2 K=64 states= 283392 sweeps= 30  max float difference 1.78e-15  verified maximum identical (reference and masked kernel): True
+1. late  w=4 Ng=2 Ny=4 h2=4.50 sub=2 tail=8 spos=4 emax=3 ke=2 K=64 states=  83968 sweeps= 29  max float difference 8.88e-16  verified maximum identical (reference and masked kernel): True
+1. early w=2 Ng=4 Ny=4 h2=3.00 sub=1 tail=0 spos=1 emax=0 ke=2 K=20 states=    192 sweeps=  4  max float difference 8.88e-16  verified maximum identical (reference and masked kernel): True
+1. early w=3 Ng=4 Ny=4 h2=5.00 sub=2 tail=4 spos=2 emax=1 ke=1 K=40 states=  11264 sweeps= 23  max float difference 8.88e-16  verified maximum identical (reference and masked kernel): True
+1. free  w=2 Ng=4 Ny=4 h2=3.50 sub=2 tail=4 spos=2 emax=1 ke=2 K=20 states=    256 sweeps= 25  max float difference 8.88e-16  verified maximum identical (reference and masked kernel): True
+1. free  w=3 Ng=3 Ny=4 h2=4.00 sub=1 tail=0 spos=2 emax=1 ke=2 K=40 states=   8640 sweeps= 26  max float difference 8.88e-16  verified maximum identical (reference and masked kernel): True
+2. late  w=2 6x6 h2=3.50 sub=2 tail=16 float64: states=648 sweeps=23  g=0.89634906673964532  same table V, same cost tables and same verified doubles as the unchanged engine: True
+2. late  w=3 4x6 h2=4.25 sub=3 tail=24 float64: states=38016 sweeps=25  g=0.86848381143897868  same table V, same cost tables and same verified doubles as the unchanged engine: True
+2. early w=3 4x4 h2=3.00 sub=1 tail=0 float64: states=11264 sweeps=6  g=0.95735912568515336  same table V, same cost tables and same verified doubles as the unchanged engine: True
+2. free  w=3 3x3 h2=4.00 sub=2 tail=4 float64: states=3645 sweeps=24  g=0.88721736268143325  same table V, same cost tables and same verified doubles as the unchanged engine: True
+2. late  w=4 3x4 h2=4.50 sub=2 tail=8 float64: states=283392 sweeps=28  g=0.86668922724654751  same table V, same cost tables and same verified doubles as the unchanged engine: True
+2. late  w=4 3x3 h2=4.50 sub=2 tail=8 float32: states=89667 sweeps=29  g=0.87644101210030467  same table V, same cost tables and same verified doubles as the unchanged engine: True
+2. late  w=1 6x5 h2=3.00 sub=2 tail=8 float64: states=5 sweeps=2  g=0.92412308722630543  same table V, same cost tables and same verified doubles as the unchanged engine: True
+3. guards: tables with a negative, undefined or infinite entry are refused; neutral table gives g = 0.87851695178597622, case without spurs g = 0.87851695178597622, equal: True; with the real tables g = 0.87511404190031683  OK
+RESULT: kernel agrees with the reference and with the unchanged engine in all cases  (55.0s)

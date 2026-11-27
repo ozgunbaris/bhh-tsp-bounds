@@ -1,0 +1,13 @@
+bootstrap start 2026-11-25T03:59:54Z
+machine x86_64, python 3.12.14, reserved cores 6
+source archive sha256 1f96e3b2f5a2ba6135a8bf459581c9f62c8e2c49ada1b49135b96406997b93d1
+numpy 2.3.5, numba 0.62.1, llvmlite 0.45.1
+
+=== command: run_ub.py --rule late --w 4 --h2 5 --sub 3 --tail 24 --spur --spos 2 --emax 1 --c0 0.1 --step 0.01 --K 256 --log results/ub_log.txt --Ng 12 --Ny 16 --ke 5 --dtype f4 --tol 1e-8 --maxseconds 30000 --tag s-12x16 | start 2026-11-25T04:00:07Z
+date=2026-11-25T09:36:00 rule=late w=4 h2=5 h=2.23606797749979 Ng=12 Ny=16 ggrid=eq ygrid=eq sub=3 tail=24 frontier_live=41 states=4643094528 dtype=f4 inplace=0 spur=1 sweeps=27 g_verified=0.8381242562257257 g_quote=0.8381242562257258 r_min=0.838122196779 r_max=0.838124256226 spos=2 emax=1 ke=5 c0=0.1 step=0.01 K=256 spur_rows=1560 sec_vi=12034.6 sec_float_pass=506.3 sec_verified=7006.7 sec_tables=342.0 sec_spur_tables=261.9 sec_total=20153.1 cpu_vi=69825.6 cpu_verified=40934.7 cpu_tables=716.5 table_MB=18572.4 threads=6 tag=s-12x16
+=== exit code 0 after 20154 s | end 2026-11-25T09:36:01Z
+
+=== results/ub_log.txt of this job
+date=2026-11-25T09:36:00 rule=late w=4 h2=5 h=2.23606797749979 Ng=12 Ny=16 ggrid=eq ygrid=eq sub=3 tail=24 frontier_live=41 states=4643094528 dtype=f4 inplace=0 spur=1 sweeps=27 g_verified=0.8381242562257257 g_quote=0.8381242562257258 r_min=0.838122196779 r_max=0.838124256226 spos=2 emax=1 ke=5 c0=0.1 step=0.01 K=256 spur_rows=1560 sec_vi=12034.6 sec_float_pass=506.3 sec_verified=7006.7 sec_tables=342.0 sec_spur_tables=261.9 sec_total=20153.1 cpu_vi=69825.6 cpu_verified=40934.7 cpu_tables=716.5 table_MB=18572.4 threads=6 tag=s-12x16
+
+bootstrap end 2026-11-25T09:36:01Z, failed commands: 0

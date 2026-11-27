@@ -1,0 +1,34 @@
+ID                  = b6ab9d9a-4f36-0fb8-8515-2e6b6b95e462
+Eval ID             = cd89a8ce
+Name                = bhh-ub-s4b.run[0]
+Node ID             = 5f0a86f1
+Node Name           = mlds-deepdish2
+Job ID              = bhh-ub-s4b
+Job Version         = 0
+Client Status       = complete
+Client Description  = All tasks have completed
+Desired Status      = run
+Desired Description = <none>
+Created             = 5h36m ago
+Modified            = 24s ago
+
+Task "run" is "dead"
+Task Resources:
+CPU (6 cores)  Memory  Disk     Addresses
+24000 MHz      48 GiB  300 MiB  
+
+Task Events:
+Started At     = 2026-11-25T03:59:54Z
+Finished At    = 2026-11-25T09:36:01Z
+Total Restarts = 0
+Last Restart   = N/A
+
+Recent Events:
+Time                  Type        Description
+2026-11-25T09:36:01Z  Terminated  Exit Code: 0
+2026-11-25T03:59:54Z  Started     Task started by client
+2026-11-25T03:59:53Z  Task Setup  Building Task Directory
+2026-11-25T03:59:53Z  Received    Task received by client
+
+
+==> View allocation details in the Web UI: http://127.0.0.1:4646/ui/allocations/b6ab9d9a-4f36-0fb8-8515-2e6b6b95e462

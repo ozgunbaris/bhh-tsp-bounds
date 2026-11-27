@@ -1,0 +1,16 @@
+late  w=2 4x4 h2=3.50 sub=2 tail=4 spos=1 emax=0 ke=1 K=6 table=converged   states=256 terms with a spur=512  interval max r* = 0.90067530133720042  engine verified g = 0.90067530133720652  g - max r* = 6.11e-15  OK
+late  w=2 4x4 h2=3.50 sub=2 tail=4 spos=1 emax=0 ke=1 K=6 table=random      states=256 terms with a spur=512  interval max r* = 4.7900729116462113  engine verified g = 4.7900729116462362  g - max r* = 2.49e-14  OK
+late  w=2 4x4 h2=5.00 sub=1 tail=0 spos=1 emax=0 ke=2 K=7 table=converged   states=256 terms with a spur=1024  interval max r* = 0.9454601318213306  engine verified g = 0.94546013182133992  g - max r* = 9.33e-15  OK
+late  w=2 4x4 h2=5.00 sub=1 tail=0 spos=1 emax=0 ke=2 K=7 table=random      states=256 terms with a spur=1024  interval max r* = 5.0374210767062104  engine verified g = 5.0374210767062326  g - max r* = 2.22e-14  OK
+late  w=3 3x4 h2=4.25 sub=2 tail=4 spos=2 emax=1 ke=2 K=6 table=converged   states=6336 terms with a spur=20736  interval max r* = 0.87812106752131092  engine verified g = 0.87812106752132213  g - max r* = 1.12e-14  OK
+late  w=3 3x4 h2=4.25 sub=2 tail=4 spos=2 emax=1 ke=2 K=6 table=random      states=6336 terms with a spur=20736  interval max r* = 6.193039202359202  engine verified g = 6.19303920235925  g - max r* = 4.8e-14  OK
+late  w=3 2x3 h2=5.00 sub=1 tail=0 spos=3 emax=2 ke=1 K=4 table=converged   states=1188 terms with a spur=1296  interval max r* = 0.95183003597955251  engine verified g = 0.9518300359795614  g - max r* = 8.88e-15  OK
+late  w=3 2x3 h2=5.00 sub=1 tail=0 spos=3 emax=2 ke=1 K=4 table=random      states=1188 terms with a spur=1296  interval max r* = 4.6698277870137934  engine verified g = 4.669827787013813  g - max r* = 1.95e-14  OK
+late  w=4 2x2 h2=4.50 sub=2 tail=3 spos=3 emax=2 ke=1 K=5 table=converged   states=5248 terms with a spur=5632  interval max r* = 0.91290202183163782  engine verified g = 0.91290202183164493  g - max r* = 7.11e-15  OK
+late  w=4 2x2 h2=4.50 sub=2 tail=3 spos=3 emax=2 ke=1 K=5 table=random      states=5248 terms with a spur=5632  interval max r* = 6.8277771549421402  engine verified g = 6.8277771549422068  g - max r* = 6.66e-14  OK
+early w=3 2x4 h2=5.00 sub=1 tail=0 spos=1 emax=0 ke=2 K=5 table=converged   states=2816 terms with a spur=6144  interval max r* = 1.0088425863160011  engine verified g = 1.0088425863160115  g - max r* = 1.04e-14  OK
+early w=3 2x4 h2=5.00 sub=1 tail=0 spos=1 emax=0 ke=2 K=5 table=random      states=2816 terms with a spur=6144  interval max r* = 5.0228208878016645  engine verified g = 5.0228208878016858  g - max r* = 2.13e-14  OK
+free  w=3 2x2 h2=4.00 sub=1 tail=3 spos=2 emax=1 ke=1 K=5 table=converged   states=480 terms with a spur=512  interval max r* = 0.93847819666293752  engine verified g = 0.93847819666294485  g - max r* = 7.33e-15  OK
+free  w=3 2x2 h2=4.00 sub=1 tail=3 spos=2 emax=1 ke=1 K=5 table=random      states=480 terms with a spur=512  interval max r* = 4.5379936636901812  engine verified g = 4.5379936636902087  g - max r* = 2.75e-14  OK
+late  w=3 3x4 h2=4.25 sub=2 tail=4 spos=2 emax=1 ke=2 K=6 table=converged32 states=6336 terms with a spur=20736  interval max r* = 0.87812125532011531  engine verified g = 0.8781212553201404  g - max r* = 2.51e-14  OK
+RESULT: the interval re-check confirms the certificate inequality with spurs in all cases  (40s)

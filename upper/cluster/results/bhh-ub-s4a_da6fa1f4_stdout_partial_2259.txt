@@ -1,0 +1,10 @@
+bootstrap start 2026-11-24T18:20:59Z
+machine x86_64, python 3.12.16, reserved cores 5
+source archive sha256 1f96e3b2f5a2ba6135a8bf459581c9f62c8e2c49ada1b49135b96406997b93d1
+numpy 2.3.5, numba 0.62.1, llvmlite 0.45.1
+
+=== command: run_ub.py --rule late --w 4 --h2 5 --sub 3 --tail 24 --spur --spos 2 --emax 1 --c0 0.1 --step 0.01 --K 256 --log results/ub_log.txt --Ng 4 --Ny 6 --ke 2 --tag s-4x6 | start 2026-11-24T18:21:11Z
+date=2026-11-24T18:21:55 rule=late w=4 h2=5 h=2.23606797749979 Ng=4 Ny=6 ggrid=eq ygrid=eq sub=3 tail=24 frontier_live=41 states=3400704 dtype=f8 inplace=0 spur=1 sweeps=29 g_verified=0.8488280063008654 g_quote=0.8488280063008655 r_min=0.848828006265 r_max=0.848828006301 spos=2 emax=1 ke=2 c0=0.1 step=0.01 K=256 spur_rows=80 sec_vi=22.8 sec_float_pass=0.2 sec_verified=0.7 sec_tables=11.5 sec_spur_tables=8.6 sec_total=43.7 cpu_vi=39.1 cpu_verified=3.5 cpu_tables=15.0 table_MB=27.2 threads=5 tag=s-4x6
+=== exit code 0 after 45 s | end 2026-11-24T18:21:55Z
+
+=== command: run_ub.py --rule late --w 4 --h2 5 --sub 3 --tail 24 --spur --spos 2 --emax 1 --c0 0.1 --step 0.01 --K 256 --log results/ub_log.txt --Ng 12 --Ny 16 --ke 5 --dtype f4 --tol 1e-8 --inplace --maxseconds 90000 --tag s-12x16 | start 2026-11-24T18:21:55Z

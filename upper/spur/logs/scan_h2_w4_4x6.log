@@ -1,0 +1,12 @@
+w=4 4x6 h2=4.50 sub=3 tail=24 design none                   states=3400704 sweeps=26 g_verified=0.854544006 gain=0.000000 spur tables 0s total 6s
+w=4 4x6 h2=4.50 sub=3 tail=24 design 2:1:2:0.2:0.01:256     states=3400704 sweeps=26 g_verified=0.849378816 gain=0.005165 spur tables 3s total 10s
+w=4 4x6 h2=4.50 sub=3 tail=24 design 3:2:2:0.2:0.01:256     states=3400704 sweeps=26 g_verified=0.849490781 gain=0.005053 spur tables 13s total 19s
+w=4 4x6 h2=4.80 sub=3 tail=24 design none                   states=3400704 sweeps=27 g_verified=0.854236073 gain=0.000000 spur tables 0s total 6s
+w=4 4x6 h2=4.80 sub=3 tail=24 design 2:1:2:0.2:0.01:256     states=3400704 sweeps=27 g_verified=0.848825125 gain=0.005411 spur tables 5s total 11s
+w=4 4x6 h2=4.80 sub=3 tail=24 design 3:2:2:0.2:0.01:256     states=3400704 sweeps=26 g_verified=0.848898946 gain=0.005337 spur tables 14s total 21s
+w=4 4x6 h2=5.20 sub=3 tail=24 design none                   states=3400704 sweeps=28 g_verified=0.854774401 gain=0.000000 spur tables 0s total 7s
+w=4 4x6 h2=5.20 sub=3 tail=24 design 2:1:2:0.2:0.01:256     states=3400704 sweeps=27 g_verified=0.849084197 gain=0.005690 spur tables 5s total 13s
+w=4 4x6 h2=5.20 sub=3 tail=24 design 3:2:2:0.2:0.01:256     states=3400704 sweeps=27 g_verified=0.849104512 gain=0.005670 spur tables 14s total 22s
+w=4 4x6 h2=5.60 sub=3 tail=24 design none                   states=3400704 sweeps=29 g_verified=0.856145494 gain=0.000000 spur tables 0s total 7s
+w=4 4x6 h2=5.60 sub=3 tail=24 design 2:1:2:0.2:0.01:256     states=3400704 sweeps=28 g_verified=0.850232468 gain=0.005913 spur tables 4s total 12s
+w=4 4x6 h2=5.60 sub=3 tail=24 design 3:2:2:0.2:0.01:256     states=3400704 sweeps=28 g_verified=0.850195735 gain=0.005950 spur tables 15s total 22s

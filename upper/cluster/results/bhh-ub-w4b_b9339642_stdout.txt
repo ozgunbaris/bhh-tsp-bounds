@@ -1,0 +1,13 @@
+bootstrap start 2026-11-24T13:36:45Z
+machine x86_64, python 3.12.16, reserved cores 8
+source archive sha256 930b50261ebbd5165c419324fe1336ebbdb62da9b45383bfe29631039e9f50b4
+numpy 2.3.5, numba 0.62.1, llvmlite 0.45.1
+
+=== command: run_ub.py --rule late --w 4 --sub 3 --dtype f4 --tol 1e-8 --maxseconds 90000 --log results/ub_log.txt --h2 5 --Ng 12 --Ny 16 --tag 12x16 | start 2026-11-24T13:36:49Z
+date=2026-11-24T14:13:01 rule=late w=4 h2=5 h=2.23606797749979 Ng=12 Ny=16 ggrid=eq ygrid=eq sub=3 tail=24 frontier_live=41 states=4643094528 dtype=f4 inplace=0 sweeps=28 g_verified=0.8457828531664832 r_min=0.845780774201 r_max=0.845782853166 sec_vi=925.1 sec_float_pass=50.1 sec_verified=1114.7 sec_tables=81.3 sec_total=2171.7 cpu_vi=7011.2 cpu_verified=8804.9 cpu_tables=182.3 table_MB=18572.4 threads=8 tag=12x16
+=== exit code 0 after 2173 s | end 2026-11-24T14:13:03Z
+
+=== results/ub_log.txt of this job
+date=2026-11-24T14:13:01 rule=late w=4 h2=5 h=2.23606797749979 Ng=12 Ny=16 ggrid=eq ygrid=eq sub=3 tail=24 frontier_live=41 states=4643094528 dtype=f4 inplace=0 sweeps=28 g_verified=0.8457828531664832 r_min=0.845780774201 r_max=0.845782853166 sec_vi=925.1 sec_float_pass=50.1 sec_verified=1114.7 sec_tables=81.3 sec_total=2171.7 cpu_vi=7011.2 cpu_verified=8804.9 cpu_tables=182.3 table_MB=18572.4 threads=8 tag=12x16
+
+bootstrap end 2026-11-24T14:13:03Z, failed commands: 0

@@ -1,0 +1,36 @@
+ID                  = f3567e5e-bdd0-3753-f62e-c593da789158
+Eval ID             = e358f08a
+Name                = bhh-ub-w5b.run[0]
+Node ID             = 5f0a86f1
+Node Name           = mlds-deepdish2
+Job ID              = bhh-ub-w5b
+Job Version         = 0
+Client Status       = complete
+Client Description  = All tasks have completed
+Desired Status      = stop
+Desired Description = alloc not needed due to job update
+Created             = 7h53m ago
+Modified            = 8m47s ago
+
+Task "run" is "dead"
+Task Resources:
+CPU (6 cores)  Memory   Disk     Addresses
+24000 MHz      106 GiB  300 MiB  
+
+Task Events:
+Started At     = 2026-11-24T17:49:00Z
+Finished At    = 2026-11-25T01:33:23Z
+Total Restarts = 0
+Last Restart   = N/A
+
+Recent Events:
+Time                  Type        Description
+2026-11-25T01:33:23Z  Killed      Task successfully killed
+2026-11-25T01:33:23Z  Terminated  Exit Code: 137, Exit Message: "Docker container exited with non-zero exit code: 137"
+2026-11-25T01:33:17Z  Killing     Sent interrupt. Waiting 5s before force killing
+2026-11-24T17:49:00Z  Started     Task started by client
+2026-11-24T17:48:59Z  Task Setup  Building Task Directory
+2026-11-24T17:48:59Z  Received    Task received by client
+
+
+==> View allocation details in the Web UI: http://127.0.0.1:4646/ui/allocations/f3567e5e-bdd0-3753-f62e-c593da789158

@@ -1,0 +1,33 @@
+test (a): automaton against exhaustive search; instances per case = 3000, seed = 20261123
+w=1: number of frontier states = 1
+w=2: number of frontier states = 4
+w=3: number of frontier states = 15
+w=4: number of frontier states = 56
+early w=1  live states= 1  instances=3000  (n from 2 to 9, counts [394, 389, 394, 385, 327, 352, 381, 378])  paths searched=3000  max |difference|=3.553e-15  OK  0.7s
+early w=2  live states= 3  instances=3000  (n from 2 to 9, counts [376, 397, 382, 385, 360, 342, 376, 382])  paths searched=21240  max |difference|=3.553e-15  OK  0.1s
+early w=3  live states=11  instances=3000  (n from 2 to 9, counts [405, 362, 359, 374, 363, 383, 360, 394])  paths searched=182687  max |difference|=3.553e-15  OK  0.2s
+early w=4  live states=41  instances=3000  (n from 2 to 9, counts [379, 401, 374, 351, 371, 367, 350, 407])  paths searched=937499  max |difference|=3.553e-15  OK  0.8s
+late  w=1  live states= 1  instances=3000  (n from 2 to 9, counts [394, 410, 377, 381, 367, 372, 380, 319])  paths searched=3000  max |difference|=7.105e-15  OK  0.1s
+late  w=2  live states= 3  instances=3000  (n from 2 to 9, counts [405, 347, 352, 377, 398, 363, 384, 374])  paths searched=21416  max |difference|=3.553e-15  OK  0.1s
+late  w=3  live states=11  instances=3000  (n from 3 to 9, counts [0, 438, 421, 420, 433, 449, 400, 439])  paths searched=205256  max |difference|=3.553e-15  OK  0.2s
+late  w=4  live states=41  instances=3000  (n from 4 to 9, counts [0, 0, 481, 487, 476, 547, 514, 495])  paths searched=1214206  max |difference|=7.105e-15  OK  0.6s
+free  w=1  live states= 1  instances=3000  (n from 2 to 9, counts [387, 369, 371, 374, 333, 363, 404, 399])  paths searched=3000  max |difference|=7.105e-15  OK  0.1s
+free  w=2  live states= 4  instances=3000  (n from 2 to 9, counts [379, 380, 348, 416, 383, 367, 335, 392])  paths searched=21251  max |difference|=3.553e-15  OK  0.1s
+free  w=3  live states=15  instances=3000  (n from 3 to 9, counts [0, 445, 435, 422, 450, 398, 468, 382])  paths searched=196548  max |difference|=7.105e-15  OK  0.5s
+free  w=4  live states=56  instances=3000  (n from 4 to 9, counts [0, 0, 490, 499, 476, 521, 497, 517])  paths searched=1232716  max |difference|=3.553e-15  OK  5.3s
+soundness: random sequences of allowed choices and random completions
+early w=1  live states=  1  trials=3000  failures=0  every live state has a completion: True
+early w=2  live states=  3  trials=3000  failures=0  every live state has a completion: True
+early w=3  live states= 11  trials=3000  failures=0  every live state has a completion: True
+early w=4  live states= 41  trials=3000  failures=0  every live state has a completion: True
+early w=5  live states=159  trials=3000  failures=0  every live state has a completion: True
+late  w=1  live states=  1  trials=3000  failures=0  every live state has a completion: True
+late  w=2  live states=  3  trials=3000  failures=0  every live state has a completion: True
+late  w=3  live states= 11  trials=3000  failures=0  every live state has a completion: True
+late  w=4  live states= 41  trials=3000  failures=0  every live state has a completion: True
+late  w=5  live states=159  trials=3000  failures=0  every live state has a completion: True
+free  w=1  live states=  1  trials=3000  failures=0  every live state has a completion: True
+free  w=2  live states=  4  trials=3000  failures=0  every live state has a completion: True
+free  w=3  live states= 15  trials=3000  failures=0  every live state has a completion: True
+free  w=4  live states= 56  trials=3000  failures=0  every live state has a completion: True
+RESULT: all cases agree

@@ -1,0 +1,10 @@
+# rule late w 3 Ng 4 (eq) Ny 6 (uni) sub 3 tail 24 cap 1e+09 bins 0.2,0.01,256 xorder False tol 1e-10
+h2  4.25 w 3 late 4x6 none      value [0.8684838114, 0.8684838115] gain +0.000000 sweeps 25 states 38016 [7s]
+h2  4.25 w 3 late 4x6 S1-X1k2-H value [0.8627766775, 0.8627766776] gain +0.005707 sweeps 21 states 38016 [1s]
+# rule late w 4 Ng 4 (eq) Ny 6 (uni) sub 3 tail 24 cap 1e+09 bins 0.2,0.01,256 xorder False tol 1e-09
+h2  4.80 w 4 late 4x6 none      value [0.8542360728, 0.8542360736] gain +0.000000 sweeps 27 states 3400704 [10s]
+h2  4.80 w 4 late 4x6 S1-X2k2-H value [0.8488989314, 0.8488989321] gain +0.005337 sweeps 22 states 3400704 [10s]
+# rule late w 4 Ng 3 (eq) Ny 4 (uni) sub 3 tail 24 cap 1e+09 bins 0.2,0.01,256 xorder False tol 1e-10
+h2  4.50 w 4 late 3x4 none      value [0.8633042764, 0.8633042764] gain +0.000000 sweeps 28 states 283392 [1s]
+h2  4.50 w 4 late 3x4 S2-X1k1-H value [0.8598860131, 0.8598860132] gain +0.003418 sweeps 22 states 283392 [0s]
+h2  4.50 w 4 late 3x4 S1-X2k1-H value [0.8599493123, 0.8599493123] gain +0.003355 sweeps 23 states 283392 [1s]

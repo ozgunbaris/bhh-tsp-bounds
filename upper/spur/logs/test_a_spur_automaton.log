@@ -1,0 +1,64 @@
+test (a) with spurs: automaton against exhaustive search; instances per case = 300, seed = 4711
+late  w=2 spos=1  live states= 4 (without spur  3)  states with a spur= 1  instances=300  structures searched=9128  optimum uses a spur in 160 instances  max |difference|=3.553e-15  OK  0.7s
+late  w=2 spos=2  live states= 3 (without spur  3)  states with a spur= 1  instances=300  structures searched=8369  optimum uses a spur in 148 instances  max |difference|=3.553e-15  OK  0.0s
+late  w=3 spos=1  live states=15 (without spur 11)  states with a spur= 4  instances=300  structures searched=53007  optimum uses a spur in 132 instances  max |difference|=1.776e-15  OK  0.1s
+late  w=3 spos=2  live states=11 (without spur 11)  states with a spur= 3  instances=300  structures searched=61466  optimum uses a spur in 126 instances  max |difference|=3.553e-15  OK  0.1s
+late  w=3 spos=3  live states=11 (without spur 11)  states with a spur= 3  instances=300  structures searched=51546  optimum uses a spur in 105 instances  max |difference|=1.776e-15  OK  0.1s
+late  w=4 spos=1  live states=56 (without spur 41)  states with a spur=15  instances=300  structures searched=240095  optimum uses a spur in 114 instances  max |difference|=1.776e-15  OK  0.2s
+late  w=4 spos=2  live states=41 (without spur 41)  states with a spur=11  instances=300  structures searched=210337  optimum uses a spur in 90 instances  max |difference|=1.776e-15  OK  0.2s
+late  w=4 spos=3  live states=41 (without spur 41)  states with a spur=11  instances=300  structures searched=240168  optimum uses a spur in 121 instances  max |difference|=1.776e-15  OK  0.1s
+late  w=4 spos=4  live states=41 (without spur 41)  states with a spur=11  instances=300  structures searched=210585  optimum uses a spur in 84 instances  max |difference|=2.665e-15  OK  0.1s
+early w=2 spos=1  live states= 3 (without spur  3)  states with a spur= 1  instances=300  structures searched=9010  optimum uses a spur in 163 instances  max |difference|=1.776e-15  OK  0.1s
+early w=3 spos=1  live states=11 (without spur 11)  states with a spur= 3  instances=300  structures searched=72964  optimum uses a spur in 160 instances  max |difference|=1.776e-15  OK  0.1s
+early w=3 spos=2  live states=11 (without spur 11)  states with a spur= 3  instances=300  structures searched=58458  optimum uses a spur in 142 instances  max |difference|=1.776e-15  OK  0.1s
+early w=4 spos=1  live states=41 (without spur 41)  states with a spur=11  instances=300  structures searched=262302  optimum uses a spur in 171 instances  max |difference|=1.776e-15  OK  0.2s
+early w=4 spos=2  live states=41 (without spur 41)  states with a spur=11  instances=300  structures searched=226757  optimum uses a spur in 121 instances  max |difference|=1.776e-15  OK  0.2s
+early w=4 spos=3  live states=41 (without spur 41)  states with a spur=11  instances=300  structures searched=206618  optimum uses a spur in 100 instances  max |difference|=1.776e-15  OK  0.2s
+free  w=2 spos=1  live states= 4 (without spur  4)  states with a spur= 1  instances=300  structures searched=9978  optimum uses a spur in 157 instances  max |difference|=3.553e-15  OK  0.1s
+free  w=2 spos=2  live states= 4 (without spur  4)  states with a spur= 1  instances=300  structures searched=8182  optimum uses a spur in 132 instances  max |difference|=1.776e-15  OK  0.0s
+free  w=3 spos=1  live states=15 (without spur 15)  states with a spur= 4  instances=300  structures searched=47746  optimum uses a spur in 134 instances  max |difference|=3.553e-15  OK  0.1s
+free  w=3 spos=2  live states=15 (without spur 15)  states with a spur= 4  instances=300  structures searched=64744  optimum uses a spur in 137 instances  max |difference|=1.776e-15  OK  0.1s
+free  w=3 spos=3  live states=15 (without spur 15)  states with a spur= 4  instances=300  structures searched=56687  optimum uses a spur in 109 instances  max |difference|=3.553e-15  OK  0.1s
+free  w=4 spos=1  live states=56 (without spur 56)  states with a spur=15  instances=300  structures searched=196824  optimum uses a spur in 116 instances  max |difference|=3.553e-15  OK  1.0s
+free  w=4 spos=2  live states=56 (without spur 56)  states with a spur=15  instances=300  structures searched=208872  optimum uses a spur in 109 instances  max |difference|=3.553e-15  OK  1.1s
+free  w=4 spos=3  live states=56 (without spur 56)  states with a spur=15  instances=300  structures searched=227847  optimum uses a spur in 104 instances  max |difference|=3.553e-15  OK  1.1s
+free  w=4 spos=4  live states=56 (without spur 56)  states with a spur=15  instances=300  structures searched=234480  optimum uses a spur in 88 instances  max |difference|=1.776e-15  OK  1.1s
+soundness: random sequences of spurs and allowed choices, random completions
+late  w=2 spos=1  live states=  4  trials=1200  spurs=2424  failures=0  every live state has a completion: True
+late  w=2 spos=2  live states=  3  trials=1200  spurs=1135  failures=0  every live state has a completion: True
+late  w=3 spos=1  live states= 15  trials=1200  spurs=2590  failures=0  every live state has a completion: True
+late  w=3 spos=2  live states= 11  trials=1200  spurs=2232  failures=0  every live state has a completion: True
+late  w=3 spos=3  live states= 11  trials=1200  spurs=1331  failures=0  every live state has a completion: True
+late  w=4 spos=1  live states= 56  trials=1200  spurs=2608  failures=0  every live state has a completion: True
+late  w=4 spos=2  live states= 41  trials=1200  spurs=2169  failures=0  every live state has a completion: True
+late  w=4 spos=3  live states= 41  trials=1200  spurs=2125  failures=0  every live state has a completion: True
+late  w=4 spos=4  live states= 41  trials=1200  spurs=1443  failures=0  every live state has a completion: True
+late  w=5 spos=1  live states=215  trials=1200  spurs=2521  failures=0  every live state has a completion: True
+late  w=5 spos=2  live states=159  trials=1200  spurs=2121  failures=0  every live state has a completion: True
+late  w=5 spos=3  live states=159  trials=1200  spurs=1968  failures=0  every live state has a completion: True
+late  w=5 spos=4  live states=159  trials=1200  spurs=2019  failures=0  every live state has a completion: True
+late  w=5 spos=5  live states=159  trials=1200  spurs=1368  failures=0  every live state has a completion: True
+early w=2 spos=1  live states=  3  trials=1200  spurs=1181  failures=0  every live state has a completion: True
+early w=2 spos=2  live states=  3  trials=1200  spurs=0  failures=0  every live state has a completion: True
+early w=3 spos=1  live states= 11  trials=1200  spurs=1351  failures=0  every live state has a completion: True
+early w=3 spos=2  live states= 11  trials=1200  spurs=562  failures=0  every live state has a completion: True
+early w=3 spos=3  live states= 11  trials=1200  spurs=0  failures=0  every live state has a completion: True
+early w=4 spos=1  live states= 41  trials=1200  spurs=1511  failures=0  every live state has a completion: True
+early w=4 spos=2  live states= 41  trials=1200  spurs=586  failures=0  every live state has a completion: True
+early w=4 spos=3  live states= 41  trials=1200  spurs=270  failures=0  every live state has a completion: True
+early w=4 spos=4  live states= 41  trials=1200  spurs=0  failures=0  every live state has a completion: True
+early w=5 spos=1  live states=159  trials=1200  spurs=1505  failures=0  every live state has a completion: True
+early w=5 spos=2  live states=159  trials=1200  spurs=597  failures=0  every live state has a completion: True
+early w=5 spos=3  live states=159  trials=1200  spurs=285  failures=0  every live state has a completion: True
+early w=5 spos=4  live states=159  trials=1200  spurs=145  failures=0  every live state has a completion: True
+early w=5 spos=5  live states=159  trials=1200  spurs=0  failures=0  every live state has a completion: True
+free  w=2 spos=1  live states=  4  trials=1200  spurs=1736  failures=0  every live state has a completion: True
+free  w=2 spos=2  live states=  4  trials=1200  spurs=390  failures=0  every live state has a completion: True
+free  w=3 spos=1  live states= 15  trials=1200  spurs=1715  failures=0  every live state has a completion: True
+free  w=3 spos=2  live states= 15  trials=1200  spurs=931  failures=0  every live state has a completion: True
+free  w=3 spos=3  live states= 15  trials=1200  spurs=215  failures=0  every live state has a completion: True
+free  w=4 spos=1  live states= 56  trials=1200  spurs=1648  failures=0  every live state has a completion: True
+free  w=4 spos=2  live states= 56  trials=1200  spurs=931  failures=0  every live state has a completion: True
+free  w=4 spos=3  live states= 56  trials=1200  spurs=727  failures=0  every live state has a completion: True
+free  w=4 spos=4  live states= 56  trials=1200  spurs=142  failures=0  every live state has a completion: True
+RESULT: all cases agree

@@ -1,0 +1,9 @@
+h2=3.00 Ng=8 Ny=8 ggrid=eq ygrid=eq sub=1 tail=0: 136 comparisons with quadrature, OK
+h2=3.00 Ng=8 Ny=8 ggrid=eq ygrid=eq sub=4 tail=32: 1252 comparisons with quadrature, OK
+h2=4.25 Ng=12 Ny=6 ggrid=eq ygrid=eq sub=3 tail=24: 549 comparisons with quadrature, OK
+h2=5.00 Ng=5 Ny=4 ggrid=pow:1.5 ygrid=eq sub=2 tail=5: 130 comparisons with quadrature, OK
+h2=2.00 Ng=6 Ny=5 ggrid=uni:2.5 ygrid=list:0.1,0.35,0.5,0.8 sub=2 tail=0: 169 comparisons with quadrature, OK
+h2=3.70 Ng=4 Ny=3 ggrid=list:0.2,0.9,2.2 ygrid=eq sub=3 tail=7: 150 comparisons with quadrature, OK
+h2=4.00 Ng=16 Ny=16 ggrid=eq ygrid=eq sub=2 tail=16: 1258 comparisons with quadrature, OK
+largest |quadrature - enclosure end| = 1.731e-15
+RESULT: all class moments agree with numerical integration

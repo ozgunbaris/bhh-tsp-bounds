@@ -1,0 +1,24 @@
+file under test: /Users/ozgunbaris/Documents/Northwestern/Second_Year/Bora's_problem/upper/spur_final/ub_classes.py
+independent code: /Users/ozgunbaris/Documents/Northwestern/Second_Year/Bora's_problem/upper/spur_final/review_lib/my_spur.py
+T1 iv_asin: 4000 arguments, enclosures that do not contain the arcsine: 0, largest width 2.6e-28
+T1 iv_rect_disc_area: 3000 arguments (402 empty, 486 full, 2112 partial cuts), enclosures that do not contain the area: 0, largest width 5.2e-29
+T2 large thresholds       h2=3.00 3x4 w=3 d=2 E=1 ke=2 c0=0.5 step=0.25 K=24: rows 48 (checked 48), entries 3456, doubles above the smallest valid double: 1:2952 zero:504, largest R_K 0.8889  OK  (tables 0s, total 0s)
+T2 review                 h2=4.25 4x6 w=3 d=3 E=2 ke=3 c0=0.3 step=0.2 K=40: rows 504 (checked 60), entries 7200, doubles above the smallest valid double: 1:6580 zero:620, largest R_K 0.9688  OK  (tables 1s, total 2s)
+T2 Table 1 row            h2=4.25 4x6 w=3 d=2 E=1 ke=2 c0=0.2 step=0.01 K=256: rows 80 (checked 24), entries 18432, doubles above the smallest valid double: 1:14870 zero:3562, largest R_K 0.6342  OK  (tables 2s, total 3s)
+T2 Table 1 row            h2=4.80 4x6 w=4 d=3 E=2 ke=2 c0=0.2 step=0.01 K=256: rows 336 (checked 16), entries 12288, doubles above the smallest valid double: 1:10466 zero:1822, largest R_K 0.5651  OK  (tables 6s, total 7s)
+T2 Table 1 row            h2=4.25 10x16 w=3 d=2 E=1 ke=5 c0=0.1 step=0.01 K=256: rows 1100 (checked 16), entries 12288, doubles above the smallest valid double: 1:10494 zero:1794, largest R_K 0.6587  OK  (tables 30s, total 31s)
+T2 Table 1 row            h2=4.25 8x12 w=3 d=2 E=1 ke=3 c0=0.15 step=0.01 K=256: rows 432 (checked 12), entries 9216, doubles above the smallest valid double: 1:8114 zero:1102, largest R_K 0.7034  OK  (tables 13s, total 14s)
+T2 review                 h2=4.25 3x4 w=3 d=2 E=1 ke=2 c0=0.2 step=0.05 K=40: rows 48 (checked 48), entries 5760, doubles above the smallest valid double: 1:3752 zero:2008, largest R_K 0.3887  OK  (tables 0s, total 0s)
+T2 review                 h2=5.00 3x5 w=3 d=3 E=2 ke=2 c0=0.2 step=0.06 K=32: rows 156 (checked 156), entries 14976, doubles above the smallest valid double: 1:10728 zero:4248, largest R_K 0.3721  OK  (tables 0s, total 1s)
+T2 review                 h2=4.50 2x4 w=4 d=4 E=3 ke=2 c0=0.3 step=0.05 K=36: rows 120 (checked 120), entries 12960, doubles above the smallest valid double: 1:8252 zero:4708, largest R_K 0.2267  OK  (tables 0s, total 0s)
+T2 review                 h2=3.50 4x4 w=2 d=1 E=0 ke=1 c0=0 step=0.07 K=30: rows 8 (checked 8), entries 720, doubles above the smallest valid double: 1:516 zero:204, largest R_K 0.4096  OK  (tables 0s, total 0s)
+T2 review                 h2=5.00 3x6 w=2 d=1 E=0 ke=3 c0=0.1 step=0.07 K=30: rows 18 (checked 18), entries 1620, doubles above the smallest valid double: 1:916 zero:704, largest R_K 0.3480  OK  (tables 0s, total 0s)
+T2 review                 h2=3.00 5x3 w=3 d=2 E=1 ke=1 c0=0.05 step=0.125 K=24: rows 60 (checked 60), entries 4320, doubles above the smallest valid double: 1:3664 zero:656, largest R_K 0.6987  OK  (tables 0s, total 0s)
+T2 Mac w=4 3x8            h2=5.00 3x8 w=4 d=2 E=1 ke=2 c0=0.2 step=0.01 K=256: rows 48 (checked 48), entries 36864, doubles above the smallest valid double: 1:29632 zero:7232, largest R_K 0.5368  OK  (tables 1s, total 3s)
+T2 bhh-ub-s4a 4x6         h2=5.00 4x6 w=4 d=2 E=1 ke=2 c0=0.1 step=0.01 K=256: rows 80 (checked 80), entries 61440, doubles above the smallest valid double: 1:47516 zero:13924, largest R_K 0.5901  OK  (tables 2s, total 4s)
+T2 Mac w=5 3x4            h2=5.00 3x4 w=5 d=2 E=1 ke=2 c0=0.1 step=0.01 K=256: rows 48 (checked 48), entries 36864, doubles above the smallest valid double: 1:24176 zero:12688, largest R_K 0.4675  OK  (tables 1s, total 2s)
+T2 Mac w=5 2x8            h2=5.00 2x8 w=5 d=2 E=1 ke=2 c0=0.1 step=0.01 K=256: rows 24 (checked 24), entries 18432, doubles above the smallest valid double: 1:12708 zero:5724, largest R_K 0.4417  OK  (tables 0s, total 1s)
+T2 bhh-ub-s5a 6x8         h2=5.00 6x8 w=5 d=2 E=1 ke=2 c0=0.1 step=0.01 K=256: rows 168 (checked 168), entries 129024, doubles above the smallest valid double: 1:109388 zero:19636, largest R_K 0.6564  OK  (tables 5s, total 11s)
+T2 bhh-ub-s4b 12x16       h2=5.00 12x16 w=4 d=2 E=1 ke=5 c0=0.1 step=0.01 K=256: rows 1560 (checked 60), entries 46080, doubles above the smallest valid double: 1:38656 zero:7424, largest R_K 0.6995  OK  (tables 38s, total 43s)
+TOTAL: 18 grids, 431940 entries checked, 343380 of them with a positive exact value
+RESULT: all checks passed (126s)

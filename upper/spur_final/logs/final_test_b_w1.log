@@ -1,0 +1,21 @@
+(1) engine with w = 1 against the direct sum over classes (no sub-classes)
+  h2=3.0 Ng= 8 Ny= 8 rule=early direct sum=0.93537565022816004  verified g=0.935375650228169  g - sum=8.56e-15  OK
+  h2=3.0 Ng= 8 Ny= 8 rule=late  direct sum=0.93537565022816004  verified g=0.935375650228169  g - sum=8.56e-15  OK
+  h2=3.0 Ng=16 Ny=12 rule=early direct sum=0.92745199251104597  verified g=0.927451992511066  g - sum=2.02e-14  OK
+  h2=3.0 Ng=16 Ny=12 rule=late  direct sum=0.92745199251104597  verified g=0.927451992511066  g - sum=2.02e-14  OK
+  h2=4.5 Ng= 5 Ny= 7 rule=early direct sum=0.96809493916913062  verified g=0.968094939169138  g - sum=7.07e-15  OK
+  h2=4.5 Ng= 5 Ny= 7 rule=late  direct sum=0.96809493916913062  verified g=0.968094939169138  g - sum=7.07e-15  OK
+  h2=2.0 Ng=32 Ny=32 rule=early direct sum=0.95174193811118669  verified g=0.951741938111266  g - sum=7.96e-14  OK
+  h2=2.0 Ng=32 Ny=32 rule=late  direct sum=0.95174193811118669  verified g=0.951741938111266  g - sum=7.96e-14  OK
+(2) refinement at h = sqrt(3):  E sqrt(G^2 + (Y-Y')^2) = 0.921160265971  (quadrature)
+    the quadrature value rounds to 0.92116: True
+  N=  4  no sub-classes: g=0.9573591257 (g - limit = 0.0362)   sub=4, tail=32: g=0.9222528632 (g - limit = 0.00109)  OK
+  N=  8  no sub-classes: g=0.9353756502 (g - limit = 0.0142)   sub=4, tail=32: g=0.9214879033 (g - limit = 0.000328)  OK
+  N= 16  no sub-classes: g=0.9267892220 (g - limit = 0.00563)   sub=4, tail=32: g=0.9212616679 (g - limit = 0.000101)  OK
+  N= 32  no sub-classes: g=0.9234598945 (g - limit = 0.0023)   sub=4, tail=32: g=0.9211934836 (g - limit = 3.32e-5)  OK
+  N= 64  no sub-classes: g=0.9221313156 (g - limit = 0.000971)   sub=4, tail=32: g=0.9211719284 (g - limit = 1.17e-5)  OK
+  N=128  no sub-classes: g=0.9215817528 (g - limit = 0.000421)   sub=4, tail=32: g=0.9211646549 (g - limit = 4.39e-6)  OK
+    distance to the limit at N = 128: below 1e-3 without sub-classes and below 1e-5 with them: True
+    (without sub-classes the distance decreases like 1/N, because the unbounded last gap class keeps the
+     variance 1/h^2 and has probability 1/N)
+RESULT: w = 1 reproduces the direct sum and tends to 0.92116

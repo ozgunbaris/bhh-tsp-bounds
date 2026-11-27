@@ -1,0 +1,33 @@
+bootstrap start 2026-11-24T15:42:38Z
+machine x86_64, python 3.12.16, reserved cores 8
+source archive sha256 a2bf66266d36ad491139ab515dcd8d8cfea65e56da392b27d25fe7bb12627f65
+numpy 2.3.5, numba 0.62.1, llvmlite 0.45.1
+
+=== command: run_ub.py --rule late --w 2 --h2 3.5 --Ng 6 --Ny 8 --sub 2 --tail 16 --log results/ub_log.txt --tag check1 | start 2026-11-24T15:42:43Z
+date=2026-11-24T15:42:50 rule=late w=2 h2=3.5 h=1.8708286933869707 Ng=6 Ny=8 ggrid=eq ygrid=eq sub=2 tail=16 frontier_live=3 states=1152 dtype=f8 inplace=0 sweeps=23 g_verified=0.8950329566447511 g_quote=0.8950329566447512 r_min=0.895032956621 r_max=0.895032956645 sec_vi=3.8 sec_float_pass=0.0 sec_verified=0.0 sec_tables=2.2 sec_total=6.0 cpu_vi=3.8 cpu_verified=0.0 cpu_tables=2.2 table_MB=0.0 threads=8 tag=check1
+=== exit code 0 after 6 s | end 2026-11-24T15:42:50Z
+
+=== command: run_ub.py --rule late --w 3 --h2 4.25 --Ng 4 --Ny 6 --sub 3 --tail 24 --log results/ub_log.txt --tag check2 | start 2026-11-24T15:42:50Z
+date=2026-11-24T15:42:50 rule=late w=3 h2=4.25 h=2.0615528128088303 Ng=4 Ny=6 ggrid=eq ygrid=eq sub=3 tail=24 frontier_live=11 states=38016 dtype=f8 inplace=0 sweeps=25 g_verified=0.8684838114389787 g_quote=0.8684838114389788 r_min=0.868483811409 r_max=0.868483811439 sec_vi=0.0 sec_float_pass=0.0 sec_verified=0.0 sec_tables=0.1 sec_total=0.2 cpu_vi=0.0 cpu_verified=0.0 cpu_tables=0.2 table_MB=0.3 threads=8 tag=check2
+=== exit code 0 after 0 s | end 2026-11-24T15:42:50Z
+
+=== command: run_ub.py --rule late --w 4 --h2 4.5 --Ng 3 --Ny 4 --sub 2 --tail 8 --log results/ub_log.txt --tag check3 | start 2026-11-24T15:42:50Z
+date=2026-11-24T15:42:50 rule=late w=4 h2=4.5 h=2.1213203435596424 Ng=3 Ny=4 ggrid=eq ygrid=eq sub=2 tail=8 frontier_live=41 states=283392 dtype=f8 inplace=0 sweeps=28 g_verified=0.8666892272465497 g_quote=0.8666892272465498 r_min=0.866689227212 r_max=0.866689227247 sec_vi=0.1 sec_float_pass=0.0 sec_verified=0.0 sec_tables=0.1 sec_total=0.2 cpu_vi=0.2 cpu_verified=0.0 cpu_tables=0.1 table_MB=2.3 threads=8 tag=check3
+=== exit code 0 after 0 s | end 2026-11-24T15:42:50Z
+
+=== command: run_ub.py --rule late --w 4 --h2 4.5 --Ng 6 --Ny 6 --sub 3 --tail 24 --log results/ub_log.txt --tag row-6x6 | start 2026-11-24T15:42:50Z
+date=2026-11-24T15:42:57 rule=late w=4 h2=4.5 h=2.1213203435596424 Ng=6 Ny=6 ggrid=eq ygrid=eq sub=3 tail=24 frontier_live=41 states=11477376 dtype=f8 inplace=0 sweeps=29 g_verified=0.8527702894805779 g_quote=0.852770289480578 r_min=0.852770289449 r_max=0.852770289481 sec_vi=2.3 sec_float_pass=0.1 sec_verified=0.8 sec_tables=3.1 sec_total=6.3 cpu_vi=11.7 cpu_verified=4.4 cpu_tables=5.6 table_MB=91.8 threads=8 tag=row-6x6
+=== exit code 0 after 6 s | end 2026-11-24T15:42:57Z
+
+=== command: run_ub.py --rule late --w 4 --sub 3 --dtype f4 --tol 1e-8 --maxseconds 90000 --log results/ub_log.txt --h2 5 --Ng 12 --Ny 16 --tag 12x16 | start 2026-11-24T15:42:57Z
+date=2026-11-24T16:18:50 rule=late w=4 h2=5 h=2.23606797749979 Ng=12 Ny=16 ggrid=eq ygrid=eq sub=3 tail=24 frontier_live=41 states=4643094528 dtype=f4 inplace=0 sweeps=28 g_verified=0.8457828531664832 g_quote=0.8457828531664833 r_min=0.845780774201 r_max=0.845782853166 sec_vi=909.1 sec_float_pass=50.2 sec_verified=1114.4 sec_tables=79.1 sec_total=2152.8 cpu_vi=6956.3 cpu_verified=8795.2 cpu_tables=184.3 table_MB=18572.4 threads=8 tag=12x16
+=== exit code 0 after 2154 s | end 2026-11-24T16:18:51Z
+
+=== results/ub_log.txt of this job
+date=2026-11-24T15:42:50 rule=late w=2 h2=3.5 h=1.8708286933869707 Ng=6 Ny=8 ggrid=eq ygrid=eq sub=2 tail=16 frontier_live=3 states=1152 dtype=f8 inplace=0 sweeps=23 g_verified=0.8950329566447511 g_quote=0.8950329566447512 r_min=0.895032956621 r_max=0.895032956645 sec_vi=3.8 sec_float_pass=0.0 sec_verified=0.0 sec_tables=2.2 sec_total=6.0 cpu_vi=3.8 cpu_verified=0.0 cpu_tables=2.2 table_MB=0.0 threads=8 tag=check1
+date=2026-11-24T15:42:50 rule=late w=3 h2=4.25 h=2.0615528128088303 Ng=4 Ny=6 ggrid=eq ygrid=eq sub=3 tail=24 frontier_live=11 states=38016 dtype=f8 inplace=0 sweeps=25 g_verified=0.8684838114389787 g_quote=0.8684838114389788 r_min=0.868483811409 r_max=0.868483811439 sec_vi=0.0 sec_float_pass=0.0 sec_verified=0.0 sec_tables=0.1 sec_total=0.2 cpu_vi=0.0 cpu_verified=0.0 cpu_tables=0.2 table_MB=0.3 threads=8 tag=check2
+date=2026-11-24T15:42:50 rule=late w=4 h2=4.5 h=2.1213203435596424 Ng=3 Ny=4 ggrid=eq ygrid=eq sub=2 tail=8 frontier_live=41 states=283392 dtype=f8 inplace=0 sweeps=28 g_verified=0.8666892272465497 g_quote=0.8666892272465498 r_min=0.866689227212 r_max=0.866689227247 sec_vi=0.1 sec_float_pass=0.0 sec_verified=0.0 sec_tables=0.1 sec_total=0.2 cpu_vi=0.2 cpu_verified=0.0 cpu_tables=0.1 table_MB=2.3 threads=8 tag=check3
+date=2026-11-24T15:42:57 rule=late w=4 h2=4.5 h=2.1213203435596424 Ng=6 Ny=6 ggrid=eq ygrid=eq sub=3 tail=24 frontier_live=41 states=11477376 dtype=f8 inplace=0 sweeps=29 g_verified=0.8527702894805779 g_quote=0.852770289480578 r_min=0.852770289449 r_max=0.852770289481 sec_vi=2.3 sec_float_pass=0.1 sec_verified=0.8 sec_tables=3.1 sec_total=6.3 cpu_vi=11.7 cpu_verified=4.4 cpu_tables=5.6 table_MB=91.8 threads=8 tag=row-6x6
+date=2026-11-24T16:18:50 rule=late w=4 h2=5 h=2.23606797749979 Ng=12 Ny=16 ggrid=eq ygrid=eq sub=3 tail=24 frontier_live=41 states=4643094528 dtype=f4 inplace=0 sweeps=28 g_verified=0.8457828531664832 g_quote=0.8457828531664833 r_min=0.845780774201 r_max=0.845782853166 sec_vi=909.1 sec_float_pass=50.2 sec_verified=1114.4 sec_tables=79.1 sec_total=2152.8 cpu_vi=6956.3 cpu_verified=8795.2 cpu_tables=184.3 table_MB=18572.4 threads=8 tag=12x16
+
+bootstrap end 2026-11-24T16:18:51Z, failed commands: 0

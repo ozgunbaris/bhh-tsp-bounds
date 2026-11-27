@@ -1,0 +1,19 @@
+early w=1 Ng=5 Ny=4 h2=3.0 sub=1 tail=0 states=      4 sweeps=  2  max float difference 4.44e-16  verified maximum identical: True
+early w=2 Ng=4 Ny=4 h2=3.0 sub=1 tail=0 states=    192 sweeps=  4  max float difference 8.88e-16  verified maximum identical: True
+early w=2 Ng=5 Ny=3 h2=4.0 sub=2 tail=6 states=    135 sweeps=  4  max float difference 4.44e-16  verified maximum identical: True
+early w=3 Ng=3 Ny=4 h2=3.5 sub=1 tail=0 states=   6336 sweeps=  6  max float difference 8.88e-16  verified maximum identical: True
+early w=3 Ng=4 Ny=3 h2=5.0 sub=2 tail=4 states=   4752 sweeps= 20  max float difference 8.88e-16  verified maximum identical: True
+late  w=1 Ng=5 Ny=4 h2=3.0 sub=1 tail=0 states=      4 sweeps=  2  max float difference 2.22e-16  verified maximum identical: True
+late  w=2 Ng=4 Ny=4 h2=3.0 sub=1 tail=0 states=    192 sweeps= 23  max float difference 4.44e-16  verified maximum identical: True
+late  w=2 Ng=5 Ny=3 h2=4.0 sub=2 tail=6 states=    135 sweeps= 26  max float difference 4.44e-16  verified maximum identical: True
+late  w=3 Ng=3 Ny=4 h2=3.5 sub=1 tail=0 states=   6336 sweeps= 25  max float difference 8.88e-16  verified maximum identical: True
+late  w=3 Ng=4 Ny=3 h2=5.0 sub=2 tail=4 states=   4752 sweeps= 28  max float difference 8.88e-16  verified maximum identical: True
+free  w=1 Ng=5 Ny=4 h2=3.0 sub=1 tail=0 states=      4 sweeps=  2  max float difference 8.88e-16  verified maximum identical: True
+free  w=2 Ng=4 Ny=4 h2=3.0 sub=1 tail=0 states=    256 sweeps= 23  max float difference 4.44e-16  verified maximum identical: True
+free  w=2 Ng=5 Ny=3 h2=4.0 sub=2 tail=6 states=    180 sweeps= 26  max float difference 8.88e-16  verified maximum identical: True
+free  w=3 Ng=3 Ny=4 h2=3.5 sub=1 tail=0 states=   8640 sweeps= 25  max float difference 1.78e-15  verified maximum identical: True
+free  w=3 Ng=4 Ny=3 h2=5.0 sub=2 tail=4 states=   6480 sweeps= 28  max float difference 8.88e-16  verified maximum identical: True
+late  w=4 Ng=3 Ny=3 h2=4.0 sub=1 tail=0 states=  89667 sweeps= 29  max float difference 1.78e-15  verified maximum identical: True
+early w=4 Ng=3 Ny=2 h2=4.0 sub=2 tail=4 states=  17712 sweeps=  8  max float difference 1.78e-15  verified maximum identical: True
+late  w=2 Ng=7 Ny=5 h2=3.0 sub=3 tail=9 states=    525 sweeps= 23  max float difference 8.88e-16  verified maximum identical: True
+RESULT: kernel agrees with the reference in all cases  (1.3s)

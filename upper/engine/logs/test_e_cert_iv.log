@@ -1,0 +1,27 @@
+early h2=3.00 sub=1 tail=0 table=converged   states=192  interval max r = 0.95735912568513037  engine verified g = 0.95735912568513915  g - max r = 8.77e-15  OK
+early h2=3.00 sub=1 tail=0 table=random      states=192  interval max r = 3.7452016620458606  engine verified g = 3.7452016620458779  g - max r = 1.73e-14  OK
+early h2=4.00 sub=2 tail=4 table=converged   states=192  interval max r = 0.94143913987502226  engine verified g = 0.94143913987503158  g - max r = 9.33e-15  OK
+early h2=4.00 sub=2 tail=4 table=random      states=192  interval max r = 3.5860294663990455  engine verified g = 3.5860294663990651  g - max r = 1.95e-14  OK
+late  h2=3.00 sub=1 tail=0 table=converged   states=192  interval max r = 0.9351415561641977  engine verified g = 0.93514155616420525  g - max r = 7.55e-15  OK
+late  h2=3.00 sub=1 tail=0 table=random      states=192  interval max r = 4.9268447438808378  engine verified g = 4.9268447438808591  g - max r = 2.13e-14  OK
+late  h2=4.00 sub=2 tail=4 table=converged   states=192  interval max r = 0.90617306257913577  engine verified g = 0.90617306257914143  g - max r = 5.66e-15  OK
+late  h2=4.00 sub=2 tail=4 table=random      states=192  interval max r = 4.7523996202291361  engine verified g = 4.7523996202291618  g - max r = 2.58e-14  OK
+free  h2=3.00 sub=1 tail=0 table=converged   states=256  interval max r = 0.9351415561641967  engine verified g = 0.93514155616420525  g - max r = 8.55e-15  OK
+free  h2=3.00 sub=1 tail=0 table=random      states=256  interval max r = 5.0504964842112248  engine verified g = 5.0504964842112461  g - max r = 2.13e-14  OK
+free  h2=4.00 sub=2 tail=4 table=converged   states=256  interval max r = 0.90617306257913532  engine verified g = 0.90617306257914143  g - max r = 6.11e-15  OK
+free  h2=4.00 sub=2 tail=4 table=random      states=256  interval max r = 4.4045638024206841  engine verified g = 4.4045638024207099  g - max r = 2.58e-14  OK
+late  h2=3.00 sub=2 tail=0 table=converged32 states=192  interval max r = 0.91321321719170867  engine verified g = 0.91321321719172677  g - max r = 1.81e-14  OK
+general window, transitions from ub_automaton.py:
+late  w=2 4x4 h2=3.50 sub=2 tail=4 table=converged states=192  interval max r = 0.90291273670606076  engine verified g = 0.90291273670607197  g - max r = 1.12e-14  OK
+late  w=2 4x4 h2=3.50 sub=2 tail=4 table=random    states=192  interval max r = 3.9656323038722605  engine verified g = 3.9656323038722836  g - max r = 2.31e-14  OK
+late  w=3 3x3 h2=4.25 sub=2 tail=4 table=converged states=2673  interval max r = 0.88809171122323149  engine verified g = 0.8880917112232406  g - max r = 9.1e-15  OK
+late  w=3 3x3 h2=4.25 sub=2 tail=4 table=random    states=2673  interval max r = 5.8546382512828199  engine verified g = 5.8546382512828679  g - max r = 4.8e-14  OK
+early w=3 2x3 h2=5.00 sub=1 tail=0 table=converged states=1188  interval max r = 1.0254189203326267  engine verified g = 1.0254189203326372  g - max r = 1.04e-14  OK
+early w=3 2x3 h2=5.00 sub=1 tail=0 table=random    states=1188  interval max r = 4.8467698628112972  engine verified g = 4.8467698628113149  g - max r = 1.78e-14  OK
+free  w=3 2x2 h2=4.00 sub=1 tail=3 table=converged states=480  interval max r = 0.93849170532395876  engine verified g = 0.93849170532396642  g - max r = 7.66e-15  OK
+free  w=3 2x2 h2=4.00 sub=1 tail=3 table=random    states=480  interval max r = 5.4702714651333126  engine verified g = 5.4702714651333428  g - max r = 3.02e-14  OK
+late  w=4 2x2 h2=4.50 sub=2 tail=3 table=converged states=5248  interval max r = 0.91293204625797209  engine verified g = 0.91293204625798119  g - max r = 9.1e-15  OK
+late  w=4 2x2 h2=4.50 sub=2 tail=3 table=random    states=5248  interval max r = 6.6526782804873887  engine verified g = 6.6526782804874554  g - max r = 6.66e-14  OK
+early w=4 2x2 h2=5.00 sub=1 tail=0 table=converged states=5248  interval max r = 1.0470078354703527  engine verified g = 1.0470078354703658  g - max r = 1.31e-14  OK
+early w=4 2x2 h2=5.00 sub=1 tail=0 table=random    states=5248  interval max r = 6.5942616577826776  engine verified g = 6.5942616577827051  g - max r = 2.75e-14  OK
+RESULT: the interval re-check confirms the certificate inequality in all cases  (11s)

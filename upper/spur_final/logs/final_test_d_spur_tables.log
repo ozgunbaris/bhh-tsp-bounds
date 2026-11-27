@@ -1,0 +1,12 @@
+1. 3000 random areas and 3000 arcsines: 0 outside the enclosure; largest width 5.66e-44; areas equal to 0: 768, full rectangles: 989  OK
+2. h2=4.50 4x6 w=4 spos=3 emax=2 ke=2 thresholds 0.2+0.1*j, K=24: 336 rows, 25200 entries, entries outside [lo - 1e-9, up + 1e-9]: 0, largest excess 5.55e-16, largest width 6.66e-16  OK  0s
+2. h2=4.25 3x4 w=3 spos=2 emax=1 ke=2 thresholds 0.15+0.05*j, K=40: 48 rows, 5904 entries, entries outside [lo - 1e-9, up + 1e-9]: 0, largest excess 3.05e-16, largest width 4.44e-16  OK  0s
+2. h2=4.80 5x7 w=4 spos=3 emax=2 ke=3 thresholds 0.25+0.2*j, K=12: 930 rows, 36270 entries, entries outside [lo - 1e-9, up + 1e-9]: 0, largest excess 7.22e-16, largest width 6.66e-16  OK  1s
+2. h2=5.00 4x4 w=2 spos=1 emax=0 ke=1 thresholds 0+0.3*j, K=10: 8 rows, 264 entries, entries outside [lo - 1e-9, up + 1e-9]: 0, largest excess 2.22e-16, largest width 4.44e-16  OK  0s
+2. h2=3.00 3x5 w=4 spos=4 emax=3 ke=1 thresholds 0.2+0.4*j, K=6: 240 rows, 5040 entries, entries outside [lo - 1e-9, up + 1e-9]: 0, largest excess 5.55e-16, largest width 6.66e-16  OK  0s
+3. h2=4.50 4x6 ke=2 gap classes (3,) height class 0 (down): P(class <= K) = 0.59263, frequency 0.59396; largest deviation of a frequency 1.21 se; largest (mean exact length - gam_j) -4.7 se  OK
+3. h2=4.50 4x6 ke=2 gap classes (1, 3) height class 5 (up): P(class <= K) = 0.64882, frequency 0.64941; largest deviation of a frequency 1.37 se; largest (mean exact length - gam_j) -6.3 se  OK
+3. h2=4.80 5x7 ke=2 gap classes (2, 4, 3) height class 1 (down): P(class <= K) = 0.61757, frequency 0.61599; largest deviation of a frequency 2.19 se; largest (mean exact length - gam_j) -45.7 se  OK
+3. h2=4.80 5x7 ke=2 gap classes (4, 4, 4) height class 6 (up): P(class <= K) = 0.69462, frequency 0.69394; largest deviation of a frequency 1.96 se; largest (mean exact length - gam_j) -11.9 se  OK
+3. h2=5.00 3x4 ke=1 gap classes (2, 1) height class 3 (up): P(class <= K) = 0.54425, frequency 0.54551; largest deviation of a frequency 1.82 se; largest (mean exact length - gam_j) -6.0 se  OK
+RESULT: the spur tables agree with the independent computations  (10s)
