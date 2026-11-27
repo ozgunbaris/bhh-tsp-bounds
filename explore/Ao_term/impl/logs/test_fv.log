@@ -1,0 +1,4 @@
+P(C): 19080 cells, float outside the verified enclosure: 0, max width 1.25e-13
+t = 1/128: 17052 cells; (verified - float)/float in [4.61e-11, 1.19e-05], cells below -1e-9: 0; level value float 0.010086482997, verified 0.010086482966, difference 3.07e-11; positive cells float 7314, verified 7314; time float 3s, verified 30s
+t = 1/16: 17052 cells; (verified - float)/float in [4.49e-11, 1.24e-05], cells below -1e-9: 0; level value float 0.002675165864, verified 0.002675165858, difference 6.52e-12; positive cells float 6426, verified 6426; time float 4s, verified 26s
+RESULT: 0 failures

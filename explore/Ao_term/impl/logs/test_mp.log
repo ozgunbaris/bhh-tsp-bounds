@@ -1,0 +1,8 @@
+1. lens_enc30: 4000 cases, failures 0, max absolute width 3.31e-09, max relative width for areas above 1e-6 1.14e-05
+2. corner_full_v: 1000 cases (756 nonzero), failures 0, max relative width 1.27e-12
+3. cell_probs_v: 333 cells, failures 0, max absolute width 9.19e-14, max relative width for P above 1e-6 2.86e-08
+4. level_E_v: 12 cells on 4 configurations, failures 0, relative excess of the verified value over the 40-digit value: max 4.76e-10, min 1.44e-11; float version relative error max 4.69e-13
+5. thresholds: 3000 cases, failures 0
+6. tail_hi: 30 cases, failures 0, ratio bound/integral in [1.000, 1.019]
+7. weights: 1000 cases, failures 0
+TOTAL FAILURES: 0

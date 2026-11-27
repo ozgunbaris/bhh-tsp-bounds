@@ -1,0 +1,19 @@
+bootstrap start 2026-11-24T17:46:47Z
+machine x86_64, python 3.12.14, reserved cores 6
+source archive sha256 fade88ba95a4ba6f9ead8a8510354b8ec280c9e152d55f16997e8e485c15a387
+numpy 2.3.5, numba 0.62.1, llvmlite 0.45.1
+
+=== command: regress_u2.py | start 2026-11-24T17:46:55Z
+kappa=0.5 c=0.0 kxy=4 zeta=(0.01,0.45) d=0.02 strips=400 rings=12 umode=0: T2p_lower_u 0.0046572529869371194  u2(ce=4) 0.0046572529869371194  u2(ce=2) 0.005596640306831796
+kappa=0.5 c=0.0 kxy=4 zeta=(0.01,0.45) d=0.02 strips=400 rings=12 umode=1: T2p_lower_u 0.00470945171384902  u2(ce=4) 0.00470945171384902  u2(ce=2) 0.005659440265446373
+kappa=0.5 c=0.0 kxy=5 zeta=(0.02,0.4) d=0.04 strips=200 rings=8 umode=0: T2p_lower_u 0.004623706119929735  u2(ce=4) 0.004623706119929735  u2(ce=2) 0.0055271504881817726
+kappa=0.5 c=0.0 kxy=5 zeta=(0.02,0.4) d=0.04 strips=200 rings=8 umode=1: T2p_lower_u 0.004725726740814368  u2(ce=4) 0.004725726740814368  u2(ce=2) 0.005649267649616401
+kappa=0.555 c=-0.12 kxy=4 zeta=(0.01,0.45) d=0.02 strips=400 rings=12 umode=0: T2p_lower_u 0.0018932317129447319  u2(ce=4) 0.0018932317129447319  u2(ce=2) 0.0036438236882006874
+kappa=0.555 c=-0.12 kxy=4 zeta=(0.01,0.45) d=0.02 strips=400 rings=12 umode=1: T2p_lower_u 0.001920949972276879  u2(ce=4) 0.001920949972276879  u2(ce=2) 0.0036936809825053917
+kappa=0.555 c=-0.12 kxy=5 zeta=(0.02,0.4) d=0.04 strips=200 rings=8 umode=0: T2p_lower_u 0.0017237182860688274  u2(ce=4) 0.0017237182860688274  u2(ce=2) 0.003277193962381252
+kappa=0.555 c=-0.12 kxy=5 zeta=(0.02,0.4) d=0.04 strips=200 rings=8 umode=1: T2p_lower_u 0.001773763270433837  u2(ce=4) 0.001773763270433837  u2(ce=2) 0.0033665741851031414
+single cells compared: 1282
+consistent
+=== exit code 0 after 39 s | end 2026-11-24T17:47:35Z
+
+=== command: run_ext.py J 0.54 -0.08 32 | start 2026-11-24T17:47:35Z

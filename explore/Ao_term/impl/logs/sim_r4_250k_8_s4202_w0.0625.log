@@ -1,0 +1,3 @@
+2000000 points, width 0.0625: cross-fitted / oracle right-endpoint sums with dt = 1/128
+   r1 r2 r3       cross-fitted 0.000475   oracle 0.000557
+   r1 r2 r3 r4    cross-fitted 0.000382   oracle 0.000647

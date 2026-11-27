@@ -1,0 +1,21 @@
+header digest 70d80806dcd506158430bd85d1d74a5207d9de85e23ba72cb0b0075b004633fe archive sha256 ok: True
+image python:3.12-slim | cores 12 | memory 4096 | node mlds-deepdish5
+members ['verified.py', 'verified_ext.py', 'verified_union.py', 'verified_ext_u.py', 'verified_ext_u2.py', 'run_ext.py', 'run_ext_u.py', 'run_ext_u2.py', 'regress_u.py', 'regress_u2.py', 'aogrid.py', 'aofloat.py', 'aoverified.py', 'run_ao.py', 'mut_harness.py']
+all member names plain: True
+data-filter tree equals unfiltered tree: True
+members equal to the project files: True (15 of 15)
+=== command: mut_harness.py . aoverified
+exit
+  0
+  | last lines:
+  [["0x0.0p+0", "lo"], ["0x0.0p+0", "hi"], ["0x1.921fb54442d16p-1", "lo"], ["0x1.921fb54442d1cp-1", "hi"], ["0x1.921fb54442d16p-3", "lo"], ["0x1.921fb54442d1cp-3", "hi"], ["0x1.81ecc24f668f7p-3", "lo"], ["0x1.81ecc24f66ae1p-3", "hi"], ["0x1.38d8ce34d0df7p+1", "lo"], ["0x1.38d8ce34d0e45p+1", "hi"], ["0
+=== command: run_ao.py 64 64 256 256 256 1/128 3 64 emu
+exit
+  0
+  | last lines:
+  level    2 t = 1/64 = 0.015625: candidates   7225, positive   7059, b_j >= 7.063756738028e-03 = 0x1.ceee2c2d3e0ecp-8, max tail 9.7e-15, running total 1.223849032535e-04 = 0x1.00a8e506202f6p-13 [2s]
+  level    3 t = 3/128 = 0.023438: candidates   7059, positive   6912, b_j >= 5.826865451902e-03 = 0x1.7dde948dda4b0p-8, max tail 9.8e-15, running total 1.679072895965e-04 = 0x1.60208a2996c21p-13 [2s]
+  RESULT emu: (1/2) E°[A_o] >= 0.00016790728959645374  (h = 64/4096, ks = 64/4096, widths 256,256,256/4096, levels 1/128, 3 levels used, last t = 0.023438, 10s); total = 0x1.60208a2996c21p-13; exact rational sum of dt*max(0,b_j) rounded down 0.0001679072895964538 (>= total: True)
+results files in work/results: ['levels_emu.npy']
+mut_harness: 419 doubles from impl/, 419 from the job tree, bit-identical: True
+exit 0

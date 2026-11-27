@@ -1,0 +1,33 @@
+ID                  = 2e517101-acd1-8432-5667-ee6923ef6377
+Eval ID             = 86fa12fb
+Name                = bhh-c08-j-finer.run[0]
+Node ID             = 5f0a86f1
+Node Name           = mlds-deepdish2
+Job ID              = bhh-c08-j-finer
+Job Version         = 0
+Client Status       = running
+Client Description  = Tasks are running
+Desired Status      = run
+Desired Description = <none>
+Created             = 1d10h ago
+Modified            = 1d10h ago
+
+Task "run" is "running"
+Task Resources:
+CPU (6 cores)  Memory  Disk     Addresses
+24000 MHz      16 GiB  300 MiB  
+
+Task Events:
+Started At     = 2026-11-24T17:46:47Z
+Finished At    = N/A
+Total Restarts = 0
+Last Restart   = N/A
+
+Recent Events:
+Time                  Type        Description
+2026-11-24T17:46:47Z  Started     Task started by client
+2026-11-24T17:46:46Z  Task Setup  Building Task Directory
+2026-11-24T17:46:46Z  Received    Task received by client
+
+
+==> View allocation details in the Web UI: http://127.0.0.1:4646/ui/allocations/2e517101-acd1-8432-5667-ee6923ef6377

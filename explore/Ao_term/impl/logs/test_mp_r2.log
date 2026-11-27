@@ -1,0 +1,11 @@
+1. lens_enc30: 4000 cases, failures 0, max absolute width 3.31e-09, max relative width for areas above 1e-6 1.14e-05
+2. corner_full_v: 1000 cases (756 nonzero), failures 0, max relative width 1.27e-12
+3. cell_probs_v: 333 cells, failures 0, max absolute width 9.19e-14, max relative width for P above 1e-6 2.86e-08
+4. level_E_v: 19 cells on 6 configurations (45 (d-cell, bin) terms with v <= 0, 137 with v > 0), failures 0, relative excess of the verified value over the 40-digit value: max 4.76e-10, min 1.44e-11; float version relative error max 4.69e-13
+5. thresholds: 3000 cases, failures 0
+6. tail_hi: 30 random cases, ratio bound/integral in [1.001, 1.019], failures 0; 48 cases with s1 = 1/16, 1/8 (32 with c + t + kappa s1 <= 0, ratio in [1.002, 1.156]; 16 with e > 0, ratio in [1.000, 1.987]), failures 0
+7. weights: 1000 cases, failures 0
+8. wide boxes (relative widening 0.001): 1000 corners (785 with a nonempty lens at the largest radius), failures 0
+9. level t = 1/128, h = ks = 2^-6: 12256 candidates (coarse log 12256), positive 7225 (exact 7225, log 7225), b_1 = 8.601510878416e-03 = 0x1.19dab3f5a157ap-7 (log 8.601510878416e-03), exact sum 8.601510878421993e-03, gap 5.68e-15; tails of 6 D_o slices (s1 = 1/16 and 1/8 with e <= 0) bound/integral in [1.0002, 1.0206]; failures 0 [9s]
+TOTAL FAILURES: 0   [17s]
+exit 0

@@ -1,0 +1,2 @@
+# Git must not change line endings: the logs, job files and texts cite SHA-256 hashes of the exact bytes.
+* -text

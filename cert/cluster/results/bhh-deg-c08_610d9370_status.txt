@@ -1,0 +1,35 @@
+ID                  = 610d9370-c992-985b-8822-1af7becc5f10
+Eval ID             = 09567935
+Name                = bhh-deg-c08.run[0]
+Node ID             = 6e06dbf6
+Node Name           = mlds-deepdish5
+Job ID              = bhh-deg-c08
+Job Version         = 0
+Client Status       = failed
+Client Description  = Failed tasks
+Desired Status      = run
+Desired Description = <none>
+Created             = 1d19h ago
+Modified            = 1h4m ago
+
+Task "run" is "dead"
+Task Resources:
+CPU (8 cores)  Memory   Disk     Addresses
+42896 MHz      2.0 GiB  300 MiB  
+
+Task Events:
+Started At     = 2026-11-25T04:30:06Z
+Finished At    = 2026-11-26T22:41:30Z
+Total Restarts = 0
+Last Restart   = N/A
+
+Recent Events:
+Time                  Type            Description
+2026-11-26T22:41:30Z  Not Restarting  Policy allows no restarts
+2026-11-26T22:41:30Z  Terminated      Exit Code: 1, Exit Message: "Docker container exited with non-zero exit code: 1"
+2026-11-25T04:30:06Z  Started         Task started by client
+2026-11-25T04:30:06Z  Task Setup      Building Task Directory
+2026-11-25T04:30:06Z  Received        Task received by client
+
+
+==> View allocation details in the Web UI: http://127.0.0.1:4646/ui/allocations/610d9370-c992-985b-8822-1af7becc5f10

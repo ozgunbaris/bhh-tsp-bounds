@@ -1,0 +1,35 @@
+ID                  = f0ebb8df-1a07-8914-e4cf-3c4f8fadecab
+Eval ID             = 92023fc6
+Name                = bhh-t2-half.run[0]
+Node ID             = 6e06dbf6
+Node Name           = mlds-deepdish5
+Job ID              = bhh-t2-half
+Job Version         = 0
+Client Status       = complete
+Client Description  = All tasks have completed
+Desired Status      = run
+Desired Description = <none>
+Created             = 24m46s ago
+Modified            = 1m28s ago
+
+Task "run" is "dead"
+Task Resources:
+CPU (32 cores)  Memory   Disk     Addresses
+171584 MHz      6.0 GiB  300 MiB  
+
+Task Events:
+Started At     = 2026-11-24T02:28:38Z
+Finished At    = 2026-11-24T02:51:54Z
+Total Restarts = 0
+Last Restart   = N/A
+
+Recent Events:
+Time                  Type        Description
+2026-11-24T02:51:54Z  Terminated  Exit Code: 0
+2026-11-24T02:28:38Z  Started     Task started by client
+2026-11-24T02:28:36Z  Driver      Downloading image
+2026-11-24T02:28:36Z  Task Setup  Building Task Directory
+2026-11-24T02:28:36Z  Received    Task received by client
+
+
+==> View allocation details in the Web UI: http://127.0.0.1:4646/ui/allocations/f0ebb8df-1a07-8914-e4cf-3c4f8fadecab

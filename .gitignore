@@ -1,0 +1,30 @@
+# Python bytecode and Numba compile caches. The cert scripts write theirs to cert/__pycache__, and the files of
+# T2_T3 write numba_cache/ next to themselves unless NUMBA_CACHE_DIR is set.
+__pycache__/
+*.py[co]
+*.nbi
+*.nbc
+numba_cache/
+/explore/spur_rev_code/nbcache/
+/.venv/
+
+# Decoded copies of job archives that some tests read (README, section "Setup steps").
+/explore/independent_checks/T2_T3/prod_t2/
+/explore/independent_checks/T2_T3/prod_t3/
+/explore/review_2026-11-26/merge/decoded/
+
+# Copies of program files, changed copies and per-change logs that the reruns of the single-change checks use and
+# write (README, section "Setup steps").
+/explore/deg_rev_code/orig_copy/
+/explore/deg_rev_code/mut/
+/explore/g4j_final_review/work/
+/explore/g4j_final_review/mutants/
+/explore/spur_rev_code/src/
+/explore/spur_rev_code/base/
+/explore/spur_rev_code/mut/
+/explore/spur_rev_code/logs/mut_*.log
+
+# Saved tables and program copies that explore/independent_checks/upper_bound/run_mac_tests.sh writes.
+/explore/independent_checks/upper_bound/tables/
+
+.DS_Store

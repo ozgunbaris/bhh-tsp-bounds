@@ -1,0 +1,53 @@
+bootstrap start 2026-11-24T16:18:52Z
+machine x86_64, python 3.12.16, reserved cores 32
+source archive sha256 dab185a416d2b624bda9478a6739653276c9b428d655adaf8bd54d5cbeebfe7c
+numpy 2.3.5, numba 0.62.1, llvmlite 0.45.1
+
+=== command: regress_u2.py | start 2026-11-24T16:18:57Z
+kappa=0.5 c=0.0 kxy=4 zeta=(0.01,0.45) d=0.02 strips=400 rings=12 umode=0: T2p_lower_u 0.0046572529869371194  u2(ce=4) 0.0046572529869371194  u2(ce=2) 0.005596640306831796
+kappa=0.5 c=0.0 kxy=4 zeta=(0.01,0.45) d=0.02 strips=400 rings=12 umode=1: T2p_lower_u 0.00470945171384902  u2(ce=4) 0.00470945171384902  u2(ce=2) 0.005659440265446373
+kappa=0.5 c=0.0 kxy=5 zeta=(0.02,0.4) d=0.04 strips=200 rings=8 umode=0: T2p_lower_u 0.004623706119929735  u2(ce=4) 0.004623706119929735  u2(ce=2) 0.0055271504881817726
+kappa=0.5 c=0.0 kxy=5 zeta=(0.02,0.4) d=0.04 strips=200 rings=8 umode=1: T2p_lower_u 0.004725726740814368  u2(ce=4) 0.004725726740814368  u2(ce=2) 0.005649267649616401
+kappa=0.555 c=-0.12 kxy=4 zeta=(0.01,0.45) d=0.02 strips=400 rings=12 umode=0: T2p_lower_u 0.0018932317129447319  u2(ce=4) 0.0018932317129447319  u2(ce=2) 0.0036438236882006874
+kappa=0.555 c=-0.12 kxy=4 zeta=(0.01,0.45) d=0.02 strips=400 rings=12 umode=1: T2p_lower_u 0.001920949972276879  u2(ce=4) 0.001920949972276879  u2(ce=2) 0.0036936809825053917
+kappa=0.555 c=-0.12 kxy=5 zeta=(0.02,0.4) d=0.04 strips=200 rings=8 umode=0: T2p_lower_u 0.0017237182860688274  u2(ce=4) 0.0017237182860688274  u2(ce=2) 0.003277193962381252
+kappa=0.555 c=-0.12 kxy=5 zeta=(0.02,0.4) d=0.04 strips=200 rings=8 umode=1: T2p_lower_u 0.001773763270433837  u2(ce=4) 0.001773763270433837  u2(ce=2) 0.0033665741851031414
+single cells compared: 1282
+consistent
+=== exit code 0 after 14 s | end 2026-11-24T16:19:10Z
+
+=== command: regress_u3.py | start 2026-11-24T16:19:10Z
+kappa=0.5 c=0.0 kxy=3 zeta=(0.02,0.36) dstep=0.04 dbin=0.04 strips=400 rings=12 umode=0: high 0.0007745765340179598  low 4.190963727004994e-06
+kappa=0.5 c=0.0 kxy=3 zeta=(0.02,0.36) dstep=0.04 dbin=0.04 strips=400 rings=12 umode=1: high 0.0007857727685797829  low 4.266018006962667e-06
+kappa=0.5 c=0.0 kxy=3 zeta=(0.02,0.36) dstep=0.04 dbin=0.04 strips=400 rings=12 umode=2: high 0.0008485159320690575  low 4.880327797888831e-06
+kappa=0.5 c=0.0 kxy=4 zeta=(0.02,0.36) dstep=0.04 dbin=0.04 strips=200 rings=8 umode=0: high 0.0009074235002656761  low 1.0855620402321444e-05
+kappa=0.5 c=0.0 kxy=4 zeta=(0.02,0.36) dstep=0.04 dbin=0.04 strips=200 rings=8 umode=1: high 0.0009333334867305598  low 1.1240438201336974e-05
+kappa=0.5 c=0.0 kxy=4 zeta=(0.02,0.36) dstep=0.04 dbin=0.04 strips=200 rings=8 umode=2: high 0.0010268776618161729  low 1.3179223808368831e-05
+kappa=0.5 c=0.0 kxy=4 zeta=(0.02,0.36) dstep=0.04 dbin=0.02 strips=200 rings=8 umode=0: high 0.000974879221816216  low 1.2610329695321977e-05
+kappa=0.5 c=0.0 kxy=4 zeta=(0.02,0.36) dstep=0.04 dbin=0.02 strips=200 rings=8 umode=1: high 0.0010027337224320471  low 1.3057756232998369e-05
+kappa=0.5 c=0.0 kxy=4 zeta=(0.02,0.36) dstep=0.04 dbin=0.02 strips=200 rings=8 umode=2: high 0.0011017562560175654  low 1.5320689427785456e-05
+kappa=0.545 c=-0.08 kxy=3 zeta=(0.02,0.36) dstep=0.04 dbin=0.04 strips=400 rings=12 umode=0: high 0.0006664175548583697  low 3.630977076722988e-06
+kappa=0.545 c=-0.08 kxy=3 zeta=(0.02,0.36) dstep=0.04 dbin=0.04 strips=400 rings=12 umode=1: high 0.0006774652196243665  low 3.708720604703067e-06
+kappa=0.545 c=-0.08 kxy=3 zeta=(0.02,0.36) dstep=0.04 dbin=0.04 strips=400 rings=12 umode=2: high 0.0007321522603485829  low 4.248661123213161e-06
+kappa=0.545 c=-0.08 kxy=4 zeta=(0.02,0.36) dstep=0.04 dbin=0.04 strips=200 rings=8 umode=0: high 0.0007818972067429713  low 9.777665977641745e-06
+kappa=0.545 c=-0.08 kxy=4 zeta=(0.02,0.36) dstep=0.04 dbin=0.04 strips=200 rings=8 umode=1: high 0.0008075639494143221  low 1.0186988126300642e-05
+kappa=0.545 c=-0.08 kxy=4 zeta=(0.02,0.36) dstep=0.04 dbin=0.04 strips=200 rings=8 umode=2: high 0.0008891434368001583  low 1.1948193931461042e-05
+kappa=0.545 c=-0.08 kxy=4 zeta=(0.02,0.36) dstep=0.04 dbin=0.02 strips=200 rings=8 umode=0: high 0.0008481202129199208  low 1.1533964534631187e-05
+kappa=0.545 c=-0.08 kxy=4 zeta=(0.02,0.36) dstep=0.04 dbin=0.02 strips=200 rings=8 umode=1: high 0.000875925379697902  low 1.2016292464041547e-05
+kappa=0.545 c=-0.08 kxy=4 zeta=(0.02,0.36) dstep=0.04 dbin=0.02 strips=200 rings=8 umode=2: high 0.0009629529175404916  low 1.4100762340573352e-05
+consistent
+=== exit code 0 after 21 s | end 2026-11-24T16:19:32Z
+
+=== command: run_ext_u3.py 0.54 -0.08 8 0.00125 0.5 0.04 0.005 1000 48 umode=2 part=high | start 2026-11-24T16:19:32Z
+T3j_lower_u umode=2 kappa=0.54 c=-0.08 h=2^-9 zeta_cells=400 (step 0.00125, cells 0 to 399, first edge 0.0, last edge 0.5) dstep=0.04 dbin=0.005 strips=1000 rings=48 threads=32 value=0.0014088452811669492 seconds=4917 cpu_seconds=102502
+=== exit code 0 after 4934 s | end 2026-11-24T17:41:45Z
+
+=== command: run_ext_u3.py 0.54 -0.08 8 0.00125 0.5 0.04 0.005 1000 48 umode=2 part=low | start 2026-11-24T17:41:45Z
+T3j_low_lower_u umode=2 kappa=0.54 c=-0.08 h=2^-9 zeta_cells=400 (step 0.00125, cells 0 to 399, first edge 0.0, last edge 0.5) dstep=0.04 dbin=0.005 strips=1000 rings=48 threads=32 value=4.5469731517664424e-05 seconds=2257 cpu_seconds=45366
+=== exit code 0 after 2275 s | end 2026-11-24T18:19:40Z
+
+=== results/verified_log.txt of this job
+T3j_lower_u umode=2 kappa=0.54 c=-0.08 h=2^-9 zeta_cells=400 (step 0.00125, cells 0 to 399, first edge 0.0, last edge 0.5) dstep=0.04 dbin=0.005 strips=1000 rings=48 threads=32 value=0.0014088452811669492 seconds=4917 cpu_seconds=102502
+T3j_low_lower_u umode=2 kappa=0.54 c=-0.08 h=2^-9 zeta_cells=400 (step 0.00125, cells 0 to 399, first edge 0.0, last edge 0.5) dstep=0.04 dbin=0.005 strips=1000 rings=48 threads=32 value=4.5469731517664424e-05 seconds=2257 cpu_seconds=45366
+
+bootstrap end 2026-11-24T18:19:40Z, failed commands: 0

@@ -1,0 +1,34 @@
+ID                  = ebbde33d-ce50-5c3a-2187-1b6175ecdf1f
+Eval ID             = 9e664647
+Name                = bhh-c08-j17.run[0]
+Node ID             = 6e06dbf6
+Node Name           = mlds-deepdish5
+Job ID              = bhh-c08-j17
+Job Version         = 0
+Client Status       = complete
+Client Description  = All tasks have completed
+Desired Status      = run
+Desired Description = <none>
+Created             = 13h30m ago
+Modified            = 2m25s ago
+
+Task "run" is "dead"
+Task Resources:
+CPU (16 cores)  Memory   Disk     Addresses
+85792 MHz       2.0 GiB  300 MiB  
+
+Task Events:
+Started At     = 2026-11-26T05:08:26Z
+Finished At    = 2026-11-26T18:36:35Z
+Total Restarts = 0
+Last Restart   = N/A
+
+Recent Events:
+Time                  Type        Description
+2026-11-26T18:36:34Z  Terminated  Exit Code: 0
+2026-11-26T05:08:26Z  Started     Task started by client
+2026-11-26T05:08:26Z  Task Setup  Building Task Directory
+2026-11-26T05:08:26Z  Received    Task received by client
+
+
+==> View allocation details in the Web UI: http://127.0.0.1:4646/ui/allocations/ebbde33d-ce50-5c3a-2187-1b6175ecdf1f

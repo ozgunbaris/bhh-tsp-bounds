@@ -1,0 +1,26 @@
+bootstrap start 2026-11-24T18:19:41Z
+machine x86_64, python 3.12.16, reserved cores 32
+source archive sha256 fade88ba95a4ba6f9ead8a8510354b8ec280c9e152d55f16997e8e485c15a387
+numpy 2.3.5, numba 0.62.1, llvmlite 0.45.1
+
+=== command: regress_u2.py | start 2026-11-24T18:19:47Z
+kappa=0.5 c=0.0 kxy=4 zeta=(0.01,0.45) d=0.02 strips=400 rings=12 umode=0: T2p_lower_u 0.0046572529869371194  u2(ce=4) 0.0046572529869371194  u2(ce=2) 0.005596640306831796
+kappa=0.5 c=0.0 kxy=4 zeta=(0.01,0.45) d=0.02 strips=400 rings=12 umode=1: T2p_lower_u 0.00470945171384902  u2(ce=4) 0.00470945171384902  u2(ce=2) 0.005659440265446373
+kappa=0.5 c=0.0 kxy=5 zeta=(0.02,0.4) d=0.04 strips=200 rings=8 umode=0: T2p_lower_u 0.004623706119929735  u2(ce=4) 0.004623706119929735  u2(ce=2) 0.0055271504881817726
+kappa=0.5 c=0.0 kxy=5 zeta=(0.02,0.4) d=0.04 strips=200 rings=8 umode=1: T2p_lower_u 0.004725726740814368  u2(ce=4) 0.004725726740814368  u2(ce=2) 0.005649267649616401
+kappa=0.555 c=-0.12 kxy=4 zeta=(0.01,0.45) d=0.02 strips=400 rings=12 umode=0: T2p_lower_u 0.0018932317129447319  u2(ce=4) 0.0018932317129447319  u2(ce=2) 0.0036438236882006874
+kappa=0.555 c=-0.12 kxy=4 zeta=(0.01,0.45) d=0.02 strips=400 rings=12 umode=1: T2p_lower_u 0.001920949972276879  u2(ce=4) 0.001920949972276879  u2(ce=2) 0.0036936809825053917
+kappa=0.555 c=-0.12 kxy=5 zeta=(0.02,0.4) d=0.04 strips=200 rings=8 umode=0: T2p_lower_u 0.0017237182860688274  u2(ce=4) 0.0017237182860688274  u2(ce=2) 0.003277193962381252
+kappa=0.555 c=-0.12 kxy=5 zeta=(0.02,0.4) d=0.04 strips=200 rings=8 umode=1: T2p_lower_u 0.001773763270433837  u2(ce=4) 0.001773763270433837  u2(ce=2) 0.0033665741851031414
+single cells compared: 1282
+consistent
+=== exit code 0 after 15 s | end 2026-11-24T18:20:01Z
+
+=== command: run_ext_u.py T3 0.54 -0.08 8 7 1.0 0.00075 1.001 5.5 0.00125 1000 | start 2026-11-24T18:20:01Z
+T3_lower_u exact-union kappa=0.54 c=-0.08 split at zeta=1.000487306453591: h=2^-9 below (848 cells, value 0.01542921529663542, 31697s), h=2^-8 above (1274 cells, last edge 5.504227, value 0.0022554540014479672, 20738s) (first 0.00075, growth 1.001) dleg=0.00125 fallback_strips=1000 value=0.017684669298083384 seconds=52434
+=== exit code 0 after 52435 s | end 2026-11-25T08:53:56Z
+
+=== results/verified_log.txt of this job
+T3_lower_u exact-union kappa=0.54 c=-0.08 split at zeta=1.000487306453591: h=2^-9 below (848 cells, value 0.01542921529663542, 31697s), h=2^-8 above (1274 cells, last edge 5.504227, value 0.0022554540014479672, 20738s) (first 0.00075, growth 1.001) dleg=0.00125 fallback_strips=1000 value=0.017684669298083384 seconds=52434
+
+bootstrap end 2026-11-25T08:53:56Z, failed commands: 0

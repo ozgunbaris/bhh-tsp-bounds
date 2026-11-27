@@ -1,0 +1,16 @@
+100 rounding sites in aoverified.py
+base outputs: 419 values (lo and hi), identical to the module
+  site 0: line 46 [7s]
+  site 10: line 117 [68s]
+  site 20: line 128 [130s]
+  site 30: line 163 [184s]
+  site 40: line 182 [237s]
+  site 50: line 202 [285s]
+  site 60: line 281 [336s]
+  site 70: line 399 [388s]
+  site 80: line 440 [439s]
+  site 90: line 456 [491s]
+RESULT: 100 sites; safe and exercised 100; not exercised 0; violations 0
+CONTROL wrong direction "Xl = up(Dl + gl); Xh = up(Dh + gh)...": 41 outputs moved in the unsafe direction (flagged)
+CONTROL wrong direction "tul = dnp(plo * pa1l); tuh = dnp(phi * p...": 32 outputs moved in the unsafe direction (flagged)
+CONTROL wrong direction "ml = up(dnp(dnp(TL[i + 1, j, 0]...": 18 outputs moved in the unsafe direction (flagged)

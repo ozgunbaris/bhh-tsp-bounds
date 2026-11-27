@@ -1,0 +1,17 @@
+J_upper k=3 kappa=0.555 c=-0.12 grid=24576x16384 value=0.5619127439324986 seconds=165
+Ref_lower kappa=0.555 c=-0.12 h=2^-8 tau_cells=523 strips=2000 value=0.009487052571565008 seconds=242
+J_upper k=2 kappa=0.6047 c=-0.0764 grid=24576x16384 value=0.37286748331875574 seconds=183
+T_lower kappa=0.555 c=-0.12 h=2^-6 zeta_cells=196 (first 0.01, growth 1.01, max 6.0) dleg=0.05 strips=500 value=0.014901549043938435 seconds=23
+T_lower kappa=0.555 c=-0.12 h=2^-7 zeta_cells=258 (first 0.005, growth 1.01, max 6.0) dleg=0.02 strips=1000 value=0.015837219992526737 seconds=264
+J_upper k=3 kappa=0.555 c=-0.12 grid=49152x32768 value=0.5615710288383299 seconds=845
+T_lower kappa=0.555 c=-0.12 h=2^-7 zeta_cells=551 (first 0.003, growth 1.004, max 6.0) dleg=0.01 strips=1000 value=0.01613949299374354 seconds=710
+T2p_lower kappa=0.5 c=0.0 h=2^-5 zeta_cells=45 (step 0.01, last edge 0.450000) dstep=0.02 strips=400 rings=12 value=0.0046572529869371194 seconds=0
+J_upper k=3 kappa=0.5 c=0.0 grid=49152x32768 value=0.6035893952158848 seconds=1180
+T2p_lower kappa=0.5 c=0.0 h=2^-8 zeta_cells=360 (step 0.00125, last edge 0.450000) dstep=0.0025 strips=1000 rings=96 value=0.005866291307896673 seconds=4437
+T3_lower kappa=0.5 c=0.0 h=2^-7 zeta_cells=532 (first 0.003, growth 1.004, last edge 5.521862) dleg=0.01 strips=1000 value=0.018041459936416798 seconds=760
+T3_lower kappa=0.5 c=0.0 split at zeta=np.float64(1.0052625694683204): h=2^-8 below (213 cells, value 0.016459663612121665, 1004s), h=2^-7 above (319 cells, last edge 5.521862, value 0.0017564025919434255, 528s) (first 0.003, growth 1.004) dleg=0.01 strips=1000 value=0.018216066204065087 seconds=1531
+T3_lower_u exact-union kappa=0.5 c=0.0 split at zeta=1.0052625694683204: h=2^-9 below (213 cells, value 0.016661116998961653, 1765s), h=2^-8 above (319 cells, last edge 5.521862, value 0.0017871903855506664, 837s) (first 0.003, growth 1.004) dleg=0.005 fallback_strips=1000 value=0.018448307384512315 seconds=2602
+T2p_lower_u exact-union kappa=0.5 c=0.0 h=2^-9 zeta_cells=360 (step 0.00125, last edge 0.450000) dstep=0.01 fallback_strips=1000 rings=96 value=0.005948902760720077 seconds=2390
+T3_lower_u exact-union kappa=0.5 c=0.0 split at zeta=1.0052625694683204: h=2^-9 below (213 cells, value 0.016661116998961653, 1935s), h=2^-8 above (319 cells, last edge 5.521862, value 0.0017871903855506664, 796s) (first 0.003, growth 1.004) dleg=0.005 fallback_strips=1000 value=0.018448307384512315 seconds=2731
+T2p_lower_u exact-union kappa=0.5 c=0.0 h=2^-9 zeta_cells=360 (step 0.00125, last edge 0.450000) dstep=0.01 fallback_strips=1000 rings=96 value=0.005948902760720077 seconds=3206
+T2p_lower_u2 exact-union ce=2.0 kappa=0.5 c=0.0 h=2^-9 zeta_cells=360 (step 0.00125, last edge 0.450000) dstep=0.01 fallback_strips=1000 rings=96 threads=10 value=0.006965902653143673 seconds=7461

@@ -1,0 +1,35 @@
+ID                  = af45bff1-d43b-d882-98cc-8f23f37ea1a6
+Eval ID             = f62edfee
+Name                = bhh-regress.run[0]
+Node ID             = 6e06dbf6
+Node Name           = mlds-deepdish5
+Job ID              = bhh-regress
+Job Version         = 0
+Client Status       = complete
+Client Description  = All tasks have completed
+Desired Status      = run
+Desired Description = <none>
+Created             = 1m47s ago
+Modified            = 24s ago
+
+Task "run" is "dead"
+Task Resources:
+CPU (4 cores)  Memory   Disk     Addresses
+21448 MHz      4.0 GiB  300 MiB  
+
+Task Events:
+Started At     = 2026-11-24T02:22:54Z
+Finished At    = 2026-11-24T02:24:15Z
+Total Restarts = 0
+Last Restart   = N/A
+
+Recent Events:
+Time                  Type        Description
+2026-11-24T02:24:15Z  Terminated  Exit Code: 0
+2026-11-24T02:22:54Z  Started     Task started by client
+2026-11-24T02:22:53Z  Driver      Downloading image
+2026-11-24T02:22:52Z  Task Setup  Building Task Directory
+2026-11-24T02:22:52Z  Received    Task received by client
+
+
+==> View allocation details in the Web UI: http://127.0.0.1:4646/ui/allocations/af45bff1-d43b-d882-98cc-8f23f37ea1a6

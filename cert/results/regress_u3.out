@@ -1,0 +1,19 @@
+kappa=0.5 c=0.0 kxy=3 zeta=(0.02,0.36) dstep=0.04 dbin=0.04 strips=400 rings=12 umode=0: high 0.0007745765340179598  low 4.190963727004994e-06
+kappa=0.5 c=0.0 kxy=3 zeta=(0.02,0.36) dstep=0.04 dbin=0.04 strips=400 rings=12 umode=1: high 0.0007857727685797829  low 4.266018006962667e-06
+kappa=0.5 c=0.0 kxy=3 zeta=(0.02,0.36) dstep=0.04 dbin=0.04 strips=400 rings=12 umode=2: high 0.0008485159320690575  low 4.880327797888831e-06
+kappa=0.5 c=0.0 kxy=4 zeta=(0.02,0.36) dstep=0.04 dbin=0.04 strips=200 rings=8 umode=0: high 0.0009074235002656761  low 1.0855620402321444e-05
+kappa=0.5 c=0.0 kxy=4 zeta=(0.02,0.36) dstep=0.04 dbin=0.04 strips=200 rings=8 umode=1: high 0.0009333334867305598  low 1.1240438201336974e-05
+kappa=0.5 c=0.0 kxy=4 zeta=(0.02,0.36) dstep=0.04 dbin=0.04 strips=200 rings=8 umode=2: high 0.0010268776618161729  low 1.3179223808368831e-05
+kappa=0.5 c=0.0 kxy=4 zeta=(0.02,0.36) dstep=0.04 dbin=0.02 strips=200 rings=8 umode=0: high 0.000974879221816216  low 1.2610329695321977e-05
+kappa=0.5 c=0.0 kxy=4 zeta=(0.02,0.36) dstep=0.04 dbin=0.02 strips=200 rings=8 umode=1: high 0.0010027337224320471  low 1.3057756232998369e-05
+kappa=0.5 c=0.0 kxy=4 zeta=(0.02,0.36) dstep=0.04 dbin=0.02 strips=200 rings=8 umode=2: high 0.0011017562560175654  low 1.5320689427785456e-05
+kappa=0.545 c=-0.08 kxy=3 zeta=(0.02,0.36) dstep=0.04 dbin=0.04 strips=400 rings=12 umode=0: high 0.0006664175548583697  low 3.630977076722988e-06
+kappa=0.545 c=-0.08 kxy=3 zeta=(0.02,0.36) dstep=0.04 dbin=0.04 strips=400 rings=12 umode=1: high 0.0006774652196243665  low 3.708720604703067e-06
+kappa=0.545 c=-0.08 kxy=3 zeta=(0.02,0.36) dstep=0.04 dbin=0.04 strips=400 rings=12 umode=2: high 0.0007321522603485829  low 4.248661123213161e-06
+kappa=0.545 c=-0.08 kxy=4 zeta=(0.02,0.36) dstep=0.04 dbin=0.04 strips=200 rings=8 umode=0: high 0.0007818972067429713  low 9.777665977641745e-06
+kappa=0.545 c=-0.08 kxy=4 zeta=(0.02,0.36) dstep=0.04 dbin=0.04 strips=200 rings=8 umode=1: high 0.0008075639494143221  low 1.0186988126300642e-05
+kappa=0.545 c=-0.08 kxy=4 zeta=(0.02,0.36) dstep=0.04 dbin=0.04 strips=200 rings=8 umode=2: high 0.0008891434368001583  low 1.1948193931461042e-05
+kappa=0.545 c=-0.08 kxy=4 zeta=(0.02,0.36) dstep=0.04 dbin=0.02 strips=200 rings=8 umode=0: high 0.0008481202129199208  low 1.1533964534631187e-05
+kappa=0.545 c=-0.08 kxy=4 zeta=(0.02,0.36) dstep=0.04 dbin=0.02 strips=200 rings=8 umode=1: high 0.000875925379697902  low 1.2016292464041547e-05
+kappa=0.545 c=-0.08 kxy=4 zeta=(0.02,0.36) dstep=0.04 dbin=0.02 strips=200 rings=8 umode=2: high 0.0009629529175404916  low 1.4100762340573352e-05
+consistent
