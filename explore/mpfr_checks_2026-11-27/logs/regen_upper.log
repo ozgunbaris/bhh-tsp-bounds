@@ -1,0 +1,11 @@
+regen_upper: mpmath 1.3.0 backend python, numpy 2.3.5; make_classes 0.0 s, make_spur 5.9 s; spur rows 168, max width 6.66e-16; saved <scratch>/option1/mpfr/upper_tables_pybackend.npz (sha256 bd1305526ee2a546d6d5c11e1516010ed24166a9e3808cdf5c157df2cc21108b)
+  upper/spur/ub_classes.py sha256 eb1b5f6bdf58de9ddb210440451a7743d1b0412c869c07bf57795ea5c08803e4
+  upper/spur/ub_engine.py sha256 1e774bfe32afde2ecec7418b92a76e9d62fe910d00da63ab3fdde3f6dd5aef10
+  upper/spur/ub_automaton.py sha256 545064f1e93c564fac91fb682c4e05a6510bfbcb2660499ca5e1128f5003abc3
+  upper/spur/run_ub.py sha256 4fc21daf2090bc3b0f3eae94603cdc647a3215da63df8194afa915d74258e5e1
+regen_upper: mpmath 1.3.0 backend gmpy, numpy 2.3.5; make_classes 0.0 s, make_spur 4.8 s; spur rows 168, max width 6.66e-16; saved <scratch>/option1/mpfr/upper_tables_gmpybackend.npz (sha256 bd1305526ee2a546d6d5c11e1516010ed24166a9e3808cdf5c157df2cc21108b)
+  upper/spur/ub_classes.py sha256 eb1b5f6bdf58de9ddb210440451a7743d1b0412c869c07bf57795ea5c08803e4
+  upper/spur/ub_engine.py sha256 1e774bfe32afde2ecec7418b92a76e9d62fe910d00da63ab3fdde3f6dd5aef10
+  upper/spur/ub_automaton.py sha256 545064f1e93c564fac91fb682c4e05a6510bfbcb2660499ca5e1128f5003abc3
+  upper/spur/run_ub.py sha256 4fc21daf2090bc3b0f3eae94603cdc647a3215da63df8194afa915d74258e5e1
+exit 0

@@ -1,0 +1,1 @@
+20:16:10 pw_violations: 10000000 inputs, 3330150 with m = 2; violations of _pw_lo 35674 (largest a 2.1077749980100264e-154), of _pw_hi 765830 (largest a 2.1089913973225546e-154); smallest a with m = 2 above the largest violating a: 2.1090046094700473e-154; 2^-510.5 = 2.1095373229726e-154; violations with a in [dn(2^-51), 1e3]: 0; 4 s

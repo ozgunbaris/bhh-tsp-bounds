@@ -1,0 +1,12 @@
+20:16:55 check1b start: g_bounds, 10000000 inputs; gmpy2 2.2.1, MPFR 4.2.1
+20:16:58 production g_bounds on 10000000 inputs in 3.2 s (3 threads); direct-call sample 2000 inputs, 0 differing doubles; inputs: Ulo in [3, 3000], Uhi - Ulo up to 290, D0 in [0.004938, 20], 301404 with D1 = BIG, 1000726 with gmode 0
+20:17:28 the run above was stopped by hand before its MPFR part (its job list held all inputs as Python lists); restarted with numpy slices
+20:17:46 check1b start: g_bounds, 10000000 inputs; gmpy2 2.2.1, MPFR 4.2.1
+20:17:49 production g_bounds on 10000000 inputs in 3.1 s (3 threads); direct-call sample 2000 inputs, 0 differing doubles; inputs: Ulo in [3, 3000], Uhi - Ulo up to 290, D0 in [0.004938, 20], 301404 with D1 = BIG, 1000726 with gmode 0
+20:19:03   100 of 500 chunks, 74 s
+20:20:38   200 of 500 chunks, 169 s
+20:29:01 check1b restarted as one process per 50,000 inputs (run_check1b.sh); peak RSS of one slice 1.96 GB (/usr/bin/time -l), 5 s
+21:00:10 check1b merge: 200 parts covering 10000000 of 10000000 inputs (first start 0, last start 9950000); gmpy2 2.2.1, MPFR 4.2.1
+21:00:10 inputs: Ulo in [3, 3000], Uhi - Ulo up to 290, D0 in [0.004938, 20], 301404 with D1 = BIG, 1000726 with gmode 0; direct-call samples 40000 inputs, 0 differing doubles; production 130 s, MPFR 914 s in all
+21:00:10 RESULT g_bounds (verified_deg.py)  inputs 10000000 (x 7 orders, 70000000 comparisons of each end)  violations 0  undecided(256) 0  max rel width 4.789e+45 at [[9912582, 2969.0972419220834, 3202.790513773734, 1, 0.008648461654883132, 0.008653513326410518], 6]  (lower end positive normal); lower end 0: 0 of 70000000 values; reference below normal range: 3463810; max rel width with Uhi = Ulo <= 60: 4.943e+02 at [[864882, 56.94269431813701, 56.94269431813701, 1, 0.948231297390609, 19.011423521830935], 4]
+21:00:10 check1b end

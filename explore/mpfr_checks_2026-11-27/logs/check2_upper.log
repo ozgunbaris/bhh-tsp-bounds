@@ -1,0 +1,48 @@
+15:31:40 check2 start; gmpy2 2.2.1, MPFR 4.2.1, numpy 2.3.5
+15:31:40 archive of bhh_ub_s5a.nomad: 29404 bytes, sha256 1f96e3b2f5a2ba6135a8bf459581c9f62c8e2c49ada1b49135b96406997b93d1
+15:31:40   member ub_classes.py sha256 eb1b5f6bdf58de9ddb210440451a7743d1b0412c869c07bf57795ea5c08803e4, equal to upper/spur/ub_classes.py: True
+15:31:40   member ub_automaton.py sha256 545064f1e93c564fac91fb682c4e05a6510bfbcb2660499ca5e1128f5003abc3, equal to upper/spur/ub_automaton.py: True
+15:31:40   member ub_engine.py sha256 1e774bfe32afde2ecec7418b92a76e9d62fe910d00da63ab3fdde3f6dd5aef10, equal to upper/spur/ub_engine.py: True
+15:31:40   member run_ub.py sha256 4fc21daf2090bc3b0f3eae94603cdc647a3215da63df8194afa915d74258e5e1, equal to upper/spur/run_ub.py: True
+15:31:40 tables <scratch>/option1/mpfr/upper_tables_pybackend.npz sha256 bd1305526ee2a546d6d5c11e1516010ed24166a9e3808cdf5c157df2cc21108b
+15:31:40 tables <scratch>/option1/mpfr/upper_tables_gmpybackend.npz sha256 bd1305526ee2a546d6d5c11e1516010ed24166a9e3808cdf5c157df2cc21108b
+15:31:40 the two regenerations (mpmath Python backend and gmpy2 backend) are equal array by array: True
+15:31:46 precision 320: class data 0.1 s, spur references 5.3 s, comparisons 0.4 s; largest relative width of the spur references 6.46e-91
+15:31:46   dmid_lo                                  lo  entries      56  failures 0  undecided 0  min steps beyond the smallest safe double 1  entries one step beyond 56  exact 0: 0
+15:31:46   dmid_up                                  up  entries      56  failures 0  undecided 0  min steps beyond the smallest safe double 1  entries one step beyond 56  exact 0: 0
+15:31:46   dms_lo                                   lo  entries     576  failures 0  undecided 0  min steps beyond the smallest safe double 1  entries one step beyond 384  exact 0: 24
+15:31:46   dms_up                                   up  entries     576  failures 0  undecided 0  min steps beyond the smallest safe double 1  entries one step beyond 384  exact 0: 24
+15:31:46   gm_lo                                    lo  entries       6  failures 0  undecided 0  min steps beyond the smallest safe double 1  entries one step beyond 6  exact 0: 0
+15:31:46   gm_up                                    up  entries       6  failures 0  undecided 0  min steps beyond the smallest safe double 1  entries one step beyond 6  exact 0: 0
+15:31:46   gsm_lo                                   lo  entries      27  failures 0  undecided 0  min steps beyond the smallest safe double 1  entries one step beyond 27  exact 0: 0
+15:31:46   gsm_up                                   up  entries      27  failures 0  undecided 0  min steps beyond the smallest safe double 1  entries one step beyond 27  exact 0: 0
+15:31:46   gsv_lo                                   lo  entries      27  failures 0  undecided 0  min steps beyond the smallest safe double 1  entries one step beyond 27  exact 0: 0
+15:31:46   gsv_up                                   up  entries      27  failures 0  undecided 0  min steps beyond the smallest safe double 1  entries one step beyond 27  exact 0: 0
+15:31:46   gsw_lo                                   lo  entries      27  failures 0  undecided 0  min steps beyond the smallest safe double 1  entries one step beyond 27  exact 0: 0
+15:31:46   gsw_up                                   up  entries      27  failures 0  undecided 0  min steps beyond the smallest safe double 1  entries one step beyond 27  exact 0: 0
+15:31:46   gv_lo                                    lo  entries       6  failures 0  undecided 0  min steps beyond the smallest safe double 1  entries one step beyond 6  exact 0: 0
+15:31:46   gv_up                                    up  entries       6  failures 0  undecided 0  min steps beyond the smallest safe double 1  entries one step beyond 6  exact 0: 0
+15:31:46   pg_lo                                    lo  entries       6  failures 0  undecided 0  min steps beyond the smallest safe double 1  entries one step beyond 6  exact 0: 0
+15:31:46   pg_up                                    up  entries       6  failures 0  undecided 0  min steps beyond the smallest safe double 1  entries one step beyond 6  exact 0: 0
+15:31:46   py_lo                                    lo  entries       8  failures 0  undecided 0  min steps beyond the smallest safe double 1  entries one step beyond 8  exact 0: 0
+15:31:46   py_up                                    up  entries       8  failures 0  undecided 0  min steps beyond the smallest safe double 1  entries one step beyond 8  exact 0: 0
+15:31:46   tab[.,J,0] >= 1-R_J                      up  entries   43008  failures 0  undecided 0  min steps beyond the smallest safe double 1  entries one step beyond 43008  exact 0: 0
+15:31:46   tab[.,J,0] >= 1-R_J (J=0)                up  entries     168  failures 0  undecided 0  min steps beyond the smallest safe double 0  entries one step beyond 0  exact 0: 0
+15:31:46   tab[.,J,1] >= R_J                        up  entries   43008  failures 0  undecided 0  min steps beyond the smallest safe double 1  entries one step beyond 33190  exact 0: 9818
+15:31:46   tab[.,J,1] >= R_J (J=0)                  up  entries     168  failures 0  undecided 0  min steps beyond the smallest safe double None  entries one step beyond 0  exact 0: 168
+15:31:46   tab[.,J,2] >= Theta_J                    up  entries   43008  failures 0  undecided 0  min steps beyond the smallest safe double 1  entries one step beyond 33190  exact 0: 9818
+15:31:46   tab[.,J,2] >= Theta_J (J=0)              up  entries     168  failures 0  undecided 0  min steps beyond the smallest safe double None  entries one step beyond 0  exact 0: 168
+15:31:46   tab_lo[.,J,0] <= 1-R_J                   lo  entries   43008  failures 0  undecided 0  min steps beyond the smallest safe double 1  entries one step beyond 33190  exact 0: 0
+15:31:46   tab_lo[.,J,0] <= 1-R_J (J=0)             lo  entries     168  failures 0  undecided 0  min steps beyond the smallest safe double 0  entries one step beyond 0  exact 0: 0
+15:31:46   tab_lo[.,J,1] <= R_J                     lo  entries   43008  failures 0  undecided 0  min steps beyond the smallest safe double 1  entries one step beyond 33190  exact 0: 9818
+15:31:46   tab_lo[.,J,1] <= R_J (J=0)               lo  entries     168  failures 0  undecided 0  min steps beyond the smallest safe double None  entries one step beyond 0  exact 0: 168
+15:31:46   tab_lo[.,J,2] <= Theta_J                 lo  entries   43008  failures 0  undecided 0  min steps beyond the smallest safe double 1  entries one step beyond 33190  exact 0: 9818
+15:31:46   tab_lo[.,J,2] <= Theta_J (J=0)           lo  entries     168  failures 0  undecided 0  min steps beyond the smallest safe double None  entries one step beyond 0  exact 0: 168
+15:31:46   wab (weights of the verified pass)       up  entries      48  failures 0  undecided 0  min steps beyond the smallest safe double 3  entries one step beyond 0  exact 0: 0
+15:31:46   ym_lo                                    lo  entries       8  failures 0  undecided 0  min steps beyond the smallest safe double 1  entries one step beyond 8  exact 0: 0
+15:31:46   ym_up                                    up  entries       8  failures 0  undecided 0  min steps beyond the smallest safe double 1  entries one step beyond 8  exact 0: 0
+15:31:46   yv_lo                                    lo  entries       8  failures 0  undecided 0  min steps beyond the smallest safe double 1  entries one step beyond 8  exact 0: 0
+15:31:46   yv_up                                    up  entries       8  failures 0  undecided 0  min steps beyond the smallest safe double 1  entries one step beyond 8  exact 0: 0
+15:31:46   yvs_lo                                   lo  entries      24  failures 0  undecided 0  min steps beyond the smallest safe double 1  entries one step beyond 24  exact 0: 0
+15:31:46   yvs_up                                   up  entries      24  failures 0  undecided 0  min steps beyond the smallest safe double 1  entries one step beyond 24  exact 0: 0
+15:31:46 check2 end: 260662 doubles compared, 0 failures

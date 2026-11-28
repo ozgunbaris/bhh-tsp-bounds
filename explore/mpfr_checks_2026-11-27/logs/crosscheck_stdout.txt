@@ -1,0 +1,41 @@
+15:44:41 crosscheck start; gmpy2 2.2.1, MPFR 4.2.1
+15:44:53 A. Gamma(n+1/2, z), n = 0..9, closed form against gamma_inc: 12160 comparisons, 0 without overlap; largest relative width of the closed form 0.0118; 12 s
+15:44:54 A. Gamma(3, x): 608 comparisons, 0 without overlap
+15:44:54 A. P(Poisson(x) <= m), m = 0..2: 600 comparisons with Gamma(m+1, x)/m!, 0 without overlap
+15:44:55 A. closed form of tail_upper against (Gamma(1/2, pi a^2) + Gamma(3/2, pi a^2))/(2 sqrt pi): 600 comparisons, 0 without overlap
+15:44:55 A. U^-(n+1/2), n = 2..5, against MPFR pow: 8000 comparisons, 0 without overlap
+15:44:56 B. elementary bounds of erfc(x), 6.5 < x <= 4300: 304 arguments, 0 with MPFR erfc outside the bounds; largest relative width of the bounds 0.0118 (at x just above 6.5); 0 s
+15:44:57 C. verified.PI_LO                                                 3.141592653589793        lower bound: holds
+15:44:57 C. verified.PI_HI                                                 3.1415926535897936       upper bound: holds
+15:44:57 C. verified.SQRT2_HALF_HI                                         0.7071067811865477       upper bound: holds
+15:44:57 C. verified_deg.HALF_PI_LO                                        1.5707963267948966       lower bound: holds
+15:44:57 C. verified_deg.HALF_PI_HI                                        1.5707963267948968       upper bound: holds
+15:44:57 C. verified_deg.TWO_PI_LO                                         6.283185307179586        lower bound: holds
+15:44:57 C. verified_deg.TWO_PI_HI                                         6.283185307179587        upper bound: holds
+15:44:57 C. verified_deg.DMAX[0] >= ((M+5/2)/e)^(M+5/2)                    0.82                     upper bound: holds
+15:44:57 C. verified_deg.DMAX[1] >= ((M+5/2)/e)^(M+5/2)                    2.43                     upper bound: holds
+15:44:57 C. verified_deg.DMAX[2] >= ((M+5/2)/e)^(M+5/2)                    9.7                      upper bound: holds
+15:44:57 C. verified_deg.DMAX[3] >= ((M+5/2)/e)^(M+5/2)                    48.5                     upper bound: holds
+15:44:57 C. verified_deg.DMAX[4] >= ((M+5/2)/e)^(M+5/2)                    290.0                    upper bound: holds
+15:44:57 C. verified_deg.DMAX[5] >= ((M+5/2)/e)^(M+5/2)                    2030.0                   upper bound: holds
+15:44:57 C. verified_deg.DMAX[6] >= ((M+5/2)/e)^(M+5/2)                    16300.0                  upper bound: holds
+15:44:57 C. verified_deg.GDER >= max_M Gamma(M+9/2) 3^-(M+9/2) (= 11.080604) 12.0                     upper bound: holds
+15:44:57 C. verified_deg.gamma_complete lo[0]                              3.3233509704478412       lower bound: holds
+15:44:57 C. verified_deg.gamma_complete hi[0]                              3.3233509704478434       upper bound: holds
+15:44:57 C. verified_deg.gamma_complete lo[1]                              11.631728396567443       lower bound: holds
+15:44:57 C. verified_deg.gamma_complete hi[1]                              11.631728396567453       upper bound: holds
+15:44:57 C. verified_deg.gamma_complete lo[2]                              52.34277778455348        lower bound: holds
+15:44:57 C. verified_deg.gamma_complete hi[2]                              52.34277778455355        upper bound: holds
+15:44:57 C. verified_deg.gamma_complete lo[3]                              287.8852778150441        lower bound: holds
+15:44:57 C. verified_deg.gamma_complete hi[3]                              287.88527781504456       upper bound: holds
+15:44:57 C. verified_deg.gamma_complete lo[4]                              1871.2543057977864       lower bound: holds
+15:44:57 C. verified_deg.gamma_complete hi[4]                              1871.2543057977898       upper bound: holds
+15:44:57 C. verified_deg.gamma_complete lo[5]                              14034.407293483397       lower bound: holds
+15:44:57 C. verified_deg.gamma_complete hi[5]                              14034.407293483426       upper bound: holds
+15:44:57 C. verified_deg.gamma_complete lo[6]                              119292.46199460885       lower bound: holds
+15:44:57 C. verified_deg.gamma_complete hi[6]                              119292.46199460914       upper bound: holds
+15:44:57 C. verified_g4j.area_cell U2lo <= 4 pi/3 + sqrt(3)/2              5.054815608570827        lower bound: holds
+15:44:57 C. 30 constant checks, 0 fail
+15:44:57 D. verified.atan_lo(z) > 0 up to z = 1.34078e+154 and 0 from z = 1.34078e+154 on (z*z overflows; values above: [0.0, 0.0, 0.0, 0.0]); the runs call it with z <= 2^27 = 1.34e+08
+15:44:57 crosscheck end
+exit 0

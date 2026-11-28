@@ -52,7 +52,7 @@
 \title{Bounds $\Bshort\le\beta\le\UBshort$ for the\\ Euclidean traveling salesman constant}
 \author{\"Ozg\"un Bar{\i}\c{s} K{\i}r\thanks{Department of Industrial Engineering and Management Sciences, Northwestern University.}
 \and Bora \c{C}etin\thanks{The Wharton School, University of Pennsylvania.}}
-\date{Draft of 27 November 2026}
+\date{28 November 2026}
 
 \begin{document}
 \maketitle
@@ -60,10 +60,11 @@
 \begin{abstract}
 Let $L_n$ be the length of the shortest closed tour through $n$ independent uniform random points in the unit square.
 Beardwood, Halton and Hammersley proved in 1959 that $L_n/\sqrt{n}$ converges almost surely to a constant $\beta$, which simulations place near $0.7124$.
-This paper proves $\Bshort\le\beta\le\UBshort$; the best earlier bounds, $0.6509$ and $\OKval$, are those of a formalized proof dated 23 November 2026.
+This paper proves $\Bshort\le\beta\le\UBshort$.
+The best earlier lower bound, $0.6509$, and the upper bound $\OKval$ come from a formalized proof dated 23 November 2026; a computer certificate posted with a pull request on 27 November 2026, which has not been reviewed, claims $\beta\le\PRval$.
 The lower bound assigns to every point $x$ the number $y(x)=\kappa\,d_3(x)+c/2$, where $d_3(x)$ is the distance from $x$ to its third nearest point, and weak duality for a linear programming relaxation of the tour problem turns these numbers into a lower bound for every tour.
 For a Poisson process the expectation of this bound per unit area is a combination of integrals over configurations of two, three and four points.
-With one family of triangles this gives $\beta\ge 0.6559$ for $\kappa=0.555$ and $c=-0.12$; for $\kappa=\kfin$ and $c=\cfin$, two further families of triangles give $\beta\ge\BshortThree$, and a lower bound for the amounts by which tour edges exceed the sums of $y$ at their ends gives $\beta\ge\BshortFour$.
+For $\kappa=\kfin$ and $c=\cfin$ one family of triangles gives $\beta\ge\BshortOne$, two further families of triangles give $\beta\ge\BshortThree$, and a lower bound for the amounts by which tour edges exceed the sums of $y$ at their ends gives $\beta\ge\BshortFour$.
 Two terms whose proof counts whole tour edges, and so does not extend to the relaxation, give $\beta\ge\Bshort$: one at every point and one for every set of four points in which each point has the other three as its three nearest points.
 The upper bound uses parts of the construction of that formalized proof.
 Its rule builds one path through the points of each horizontal strip and may join a point near a side of the strip to a point of the neighboring strip by an edge traversed twice, as Gaudio and Guan do.
@@ -91,12 +92,12 @@ The constant $\beta$ satisfies $\beta \le \UBshort$.
 
 Table~\ref{tab:bounds} compares the two theorems with the earlier bounds.
 The proofs of both theorems use floating-point computations with directed rounding (every rounding error moves the result in the direction that keeps the inequality valid) or, in the strip bound of Appendix~\ref{app:enclosures}, explicit error bounds.
-Section~\ref{sec:status} lists the assumptions on hardware and software under which these computations are correct, and second programs written from the statements of this paper recompute the verified numbers of both theorems and of Propositions~\ref{prop:first} and~\ref{prop:d2}.
+Section~\ref{sec:status} lists the assumptions on hardware and software under which these computations are correct, and second programs written from the statements of this paper recompute the verified numbers of both theorems and of Proposition~\ref{prop:d2}.
 
 \begin{table}[ht]
 \centering
 \small
-\begin{tabular}{lp{0.46\textwidth}p{0.32\textwidth}}
+\begin{tabular}{lp{0.45\textwidth}p{0.32\textwidth}}
 \toprule
 Lower bound & Source & Status \\
 \midrule
@@ -106,7 +107,6 @@ $0.6421$ & Dong, Cao \cite{DC}, October 2026 & preprint \\
 $0.6496$ & Tomar \cite{To}, October 2026 & self-archived preprint \\
 $0.6508$ & Tomar \cite{To}, October 2026 & same preprint, under a stated assumption \\
 $0.6509$ & O'Keefe \cite{OK}, 23 November 2026 & repository with a Lean 4 proof \\
-$0.6559$ & this paper, first version (Proposition~\ref{prop:first}) & verified computation, Section~\ref{sec:status} \\
 $\Bshort$ & this paper (Theorem~\ref{thm:main}) & verified computation, Section~\ref{sec:status} \\
 \midrule
 Upper bound & Source & Status \\
@@ -116,6 +116,7 @@ $0.9038$ & Carlsson, Yu \cite{CY}, online September 2025 & refereed \\
 $0.90367$ & Gaudio, Guan \cite{GG}, online July 2026 & refereed \\
 $0.8810$ & Dong, Cao \cite{DC}, October 2026 & preprint \\
 $\OKval$ & O'Keefe \cite{OK}, 23 November 2026 & repository with a Lean 4 proof \\
+$\PRval$ & GitHub user willk30 \cite{Wk}, 27 November 2026 & computer certificate posted with a pull request, not reviewed \\
 $\UBshort$ & this paper (Theorem~\ref{ub:thm:upper}) & verified computation, Section~\ref{sec:status} \\
 \bottomrule
 \end{tabular}
@@ -307,22 +308,17 @@ On each cell of a grid, monotonicity in a few areas and distances gives one boun
 \node[anchor=west] at (axis cs:0.666,9) {$\BvalFive$};
 \end{axis}
 \end{tikzpicture}
-\caption{The bars show the terms of the lower bound $\beta\ge B_5(\kappa,c)$ of Theorem~\ref{thm:B5} for $\kappa=\kfin$ and $c=\cfin$, with the verified bounds of Table~\ref{tab:ext}.
+\caption{The bars show the terms of the lower bound $\beta\ge B_5(\kappa,c)$ of Theorem~\ref{thm:B5} for $\kappa=\kfin$ and $c=\cfin$, with the verified bounds of Tables~\ref{tab:results} and~\ref{tab:ext}.
 Each bar runs from the partial sum before its term to the partial sum after it.
 An open bar marks the term $-\tfrac12J$, whereas black bars mark the terms $T$, $T_2$, $T_3$, $\tfrac12\E^o[A(o)]$, $\overline M$ and $W$.
 The gray bars of $\tfrac{15}{8}\kappa+c$ and of $B_5(\kappa,c)$ start at $0$, and the panels show only their parts to the right of the left end of the axis.
 Panel (b) repeats the rows from $T$ to $B_5(\kappa,c)$ on the interval $[0.636,0.666]$, which the rectangle in (a) marks.
 The right column gives the partial sum after each row, rounded downward to seven decimals.
-Its entries in the rows of $T_2$, $T_3$, $\tfrac12\E^o[A(o)]$ and $W$ are the bounds $B_2(\kappa,c)\ge\BvalTwo$, $B_3(\kappa,c)\ge\Bval$, $B_4(\kappa,c)\ge\BvalFour$ and $B_5(\kappa,c)\ge\BvalFive$ of Theorem~\ref{thm:B5}, evaluated in Section~\ref{sec:numbers}.}\label{fig:waterfall}
+Its entry in the row of $T$ is the bound $B(\kappa,c)\ge\BvalOne$ of Proposition~\ref{prop:first}, and its entries in the rows of $T_2$, $T_3$, $\tfrac12\E^o[A(o)]$ and $W$ are the bounds $B_2(\kappa,c)\ge\BvalTwo$, $B_3(\kappa,c)\ge\Bval$, $B_4(\kappa,c)\ge\BvalFour$ and $B_5(\kappa,c)\ge\BvalFive$ of Theorem~\ref{thm:B5}, evaluated in Section~\ref{sec:numbers}.}\label{fig:waterfall}
 \end{figure}
 
 The finite sums are evaluated in double-precision floating-point numbers (doubles) with directed rounding.
-For $\kappa$ and $c$ equal to the doubles nearest to $0.555$ and $-0.12$, Section~\ref{sec:computation} gives
-\begin{equation}\label{eq:JT}
-J \le 0.5615710289, \qquad T \ge 0.0161394929 ,
-\end{equation}
-and hence $\beta\ge0.6559$ (Proposition~\ref{prop:first}).
-Table~\ref{tab:ext} lists the verified bounds of the terms of $B_5$ for the doubles nearest to $\kfin$ and $\cfin$, and Figure~\ref{fig:waterfall} shows their partial sums up to $B_5(\kappa,c)\ge\BvalFive$ (Section~\ref{sec:numbers}).
+For $\kappa$ and $c$ equal to the doubles nearest to $\kfin$ and $\cfin$, Tables~\ref{tab:results} and~\ref{tab:ext} list the verified bounds of the terms of $B_5$, and Figure~\ref{fig:waterfall} shows their partial sums, among them $B(\kappa,c)\ge\BvalOne$ (Proposition~\ref{prop:first}) and $B_5(\kappa,c)\ge\BvalFive$ (Section~\ref{sec:numbers}).
 
 \paragraph{Limit of the method of the lower bound.}
 The bounds of Lemmas~\ref{lem:tour}, \ref{lem:weighted} and~\ref{lem:gaps} hold for the value of every fractional solution of a linear program with the degree constraints (every point lies on two edges), the constraints $0\le x_e\le1$ and the subtour elimination constraints (at most $|S|-1$ edges inside a set $S$) for the chosen triples and for the unions of two triples that share a pair (Remarks~\ref{rem:lp}, \ref{rem:four} and~\ref{rem:gapslp}).
@@ -364,7 +360,7 @@ O'Keefe \cite{OK} adds to the classes of \cite{DC} a finite set of states of the
 Parts of this certificate enter Section~\ref{ub:sec:upper}, which adds rules with spurs and compares the two constructions in Section~\ref{ub:sec:result}.
 
 \paragraph{Organization.}
-Sections~\ref{sec:defs} to~\ref{sec:computation} prove $\beta\ge0.6559$, Section~\ref{sec:ext} proves Theorem~\ref{thm:main}, Section~\ref{ub:sec:upper} proves Theorem~\ref{ub:thm:upper}, Section~\ref{sec:status} lists the assumptions on hardware and software, and Appendix~\ref{app:enclosures} gives the areas of intersections and unions of disks and the enclosures (intervals that contain the exact values) of the elementary functions that the computations use.
+Sections~\ref{sec:defs} to~\ref{sec:computation} prove $\beta\ge\BshortOne$ (Proposition~\ref{prop:first}), Section~\ref{sec:ext} proves Theorem~\ref{thm:main}, Section~\ref{ub:sec:upper} proves Theorem~\ref{ub:thm:upper}, Section~\ref{sec:status} lists the assumptions on hardware and software, and Appendix~\ref{app:enclosures} gives the areas of intersections and unions of disks and the enclosures (intervals that contain the exact values) of the elementary functions that the computations use.
 Every definition, statement and proof that the two theorems use is in this paper, and the supplement \cite{Supp} records the runs of the second programs and, for each verified number, the implementation, commands, logs, machines and tests, with an index in Supplement, Section~S1.
 
 %======================================================================
@@ -1014,7 +1010,7 @@ In $\Psi_{Z,l}$ each added value of $I$ is replaced by a lower bound and each su
 %======================================================================
 \section{The verified computation}\label{sec:computation}
 
-Proposition~\ref{prop:first} proves $\beta\ge 0.6559$ from the sums of Propositions~\ref{prop:Jcells} and~\ref{prop:Tcells} at $\kappa=0.555$ and $c=-0.12$, and Proposition~\ref{prop:d2} gives a weaker bound from one integral over two variables.
+Proposition~\ref{prop:first} proves $\beta\ge B(\kappa,c)\ge\BvalOne$ for $\kappa=\kfin$ and $c=\cfin$ from the sums of Propositions~\ref{prop:Jcells} and~\ref{prop:Tcells}, and Proposition~\ref{prop:d2} gives a weaker bound from one integral over two variables.
 The sums are computed in floating-point arithmetic with directed rounding; the rule below governs every verified number of the paper, and later sections state only their departures from it.
 
 \paragraph{Arithmetic.}
@@ -1031,8 +1027,9 @@ Estimates come from quadratures or simulations in ordinary floating-point arithm
 A printed upper bound is the computed double rounded upward, and a printed lower bound is the computed double rounded downward.
 
 \paragraph{Constants.}
-The constants $\kappa$ and $c$ of the computation are the doubles nearest to $0.555$ and $-0.12$, and Theorem~\ref{thm:bound} is applied to these two doubles.
-This pair is close to the numerical maximizer $(0.553,-0.117)$ of a weaker version of $B$ with a simpler triangle term.
+The constants $\kappa$ and $c$ are the doubles nearest to $\kfin$ and $\cfin$ (chosen as in Section~\ref{sec:numbers}), which differ from these numbers by less than $4\cdot 10^{-17}$ and satisfy $0<\kappa\le 0.61$ and $c<0$, so Definition~\ref{def:main}, Proposition~\ref{prop:Jcells} and Theorems~\ref{thm:bound} and~\ref{thm:B5} apply to them.
+In exact rational arithmetic $\tfrac{15}{8}\kappa+c$ exceeds $0.9325$ by about $6.5\cdot 10^{-17}$ for these doubles.
+The potential $y(x)=\kappa\,d_3(x)+c/2$ is negative where $d_3(x)<-c/(2\kappa)\approx0.074$, which Lemmas~\ref{lem:tour}, \ref{lem:weighted}, \ref{lem:gaps} and~\ref{lem:tourB5} allow, because they hold for every real function $y$.
 
 \begin{table}[ht]
 \centering
@@ -1040,45 +1037,40 @@ This pair is close to the numerical maximizer $(0.553,-0.117)$ of a weaker versi
 \toprule
 Quantity & Verified bound & Estimate \\
 \midrule
-$\tfrac{15}{8}\kappa+c$ & $\ge 0.9206249999$ & \\
-$J$ & $\le 0.5615710289$ & $0.561230$ \\
-$T$ & $\ge 0.0161394929$ & $0.016889$ \\
-$B(\kappa,c)$ & $\ge 0.6559789785$ & $0.656899$ \\
+$\tfrac{15}{8}\kappa+c$ & $\ge 0.9325$ & \\
+$J$ & $\le\Jval$ & $0.587634$ \\
+$T$ & $\ge\Tthree$ & $0.017869$ \\
+$B(\kappa,c)$ & $\ge\BvalOne$ & $0.656552$ \\
 \bottomrule
 \end{tabular}
-\caption{Results for $\kappa=0.555$ and $c=-0.12$.
-The bound for $\tfrac{15}{8}\kappa+c$ is computed with three operations.
-Row $B(\kappa,c)$ combines the doubles of the first three rows with directed rounding; the same formula applied to the printed values gives $0.65597897835$.
-The estimates are quadratures of \eqref{eq:Jformula} and of the exact formula of Remark~\ref{rem:exact} in ordinary floating-point arithmetic.
-For $T$ the difference between the bound and its estimate is the loss from the cells and steps of Proposition~\ref{prop:Tcells}.}\label{tab:results}
+\caption{Results for $\kappa=\kfin$ and $c=\cfin$.
+The bound for $\tfrac{15}{8}\kappa+c$ holds in exact rational arithmetic, and row $B(\kappa,c)$ is the value of the proof of Proposition~\ref{prop:first}, rounded downward.
+The estimates enter no inequality: those of $J$ and $T$ are quadratures of \eqref{eq:Jformula} and, over all levels $\zeta$, of the formula of Remark~\ref{rem:exact} in ordinary floating-point arithmetic, and the estimate of $B(\kappa,c)$ is $0.9325$ minus half the estimate of $J$ plus the estimate of $T$.}\label{tab:results}
 \end{table}
 
 \paragraph{The bound for $J$.}
-Since $\kappa\le 0.61$, Proposition~\ref{prop:Jcells} applies, and its sum for $\rho_i = 6i/M$ and $\sigma_j=j/K$ with $M = 3\cdot 2^{14}$ and $K=2^{15}$, including the term $10^{-20}$ for $|u|>6$, gives $J\le 0.5615710289$.
+The sum of Proposition~\ref{prop:Jcells} for $\rho_i = 6i/M$ and $\sigma_j=j/K$ with $M = 3\cdot 2^{17}$ and $K=2^{18}$, that is on $393{,}216\times 262{,}144$ cells, including the term $10^{-20}$ for $|u|>6$, gives $J\le\Jval$ (Supplement, Section~S3.1).
 An indicator of Proposition~\ref{prop:Jcells} is set to $1$ only when the rounded-down value of $s^-$ or $t^-$ exceeds $\rho_i$.
 The other choice in a doubtful case gives a larger sum, so the result remains an upper bound.
 
 \paragraph{The bound for $T$.}
-The sum of Proposition~\ref{prop:Tcells} with $h=2^{-7}$ and $d=0.01$ gives $T\ge 0.0161394929$.
-Its grid in $\zeta$ has the edges $\zeta_0=0$ and $\zeta_l=\zeta_{l-1}+0.003\cdot 1.004^{\,l-1}$ up to the first edge above $6$, which gives $n_\zeta=551$ with $\zeta_{n_\zeta}<6.017$ and $550$ cells in $\zeta$, because the cell $[0,\zeta_1]$ is not used.
-The numbers of the proposition are rounded as in Remark~\ref{rem:rounding}, and $I$ comes from the enclosure of $\Gamma(\tfrac52,\cdot)$.
-All union areas come from the strip bound, whose error analysis requires radii of at most $8$, and all radii stay below $7.9$: the numbers $\tau^+_i$ and $s_{i,n}$ are at most $\zeta_{n_\zeta}+1/\kappa+0.02<7.84$.
-A union area is evaluated only for steps with $\theta_{i,n}>0$, which forces $b^{\,j}_{i,n}<s_{i,n}+\underline\lambda_{ij}$, so $b^{\,j}_{i,n}$ equals $\bar\mu_j$ or is below $\tfrac12(\bar a_{ij}+\underline\lambda_{ij})<7.5$.
-Table~\ref{tab:results} lists both bounds with estimates, and Supplement, Section~S3.1 records the runs.
+The sum of Proposition~\ref{prop:Tcells} uses the edges $\zeta_0=0$ and $\zeta_l=\zeta_{l-1}+0.00075\cdot 1.001^{\,l-1}$ up to the edge $5.5042$, the step $d=0.00125$, squares of side $h_l=2^{-9}$ for the cells with $\zeta_l\le 1.00049$ and of side $h_l=2^{-8}$ for the $1{,}274$ cells above.
+For $c<0$ the cell $[0,0.00075]$ is not used, which leaves $847$ cells with $\zeta_l\le 1.00049$.
+The numbers of the proposition are rounded as in Remark~\ref{rem:rounding}, and $I(U,\bar r)$ is bounded by the enclosure of $\Gamma(\tfrac52,\cdot)$ of Appendix~\ref{app:enclosures}.
+The routine for the union areas tests the radius limit $8$ of the strip bound for every union, and the program also refuses grids with $\zeta_{n_\zeta}+1/\kappa+0.1>8$, a number that is $7.456$ for this grid.
+The two parts of the sum are added with downward rounding and give $T\ge\Tthree$ (Supplement, Section~S3.2).
 
-\begin{proposition}[First version of the bound]\label{prop:first}
-The constant $\beta$ satisfies $\beta\ge 0.6559$.
+\begin{proposition}\label{prop:first}
+For the doubles $\kappa$ and $c$ nearest to $\kfin$ and $\cfin$, $\beta\ge B(\kappa,c)\ge\BvalOne$.
 \end{proposition}
 
 \begin{proof}
 Theorem~\ref{thm:bound} and Table~\ref{tab:results} give
-$\beta\ \ge\ 0.9206249999-\tfrac12\cdot 0.5615710289+0.0161394929\ >\ 0.6559$.
+$\beta\ge 0.9325-\tfrac12\cdot\Jval+\Tthree>\BvalOne$.
 \end{proof}
 
-The potentials $y(x)=\kappa\,d_2(x)+c/2$ without triangle terms already give $\beta\ge 0.6442$.
-
 \begin{proposition}\label{prop:d2}
-$\beta\ge 0.6442$, by a computation that involves only a two-dimensional integral.
+The potentials $y(x)=\kappa\,d_2(x)+c/2$ without triangle terms give $\beta\ge 0.6442$, by a computation that involves only a two-dimensional integral.
 \end{proposition}
 
 \begin{proof}
@@ -1091,12 +1083,12 @@ For $\kappa = 0.6047$ and $c=-0.0764$ the sum of Proposition~\ref{prop:Jcells} w
 Hence $\beta\ge 0.90705-0.0764-0.18643375>0.6442$.
 \end{proof}
 
-In the proof of Proposition~\ref{prop:d2}, $\kappa$ and $c$ are the doubles nearest to $0.6047$ and $-0.0764$, and the program sets the indicators as in the bound for $J$ above (Supplement, Section~S3.2).
+In the proof of Proposition~\ref{prop:d2}, $\kappa$ and $c$ are the doubles nearest to $0.6047$ and $-0.0764$, and the program sets the indicators as in the bound for $J$ above (Supplement, Section~S3.9).
 
 %======================================================================
 \section{Further triples, gaps, degree terms and closed groups}\label{sec:ext}
 
-This section proves Theorem~\ref{thm:main}: for $\kappa=\kfin$ and $c=\cfin$, where $B(\kappa,c)\ge0.6563452$ (Figure~\ref{fig:waterfall}), five further nonnegative terms raise the lower bound on $\beta$ to $\Bshort$, above the bound $0.6559$ of Proposition~\ref{prop:first}.
+This section proves Theorem~\ref{thm:main}: for $\kappa=\kfin$ and $c=\cfin$, where $B(\kappa,c)\ge\BvalOne$ (Proposition~\ref{prop:first}), five further nonnegative terms raise the lower bound on $\beta$ to $\Bshort$.
 Each term follows from one fact about tours and bounds from below a part of the excesses of the pairs outside the tour, or of the gaps of the tour edges, that Lemma~\ref{lem:tour} does not use, and Theorem~\ref{thm:B5} proves, for all $0<\kappa<1$ and $c<0$,
 \[
 \beta\;\ge\;B_5(\kappa,c)\;=\;\tfrac{15}{8}\,\kappa+c-\tfrac12\,J+T+T_2+T_3+\tfrac12\,\E^o[A(o)]+\overline M+W .
@@ -1544,7 +1536,7 @@ Its first cell $[0,0.000625]$ is not used, which leaves $919$ cells.
 In (v) the program rounds $\rho_0$, the ring width and each ring edge downward, so the last edge $\rho_{n_\rho}$ is at most $\underline\mu_k$ and the rings of Lemma~\ref{lem:free} stay inside $B(v_k,\mu_k)$.
 Levels above $0.575$ add nothing (Section~\ref{sec:numbers}).
 The sum gives $T_2\ge\Ttwo$, which is $98.6$ percent of the estimate $0.006000$ of Table~\ref{tab:ext}.
-Supplement, Section~S3.5 lists the remaining rounding directions, the run, the tests and the second program.
+Supplement, Section~S3.3 lists the remaining rounding directions, the run, the tests and the second program.
 
 \subsection{The integral \texorpdfstring{$T_3$}{T3}}\label{sec:T3}
 
@@ -1962,7 +1954,7 @@ In (vii) the program takes choice (B) when directed rounding proves a case of Le
 The radii $x_e^{+}$ and $x_f^{+}$ of Lemma~\ref{lem:freeexact} are rounded upward in choice (B), and both parts of that lemma hold for larger radii, because its proof uses only inclusions of disks and lower bounds for their radii.
 Above $0.5$, where the grid ends, the sum omits the levels up to $0.5741$ (Section~\ref{sec:numbers}), and it stops each loop over the bins where all further terms are $0$; omitting nonnegative terms keeps a lower bound.
 The two parts of the sum, for the high and for the low bins, are $\TjHigh$ and $\TjLow$, so their sum, rounded downward, gives $T_3\ge\Tj$, which is $94.7$ percent of the estimate $0.001535$ of Table~\ref{tab:ext}.
-Supplement, Section~S3.6 lists the remaining rounding directions, the runs, the tests and the second program.
+Supplement, Section~S3.4 lists the remaining rounding directions, the runs, the tests and the second program.
 
 \subsection{Gaps of the tour edges}\label{sec:gaps}
 
@@ -2130,7 +2122,7 @@ All lengths are integer multiples of $2^{-30}$, so exact comparisons of integers
 For each edge $s'$ the number $\bar\rho$ is the smallest multiple of $h$ with $\bar\rho\ge s'$ at which the last term of \eqref{eq:Nbar} is below $10^{-14}$ in floating point, and a verified upper bound of this term, evaluated at a lower bound of $g$, is added to $\overline N_\xi(C)$ for every cell.
 The sum in \eqref{eq:Gform} is a polynomial with nonnegative coefficients in the areas and $e^{-U}$ decreases in $U$, so an upper bound of $e^{-U}$ times the sum at upper bounds of the areas bounds $G$ from above, the opposite bounds give a lower bound of $G$, and each alternating sum of \eqref{eq:corners} takes the opposite bound for its terms with sign $-$.
 These choices give $\tfrac12\E^o[A(o)]\ge\Aval$, which is $12.2$ percent of the simulation estimate $0.00436$.
-Simulated cell frequencies and means in the place of $\underline P(C)$ and $\overline N_\xi(C)$ give estimates from $0.00048$ to $0.00056$ for the right side of \eqref{eq:gapsum}, so most of the loss comes from Lemma~\ref{lem:levels}(c) (Supplement, Section~S3.7).
+Simulated cell frequencies and means in the place of $\underline P(C)$ and $\overline N_\xi(C)$ give estimates from $0.00048$ to $0.00056$ for the right side of \eqref{eq:gapsum}, so most of the loss comes from Lemma~\ref{lem:levels}(c) (Supplement, Section~S3.5).
 
 \subsection{Degree terms}\label{sec:degree}
 
@@ -2411,7 +2403,7 @@ In these formulas the subtracted areas take the bounds of the opposite direction
 Each term of $\Psi_{Z_1,Z_2,l,b}$ is a polynomial with nonnegative coefficients in the $\alpha^\epsilon_{\mathcal I}$ times $I_{2n+7}(U_\epsilon,D_b)-I_{2n+7}(U_\epsilon,D_{b-1})$ with $n=|m|$, which is nonnegative and decreases in $U_\epsilon$, so the terms with even $|\epsilon|$ use the lower bounds of the $\alpha^\epsilon_{\mathcal I}$ and the upper bound of $U_\epsilon$, and the terms with odd $|\epsilon|$ the opposite bounds.
 This difference is enclosed at the upper bound of $U_\epsilon$, and $12$ times the width of the enclosure of $U_\epsilon$ is added to its upper bound, because its derivative in $U$ has absolute value at most $I_{2n+9}(U,0)\le\Gamma(\tfrac{21}2)\,3^{-21/2}<11.1$ for $U\ge\pi$ and $n\le 6$.
 A cell whose signed sum has a lower bound that is not positive contributes $0$, and so does a cell in which the computation of a bound reports a failure; the sums over disjoint ranges of first squares that together cover the $6{,}528$ squares are added with downward rounding.
-The result is $\overline M\ge\Mval$, which is $69.9$ percent of the simulation estimate $0.001626$ (Supplement, Section~S3.8).
+The result is $\overline M\ge\Mval$, which is $69.9$ percent of the simulation estimate $0.001626$ (Supplement, Section~S3.6).
 
 \subsection{Closed groups of four points}\label{sec:groups4}
 
@@ -2896,7 +2888,7 @@ The set $\mathcal R$ consists of the cells whose index $(i,j,k,l)$ is the smalle
 In the minimum over the paths in Lemma~\ref{lem:cellD4}(iv) the path with the smallest sum of the numbers $\underline w_e$ comes first, and a later path is skipped when the sum of its $3-|\mathcal T|$ smallest numbers $\underline w_e$, rounded downward, is at least the current minimum, which leaves the minimum unchanged, because by Lemma~\ref{lem:paths4}(b) this sum is at most the maximum over the selections for that path.
 At an edge $r_\tau$ one enclosure $[\underline\epsilon,\bar\epsilon]$ of $e^{-x^-}$, where $[x^-,x^+]$ encloses $\overline U_C\,r_\tau^2$, gives $e^{-x}\le\bar\epsilon$ for $x\ge x^-$ and $e^{-x}\ge\underline\epsilon\,(1-(x^+-x^-))$ for $x\le x^+$, which bound $\Gamma(3,x)$ on $[x^-,x^+]$ because $\Gamma(3,\cdot)$ decreases.
 In the upper bound of $\widehat M^{*}_{F,\tau}$ every difference and every sum is rounded upward; halving the minimum of the differences at a point is exact when the minimum is at least $2^{-1021}$, and below that the error of at most $2^{-1075}$ is covered by the upward rounding of the following addition, which returns at least $2^{-1075}$ more than the exact sum of its operands.
-Its value gives $W\ge\Wval$, which is $92.5$ percent of the estimate $0.0002637$ obtained by averaging the integrand of \eqref{eq:Wshape} over $6.4\cdot10^{7}$ random shapes (Supplement, Section~S3.9).
+Its value gives $W\ge\Wval$, which is $92.5$ percent of the estimate $0.0002637$ obtained by averaging the integrand of \eqref{eq:Wshape} over $6.4\cdot10^{7}$ random shapes (Supplement, Section~S3.7).
 
 \subsection{The bound \texorpdfstring{$B_5$}{B5}}\label{sec:B5}
 
@@ -2977,28 +2969,11 @@ Hence $B_5(\kappa,c)\ge B_4(\kappa,c)\ge B_3(\kappa,c)\ge B_2(\kappa,c)$.
 
 \subsection{Verified numbers}\label{sec:numbers}
 
-Theorem~\ref{thm:main} follows from Theorem~\ref{thm:B5} at the doubles nearest to $\kfin$ and $\cfin$ and from the verified values of Table~\ref{tab:ext}.
-The values of $T_2$, $T_3$, $\tfrac12\E^o[A(o)]$, $\overline M$ and $W$ come from the computation paragraphs at the ends of Sections~\ref{sec:T2} to~\ref{sec:groups4}, and the values of $J$ and $T$ from Propositions~\ref{prop:Jcells} and~\ref{prop:Tcells} on finer grids than in Section~\ref{sec:computation}.
-
-\paragraph{Constants.}
-The constants $\kappa$ and $c$ of the computation are the doubles nearest to $\kfin$ and $\cfin$.
-Both doubles differ from $\kfin$ and $\cfin$ by less than $4\cdot 10^{-17}$.
-They satisfy $0<\kappa\le 0.61$ and $c<0$, so Definition~\ref{def:main}, Proposition~\ref{prop:Jcells} and Theorem~\ref{thm:B5} apply to them.
-In exact rational arithmetic the number $\tfrac{15}{8}\kappa+c$ for these doubles exceeds $0.9325$ by about $6.5\cdot 10^{-17}$.
-The potential $y(x)=\kappa\,d_3(x)+c/2$ is negative at the points with $d_3(x)<-c/(2\kappa)$, which is about $0.074$.
-Lemmas~\ref{lem:tour}, \ref{lem:weighted}, \ref{lem:gaps} and~\ref{lem:tourB5} hold for every real function $y$, so they allow negative potentials.
-
-\paragraph{The values of \texorpdfstring{$J$}{J} and \texorpdfstring{$T$}{T}.}
-The bound for $J$ comes from the sum of Proposition~\ref{prop:Jcells}, evaluated as in Section~\ref{sec:computation} with $M=3\cdot2^{17}$ and $K=2^{18}$, that is on $393{,}216\times 262{,}144$ cells, eight times as many in each direction as there, and it gives $J\le\Jval$ (Supplement, Section~S3.3).
-For $T$ the edges in $\zeta$ are $\zeta_0=0$ and $\zeta_l=\zeta_{l-1}+0.00075\cdot 1.001^{\,l-1}$ up to the edge $5.5042$, and the step is $d=0.00125$.
-Proposition~\ref{prop:Tcells} is applied once, with squares of side $h_l=2^{-9}$ for the cells with $\zeta_l\le 1.00049$ and $h_l=2^{-8}$ for the $1{,}274$ cells above.
-For $c<0$ the cell $[0,0.00075]$ is not used, which leaves $847$ cells with $\zeta\le 1.00049$.
-Every union area is bounded as in Section~\ref{sec:computation}, with the formulas of Lemma~\ref{lem:union} wherever the rounded data prove one of its cases; the number $\bar r=-c/(2\kappa\zeta_{l-1})$ is rounded upward, and $I(U,\bar r)$ is bounded by the enclosure of $\Gamma(\tfrac52,\cdot)$ of Appendix~\ref{app:enclosures}.
-The parts of the sum with $h_l=2^{-9}$ and with $h_l=2^{-8}$ are added with downward rounding and give $T\ge\Tthree$ (Supplement, Section~S3.4).
+Theorem~\ref{thm:main} follows from Theorem~\ref{thm:B5} at the doubles nearest to $\kfin$ and $\cfin$ and from the verified values of Tables~\ref{tab:results} and~\ref{tab:ext}, whose grids and runs Section~\ref{sec:computation} and the computation paragraphs at the ends of Sections~\ref{sec:T2} to~\ref{sec:groups4} describe.
 
 \begin{proof}[Proof of Theorem~\ref{thm:main}]
 Theorem~\ref{thm:B5}, applied to the two doubles, gives $\beta\ge\tfrac{15}{8}\kappa+c-\tfrac12J+T+T_2+T_3+\tfrac12\E^o[A(o)]+\overline M+W$.
-By the bounds of Table~\ref{tab:ext}, $\beta\ge 0.9325-\tfrac12\cdot\Jval+\Tthree+\Ttwo+\Tj+\Aval+\Mval+\Wval$.
+By the bounds of Tables~\ref{tab:results} and~\ref{tab:ext}, $\beta\ge 0.9325-\tfrac12\cdot\Jval+\Tthree+\Ttwo+\Tj+\Aval+\Mval+\Wval$.
 The right side equals $0.66562728355$, so $\beta\ge\BvalFive>\Bshort$.
 Its first four terms sum to $0.66225970505$, its first five terms to $0.66371402005$ and its first six terms to $0.66424759685$, which give $B_2(\kappa,c)\ge\BvalTwo$, $B_3(\kappa,c)\ge\Bval$ and $B_4(\kappa,c)\ge\BvalFour$.
 \end{proof}
@@ -3009,9 +2984,6 @@ Its first four terms sum to $0.66225970505$, its first five terms to $0.66371402
 \toprule
 Quantity & Verified bound & Estimate \\
 \midrule
-$\tfrac{15}{8}\kappa+c$ & $\ge 0.9325$ & \\
-$J$ & $\le\Jval$ & $0.587634$ \\
-$T$ & $\ge\Tthree$ & $0.017869$ \\
 $T_2$ & $\ge\Ttwo$ & $0.006000$ \\
 $T_3$, high bins & $\ge\TjHigh$ & \\
 $T_3$, low bins & $\ge\TjLow$ & \\
@@ -3025,7 +2997,7 @@ $B_4(\kappa,c)$ & $\ge\BvalFour$ & $0.6684$ \\
 $B_5(\kappa,c)$ & $\ge\BvalFive$ & $0.6703$ \\
 \bottomrule
 \end{tabular}
-\caption{Terms of the final bound for $\kappa=\kfin$ and $c=\cfin$. The estimates come from quadratures in ordinary floating-point arithmetic, except the simulation estimates of $\tfrac12\E^o[A(o)]$ and $\overline M$ (Sections~\ref{sec:gaps} and~\ref{sec:degree}). They are not verified and enter no inequality; they show the loss of each verified bound. The quadrature of $T$ covers all levels $\zeta$. The estimates of $B_2(\kappa,c)$ to $B_5(\kappa,c)$ use $0.9325$ and the estimates of their terms, which gives $0.662552$, $0.664087$, $0.668447$ and $0.670337$ before rounding to four digits. Supplement, Section~S1 lists the run of each value.}\label{tab:ext}
+\caption{Terms of the final bound for $\kappa=\kfin$ and $c=\cfin$ besides those of $B(\kappa,c)$, which Table~\ref{tab:results} lists. The estimates come from quadratures in ordinary floating-point arithmetic, except the simulation estimates of $\tfrac12\E^o[A(o)]$ and $\overline M$ (Sections~\ref{sec:gaps} and~\ref{sec:degree}). They are not verified and enter no inequality; they show the loss of each verified bound. The estimates of $B_2(\kappa,c)$ to $B_5(\kappa,c)$ add the estimates of their terms to the estimate $0.656552$ of $B(\kappa,c)$, which gives $0.662552$, $0.664087$, $0.668447$ and $0.670337$ before rounding to four digits. Supplement, Section~S1 lists the run of each value.}\label{tab:ext}
 \end{table}
 
 \paragraph{Omitted levels.}
@@ -3036,7 +3008,7 @@ The grid of $T_2$ therefore covers all levels with a positive integrand except t
 \paragraph{Choice of the constants.}
 For the final bound, a quadrature estimate of $B_2$ at ten pairs $(\kappa,c)$ gives $0.66255$ at $(\kfin,\cfin)$, values lower by $0.00002$ to $0.0014$ at eight of the other nine pairs and a value higher by $0.00003$ at $(0.545,-0.085)$.
 The maximizers of $B$, $B_2$ and $B_5$ were not computed, and the degree term and the closed groups did not enter the choice of the constants.
-Exact sums of the logged doubles, bounds for the omitted first cells, a quadrature estimate of the omitted levels of $T_3$ and the ten pairs $(\kappa,c)$ are given in Supplement, Section~S3.10.
+Exact sums of the logged doubles, bounds for the omitted first cells, a quadrature estimate of the omitted levels of $T_3$ and the ten pairs $(\kappa,c)$ are given in Supplement, Section~S3.8.
 
 %======================================================================
 \section{An upper bound from strip rules with a finite certificate}\label{ub:sec:upper}
@@ -3045,12 +3017,19 @@ Theorem~\ref{ub:thm:main}(b) of this section gives $\beta\le\UBval$, which prove
 The proof follows the overview in Section~\ref{sec:intro}: the states of the rule that builds the paths in the strips form a Markov chain on a finite set, and one inequality per state, the certificate, bounds the expected length per point.
 
 \paragraph{Notation of this section.}
-The process $\cP$, the sets $X_t$, the length $L(X)$ and the constant $\beta$ keep their meaning from Section~\ref{sec:defs}, and $t$ remains the side of the square $[0,t]^2$.
-This section does not use the constants $\kappa$ and $c$ of the potentials, the integrals $J$, $T$, $T_2$, $T_3$ and $W$, the mean $\overline M$, the excess $w(u,v)$, the gap $z(u,v)$ or the potential $y(x)$.
-Here the letter $c$ denotes a class configuration, a midpoint $c_{b,u}$, the cost bounds $\bar c$ and $\hat c$ or the offset $c_0$ of the thresholds; $w$ is the window of a rule, $J$ a spur class or a threshold index, $T$ the number of sub-classes of the last gap class and $W$ a set of active vertices.
-Sections~\ref{sec:J} to~\ref{sec:ext} also use $g$, $h$, $V$, $\Delta$ and $\Theta$ for other quantities, and here they denote the value $g$ of a certificate and the class $g_k$ of a gap, the height $h$ of a strip, a table $V$ on the states, the step $\Delta$ of the thresholds and the bound $\Theta_J$ for the expected cost of a spur.
-In this section the word gap refers to the gaps $G_n$ between consecutive points of a strip (Section~\ref{ub:sec:classes}).
-The indices $i$, $j$ and $l$ and the letters that a single proof introduces for its own use are local, here as in the earlier sections.
+The process $\cP$, the sets $X_t$, the length $L(X)$, the constant $\beta$ and the side $t$ of the square $[0,t]^2$ keep their meaning from Section~\ref{sec:defs}, whereas the constants $\kappa$ and $c$ of the potentials, the integrals $J$, $T$, $T_2$, $T_3$ and $W$, the mean $\overline M$, the excess $w(u,v)$, the gap $z(u,v)$ and the potential $y(x)$ are not used in this section.
+Here $c$ denotes a class configuration, a midpoint $c_{b,u}$, the cost bounds $\bar c$ and $\hat c$ or the offset $c_0$ of the thresholds, and $w$ is the window of a rule.
+The letter $J$ denotes a spur class $J_n$ or a threshold index, $T$ the number of sub-classes of the last gap class, $W$ a set of active vertices or a closed walk, $g$ the value of a certificate and $g_k$ a gap class, while the word gap and the letter $G$ refer to the gaps $G_n$ between consecutive points of a strip.
+The height of a strip is $h$, the table on the states is $V$, the step of the thresholds is $\Delta$, and $\Theta_J$ is the bound for the expected cost of a spur.
+Further letters of Sections~\ref{sec:intro} to~\ref{sec:ext} have other meanings here, defined in these subsections:
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt,topsep=2pt]
+\item Section~\ref{ub:sec:classes}: the half strip $H$ and $P_n=(X_n,Y_n)$, $a$, $b$, $A_n$, $B_n$, $\alpha$, $\gamma$, $q_a$, $t_b$, $p_a$, $\pi_b$, $N_g$, $N_y$, $n_a$, $m$, $\omega_{a,i}$, $\mu_{a,i}$, $\sigma^2_{a,i}$, $\tau^2_b$;
+\item Section~\ref{ub:sec:rules}: the graph $\Gamma$, the state $s$, the state set $\cS$ and $a(r)$, $f$, $y_k$, $\sigma$, $\Phi$, $\gamma_k$, $\eta_k$;
+\item Section~\ref{ub:sec:spurs}: the strips $H_j$ and $H_k$, the designated index $d$ and $E$, $k_e$, $N_\theta$, $\theta_j$, $\delta$, $\lambda_\delta(z)$, $D_a$, $\Lambda^\delta_n$, $\cG$, $\cR$, $\mu_\cC$, $\bar\mu_a$, $\bar\sigma_a^2$, $\bar\tau_b^2$, $o_b$, $e_n$, $m_p$, $v_p$, $\psi_p(\zeta)$, $\Psi_n$, $R_J$, $\rho_n$, $\rho(s,a)$, $\Sigma$, $z_n$;
+\item Section~\ref{ub:sec:U3}: $N$, $M$ and the targets $z(u)$;
+\item Section~\ref{ub:sec:computation}: $r(s)$ and $\hat w_{ab}$.
+\end{itemize}
+The indices $i$, $j$, $k$ and $l$, the indices $u$ and $v$ of height sub-classes and the letters that a single definition, statement or proof introduces for its own use, such as $\Gamma_w$ and $\cF_n$, are local, here as in the earlier sections.
 
 \subsection{Result}\label{ub:sec:result}
 
@@ -3972,8 +3951,11 @@ The computations of Sections~\ref{sec:computation} and~\ref{sec:ext} rest on fou
 \item The processor rounds the five basic operations as IEEE~754 requires \cite{IEEE}.
 Each call of \code{np.nextafter}, which Numba compiles to the function \code{nextafter} of the C library, returns the adjacent double in the given direction.
 \item The compiler evaluates the operations in the order written and does not simplify them algebraically.
-\item The directed rounding, the elementary functions and the routines of the sums are implemented in about $5{,}900$ lines written for this paper without an interval library.
-A rerun with a library such as Arb \cite{Arb} would remove this dependence.
+\item The ten routine files that the final runs import have $5{,}908$ lines, written for this paper without an interval library.
+The functions that the entry routines of these runs reach in the static call graph have $4{,}373$ lines; $480$ of them lie in the functions named after an elementary function and $847$ in these functions together with the rounding helpers, the interval operations and the enclosures composed from them, which a library with proven enclosures such as Arb \cite{Arb} would replace.
+The geometry of the cells, the cases of the union areas, the cell values and the sums remain code written for this paper in any rerun.
+On the grids of the job \code{bhh-c08-fine} (paragraph \emph{Size of the directed rounding} in Supplement, Section~S2), the sums for $J$, $T$ and $T_2$ lie on the safe side of an evaluation with rounding to nearest by a relative $1.4\cdot10^{-11}$ to $4.7\cdot10^{-11}$; on the grids of the final runs, $B_5(\kappa,c)$ exceeds $0.6656$ by $2.7\cdot10^{-5}$.
+The second programs of the paragraph \emph{Checks} import no code of the production routines and have their own enclosures of the elementary functions and other formulas for most union areas; because they evaluate the same propositions on the same grids, they test the implementation of these propositions.
 \item The bound is not formalized in a proof assistant.
 \end{enumerate}
 
@@ -3999,6 +3981,8 @@ The upper bound is not formalized in a proof assistant either.
 Run on equal inputs, the routines for $J$, $T$, $T_2$, $T_3$, $\overline M$ and $W$ returned the same doubles on an Apple M5 and on an AMD Ryzen Threadripper 7960X processor, which tests assumptions (a) and (b) (Supplement, Section~S5).
 Test scripts compared the routines of the lower bound with independent values, among them values computed with $30$ to $50$ digits, and no bound lay on the wrong side of its reference by more than the accuracy of the reference or the tolerance of the script (paragraphs \emph{Tests} of Supplement, Section~S3).
 Scripts that test (A4), (A5), (A4$'$) and (A5$'$) compared the transition tables with an exhaustive search for $w\le4$ and the class data and the spur tables with numerical integration, and all cases passed (Supplement, Section~S4).
+A script compared $35$ enclosed quantities of the production routines of the lower bound, among them the exponential, arctangent, arccosine, error and incomplete gamma functions, the size integrals of $\overline M$ and the powers in its sums, with MPFR \cite{MPFR} at $256$ bits on $10^7$ sampled inputs each, and no end lay on the wrong side, except that $a^2/2$ underflows in \code{\_pw\_lo} and \code{\_pw\_hi} for $a<2.2\cdot10^{-154}$; the program passes such an argument only as $2^{-1074}$, the upward rounding of an atom area equal to $0$, for which the returned value $0$ is exact.
+The same comparison at $320$ bits placed all $260{,}662$ doubles of the class data, weights and spur tables of the run of Theorem~\ref{ub:thm:main}(b) on their safe side, which tests (A3) and (A3$'$) for that run; these comparisons test sampled inputs and do not prove the enclosures (Supplement, Section~S8).
 Second programs recomputed the verified numbers of Theorem~\ref{thm:main} and the certificate of Theorem~\ref{ub:thm:main}(b) on the same grids, and their values differ from those of the production programs, which gave the values of this paper, by a relative $4.1\cdot10^{-9}$ or less, and by $1.2\cdot10^{-7}$ for $\overline M$ (Supplement, Section~S7).
 The production value is the larger of the two upper bounds for $J$ and the smaller of the two lower bounds for $T$, $T_2$, $T_3$, the gap term, $\overline M$ and $W$.
 So the bound $B_4(\kappa,c)\ge\BvalFour$ of the proof of Theorem~\ref{thm:main} holds if, for each of $J$, $T$, $T_2$, $T_3$ and the gap term, one of its two programs is correct, and $B_5(\kappa,c)\ge\BvalFive$ holds if this is also true for $\overline M$ and $W$.
@@ -4285,6 +4269,8 @@ The authors bear full responsibility for its intellectual content.
 
 \bibitem{Few} L. Few, The shortest path and the shortest road through $n$ points, \emph{Mathematika} 2 (1955), 141--144.
 
+\bibitem{MPFR} L. Fousse, G. Hanrot, V. Lef\`evre, P. P\'elissier, P. Zimmermann, MPFR: a multiple-precision binary floating-point library with correct rounding, \emph{ACM Trans. Math. Software} 33 (2007), Article 13.
+
 \bibitem{FP} A. Frieze, W. Pegden, Separating subadditive Euclidean functionals, \emph{Random Structures Algorithms} 51 (2017), 375--403.
 
 \bibitem{GG} J. Gaudio, C. K. Guan, An improved upper bound for the Euclidean TSP constant using band crossovers, \emph{Oper. Res. Lett.} 69 (2026), 107492; arXiv:2602.11250; the value $0.90367$ is stated in arXiv:2602.11250v1.
@@ -4303,19 +4289,21 @@ The authors bear full responsibility for its intellectual content.
 
 \bibitem{JP} M. J\"unger, W. Pulleyblank, Geometric duality and combinatorial optimization, in \emph{Jahrbuch \"Uberblicke Mathematik 1993}, Vieweg, 1993, 1--24.
 
-\bibitem{Supp} \"O. B. K{\i}r, B. \c{C}etin, Computational record for ``Bounds $\Bshort\le\beta\le\UBshort$ for the Euclidean traveling salesman constant'', supplement to this paper, draft of 27 November 2026, \SuppArchive.
+\bibitem{Supp} \"O. B. K{\i}r, B. \c{C}etin, Computational record for ``Bounds $\Bshort\le\beta\le\UBshort$ for the Euclidean traveling salesman constant'', supplement to this paper, 28 November 2026, \SuppArchive.
 
 \bibitem{Numba} S. K. Lam, A. Pitrou, S. Seibert, Numba: a LLVM-based Python JIT compiler, in \emph{Proc. Second Workshop on the LLVM Compiler Infrastructure in HPC}, 2015.
 
 \bibitem{LP} G. Last, M. Penrose, \emph{Lectures on the Poisson Process}, Cambridge University Press, 2018.
 
-\bibitem{OK} D. O'Keefe, BHHBounds: end-to-end formalized two-sided bounds for the planar Euclidean TSP constant, Lean~4 software, version 2.0.0 (commit 2a42a4b) and the following commit 68893eb2b4b0, both of 23 November 2026, \url{https://github.com/devinokeefe/travelling-salesman-constant-bounds/tree/v2.0.0}.
+\bibitem{OK} D. O'Keefe, BHHBounds: end-to-end formalized two-sided bounds for the planar Euclidean TSP constant, Lean~4 software, version 2.0.0 (commit 2a42a4b) and commit 68893eb2b4b0, the head of the branch main on 23 November 2026; a rewrite on 24 November 2026 removed this commit from main, and GitHub still serves it by its hash, \url{https://github.com/devinokeefe/travelling-salesman-constant-bounds/tree/v2.0.0}.
 
 \bibitem{PM} A. G. Percus, O. C. Martin, Finite size and dimensional dependence in the Euclidean traveling salesman problem, \emph{Phys. Rev. Lett.} 76 (1996), 1188--1191.
 
 \bibitem{St} S. Steinerberger, New bounds for the traveling salesman constant, \emph{Adv. Appl. Probab.} 47 (2015), 27--36.
 
 \bibitem{To} T. S. Tomar, Lower bounds for the Beardwood-Halton-Hammersley constant, preprint, Zenodo, version 9, 27 October 2026, doi:10.5281/zenodo.23716094.
+
+\bibitem{Wk} willk30 (GitHub user), computer certificate for $\beta\le\PRval$, folder \texttt{c12a-upper} of \url{https://github.com/willk30/optimization-certificates}, posted with pull request 434 of \url{https://github.com/teorth/optimizationproblems}, 27 November 2026.
 
 \end{thebibliography}
 

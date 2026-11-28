@@ -1,0 +1,214 @@
+15:27:38 check1 start; families ['expneg', 'atan_small', 'atan_v', 'atan_d', 'acos_v', 'acos_d', 'erf', 'erfc_large', 'gamma_z', 'pow', 'HI', 'Q', 'tail3', 'edge', 'pw', 'sqrt']; n override None
+15:27:38   cert/verified.py sha256 0d70b4f55b97e24f2ced5d73efe70619b2cdb2cdb2f31c4b950805e4e04e3526
+15:27:38   cert/verified_ext.py sha256 cdaed315e36a2d5792b80f2a036af9aceb3deee60f352340d25c31d088fba52e
+15:27:38   cert/verified_ext_u3.py sha256 68bc14ba34b866c756d56b0c8988845357b295a1e03a39b8b9d951f519349fd8
+15:27:38   cert/verified_deg.py sha256 59bc8a7f685ed7f0d249b296b5be5234199754618e5c780a112b592cba68f6d1
+15:27:38   cert/verified_g4j.py sha256 2027ff5456387c005419bcb971a35afc3fdfc390f23ba24113a42f82e63079af
+15:27:38   cert/verified_union.py sha256 614d6f9541301ae6e62301a256aed48afac36f3becccbd8fcea832cea795eab6
+15:27:38   python 3.13.9, numpy 2.3.5, numba 0.62.1, gmpy2 2.2.1, MPFR 4.2.1, NUMBA_NUM_THREADS 3, NUMBA_CACHE_DIR <scratch>/option1/mpfr/numba_cache
+15:27:38   grids: T 2122 cells (last edge 5.504227), T2 920, T3 400; rmin T [0.013473, 98.7654], T2 [0.128965, 118.519], T3 [0.148519, 59.2593]; a0_J 393216 values [0.148148, 11.2592]; D0_M [0.0246914, 14.8148]; W edges 232 + 96, last 2.530532 and 2.049061
+15:27:39 expneg: 10000000 inputs drawn in 0.1 s, production routines 0.7 s (4 threads), direct-call sample 2000 inputs, 0 differing doubles
+15:27:42   expneg: 40 of 200 chunks, 3 s
+15:27:44   expneg: 80 of 200 chunks, 6 s
+15:27:47   expneg: 120 of 200 chunks, 8 s
+15:27:49   expneg: 160 of 200 chunks, 10 s
+15:27:51   expneg: 200 of 200 chunks, 12 s
+15:27:51   RESULT expneg (verified.py)                     run range: 9999226 inputs, 0 violations, max rel width 6.209e-12 at (4202996, 669.7718797003769)
+15:27:51   RESULT expneg (verified.py)                     inputs  10000000  violations 0  undecided(256) 0  max rel width 4.494e+07 at (680017, 708.3964185322641);  lower end normal: 6.209e-12 at (4202996, 669.7718797003769);  lower end 0: 747404;  reference below normal range: 707268
+15:27:51 expneg done in 13 s
+15:27:52 atan_small: 10000000 inputs drawn in 0.1 s, production routines 1.3 s (4 threads), direct-call sample 2000 inputs, 0 differing doubles
+15:27:59   atan_small: 40 of 200 chunks, 7 s
+15:28:06   atan_small: 80 of 200 chunks, 14 s
+15:28:14   atan_small: 120 of 200 chunks, 22 s
+15:28:21   atan_small: 160 of 200 chunks, 29 s
+15:28:22   atan_small: 200 of 200 chunks, 30 s
+15:28:22   RESULT atan_small_lo/hi (verified.py)           run range: 8219901 inputs, 0 violations, max rel width 6.936e-15 at (4111646, 0.1328222494255024)
+15:28:22   RESULT atan_small_lo/hi (verified.py)           inputs  10000000  violations 0  undecided(256) 0  max rel width 7.258e-15 at (6440276, 0.29077475303847056);  lower end normal: 7.258e-15 at (6440276, 0.29077475303847056);  lower end 0: 482;  reference below normal range: 96706
+15:28:22 atan_small done in 31 s
+15:28:24 atan_v: 10000000 inputs drawn in 0.1 s, production routines 1.6 s (4 threads), direct-call sample 2000 inputs, 0 differing doubles
+15:28:32   atan_v: 40 of 200 chunks, 9 s
+15:28:41   atan_v: 80 of 200 chunks, 17 s
+15:28:46   atan_v: 120 of 200 chunks, 22 s
+15:28:51   atan_v: 160 of 200 chunks, 27 s
+15:28:53   atan_v: 200 of 200 chunks, 29 s
+15:28:53   RESULT atan_lo/atan_hi (verified.py)            run range: 6756294 inputs, 0 violations, max rel width 1.062e-14 at (7655265, 1.9040064883453662)
+15:28:53   RESULT atan_lo/atan_hi (verified.py)            inputs  10000000  violations 0  undecided(256) 0  max rel width 2.000e+00 at (281645, 6.038339879714466e+169);  lower end normal: 1.062e-14 at (7655265, 1.9040064883453662);  lower end 0: 640087;  reference below normal range: 36664
+15:28:53 atan_v done in 31 s
+15:28:54 atan_d: 10000000 inputs drawn in 0.1 s, production routines 0.9 s (4 threads), direct-call sample 2000 inputs, 0 differing doubles
+15:29:03   atan_d: 40 of 200 chunks, 9 s
+15:29:12   atan_d: 80 of 200 chunks, 19 s
+15:29:18   atan_d: 120 of 200 chunks, 25 s
+15:29:24   atan_d: 160 of 200 chunks, 30 s
+15:29:25   atan_d: 200 of 200 chunks, 32 s
+15:29:25   RESULT atan_lo/atan_hi (verified_deg.py)        run range: 6783624 inputs, 0 violations, max rel width 7.536e-15 at (4503931, 1.787569074165834)
+15:29:25   RESULT atan_lo/atan_hi (verified_deg.py)        inputs  10000000  violations 0  undecided(256) 0  max rel width 7.536e-15 at (4503931, 1.787569074165834);  lower end normal: 7.536e-15 at (4503931, 1.787569074165834);  lower end 0: 361;  reference below normal range: 36389
+15:29:25 atan_d done in 33 s
+15:29:27 acos_v: 10000000 inputs drawn in 0.1 s, production routines 1.8 s (4 threads), direct-call sample 2000 inputs, 0 differing doubles
+15:29:36   acos_v: 40 of 200 chunks, 8 s
+15:29:46   acos_v: 80 of 200 chunks, 19 s
+15:29:54   acos_v: 120 of 200 chunks, 27 s
+15:30:02   acos_v: 160 of 200 chunks, 35 s
+15:30:06   acos_v: 200 of 200 chunks, 39 s
+15:30:06   RESULT acos_lo/acos_hi (verified.py)            run range: 10000000 inputs, 0 violations, max rel width 1.110e-14 at (3019781, -0.4532794859583493)
+15:30:06   RESULT acos_lo/acos_hi (verified.py)            inputs  10000000  violations 0  undecided(256) 0  max rel width 1.110e-14 at (3019781, -0.4532794859583493);  lower end normal: 1.110e-14 at (3019781, -0.4532794859583493);  lower end 0: 1;  reference below normal range: 1
+15:30:06 acos_v done in 41 s
+15:30:08 acos_d: 10000000 inputs drawn in 0.1 s, production routines 1.4 s (4 threads), direct-call sample 2000 inputs, 0 differing doubles
+15:30:17   acos_d: 40 of 200 chunks, 10 s
+15:30:28   acos_d: 80 of 200 chunks, 21 s
+15:30:36   acos_d: 120 of 200 chunks, 28 s
+15:30:43   acos_d: 160 of 200 chunks, 36 s
+15:30:46   acos_d: 200 of 200 chunks, 38 s
+15:30:46   RESULT acos_lo/acos_hi (verified_deg.py)        run range: 10000000 inputs, 0 violations, max rel width 7.880e-15 at (3752035, -0.4920780806914473)
+15:30:46   RESULT acos_lo/acos_hi (verified_deg.py)        inputs  10000000  violations 0  undecided(256) 0  max rel width 7.880e-15 at (3752035, -0.4920780806914473);  lower end normal: 7.880e-15 at (3752035, -0.4920780806914473);  lower end 0: 1;  reference below normal range: 1
+15:30:46 acos_d done in 40 s
+15:31:09 erf: 10000000 inputs drawn in 0.1 s, production routines 22.9 s (4 threads), direct-call sample 2000 inputs, 0 differing doubles
+15:32:40   erf: 40 of 200 chunks, 92 s
+15:34:12   erf: 80 of 200 chunks, 183 s
+15:36:34   erf: 120 of 200 chunks, 325 s
+15:36:46   erf: 160 of 200 chunks, 337 s
+15:36:57   erf: 200 of 200 chunks, 348 s
+15:36:57   RESULT erf_series                               run range: 10000000 inputs, 0 violations, max rel width 3.085e-13 at (5170868, 5.214425133994095)
+15:36:57   RESULT erf_series                               inputs  10000000  violations 0  undecided(256) 0  max rel width 3.085e-13 at (5170868, 5.214425133994095);  lower end normal: 3.085e-13 at (5170868, 5.214425133994095);  lower end 0: 11116;  reference below normal range: 170496
+15:36:57   RESULT erfc_lo/erfc_hi (x<=6)                   run range: 10000000 inputs, 0 violations, max rel width 2.543e+00 at (1368195, 5.275118193749171)
+15:36:57   RESULT erfc_lo/erfc_hi (x<=6)                   inputs  10000000  violations 0  undecided(256) 0  max rel width 1.243e+04 at (154415, 5.9999999999595115);  lower end normal: 2.543e+00 at (1368195, 5.275118193749171);  lower end 0: 1760194;  reference below normal range: 0
+15:36:57 erf done in 371 s
+15:36:58 erfc_large: 10000000 inputs drawn in 0.1 s, production routines 0.9 s (4 threads), direct-call sample 2000 inputs, 0 differing doubles
+15:37:13   erfc_large: 40 of 200 chunks, 16 s
+15:37:22   erfc_large: 80 of 200 chunks, 24 s
+15:37:30   erfc_large: 120 of 200 chunks, 32 s
+15:38:10   erfc_large: 160 of 200 chunks, 72 s
+15:38:16   erfc_large: 200 of 200 chunks, 78 s
+15:38:16   RESULT erfc_lo/erfc_hi (x>6)                    run range: 9655338 inputs, 0 violations, max rel width -1.000e+00 at None
+15:38:16   RESULT erfc_lo/erfc_hi (x>6)                    inputs  10000000  violations 0  undecided(256) 0  max rel width 4.490e+07 at (791260, 26.54324204229435);  lower end normal: -1.000e+00 at None;  lower end 0: 10000000;  reference below normal range: 4864049
+15:38:16 erfc_large done in 79 s
+15:39:37 gamma_z: 10000000 inputs drawn in 0.1 s, production routines 81.2 s (4 threads), direct-call sample 2000 inputs, 0 differing doubles
+15:40:35   gamma_z: 40 of 200 chunks, 57 s
+15:42:28   gamma_z: 80 of 200 chunks, 171 s
+15:43:02   gamma_z: 120 of 200 chunks, 205 s
+15:43:27   gamma_z: 160 of 200 chunks, 230 s
+15:43:50   gamma_z: 200 of 200 chunks, 253 s
+15:43:50   RESULT gamma52_lo/hi                            run range: 9999436 inputs, 0 violations, max rel width 6.650e+00 at (18372, 35.999999999988425)
+15:43:50   RESULT gamma52_lo/hi                            inputs  10000000  violations 0  undecided(256) 0  max rel width 8.663e+11 at (7583852, 718.2629381321344);  lower end normal: 6.650e+00 at (18372, 35.999999999988425);  lower end 0: 0;  reference below normal range: 1115775
+15:43:50   RESULT gamma72_lo/hi                            run range: 9999436 inputs, 0 violations, max rel width 4.489e-01 at (18372, 35.999999999988425)
+15:43:50   RESULT gamma72_lo/hi                            inputs  10000000  violations 0  undecided(256) 0  max rel width 6.367e+14 at (8152889, 724.862842033123);  lower end normal: 4.489e-01 at (18372, 35.999999999988425);  lower end 0: 0;  reference below normal range: 1106697
+15:43:50   RESULT gamma92_lo/hi                            run range: 9999436 inputs, 0 violations, max rel width 4.238e-02 at (18372, 35.999999999988425)
+15:43:50   RESULT gamma92_lo/hi                            inputs  10000000  violations 0  undecided(256) 0  max rel width 4.780e+17 at (7773238, 731.4839532973621);  lower end normal: 4.238e-02 at (18372, 35.999999999988425);  lower end 0: 0;  reference below normal range: 1097744
+15:43:50   RESULT gamma112_lo/hi                           run range: 9999436 inputs, 0 violations, max rel width 5.140e-03 at (18372, 35.999999999988425)
+15:43:50   RESULT gamma112_lo/hi                           inputs  10000000  violations 0  undecided(256) 0  max rel width 3.645e+20 at (8278499, 738.120673617012);  lower end normal: 5.140e-03 at (18372, 35.999999999988425);  lower end 0: 0;  reference below normal range: 1088788
+15:43:50   RESULT gamma_seq_both M=0                       run range: 9999436 inputs, 0 violations, max rel width 4.046e-01 at (2156844, 35.99496036225002)
+15:43:50   RESULT gamma_seq_both M=0                       inputs  10000000  violations 0  undecided(256) 0  max rel width 6.367e+14 at (8152889, 724.862842033123);  lower end normal: 4.046e-01 at (2156844, 35.99496036225002);  lower end 0: 1150693;  reference below normal range: 1106697
+15:43:50   RESULT gamma_seq_both M=1                       run range: 9999436 inputs, 0 violations, max rel width 3.821e-02 at (2156844, 35.99496036225002)
+15:43:50   RESULT gamma_seq_both M=1                       inputs  10000000  violations 0  undecided(256) 0  max rel width 4.780e+17 at (7773238, 731.4839532973621);  lower end normal: 3.821e-02 at (2156844, 35.99496036225002);  lower end 0: 0;  reference below normal range: 1097744
+15:43:50   RESULT gamma_seq_both M=2                       run range: 9999436 inputs, 0 violations, max rel width 4.635e-03 at (2156844, 35.99496036225002)
+15:43:50   RESULT gamma_seq_both M=2                       inputs  10000000  violations 0  undecided(256) 0  max rel width 3.645e+20 at (8278499, 738.120673617012);  lower end normal: 4.635e-03 at (2156844, 35.99496036225002);  lower end 0: 0;  reference below normal range: 1088788
+15:43:50   RESULT gamma_seq_both M=3                       run range: 9999436 inputs, 0 violations, max rel width 6.865e-04 at (2156844, 35.99496036225002)
+15:43:50   RESULT gamma_seq_both M=3                       inputs  10000000  violations 0  undecided(256) 0  max rel width 2.830e+23 at (7558309, 744.7752195332772);  lower end normal: 6.865e-04 at (2156844, 35.99496036225002);  lower end 0: 0;  reference below normal range: 1079731
+15:43:50   RESULT gamma_seq_both M=4                       run range: 9999436 inputs, 0 violations, max rel width 1.201e-04 at (2156844, 35.99496036225002)
+15:43:50   RESULT gamma_seq_both M=4                       inputs  10000000  violations 0  undecided(256) 0  max rel width 2.237e+26 at (7893540, 751.4477822983521);  lower end normal: 1.201e-04 at (2156844, 35.99496036225002);  lower end 0: 0;  reference below normal range: 1070532
+15:43:50   RESULT gamma_seq_both M=5                       run range: 9999436 inputs, 0 violations, max rel width 2.421e-05 at (2156844, 35.99496036225002)
+15:43:50   RESULT gamma_seq_both M=5                       inputs  10000000  violations 0  undecided(256) 0  max rel width 1.796e+29 at (7736731, 758.1361214083585);  lower end normal: 2.421e-05 at (2156844, 35.99496036225002);  lower end 0: 0;  reference below normal range: 1061177
+15:43:50   RESULT gamma_seq_both M=6                       run range: 9999436 inputs, 0 violations, max rel width 5.526e-06 at (2156844, 35.99496036225002)
+15:43:50   RESULT gamma_seq_both M=6                       inputs  10000000  violations 0  undecided(256) 0  max rel width 1.472e+32 at (7455113, 764.8447610773321);  lower end normal: 5.526e-06 at (2156844, 35.99496036225002);  lower end 0: 0;  reference below normal range: 1051963
+15:43:50 gamma_z done in 334 s
+15:43:51 pow: 10000000 inputs drawn in 0.1 s, production routines 0.7 s (4 threads), direct-call sample 2000 inputs, 0 differing doubles
+15:44:02   pow: 40 of 200 chunks, 11 s
+15:44:13   pow: 80 of 200 chunks, 22 s
+15:44:23   pow: 120 of 200 chunks, 32 s
+15:44:32   pow: 160 of 200 chunks, 41 s
+15:44:41   pow: 200 of 200 chunks, 50 s
+15:44:41   RESULT pow_m52_lo/hi                            run range: 6341164 inputs, 0 violations, max rel width 1.842e-15 at (5992621, 16.233513509688024)
+15:44:41   RESULT pow_m52_lo/hi                            inputs  10000000  violations 0  undecided(256) 0  max rel width 1.842e-15 at (8140371, 1115575044504.848);  lower end normal: 1.842e-15 at (8140371, 1115575044504.848);  lower end 0: 0;  reference below normal range: 0
+15:44:41   RESULT pow_m72_lo/hi                            run range: 6341164 inputs, 0 violations, max rel width 2.457e-15 at (1586064, 1025.763249906789)
+15:44:41   RESULT pow_m72_lo/hi                            inputs  10000000  violations 0  undecided(256) 0  max rel width 2.480e-15 at (7468097, 6.129959749124825e-05);  lower end normal: 2.480e-15 at (7468097, 6.129959749124825e-05);  lower end 0: 0;  reference below normal range: 0
+15:44:41   RESULT pow_m92_lo/hi                            run range: 6341164 inputs, 0 violations, max rel width 2.928e-15 at (6396242, 16.050911748521653)
+15:44:41   RESULT pow_m92_lo/hi                            inputs  10000000  violations 0  undecided(256) 0  max rel width 2.932e-15 at (7504978, 1.5311721923066286e-05);  lower end normal: 2.932e-15 at (7504978, 1.5311721923066286e-05);  lower end 0: 0;  reference below normal range: 0
+15:44:41   RESULT pow_m112_lo/hi                           run range: 6341164 inputs, 0 violations, max rel width 3.507e-15 at (5725764, 16.15116806815372)
+15:44:41   RESULT pow_m112_lo/hi                           inputs  10000000  violations 0  undecided(256) 0  max rel width 3.507e-15 at (5725764, 16.15116806815372);  lower end normal: 3.507e-15 at (5725764, 16.15116806815372);  lower end 0: 0;  reference below normal range: 0
+15:44:41 pow done in 51 s
+15:45:30 HI: 10000000 inputs drawn in 0.4 s, production routines 49.2 s (4 threads), direct-call sample 2000 inputs, 0 differing doubles
+15:46:11   HI: 40 of 200 chunks, 40 s
+15:46:46   HI: 80 of 200 chunks, 76 s
+15:47:23   HI: 120 of 200 chunks, 113 s
+20:08:38 resume of check 1 (families HI Q tail3 edge pw sqrt) after the interruption of the earlier run during HI
+20:08:38 check1 start; families ['HI', 'Q', 'tail3', 'edge', 'pw', 'sqrt']; n override None
+20:08:38   cert/verified.py sha256 0d70b4f55b97e24f2ced5d73efe70619b2cdb2cdb2f31c4b950805e4e04e3526
+20:08:38   cert/verified_ext.py sha256 cdaed315e36a2d5792b80f2a036af9aceb3deee60f352340d25c31d088fba52e
+20:08:38   cert/verified_ext_u3.py sha256 68bc14ba34b866c756d56b0c8988845357b295a1e03a39b8b9d951f519349fd8
+20:08:38   cert/verified_deg.py sha256 59bc8a7f685ed7f0d249b296b5be5234199754618e5c780a112b592cba68f6d1
+20:08:38   cert/verified_g4j.py sha256 2027ff5456387c005419bcb971a35afc3fdfc390f23ba24113a42f82e63079af
+20:08:38   cert/verified_union.py sha256 614d6f9541301ae6e62301a256aed48afac36f3becccbd8fcea832cea795eab6
+20:08:38   python 3.13.9, numpy 2.3.5, numba 0.62.1, gmpy2 2.2.1, MPFR 4.2.1, NUMBA_NUM_THREADS 3, NUMBA_CACHE_DIR <scratch>/option1/mpfr/numba_cache
+20:08:38   grids: T 2122 cells (last edge 5.504227), T2 920, T3 400; rmin T [0.013473, 98.7654], T2 [0.128965, 118.519], T3 [0.148519, 59.2593]; a0_J 393216 values [0.148148, 11.2592]; D0_M [0.0246914, 14.8148]; W edges 232 + 96, last 2.530532 and 2.049061
+20:09:12 HI: 10000000 inputs drawn in 0.3 s, production routines 33.5 s (4 threads), direct-call sample 2000 inputs, 0 differing doubles
+20:09:41   HI: 40 of 200 chunks, 29 s
+20:10:09   HI: 80 of 200 chunks, 57 s
+20:10:38   HI: 120 of 200 chunks, 87 s
+20:11:09   HI: 160 of 200 chunks, 117 s
+20:11:39   HI: 200 of 200 chunks, 147 s
+20:11:39   RESULT H_lo/H_hi0                               run range: 8744512 inputs, 0 violations, max rel width 6.461e+00 at (6853140, 3.689522718638165, 3.1228561124520833)
+20:11:39   RESULT H_lo/H_hi0                               inputs  10000000  violations 0  undecided(256) 0  max rel width 3.922e+11 at (1491931, 1.3602983175907764, 22.965979085517198);  lower end normal: 6.461e+00 at (6853140, 3.689522718638165, 3.1228561124520833);  lower end 0: 0;  reference below normal range: 2730294
+20:11:39   RESULT I7_lo/I7_hi                              run range: 8744512 inputs, 0 violations, max rel width 4.363e-01 at (6853140, 3.689522718638165, 3.1228561124520833)
+20:11:39   RESULT I7_lo/I7_hi                              inputs  10000000  violations 0  undecided(256) 0  max rel width 1.723e+14 at (6615206, 1.3371032618309668, 23.262349493937972);  lower end normal: 4.363e-01 at (6853140, 3.689522718638165, 3.1228561124520833);  lower end 0: 0;  reference below normal range: 2729374
+20:11:39   RESULT I9_lo/I9_hi                              run range: 8744512 inputs, 0 violations, max rel width 4.122e-02 at (6853140, 3.689522718638165, 3.1228561124520833)
+20:11:39   RESULT I9_lo/I9_hi                              inputs  10000000  violations 0  undecided(256) 0  max rel width 5.516e+16 at (3871262, 1.3988935846089383, 22.833268104212205);  lower end normal: 4.122e-02 at (6853140, 3.689522718638165, 3.1228561124520833);  lower end 0: 0;  reference below normal range: 2728503
+20:11:39   RESULT I11_lo                                   run range: 8744512 inputs, 0 violations, max rel width 1.620e-06 at (8096757, 1035.4509166891414, 0.16226127617735103)
+20:11:39   RESULT I11_lo                                   inputs  10000000  violations 0  undecided(256) 0  max rel width 1.000e+00 at (3304448, 1.068250005613408, 26.271226554608898);  lower end normal: 1.620e-06 at (8096757, 1035.4509166891414, 0.16226127617735103);  lower end 0: 0;  reference below normal range: 2727628
+20:11:39 HI done in 181 s
+20:11:40 Q: 10000000 inputs drawn in 0.2 s, production routines 0.9 s (4 threads), direct-call sample 2000 inputs, 0 differing doubles
+20:11:43   Q: 40 of 200 chunks, 4 s
+20:11:47   Q: 80 of 200 chunks, 7 s
+20:11:50   Q: 120 of 200 chunks, 11 s
+20:11:54   Q: 160 of 200 chunks, 14 s
+20:11:57   Q: 200 of 200 chunks, 18 s
+20:11:57   RESULT Q_hi                                     run range: 9955889 inputs, 0 violations, max rel width 1.870e-12 at (8933345, 2, 354.3124183692004)
+20:11:57   RESULT Q_hi                                     inputs  10000000  violations 0  undecided(256) 0  max rel width 5.553e+12 at (6867273, 2, 720.120913760874);  lower end normal: 5.553e+12 at (6867273, 2, 720.120913760874);  lower end 0: 0;  reference below normal range: 21682
+20:11:57 Q done in 19 s
+20:12:04 tail3: 10000000 inputs drawn in 0.1 s, production routines 6.3 s (4 threads), direct-call sample 2000 inputs, 0 differing doubles
+20:12:29   tail3: 40 of 200 chunks, 25 s
+20:12:52   tail3: 80 of 200 chunks, 48 s
+20:13:15   tail3: 120 of 200 chunks, 71 s
+20:13:29   tail3: 160 of 200 chunks, 85 s
+20:14:11   tail3: 200 of 200 chunks, 127 s
+20:14:11   RESULT tail_upper(3, a)                         run range: 7855483 inputs, 0 violations, max rel width 4.830e+02 at (393972, 3.385137501277992)
+20:14:11   RESULT tail_upper(3, a)                         inputs  10000000  violations 0  undecided(256) 0  max rel width 3.713e+08 at (9813991, 15.037691830854442);  lower end normal: 3.713e+08 at (9813991, 15.037691830854442);  lower end 0: 0;  reference below normal range: 74480
+20:14:11 tail3 done in 133 s
+20:14:12 edge: 10000000 inputs drawn in 0.3 s, production routines 0.9 s (4 threads), direct-call sample 2000 inputs, 0 differing doubles
+20:14:20   edge: 40 of 200 chunks, 8 s
+20:14:28   edge: 80 of 200 chunks, 16 s
+20:14:36   edge: 120 of 200 chunks, 24 s
+20:14:45   edge: 160 of 200 chunks, 33 s
+20:14:55   edge: 200 of 200 chunks, 43 s
+20:14:55   RESULT edge_bounds Gamma(3)                     run range: 5963414 inputs, 0 violations, max rel width 8.340e-13 at (2576492, 12.895350544261449, 2.530531739172124)
+20:14:55   RESULT edge_bounds Gamma(3)                     inputs  10000000  violations 0  undecided(256) 0  max rel width 2.339e+13 at (5817934, 980.380415062446, 0.8579038134350947);  lower end normal: 6.703e-12 at (1295445, 619.4563703857096, 1.035736434499735);  lower end 0: 103236;  reference below normal range: 100797
+20:14:55   RESULT edge_bounds phi                          run range: 5963414 inputs, 0 violations, max rel width 4.712e-13 at (9592231, 12.753782173858095, 2.514764628815558)
+20:14:55   RESULT edge_bounds phi                          inputs  10000000  violations 0  undecided(256) 0  max rel width 1.000e+00 at (9986889, 81.20778151072066, 2.9643029549936095);  lower end normal: 3.793e-12 at (2929140, 157.40617424480342, 2.0990983192278483);  lower end 0: 0;  reference below normal range: 102004
+20:14:55 edge done in 44 s
+20:14:55 pw: 10000000 inputs drawn in 0.2 s, production routines 0.2 s (4 threads), direct-call sample 2000 inputs, 0 differing doubles
+20:14:56   pw: 40 of 200 chunks, 1 s
+20:14:58   pw: 80 of 200 chunks, 3 s
+20:14:59   pw: 120 of 200 chunks, 4 s
+20:15:01   pw: 160 of 200 chunks, 6 s
+20:15:02   pw: 200 of 200 chunks, 7 s
+20:15:02   RESULT _pw_lo/_pw_hi                            run range: 5181451 inputs, 0 violations, max rel width 4.441e-16 at (3503301, 45.25483420464218, 2)
+20:15:02   RESULT _pw_lo/_pw_hi                            inputs  10000000  violations 801504  undecided(256) 0  max rel width 4.441e-16 at (3503301, 45.25483420464218, 2);  lower end normal: 4.441e-16 at (3503301, 45.25483420464218, 2);  lower end 0: 743115;  reference below normal range: 1027732
+20:15:02     VIOLATION ((0, 1.1380815013960941e-155, 2), 'lower', np.float64(6.4761475191e-311), '6.476147519099938867224903229989322234607750040049194245528417154159546079089574e-311', '6.476147519099938867224903229989322234607750040049194245528417154159546079089574e-311')
+20:15:02     VIOLATION ((21, 5.424584644236059e-284, 2), 'upper', np.float64(0.0), '1.471305928124082353553295177703544653014530710380695103855213940287553543698412e-567', '1.471305928124082353553295177703544653014530710380695103855213940287553543698412e-567')
+20:15:02     VIOLATION ((44, 2.1652619068041596e-238, 2), 'upper', np.float64(0.0), '2.344179562528592586231445697835740093202849999388030095371110828591018673324415e-476', '2.344179562528592586231445697835740093202849999388030095371110828591018673324415e-476')
+20:15:02     VIOLATION ((56, 4.1921149383173735e-167, 2), 'upper', np.float64(0.0), '8.786913828031838309274122290255041627102518814225913125457197124498057220919648e-334', '8.786913828031838309274122290255041627102518814225913125457197124498057220919648e-334')
+20:15:02     VIOLATION ((81, 1.2910496660444155e-179, 2), 'upper', np.float64(0.0), '8.334046200966983339653977471477467830874050199880974270499952144122252933049396e-359', '8.334046200966983339653977471477467830874050199880974270499952144122252933049396e-359')
+20:15:02     VIOLATION ((94, 3.4183856765684163e-166, 2), 'upper', np.float64(0.0), '5.842680316884054655338572925163388985442784480270681262100339735599516871700577e-332', '5.842680316884054655338572925163388985442784480270681262100339735599516871700577e-332')
+20:15:02     VIOLATION ((123, 3.753356754533366e-263, 2), 'upper', np.float64(0.0), '7.043843463400621635125475598628536405846487076943481127204362856707005633346235e-526', '7.043843463400621635125475598628536405846487076943481127204362856707005633346235e-526')
+20:15:02     VIOLATION ((132, 4.5554184458254683e-169, 2), 'upper', np.float64(0.0), '1.037591860828346265991158522430488101366524407217487325991083474832478235136199e-337', '1.037591860828346265991158522430488101366524407217487325991083474832478235136199e-337')
+20:15:02     VIOLATION ((142, 1.3632027358339254e-169, 2), 'upper', np.float64(0.0), '9.291608494925494805458195845638490034911294460346766048794595322234703304456979e-339', '9.291608494925494805458195845638490034911294460346766048794595322234703304456979e-339')
+20:15:02     VIOLATION ((170, 4.7825717427760925e-163, 2), 'upper', np.float64(0.0), '1.143649623740017511616462077111537353444267776781167668083684681762618276107371e-325', '1.143649623740017511616462077111537353444267776781167668083684681762618276107371e-325')
+20:15:02 pw done in 7 s
+20:15:02 sqrt: 10000000 inputs drawn in 0.1 s, production routines 0.1 s (4 threads), direct-call sample 2000 inputs, 0 differing doubles
+20:15:04   sqrt: 40 of 200 chunks, 2 s
+20:15:05   sqrt: 80 of 200 chunks, 3 s
+20:15:07   sqrt: 120 of 200 chunks, 5 s
+20:15:08   sqrt: 160 of 200 chunks, 6 s
+20:15:10   sqrt: 200 of 200 chunks, 7 s
+20:15:10   RESULT dn(sqrt x), up(sqrt x) (Numba, this Mac) run range: 10000000 inputs, 0 violations, max rel width 4.441e-16 at (8644549, 9.1739959825603e+105)
+20:15:10   RESULT dn(sqrt x), up(sqrt x) (Numba, this Mac) inputs  10000000  violations 0  undecided(256) 0  max rel width 4.441e-16 at (8644549, 9.1739959825603e+105);  lower end normal: 4.441e-16 at (8644549, 9.1739959825603e+105);  lower end 0: 0;  reference below normal range: 0
+20:15:10 sqrt done in 8 s
+20:15:11 check1 end

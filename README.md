@@ -22,7 +22,7 @@ Both scripts read committed logs only and finish in less than a second:
 Paths in this README, in the paper and in the supplement start at the top folder of the repository.
 A job is a run on the authors' computing cluster, and a second program is a program written separately from the
 statements of the paper that recomputes a verified number.
-The authors will choose the license; until then the repository has no license file.
+The programs are under the MIT license (file `LICENSE`); the texts in `paper` keep the license of their arXiv version.
 
 ## Folders
 
@@ -63,6 +63,7 @@ cite hold here.
 | `explore/ub_lab_other` | `c2_repo_grid.py`, a reimplementation of the dynamic programme behind the formalized upper bound 0.8549326 (reference [OK] of the paper), with the modules it imports, its queue script `run_c2.sh` and the logs of its two runs; `FILES.txt` lists the other files of the project folder, which the repository leaves out |
 | `explore/ub_sources_check` | `source_checks_log.txt`, the record of the files read on 23 November 2026 from the repository behind the upper bound 0.8549326 |
 | `paper` | `bhh_bounds.tex` (the paper, 83 pages) and `bhh_supplement.tex` (the supplement, 36 pages); each builds alone with three runs of `pdflatex` next to `bhh_values.tex`, which both read, and their references to each other are printed as text |
+| `explore/mpfr_checks_2026-11-27` | comparisons of the enclosures of the lower bound and of the class data and spur tables of the upper bound with MPFR (Section 10 of the paper); `report.md` describes the method and results, `skeptic.md` a second review; in 12 of its files `<scratch>` and `<project>` replace local folder paths |
 | `paper/round_ub` | `make_table_ub.py`, which prints the table of g from the logs |
 | `paper/review_fix/code` | reruns on 24 November 2026 of `test_u3_areas.py` and `test_u3_cell.py` of `explore/j2_impl` with the final routine file of `cert` (Section S3.6 of the supplement): the copies in `t2_tests`, the script `t2_run_tests.sh` and its logs `t2_test_u3_*.log`; `t2_archive_check.out` compares the archive of `cert/cluster/bhh_t3_c08.nomad` with `cert` |
 | `tools` | `check_archives.py`, which checks the program archives of the 29 job files |
@@ -161,7 +162,7 @@ python3 tools/check_archives.py
 
 # cert: sums of the logged values (below 1 s each)
 cd cert
-python3 final_bound.py                           # beta >= 0.6559789785
+python3 final_bound.py                           # beta >= 0.6559789785 (bound of an earlier draft at kappa = 0.555, c = -0.12; the final paper does not state it)
 python3 final_bound_u2.py 0.54 -0.08             # beta >= 0.66225970521464161
 python3 final_bound_u2.py 0.54 -0.08 --with-T3   # ... >= 0.66371402022732700
 python3 final_bound_gaps.py                      # ... >= 0.66424759704695966

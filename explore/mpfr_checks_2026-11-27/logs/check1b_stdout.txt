@@ -1,0 +1,4 @@
+20:17:46 check1b start: g_bounds, 10000000 inputs; gmpy2 2.2.1, MPFR 4.2.1
+20:17:49 production g_bounds on 10000000 inputs in 3.1 s (3 threads); direct-call sample 2000 inputs, 0 differing doubles; inputs: Ulo in [3, 3000], Uhi - Ulo up to 290, D0 in [0.004938, 20], 301404 with D1 = BIG, 1000726 with gmode 0
+20:19:03   100 of 500 chunks, 74 s
+20:20:38   200 of 500 chunks, 169 s

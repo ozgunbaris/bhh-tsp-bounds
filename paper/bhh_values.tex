@@ -1,5 +1,5 @@
 % bhh_values.tex: value macros of the paper and the supplement (base lines 41-88), written by split.py (Phase 1).
-% constants of the final bound (Section 8); the runs used the doubles nearest to these numbers
+% constants of the final bound (Sections 7 and 8, label sec:computation); the runs used the doubles nearest to these numbers
 \newcommand{\kfin}{0.54}
 \newcommand{\cfin}{-0.08}
 % verified values of the final bound at kappa = 0.54, c = -0.08;
@@ -12,7 +12,7 @@
 \newcommand{\TjLow}{0.00004546973}
 \newcommand{\Tj}{0.0014543150}
 % lower bounds for (1/2)E^o[A(o)] of Section 8.5 (label sec:gaps): the cells with h = 2^-8 (logged double
-% 0x1.17bf77ebfb99dp-11 = 0.000533576819632664...), and one empty disk at each level (Section S3.7 of the supplement, label sup:emptydisk)
+% 0x1.17bf77ebfb99dp-11 = 0.000533576819632664...), and one empty disk at each level (Section S3.5 of the supplement, label sup:emptydisk)
 \newcommand{\Aval}{0.0005335768}
 \newcommand{\AvalDisk}{0.0002763810}
 % lower bounds for the degree term Mbar of Section 8.6 (label sec:degree; sum of job bhh-deg-c08, logged double
@@ -23,6 +23,10 @@
 % values of the second programs for Mbar and W (Section S7 of the supplement, label sup:second)
 \newcommand{\MindVal}{0.0011358507830755086}% job bhh-indep-m, field total_double_down = 0x1.29c1a7dda3d63p-10
 \newcommand{\WindVal}{0.00024383616965395916}% job bhh-indep-w3, field value_double_down = 0x1.ff5c8bf9d20a0p-13
+% \BvalOne is the bound B(kappa,c) of Proposition 7.1 (label prop:first): 0.9325 - \Jval/2 + \Tthree = 0.65634529835,
+% rounded downward (exact recombination of the logged doubles: 0.656345298473...); \BshortOne is it rounded downward to four decimals
+\newcommand{\BvalOne}{0.6563452}
+\newcommand{\BshortOne}{0.6563}
 % \BvalTwo is the bound B_2 without T_3, \Bval the bound B_3 with T_3, \BvalFour the bound B_4
 % with the gaps and \BvalFive the bound B_5 with Mbar and W (Theorem 8.49, label thm:B5), all rounded downward; the macros
 % above give 0.66225970505, 0.66371402005, 0.66424759685 and 0.66562728355, and the exact recombinations of the
@@ -47,5 +51,8 @@
 \newcommand{\UBseconds}{12{,}092}
 % upper bound stated in the repository [OK]
 \newcommand{\OKval}{0.8549326}
+% upper bound claimed in pull request 434 of teorth/optimizationproblems by the GitHub user willk30, 27 November 2026
+% (entry [Wk]; README of the folder c12a-upper: beta <= 30461943335205903/2^55 < 0.845488771640)
+\newcommand{\PRval}{0.845488771640}
 % location of the code archive; a placeholder until the archive record exists
 \newcommand{\SuppArchive}{\url{https://github.com/ozgunbaris/bhh-tsp-bounds}, tag \texttt{v1.0}}
