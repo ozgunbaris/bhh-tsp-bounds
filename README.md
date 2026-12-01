@@ -1,11 +1,15 @@
 # Bounds 0.6656 <= beta <= 0.8356 for the Euclidean TSP constant: programs and record
 
-**Status (30 November 2026).** This is not a peer-reviewed document. The authors developed the proofs over several
-iterations, directing frontier AI models and checking their output. The authors have checked the proofs and the
-computations to the extent described in Section 10 of the paper and in the supplement; a formal check in the proof
-assistant Lean 4 is in progress and not yet complete. A shorter version that explains the ideas behind the results,
-and the Lean proof, will be added to this repository. The results are posted now so that others can use and check
-them.
+**Status (30 November 2026).** This preprint has not been peer reviewed or fully reviewed by the authors. We
+developed the proofs over many iterations, directing frontier AI models and checking their output at every step. We
+have checked the proofs and the computations to the extent described in Section 10 of the paper and in the
+supplement; a formal check in the proof assistant Lean 4 is in progress and not yet complete. Note that we are still
+in the process of verifying the proofs line by line, but we reckon this will take some time. We do not expect
+community members to prove or disprove our statements. However, we believe that some of our interventions, based on
+O'Keefe (2026), would provide insights for further developments. The text is repetitive in some sections, but it
+provides the full development of our bounds over time. A shorter version that explains the ideas behind the results
+and the Lean proof will be added to this repository, once we are done. The results are posted now so that others can
+make use of them. Please feel free to contact us if you have any corrections or if you would like to discuss.
 
 **Earlier bounds.** After the draft of 28 November 2026, D. O'Keefe posted 0.665 <= beta <= 0.844356219167
 (release `bhh-2026-11-23` of https://github.com/devinokeefe/travelling-salesman-constant-bounds, created
