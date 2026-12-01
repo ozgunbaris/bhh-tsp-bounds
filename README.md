@@ -1,5 +1,9 @@
 # Bounds 0.6656 <= beta <= 0.8356 for the Euclidean TSP constant: programs and record
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24704779.svg)](https://doi.org/10.5281/zenodo.24704779)
+
+To cite this work, use the Zenodo DOI 10.5281/zenodo.24704779 (all versions) or the box "Cite this repository" of GitHub.
+
 **Status (30 November 2026).** This preprint has not been peer reviewed or fully reviewed by the authors. We
 developed the proofs over many iterations, directing frontier AI models and checking their output at every step. We
 have checked the proofs and the computations to the extent described in Section 10 of the paper and in the
