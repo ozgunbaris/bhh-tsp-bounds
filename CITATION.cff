@@ -1,0 +1,39 @@
+cff-version: 1.2.0
+message: "If you use these bounds, the programs or the logs, please cite the paper as below."
+title: "Bounds 0.6656 ≤ β ≤ 0.8356 for the Euclidean traveling salesman constant: paper, supplement, programs and logs"
+type: software
+authors:
+  - family-names: "Kır"
+    given-names: "Özgün Barış"
+    affiliation: "Department of Industrial Engineering and Management Sciences, Northwestern University"
+  - family-names: "Çetin"
+    given-names: "Bora"
+    affiliation: "Operations, Information and Decisions Department, The Wharton School, University of Pennsylvania"
+version: "v1.2"
+date-released: "2026-12-01"
+repository-code: "https://github.com/ozgunbaris/bhh-tsp-bounds"
+url: "https://github.com/ozgunbaris/bhh-tsp-bounds/releases/tag/v1.2"
+keywords:
+  - "Beardwood-Halton-Hammersley constant"
+  - "Euclidean traveling salesman problem"
+  - "computer-assisted proof"
+  - "verified computation"
+abstract: >-
+  Proofs and verified computations of 0.6656 ≤ β ≤ 0.8356 for the Beardwood-Halton-Hammersley
+  constant β of the Euclidean traveling salesman problem in the unit square, with the programs,
+  logs and cluster job files behind the verified numbers. Preprint, not peer reviewed.
+preferred-citation:
+  type: report
+  title: "Bounds 0.6656 ≤ β ≤ 0.8356 for the Euclidean traveling salesman constant"
+  authors:
+    - family-names: "Kır"
+      given-names: "Özgün Barış"
+      affiliation: "Department of Industrial Engineering and Management Sciences, Northwestern University"
+    - family-names: "Çetin"
+      given-names: "Bora"
+      affiliation: "Operations, Information and Decisions Department, The Wharton School, University of Pennsylvania"
+  year: 2026
+  month: 11
+  status: preprint
+  url: "https://github.com/ozgunbaris/bhh-tsp-bounds"
+  notes: "Draft of 28 November 2026, revised 30 November 2026; first public release 1 December 2026."
