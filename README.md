@@ -2,6 +2,8 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24704779.svg)](https://doi.org/10.5281/zenodo.24704779)
 
+Authors: Özgün Barış Kır ([@ozgunbaris](https://github.com/ozgunbaris)) and Bora Çetin ([@bcet78](https://github.com/bcet78)).
+
 To cite this work, use the Zenodo DOI 10.5281/zenodo.24704779 (all versions) or the box "Cite this repository" of GitHub.
 
 **Status (30 November 2026).** This preprint has not been peer reviewed or fully reviewed by the authors. We
