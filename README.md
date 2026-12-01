@@ -1,7 +1,30 @@
 # Bounds 0.6656 <= beta <= 0.8356 for the Euclidean TSP constant: programs and record
 
+**Status (30 November 2026).** This is not a peer-reviewed document. The authors developed the proofs over several
+iterations, directing frontier AI models and checking their output. The authors have checked the proofs and the
+computations to the extent described in Section 10 of the paper and in the supplement; a formal check in the proof
+assistant Lean 4 is in progress and not yet complete. A shorter version that explains the ideas behind the results,
+and the Lean proof, will be added to this repository. The results are posted now so that others can use and check
+them.
+
+**Earlier bounds.** After the draft of 28 November 2026, D. O'Keefe posted 0.665 <= beta <= 0.844356219167
+(release `bhh-2026-11-23` of https://github.com/devinokeefe/travelling-salesman-constant-bounds, created
+29 November 2026; pull request 472 of https://github.com/teorth/optimizationproblems), obtained independently of
+this work. The bounds of this paper, 0.6656 <= beta <= 0.8356, improve on both. The paper of 30 November 2026 cites
+these bounds; the programs and logs are unchanged since the tag `v1.0`.
+
+**Changes in the revision of 30 November 2026.** The comparison with earlier work now includes the bounds that
+O'Keefe and W. Kirschenman posted on 27 and 29 November 2026, Steinerberger's bound 0.92117 - (9/16)e-6 and
+O'Keefe's October bound 0.8618. Proposition 8.30 now defines its probability p with the condition
+d_3(x_j) <= sigma-bar_j D: the earlier wording replaced >= by > at a step where a fixed point can lie at exactly
+that distance, so the identity for p failed for a set of parameters of measure zero; the integral for M-bar and
+all computed values are unchanged. Appendix A now bounds the rounding error of the sum in the strip bound for
+unions of three disks (relative error below 1.2e-13, which the existing factor 1 + 1e-12 covers). No computed
+value and no program changed.
+
 This repository holds the programs, logs and cluster job files behind the verified numbers of the paper
-"Bounds 0.6656 ≤ β ≤ 0.8356 for the Euclidean traveling salesman constant" (draft of 27 November 2026) and of
+"Bounds 0.6656 ≤ β ≤ 0.8356 for the Euclidean traveling salesman constant" (draft of 28 November 2026, revised
+30 November 2026) and of
 its computational supplement, "Computational record for Bounds 0.6656 ≤ β ≤ 0.8356 for the Euclidean traveling
 salesman constant", together with the LaTeX sources of both texts in `paper`.
 Both texts cite this repository at the tag `v1.0`, and Section S8 (Files of the archive) of the supplement lists
@@ -22,7 +45,7 @@ Both scripts read committed logs only and finish in less than a second:
 Paths in this README, in the paper and in the supplement start at the top folder of the repository.
 A job is a run on the authors' computing cluster, and a second program is a program written separately from the
 statements of the paper that recomputes a verified number.
-The programs are under the MIT license (file `LICENSE`); the texts in `paper` keep the license of their arXiv version.
+The programs are under the MIT license (file `LICENSE`); the texts in `paper` are not covered by the MIT license, and their authors keep the copyright.
 
 ## Folders
 

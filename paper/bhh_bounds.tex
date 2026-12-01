@@ -51,8 +51,8 @@
 
 \title{Bounds $\Bshort\le\beta\le\UBshort$ for the\\ Euclidean traveling salesman constant}
 \author{\"Ozg\"un Bar{\i}\c{s} K{\i}r\thanks{Department of Industrial Engineering and Management Sciences, Northwestern University.}
-\and Bora \c{C}etin\thanks{The Wharton School, University of Pennsylvania.}}
-\date{28 November 2026}
+\and Bora \c{C}etin\thanks{Operations, Information and Decisions Department, The Wharton School, University of Pennsylvania.}}
+\date{Draft of 28 November 2026, revised 30 November 2026}
 
 \begin{document}
 \maketitle
@@ -61,21 +61,26 @@
 Let $L_n$ be the length of the shortest closed tour through $n$ independent uniform random points in the unit square.
 Beardwood, Halton and Hammersley proved in 1959 that $L_n/\sqrt{n}$ converges almost surely to a constant $\beta$, which simulations place near $0.7124$.
 This paper proves $\Bshort\le\beta\le\UBshort$.
-The best earlier lower bound, $0.6509$, and the upper bound $\OKval$ come from a formalized proof dated 23 November 2026; a computer certificate posted with a pull request on 27 November 2026, which has not been reviewed, claims $\beta\le\PRval$.
+The best earlier bounds, $0.665\le\beta\le0.844357$, come from a proof formalized in Lean~4 that O'Keefe posted on 29 November 2026, after the first draft of this paper; his version of 23 November 2026 gave $0.6509\le\beta\le\OKval$.
 The lower bound assigns to every point $x$ the number $y(x)=\kappa\,d_3(x)+c/2$, where $d_3(x)$ is the distance from $x$ to its third nearest point, and weak duality for a linear programming relaxation of the tour problem turns these numbers into a lower bound for every tour.
 For a Poisson process the expectation of this bound per unit area is a combination of integrals over configurations of two, three and four points.
 For $\kappa=\kfin$ and $c=\cfin$ one family of triangles gives $\beta\ge\BshortOne$, two further families of triangles give $\beta\ge\BshortThree$, and a lower bound for the amounts by which tour edges exceed the sums of $y$ at their ends gives $\beta\ge\BshortFour$.
 Two terms whose proof counts whole tour edges, and so does not extend to the relaxation, give $\beta\ge\Bshort$: one at every point and one for every set of four points in which each point has the other three as its three nearest points.
-The upper bound uses parts of the construction of that formalized proof.
+The upper bound uses parts of the construction of O'Keefe's version of 23 November 2026.
 Its rule builds one path through the points of each horizontal strip and may join a point near a side of the strip to a point of the neighboring strip by an edge traversed twice, as Gaudio and Guan do.
 A certificate, which is a table with one inequality for each of the $\UBstates$ states of this rule, bounds the expected length per point.
 Floating-point computations with directed rounding (each rounding moves the result to the side that keeps the inequality valid), or with explicit error bounds, give one-sided bounds for the integrals and verify the certificate, under stated assumptions about the hardware and software.
 \end{abstract}
 
+\paragraph{Status of this document.}
+This preprint has not been peer reviewed.
+The authors developed the proofs over several iterations, directing frontier AI models and checking their output.
+The authors have checked the proofs and the computations to the extent described in Section~\ref{sec:status} and in the supplement \cite{Supp}; a formal check in the proof assistant Lean~4 is in progress and not yet complete.
+A shorter version that explains the ideas behind the results, and the Lean proof, will be added to the repository \url{https://github.com/ozgunbaris/bhh-tsp-bounds}.
+The results are posted now so that others can use and check them.
+
 %======================================================================
 \section{Introduction and result}\label{sec:intro}
-
-This paper proves that the Beardwood-Halton-Hammersley constant $\beta$ satisfies $\Bshort\le\beta\le\UBshort$.
 
 Let $x_1, x_2, \dots$ be independent uniform random points in the unit square $[0,1]^2$.
 Let $L_n$ be the length of the shortest closed tour through $x_1,\dots,x_n$.
@@ -107,16 +112,21 @@ $0.6421$ & Dong, Cao \cite{DC}, October 2026 & preprint \\
 $0.6496$ & Tomar \cite{To}, October 2026 & self-archived preprint \\
 $0.6508$ & Tomar \cite{To}, October 2026 & same preprint, under a stated assumption \\
 $0.6509$ & O'Keefe \cite{OK}, 23 November 2026 & repository with a Lean 4 proof \\
+$0.643016$ & W. Kirschenman \cite{Wk2}, 27 November 2026 & computer certificate posted with a pull request \\
+$0.665$ & O'Keefe \cite{OK2}, 29 November 2026 & repository with a Lean 4 proof \\
 $\Bshort$ & this paper (Theorem~\ref{thm:main}) & verified computation, Section~\ref{sec:status} \\
 \midrule
 Upper bound & Source & Status \\
 \midrule
 $0.92117$ & Beardwood, Halton, Hammersley \cite{BHH}, 1959, in the value corrected by Steinerberger \cite{St} & refereed \\
+$0.92117-\tfrac{9}{16}\cdot10^{-6}$ & Steinerberger \cite{St}, 2015 & refereed \\
 $0.9038$ & Carlsson, Yu \cite{CY}, online September 2025 & refereed \\
 $0.90367$ & Gaudio, Guan \cite{GG}, online July 2026 & refereed \\
 $0.8810$ & Dong, Cao \cite{DC}, October 2026 & preprint \\
+$0.8618$ & O'Keefe \cite{OK0}, October 2026 & preprint with programs; integer computation also evaluated in Lean 4 \\
 $\OKval$ & O'Keefe \cite{OK}, 23 November 2026 & repository with a Lean 4 proof \\
-$\PRval$ & GitHub user willk30 \cite{Wk}, 27 November 2026 & computer certificate posted with a pull request, not reviewed \\
+$\PRval$ & W. Kirschenman \cite{Wk}, 27 November 2026 & computer certificate posted with a pull request \\
+$0.844357$ & O'Keefe \cite{OK2}, 29 November 2026 & repository with a Lean 4 proof \\
 $\UBshort$ & this paper (Theorem~\ref{ub:thm:upper}) & verified computation, Section~\ref{sec:status} \\
 \bottomrule
 \end{tabular}
@@ -353,11 +363,16 @@ As in the geometric duality of J\"unger and Pulleyblank \cite{JP}, these triangl
 The potentials of \cite{OK} are a step function of the distance to the second nearest point, and its triangles are closed triples with no outside point within a distance $R$ of any vertex, with a term that increases in steps with the largest such $R$ in a list of radii larger than the longest side, fixed for each box of triangle sizes and shapes.
 In this paper the potentials are affine in the distance to the third nearest point, and the triangle terms belong to closed triples (Definition~\ref{def:main}) and to the triples of $T_2$ and $T_3$ (Definition~\ref{def:open2}), which give $\beta\ge\BshortThree$ (Theorem~\ref{thm:B3}).
 Earlier articles \cite{St,GJ} treat an isolated triangle by a direct argument without duality.
+A later version of O'Keefe's proof \cite{OK2}, posted on 29 November 2026 after the first draft of this paper and obtained independently of it, states $\beta\ge0.665$.
+It uses, as this paper does, potentials from the distance to the third nearest point and the excesses of pairs, together with lower bounds for triangles that a tour cannot contain completely; its pull request describes these triangles as disjoint triples.
+The base $\BvalOne$ of Proposition~\ref{prop:first} is below $0.665$; the terms $T_2$, $T_3$, $\tfrac12\E^o[A(o)]$, $\overline M$ and $W$ of Section~\ref{sec:ext} add $0.0092819852$, the degree term $\overline M$ takes the bound to $0.66538>0.665$, and the group term $W$ takes it above $\Bshort$ (Theorem~\ref{thm:main}).
 
 \paragraph{Earlier upper bounds.}
 The strip construction of \cite{BHH} visits the points of each strip in the order of the first coordinate; Carlsson and Yu \cite{CY} visit each block of five consecutive points along the shortest path from its leftmost to its rightmost point, and Gaudio and Guan \cite{GG} may join the highest point between the two ends of such a block to a point of the neighboring strip by an edge traversed twice.
 O'Keefe \cite{OK} adds to the classes of \cite{DC} a finite set of states of the unfinished path, for paths that join only points at most four places apart in the order of the first coordinate, and a certificate table computed by repeated sweeps of a dynamic programme.
 Parts of this certificate enter Section~\ref{ub:sec:upper}, which adds rules with spurs and compares the two constructions in Section~\ref{ub:sec:result}.
+Kirschenman \cite{Wk} bounds the cost of a path in a strip of height $11/5$ by a Markov decision process on a sliding window of points, with $31{,}305{,}300$ states.
+The version \cite{OK2} of 29 November 2026 joins paths through parallel strips and bounds the expected length in one strip by sums over groups of six and seven consecutive points, which gives $\beta\le0.844356219167$; the bound $\UBshort$ of Theorem~\ref{ub:thm:upper} is smaller by more than $0.0087$.
 
 \paragraph{Organization.}
 Sections~\ref{sec:defs} to~\ref{sec:computation} prove $\beta\ge\BshortOne$ (Proposition~\ref{prop:first}), Section~\ref{sec:ext} proves Theorem~\ref{thm:main}, Section~\ref{ub:sec:upper} proves Theorem~\ref{ub:thm:upper}, Section~\ref{sec:status} lists the assumptions on hardware and software, and Appendix~\ref{app:enclosures} gives the areas of intersections and unions of disks and the enclosures (intervals that contain the exact values) of the elementary functions that the computations use.
@@ -1072,6 +1087,8 @@ $\beta\ge 0.9325-\tfrac12\cdot\Jval+\Tthree>\BvalOne$.
 \begin{proposition}\label{prop:d2}
 The potentials $y(x)=\kappa\,d_2(x)+c/2$ without triangle terms give $\beta\ge 0.6442$, by a computation that involves only a two-dimensional integral.
 \end{proposition}
+
+Kirschenman \cite{Wk2} uses potentials proportional to $d_2$ in the same pair inequality and obtains $\beta\ge0.643016$.
 
 \begin{proof}
 Replace $d_3$ by $d_2$ in Definition~\ref{def:main} and take $\cS_t$ empty in the proof of Theorem~\ref{thm:bound}.
@@ -2248,7 +2265,7 @@ Then
 \begin{equation}\label{eq:Mformula}
 \overline M\;=\;\frac{\pi\kappa}{2}\int_0^\infty\!\dd\eta\int_{B(o,1)}\!\int_{B(o,1)}\dd\xi_1\,\dd\xi_2\int_0^\infty 2D^6\,p(D,\eta,\xi_1,\xi_2)\,\dd D ,
 \end{equation}
-where $\xi_3=(1,0)$ and $p$ is the probability of the event $\{2M(o)>2\kappa D\eta\}\cap A_D$ for the points $x_j=D\xi_j$.
+where $\xi_3=(1,0)$ and $p$ is the probability of the event $A_D\cap\bigcap_{j}\{\sigma_jD<d_3(x_j)\le\bar\sigma_jD\}$ for the points $x_j=D\xi_j$.
 If $\bar\sigma_j\le\max\{\sigma_j,0\}$ for some $j$, then $p=0$; this holds for all $\eta\ge\tfrac12$.
 Otherwise
 \begin{equation}\label{eq:pformula}
@@ -2264,16 +2281,16 @@ Hence, with $x_3=D(1,0)$,
 \[
 \overline M\;=\;\pi\int_0^\infty D^5\int_{B(o,1)}\!\int_{B(o,1)}\E\bigl[M(o)\,\ind_{A_D}\bigr]\,\dd\xi_1\,\dd\xi_2\,\dd D .
 \]
-Write $\E[M(o)\ind_{A_D}]=\tfrac12\int_0^\infty\PP(2M(o)>s,\ A_D)\,\dd s$ and substitute $s=2\kappa D\eta$; this gives \eqref{eq:Mformula}.
+Write $\E[M(o)\ind_{A_D}]=\tfrac12\int_0^\infty\PP(2M(o)>s,\ A_D)\,\dd s$.
+By Lemma~\ref{lem:Mlevels}, for $s=2\kappa D\eta$ the event of $p$ contains $\{2M(o)>s\}\cap A_D$ and is contained in $\{2M(o)\ge s\}\cap A_D$.
+The probabilities of these two events differ only for the at most countably many $s$ at which $\PP(2M(o)=s,\ A_D)>0$, so replacing $\PP(2M(o)>s,\ A_D)$ by $p$ and substituting $s=2\kappa D\eta$ gives \eqref{eq:Mformula}.
 
-By Lemma~\ref{lem:Mlevels}(a) the event of $p$ is $A_D\cap\bigcap_j\{\sigma_jD<d_3(x_j)<\bar\sigma_jD\}$.
-It is empty when $\bar\sigma_j\le\sigma_j$ or $\bar\sigma_j\le 0$ for some $j$.
+The event of $p$ is empty when $\bar\sigma_j\le\sigma_j$ or $\bar\sigma_j\le 0$ for some $j$.
 The triangle inequality gives $\theta_j\le\rho_j$, so $\bar\sigma_j-\sigma_j\le 2-4\eta+c/(\kappa D)\le 2-4\eta$, which is at most $0$ for $\eta\ge\tfrac12$.
-Otherwise $\{d_3(x_j)\ge\bar\sigma_jD\}\subset\{d_3(x_j)>\sigma_jD\}$, and inclusion and exclusion over the three upper conditions give
+Otherwise $\{d_3(x_j)>\bar\sigma_jD\}\subset\{d_3(x_j)>\sigma_jD\}$, and inclusion and exclusion over the three upper conditions give
 \[
-p\;=\;\sum_\epsilon(-1)^{|\epsilon|}\,\PP\Bigl(A_D\cap\bigcap_{j:\,\epsilon_j=0}\{d_3(x_j)>\sigma_jD\}\cap\bigcap_{j:\,\epsilon_j=1}\{d_3(x_j)\ge\bar\sigma_jD\}\Bigr).
+p\;=\;\sum_\epsilon(-1)^{|\epsilon|}\,\PP\Bigl(A_D\cap\bigcap_{j:\,\epsilon_j=0}\{d_3(x_j)>\sigma_jD\}\cap\bigcap_{j:\,\epsilon_j=1}\{d_3(x_j)>\bar\sigma_jD\}\Bigr).
 \]
-Almost surely no point of $\cP$ lies at distance exactly $\bar\sigma_jD$ from $x_j$, so $\ge$ may be replaced by $>$.
 By Lemma~\ref{lem:counts} the event of the term $\epsilon$ says that $\cP$ has no point in $B(o,D)$ and at most $k^\epsilon_j$ points in $DA^\epsilon_j$ for $j=1,2,3$; for $r^\epsilon_j\le 0$ the condition on $x_j$ always holds.
 The sets $DA^\epsilon_j$ lie outside $B(o,D)$, so the numbers of points in $B(o,D)$ and in these sets are independent.
 Lemma~\ref{lem:threedisks} for the sets $DA^\epsilon_j$, for which the areas $\alpha_{\mathcal I}$ of that lemma are $D^2\alpha^\epsilon_{\mathcal I}$, gives the probability $e^{-\pi D^2}e^{-D^2(U_\epsilon-\pi)}\sum_m\prod_{\mathcal I}(D^2\alpha^\epsilon_{\mathcal I})^{m_{\mathcal I}}/m_{\mathcal I}!$ for the term $\epsilon$.
@@ -2969,11 +2986,9 @@ Hence $B_5(\kappa,c)\ge B_4(\kappa,c)\ge B_3(\kappa,c)\ge B_2(\kappa,c)$.
 
 \subsection{Verified numbers}\label{sec:numbers}
 
-Theorem~\ref{thm:main} follows from Theorem~\ref{thm:B5} at the doubles nearest to $\kfin$ and $\cfin$ and from the verified values of Tables~\ref{tab:results} and~\ref{tab:ext}, whose grids and runs Section~\ref{sec:computation} and the computation paragraphs at the ends of Sections~\ref{sec:T2} to~\ref{sec:groups4} describe.
-
 \begin{proof}[Proof of Theorem~\ref{thm:main}]
-Theorem~\ref{thm:B5}, applied to the two doubles, gives $\beta\ge\tfrac{15}{8}\kappa+c-\tfrac12J+T+T_2+T_3+\tfrac12\E^o[A(o)]+\overline M+W$.
-By the bounds of Tables~\ref{tab:results} and~\ref{tab:ext}, $\beta\ge 0.9325-\tfrac12\cdot\Jval+\Tthree+\Ttwo+\Tj+\Aval+\Mval+\Wval$.
+Theorem~\ref{thm:B5}, applied to the doubles nearest to $\kfin$ and $\cfin$, gives $\beta\ge\tfrac{15}{8}\kappa+c-\tfrac12J+T+T_2+T_3+\tfrac12\E^o[A(o)]+\overline M+W$.
+By the bounds of Tables~\ref{tab:results} and~\ref{tab:ext}, whose grids and runs Section~\ref{sec:computation} and the computation paragraphs at the ends of Sections~\ref{sec:T2} to~\ref{sec:groups4} describe, $\beta\ge 0.9325-\tfrac12\cdot\Jval+\Tthree+\Ttwo+\Tj+\Aval+\Mval+\Wval$.
 The right side equals $0.66562728355$, so $\beta\ge\BvalFive>\Bshort$.
 Its first four terms sum to $0.66225970505$, its first five terms to $0.66371402005$ and its first six terms to $0.66424759685$, which give $B_2(\kappa,c)\ge\BvalTwo$, $B_3(\kappa,c)\ge\Bval$ and $B_4(\kappa,c)\ge\BvalFour$.
 \end{proof}
@@ -3086,7 +3101,9 @@ Supplement, Section~S4.2 gives the run data of every row.}\label{ub:tab:values}
 \end{table}
 
 \paragraph{Relation to the certificate of \cite{OK}.}
-The verified value $\UBval$ of this paper is smaller than the value of \cite{OK} by $0.0193$.
+The verified value $\UBval$ of this paper is smaller than the value of \cite{OK} by $0.0193$, and smaller than the value $0.844356219167$ of the later version \cite{OK2}, which uses a different strip construction (Section~\ref{sec:intro}), by more than $0.0087$.
+Kirschenman \cite{Wk} also certifies a strip path, by potentials on the states of a sliding window of points that satisfy a Bellman inequality, with edge expectations bounded through the Edmundson--Madansky inequality.
+The comparison below concerns the version \cite{OK} of 23 November 2026.
 For the window $w=4$ and rules without spurs, the construction of \cite{OK} and that of this section build one path through the points of a strip, in which every edge joins two points whose ranks in the order of the first coordinate differ by at most four.
 Both describe the unfinished path by labels of the four most recent points: closed, end of the main path, isolated, or end of a separate piece with the position of its other end.
 They take from \cite{DC} the classes of equal probability for the gaps between consecutive points, the classes of equal width for the heights and the bound of the conditional expected length of an edge given the classes by Jensen's inequality for the square root, which both constructions apply to second moments on sub-cells of the classes.
@@ -4190,6 +4207,9 @@ Then $\Delta_x$ has an error below $10^{-13}$, $\Delta_x^2$ an error below $4\cd
 Since $|\sqrt a-\sqrt b|\le\sqrt{|a-b|}$ for $a,b\ge0$ and the square root is rounded once, the computed half-height differs from the exact one by less than $\sqrt{5\cdot10^{-12}}+1.5\cdot10^{-14}<2.3\cdot 10^{-6}$.
 A disk that meets a strip but fails the rounded test $\Delta_x<R$ meets that strip only within $10^{-13}$ of its side nearer to the centre.
 This part lies in the neighboring strip on that side, which overlaps the strip by $2\cdot10^{-12}$, and there the disk passes the test and its rectangle covers the part.
+The computed lengths of the unions of intervals have errors below $10^{-13}$, which the added $10^{-12}$ covers.
+The total is a sum of $1000$ nonnegative products of a padded length and the computed width of a strip, and each subtraction, product and addition in it is rounded once with relative error at most $2^{-53}$.
+The computed total is therefore at least $(1-1003\cdot2^{-53})>1-1.2\cdot10^{-13}$ times the exact sum of these products, and the final factor $1+10^{-12}$, itself rounded with relative error at most $2^{-53}$, more than compensates this factor.
 
 \paragraph{Exponential function.}
 For $x\ge 0$ the code halves $x$ until $y=x/2^m\le 1/8$.
@@ -4289,7 +4309,7 @@ The authors bear full responsibility for its intellectual content.
 
 \bibitem{JP} M. J\"unger, W. Pulleyblank, Geometric duality and combinatorial optimization, in \emph{Jahrbuch \"Uberblicke Mathematik 1993}, Vieweg, 1993, 1--24.
 
-\bibitem{Supp} \"O. B. K{\i}r, B. \c{C}etin, Computational record for ``Bounds $\Bshort\le\beta\le\UBshort$ for the Euclidean traveling salesman constant'', supplement to this paper, 28 November 2026, \SuppArchive.
+\bibitem{Supp} \"O. B. K{\i}r, B. \c{C}etin, Computational record for ``Bounds $\Bshort\le\beta\le\UBshort$ for the Euclidean traveling salesman constant'', supplement to this paper, draft of 28 November 2026, revised 30 November 2026, \SuppArchive.
 
 \bibitem{Numba} S. K. Lam, A. Pitrou, S. Seibert, Numba: a LLVM-based Python JIT compiler, in \emph{Proc. Second Workshop on the LLVM Compiler Infrastructure in HPC}, 2015.
 
@@ -4297,13 +4317,19 @@ The authors bear full responsibility for its intellectual content.
 
 \bibitem{OK} D. O'Keefe, BHHBounds: end-to-end formalized two-sided bounds for the planar Euclidean TSP constant, Lean~4 software, version 2.0.0 (commit 2a42a4b) and commit 68893eb2b4b0, the head of the branch main on 23 November 2026; a rewrite on 24 November 2026 removed this commit from main, and GitHub still serves it by its hash, \url{https://github.com/devinokeefe/travelling-salesman-constant-bounds/tree/v2.0.0}.
 
+\bibitem{OK0} D. O'Keefe, An upper bound for the Euclidean travelling salesman constant, preprint with programs and data, October 2026, commit f5d1842 of \url{https://github.com/devinokeefe/travelling-salesman-constant-bounds}.
+
+\bibitem{OK2} D. O'Keefe, Certified bounds on the planar Euclidean travelling salesman constant, Lean~4 proof archive, release \texttt{bhh-2026-11-23} (created 29 November 2026, commit cb64bda), theorem \texttt{BHHResearch.actual\_bounds}, \url{https://github.com/devinokeefe/travelling-salesman-constant-bounds/releases/tag/bhh-2026-11-23}; pull request 472 of \url{https://github.com/teorth/optimizationproblems}, 29 November 2026.
+
 \bibitem{PM} A. G. Percus, O. C. Martin, Finite size and dimensional dependence in the Euclidean traveling salesman problem, \emph{Phys. Rev. Lett.} 76 (1996), 1188--1191.
 
 \bibitem{St} S. Steinerberger, New bounds for the traveling salesman constant, \emph{Adv. Appl. Probab.} 47 (2015), 27--36.
 
 \bibitem{To} T. S. Tomar, Lower bounds for the Beardwood-Halton-Hammersley constant, preprint, Zenodo, version 9, 27 October 2026, doi:10.5281/zenodo.23716094.
 
-\bibitem{Wk} willk30 (GitHub user), computer certificate for $\beta\le\PRval$, folder \texttt{c12a-upper} of \url{https://github.com/willk30/optimization-certificates}, posted with pull request 434 of \url{https://github.com/teorth/optimizationproblems}, 27 November 2026.
+\bibitem{Wk} W. Kirschenman (GitHub user willk30), A rigorous upper bound for the Beardwood-Halton-Hammersley Euclidean TSP constant via sliding-window Poisson MDP, computer certificate, folder \texttt{c12a-upper} of \url{https://github.com/willk30/optimization-certificates}, posted with pull request 434 of \url{https://github.com/teorth/optimizationproblems}, 27 November 2026.
+
+\bibitem{Wk2} W. Kirschenman (GitHub user willk30), A lower bound $\beta_2\ge0.643016$ for the Beardwood-Halton-Hammersley constant, computer certificate, folder \texttt{c12a-lower} of \url{https://github.com/willk30/optimization-certificates}, posted with pull request 432 of \url{https://github.com/teorth/optimizationproblems}, 27 November 2026.
 
 \end{thebibliography}
 

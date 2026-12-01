@@ -53,11 +53,15 @@
 
 \title{Computational record for ``Bounds $\Bshort\le\beta\le\UBshort$ for the\\ Euclidean traveling salesman constant''}
 \author{\"Ozg\"un Bar{\i}\c{s} K{\i}r\thanks{Department of Industrial Engineering and Management Sciences, Northwestern University.}
-\and Bora \c{C}etin\thanks{The Wharton School, University of Pennsylvania.}}
-\date{28 November 2026\\[2pt] Code archive: \SuppArchive}
+\and Bora \c{C}etin\thanks{Operations, Information and Decisions Department, The Wharton School, University of Pennsylvania.}}
+\date{Draft of 28 November 2026, revised 30 November 2026\\[2pt] Code archive: \SuppArchive}
 
 \begin{document}
 \maketitle
+
+\paragraph{Status of this document.}
+Like the paper~\cite{Paper}, this supplement has not been peer reviewed, and a formal check of the bounds in the proof assistant Lean~4 is in progress and not yet complete.
+The revision of 30 November 2026 updates the dates and the references to later work; the programs, logs and values it records are those of the tag \code{v1.0}.
 
 \setcounter{section}{-1}
 
@@ -972,7 +976,7 @@ For the grids $3\times8$ and $4\times6$ with $w=4$ and $3\times4$ and $2\times8$
 
 Section~9.1 of the paper compares the certificate of Theorem~9.1(b) with the certificate behind the bound $\beta\le\OKval$ of \cite{OK}, a formalization in the proof assistant Lean~4, and no bound of the paper depends on this comparison.
 Its facts about \cite{OK} come from a reading of the Lean files and the README of the repository and from a reimplementation of its dynamic programme in ordinary floating-point arithmetic.
-The certificate of \cite{Wk} for $\beta\le\PRval$, posted on 27 November 2026, is not part of this comparison.
+The certificate of Kirschenman \cite{Wk} for $\beta\le\PRval$, posted on 27 November 2026, and the later version \cite{OK2} of O'Keefe's proof, posted on 29 November 2026 with $\beta\le0.844356219167$ from a different strip construction, are not part of this comparison.
 
 \paragraph{Reading of the repository.}
 The statements about the certificate behind the value $\OKval$ of \cite{OK} in the paper and in this supplement come from the files of the repository that the log \code{explore/\allowbreak ub\_sources\_check/\allowbreak source\_checks\_log.txt} records as read on 23 November 2026 from the branch main at commit \code{68893eb2b4b0}, whose parent is version 2.0.0 (commit \code{2a42a4b}).
@@ -1257,13 +1261,15 @@ The authors bear full responsibility for its intellectual content.
 
 \begin{thebibliography}{99}
 
-\bibitem{Paper} \"O. B. K{\i}r, B. \c{C}etin, Bounds $\Bshort\le\beta\le\UBshort$ for the Euclidean traveling salesman constant, 28 November 2026.
+\bibitem{Paper} \"O. B. K{\i}r, B. \c{C}etin, Bounds $\Bshort\le\beta\le\UBshort$ for the Euclidean traveling salesman constant, draft of 28 November 2026, revised 30 November 2026.
 
 \bibitem{Numba} S. K. Lam, A. Pitrou, S. Seibert, Numba: a LLVM-based Python JIT compiler, in \emph{Proc. Second Workshop on the LLVM Compiler Infrastructure in HPC}, 2015.
 
 \bibitem{OK} D. O'Keefe, BHHBounds: end-to-end formalized two-sided bounds for the planar Euclidean TSP constant, Lean~4 software, version 2.0.0 (commit 2a42a4b) and commit 68893eb2b4b0, the head of the branch main on 23 November 2026; a rewrite on 24 November 2026 removed this commit from main, and GitHub still serves it by its hash, \url{https://github.com/devinokeefe/travelling-salesman-constant-bounds/tree/v2.0.0}.
 
-\bibitem{Wk} willk30 (GitHub user), computer certificate for $\beta\le\PRval$, folder \texttt{c12a-upper} of \url{https://github.com/willk30/optimization-certificates}, posted with pull request 434 of \url{https://github.com/teorth/optimizationproblems}, 27 November 2026.
+\bibitem{OK2} D. O'Keefe, Certified bounds on the planar Euclidean travelling salesman constant, Lean~4 proof archive, release \texttt{bhh-2026-11-23} (created 29 November 2026, commit cb64bda), \url{https://github.com/devinokeefe/travelling-salesman-constant-bounds/releases/tag/bhh-2026-11-23}; pull request 472 of \url{https://github.com/teorth/optimizationproblems}, 29 November 2026.
+
+\bibitem{Wk} W. Kirschenman (GitHub user willk30), computer certificate for $\beta\le\PRval$, folder \texttt{c12a-upper} of \url{https://github.com/willk30/optimization-certificates}, posted with pull request 434 of \url{https://github.com/teorth/optimizationproblems}, 27 November 2026.
 
 \end{thebibliography}
 
