@@ -1,4 +1,4 @@
-# Bounds 0.6656 <= beta <= 0.8356 for the Euclidean TSP constant: programs and record
+# Bounds 0.6656 <= beta <= 0.8356 for the Euclidean TSP constant: Lean 4 proof, programs and record
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24704779.svg)](https://doi.org/10.5281/zenodo.24704779)
 
@@ -6,10 +6,29 @@ Authors: Özgün Barış Kır ([@ozgunbaris](https://github.com/ozgunbaris)) and
 
 To cite this work, use the Zenodo DOI 10.5281/zenodo.24704779 (all versions) or the box "Cite this repository" of GitHub.
 
+**Both bounds are proved in Lean 4 (10 December 2026).** The folder `lean` holds a Lean 4.36.0 / Mathlib v4.36.0
+proof of
+
+```
+TSPMain.bhh_lower_bound (β : ℝ) (hβ : BHHBounds.IsBHHConstant β) : 6656 / 10 ^ 4 ≤ β
+TSPMain.bhh_upper_bound (β : ℝ) (hβ : BHHBounds.IsBHHConstant β) : β ≤ 8356 / 10 ^ 4
+```
+
+where `IsBHHConstant`, `expectedTourLength` and `tourLength` are copied from `BHHBounds/Defs.lean` of D. O'Keefe's
+repository https://github.com/devinokeefe/travelling-salesman-constant-bounds (commit `a05881d`); the copy differs
+only in its header comment and two style-lint options. `#print axioms` gives
+`propext`, `Classical.choice`, `Quot.sound` and the `native_decide` axioms of the certificate shards (2,474 for the
+lower bound, one for the upper bound); these finite calculations run as compiled code, so they rest on the Lean
+compiler and runtime and are not kernel-checked, as in O'Keefe's formalized bounds. Every other step uses only the
+three standard axioms. Both proofs were built and audited on a Linux cluster (upper bound on 5 December, lower bound
+on 10 December 2026); the audit files fix the statements and the exact axiom lists. Build commands, costs and the
+details of the check are in `lean/README.md`. The paper and the supplement in `paper` are the texts of 30 November
+2026 and still describe the Lean check as in progress; they will be revised.
+
 **Status (30 November 2026).** This preprint has not been peer reviewed or fully reviewed by the authors. We
 developed the proofs over many iterations, directing frontier AI models and checking their output at every step. We
 have checked the proofs and the computations to the extent described in Section 10 of the paper and in the
-supplement; a formal check in the proof assistant Lean 4 is in progress and not yet complete. Note that we are still
+supplement; since 10 December 2026 both bounds are also proved in Lean 4 (see above). Note that we are still
 in the process of verifying the proofs line by line, but we reckon this will take some time. We do not expect
 community members to prove or disprove our statements. However, we believe that some of our interventions, based on
 O'Keefe (2026), would provide insights for further developments. The text is repetitive in some sections, but it
@@ -65,7 +84,7 @@ Three examples: the second programs reach `cert` as `../../../cert`; `cert/resul
 `explore/Ao_term/impl/logs/run_h16_k16_w256_sched_r2.log` with its SHA-256, which `cert/final_bound_gaps.py`
 checks; the archives of the second-program jobs name their members `../explore/independent_checks/...` relative to
 `cert`.
-Every file outside `tools` and the four top-level files is a byte-for-byte copy of the project file at the same
+Every file outside `tools`, `lean` and the four top-level files is a byte-for-byte copy of the project file at the same
 path, except the 17 files of section "Local paths", so the SHA-256 hashes that logs, job files and the two texts
 cite hold here.
 
@@ -100,6 +119,7 @@ cite hold here.
 | `paper/round_ub` | `make_table_ub.py`, which prints the table of g from the logs |
 | `paper/review_fix/code` | reruns on 24 November 2026 of `test_u3_areas.py` and `test_u3_cell.py` of `explore/j2_impl` with the final routine file of `cert` (Section S3.6 of the supplement): the copies in `t2_tests`, the script `t2_run_tests.sh` and its logs `t2_test_u3_*.log`; `t2_archive_check.out` compares the archive of `cert/cluster/bhh_t3_c08.nomad` with `cert` |
 | `tools` | `check_archives.py`, which checks the program archives of the 29 job files |
+| `lean` | the Lean 4 proof of both bounds (`TSPMain.bhh_lower_bound`, `TSPMain.bhh_upper_bound`), with its own `README.md`, the shard theorems of the certificate checks and the two audit files |
 
 The folder names `explore`, `review_*` and `*_rev_*` come from the project; the paper and the supplement cite these
 folders by these names.

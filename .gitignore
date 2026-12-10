@@ -40,3 +40,6 @@ numba_cache/
 /paper/*.synctex.gz
 
 .DS_Store
+
+# Build output of the Lean project (lake build, lake exe cache get).
+/lean/.lake/

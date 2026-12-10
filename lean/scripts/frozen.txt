@@ -1,0 +1,562 @@
+# Frozen declarations of BLUEPRINT.md Section 5, read by scripts/gen_guard.py.
+# `target PATH`: starts the section of the guard file PATH (TSPMainSmall/Guard.lean or
+#            TSPMain/Guard.lean); the lines before the first `target` line form the section of
+#            TSPConstant/Interface/Guard.lean, which must not import TSPMain or TSPMainSmall.
+# `import M`: a module that the guard file of the section imports.
+# `print N`: #guard_msgs on `#print N` (definitions and structures: the body is frozen).
+# `check N`: #guard_msgs on `#check N` (theorems, instances, and definitions whose body belongs to
+#            the owning package: only the type is frozen).
+# `example ...` or `noncomputable example ...`: copied verbatim (instance resolution tests of
+#            BLUEPRINT.md Section 7.2).
+# Lines starting with `#` are comments.
+
+import TSPConstant.Limit.Bounds
+import TSPConstant.Limit.PairFacts
+import TSPConstant.Limit.GroupFacts
+import TSPConstant.Prob.Torus
+import TSPConstant.OKeefe.Geometry.Bridge
+import TSPConstant.Prob.Sample
+import TSPConstant.Prob.SampleExt
+import TSPConstant.Prob.Marked
+import TSPConstant.Prob.Counts
+import TSPConstant.Prob.Tail
+import TSPConstant.Prob.Plane.Polar
+import TSPConstant.Terms.First
+import TSPConstant.Terms.Pair
+import TSPConstant.Terms.Closed
+import TSPConstant.Terms.Family
+import TSPConstant.Terms.Gap
+import TSPConstant.Terms.Degree
+import TSPConstant.Terms.Group
+import TSPConstant.Lower.Assembly
+import TSPConstant.Num.FixSound
+import TSPConstant.Geom.MCell
+import TSPConstant.Cert.JSound
+import TSPConstant.Cert.TSound
+import TSPConstant.Cert.T2Sound
+import TSPConstant.Cert.T3Sound
+import TSPConstant.Cert.GapSound
+import TSPConstant.Cert.MbarSound
+import TSPConstant.Cert.WSound
+import TSPConstant.Cert.Lower
+import TSPConstant.Upper.Statements
+import TSPConstant.Upper.EdgeBound
+import TSPConstant.Upper.Coupling
+import TSPConstant.Upper.Spur.Forest
+import TSPConstant.Upper.CertSound
+import TSPConstant.Upper.CertSound.NoSpur
+import TSPConstant.Upper.Final
+import TSPConstant.Upper.Spur.TablesSound
+import TSPConstant.Cert.JFastSound
+import TSPConstant.Cert.TFastSound
+import TSPConstant.Num.FloatModel.Lower
+import TSPConstant.Cert.GapFastSound
+import TSPConstant.Cert.GapFastSound.Float
+import TSPConstant.Cert.MbarSound.Fast
+import TSPConstant.Cert.WFastSound
+import TSPCheck
+
+# --- Section 5.1: sample sums (Limit/Sample) and the torus model (Prob/Torus, WP-P1)
+print TSPConstant.pot
+print TSPConstant.wPair
+print TSPConstant.famSum
+print TSPConstant.closedSum
+print TSPConstant.groupSum
+print TSPConstant.degSum
+print TSPConstant.gapSum
+print TSPConstant.Tor
+print TSPConstant.torDist
+print TSPConstant.toTor
+print TSPConstant.torPi
+print TSPConstant.torTourLength
+print TSPConstant.iota
+print TSPConstant.torImage
+print TSPConstant.cubeQ
+print TSPConstant.Dn
+print TSPConstant.perPoint
+check TSPConstant.pathwise_M1
+check TSPConstant.pathwise_M2
+check TSPConstant.pathwise_M3
+check TSPConstant.pathwise_B5
+
+# --- Section 5.2: generic tools
+check TSPConstant.integral_torTourLength_le
+check TSPConstant.torDist_triangle
+check TSPConstant.volume_torImage
+check TSPConstant.torDist_iota_eq
+check TSPConstant.instProbUnitAddCircle
+check TSPConstant.instProbTorPi
+# declared by WP-P1, not by WP0 (REVIEW_1.md finding 5, INTERFACE_PROBLEMS.md)
+check TSPConstant.instIsAddLeftInvariantTor
+check TSPConstant.nearest_eq_of_strict
+check TSPConstant.closed_of_strict
+check TSPConstant.posPart_add_eq
+check TSPConstant.levels_le_half_sampleA
+print TSPConstant.countIn
+print TSPConstant.countVec
+print TSPConstant.poiVec
+check TSPConstant.torPi_countVec_eq
+check TSPConstant.tendsto_torPi_countVec
+print TSPConstant.marked
+print TSPConstant.Tuple
+print TSPConstant.stdTuple
+check TSPConstant.le_liminf_tuples
+check TSPConstant.tendsto_tuples_of_dominated
+check TSPConstant.limsup_tuples_le_of_dominated
+check TSPConstant.binom_le_two_le
+print TSPConstant.rot
+check TSPConstant.lintegral_rotScale
+
+# --- Section 5.3: interface objects (Limit/Pair)
+print TSPConstant.cdisk
+print TSPConstant.annulus
+print TSPConstant.area
+print TSPConstant.lens
+print TSPConstant.pw
+print TSPConstant.poiCdf
+print TSPConstant.aJ
+print TSPConstant.GJ
+print TSPConstant.Theta
+print TSPConstant.Ew
+print TSPConstant.J_def
+print TSPConstant.Ip
+check TSPConstant.cdisk_eq_disk
+check TSPConstant.Ew_le_tail
+check TSPConstant.integrableOn_Ew
+
+# --- Section 5.3: triangles (Limit/Triangle)
+print TSPConstant.shapeD
+print TSPConstant.triV
+print TSPConstant.side
+print TSPConstant.longSide
+print TSPConstant.unionArea
+print TSPConstant.TStrip
+print TSPConstant.TStrip.radii
+print TSPConstant.TData
+print TSPConstant.TData.tauBar
+print TSPConstant.TData.value
+print TSPConstant.TData.Admissible
+print TSPConstant.sqr
+print TSPConstant.TCell
+print TSPConstant.TCell.region
+print TSPConstant.TCells
+print TSPConstant.TCells.value
+print TSPConstant.nearV
+print TSPConstant.farV
+print TSPConstant.U2
+print TSPConstant.Lam2
+print TSPConstant.T2Strip
+print TSPConstant.T2Data
+print TSPConstant.T2Data.value
+print TSPConstant.T2Data.Admissible
+print TSPConstant.T2Cell
+print TSPConstant.T2Cell.region
+print TSPConstant.T2Cells
+print TSPConstant.T2Cells.value
+print TSPConstant.Lam3
+print TSPConstant.U3
+print TSPConstant.AeFun
+print TSPConstant.AfFun
+print TSPConstant.T3Strip
+print TSPConstant.T3High
+print TSPConstant.T3Low
+print TSPConstant.T3Data
+print TSPConstant.ups
+print TSPConstant.ups3
+print TSPConstant.T3Data.value
+print TSPConstant.T3Data.Admissible
+print TSPConstant.T3Cell
+print TSPConstant.T3Cell.region
+print TSPConstant.T3Cells
+print TSPConstant.T3Cells.value
+
+# --- Section 5.3: the gap term (Limit/Gap)
+print TSPConstant.GapCell
+print TSPConstant.GapCell.box
+print TSPConstant.GapCell.corner
+print TSPConstant.cornerSum
+print TSPConstant.runMax
+print TSPConstant.G0
+print TSPConstant.Gu
+print TSPConstant.NbarData
+print TSPConstant.NbarData.value
+print TSPConstant.GapEntry
+print TSPConstant.GapData
+print TSPConstant.GapData.value
+
+# --- Section 5.3: degree terms (Limit/Degree, FX:30-123) and symmetry classes (Geom/MCell)
+print TSPConstant.MDisks
+print TSPConstant.MDisks.set
+print TSPConstant.MDisks.lim
+print TSPConstant.MDisks.alpha
+print TSPConstant.MDisks.Ueps
+print TSPConstant.IpBin
+print TSPConstant.MDisks.Psi
+print TSPConstant.MDisks.Admissible
+print TSPConstant.csqr
+print TSPConstant.MCell
+print TSPConstant.MCell.region
+print TSPConstant.MCells
+print TSPConstant.MCells.value
+check TSPConstant.MCell.exists_swap
+check TSPConstant.MCell.exists_reflect
+
+# --- Section 5.3: closed groups (Limit/Group, Limit/GroupFacts)
+print TSPConstant.chi4
+print TSPConstant.U4
+print TSPConstant.shapeD4
+print TSPConstant.W_def
+print TSPConstant.Distinct6
+check TSPConstant.chi4_nonneg
+check TSPConstant.W_def_nonneg
+check TSPConstant.measurable_chi4
+check TSPConstant.integrableOn_W_size
+check TSPConstant.integrableOn_W_shape
+check TSPConstant.volume_not_distinct6
+check TSPConstant.chi4_comp_perm
+
+# --- Section 5.3: constants and the Stage 3 interface (Limit/Bounds)
+print TSPConstant.kappa0
+print TSPConstant.c0
+check TSPConstant.first_term_bound
+check TSPConstant.kappa0_pos
+check TSPConstant.kappa0_lt_one
+check TSPConstant.c0_neg
+print TSPConstant.Stage3Bounds
+print TSPConstant.Stage3BoundsM1
+
+# --- Section 5.4: per-term limits (Terms/*)
+check TSPConstant.le_liminf_first
+check TSPConstant.limsup_pair_le
+check TSPConstant.le_liminf_closedSum_fun
+check TSPConstant.le_liminf_closedSum
+check TSPConstant.le_liminf_famSum
+check TSPConstant.le_liminf_gapSum
+check TSPConstant.le_liminf_degSum
+check TSPConstant.le_liminf_groupSum
+
+# --- Section 5.5: assembly and H forms (Lower/Assembly)
+check TSPConstant.eventually_lower_M1
+check TSPConstant.eventually_lower_M2
+check TSPConstant.eventually_lower_M3
+check TSPConstant.eventually_lower_B5
+check TSPConstant.le_beta_of_bounds_M1
+check TSPConstant.le_beta_of_bounds_M2
+check TSPConstant.le_beta_of_bounds_M3
+check TSPConstant.le_beta_of_bounds
+check TSPConstant.lower_prop71
+check TSPConstant.lower_B3_of_numbers
+check TSPConstant.lower_B4_of_numbers
+check TSPConstant.lower_B5_of_numbers
+# eventual form of Theorem 1.1 (AP:1016, REVIEW_1.md finding 2)
+check TSPConstant.expectedTourLength_lower
+
+# --- Section 5.6: arithmetic (TSPCheck/Arith, Num/Model, Num/FixSound)
+print TSPCheck.DirArith
+print TSPCheck.Fix
+print TSPCheck.cdivNat
+check TSPCheck.instDirArithFix
+print TSPConstant.DirArithModel
+check TSPConstant.instDirArithModelFix
+check TSPConstant.fix_val_eq
+
+# --- Section 5.6: grids and checkers (TSPCheck/Lower): the generic checkers have frozen types and
+# placeholder bodies; the monomorphic checkers that the shards evaluate have frozen bodies
+print TSPCheck.kappa0Fix64
+print TSPCheck.c0Fix64
+print TSPCheck.JGrid
+check TSPCheck.J.rows
+print TSPCheck.J.rowsFix64
+print TSPCheck.TGrid
+check TSPCheck.T.range
+print TSPCheck.T.rangeFix64
+print TSPCheck.T2Grid
+check TSPCheck.T2.range
+print TSPCheck.T2.rangeFix64
+print TSPCheck.T3Grid
+check TSPCheck.T3.range
+print TSPCheck.T3.rangeFix64
+print TSPCheck.GapGrid
+check TSPCheck.Gap.levels
+print TSPCheck.Gap.levelsFix64
+print TSPCheck.MbarGrid
+check TSPCheck.Mbar.range
+print TSPCheck.Mbar.rangeFix64
+print TSPCheck.WGrid
+check TSPCheck.W.range
+print TSPCheck.W.rangeFix64
+
+# --- Section 5.6: soundness of the lower-bound checks (Cert/*)
+check TSPConstant.J_def_le_of_rows
+check TSPConstant.TCells_of_ranges
+check TSPConstant.T2Cells_of_ranges
+check TSPConstant.T3Cells_of_ranges
+check TSPConstant.GapData_of_levels
+check TSPConstant.MCells_of_ranges
+check TSPConstant.W_def_ge_of_ranges
+# eventual form of the M1-L shape (REVIEW_1.md finding 2)
+check TSPConstant.eventually_lower_of_checks
+check TSPConstant.lower_of_checks
+check TSPConstant.val_kappa0Fix64
+check TSPConstant.val_c0Fix64
+
+# --- Section 5.7: upper bound (Upper/Statements)
+print TSPConstant.StripGrid
+print TSPConstant.StripGrid.gapSet
+print TSPConstant.StripGrid.heightSet
+print TSPConstant.StripGrid.gapLaw
+print TSPConstant.StripGrid.heightLaw
+print TSPConstant.StripGrid.pGap
+print TSPConstant.StripGrid.pHeight
+print TSPConstant.StripGrid.gapClassLaw
+print TSPConstant.StripGrid.heightClassLaw
+print TSPConstant.StripGrid.classMean
+print TSPConstant.StripGrid.classVar
+print TSPConstant.StripGrid.hMid
+print TSPConstant.StripGrid.hClassVar
+print TSPConstant.SubGrid
+print TSPConstant.SubGrid.omega
+print TSPConstant.SubGrid.subMean
+print TSPConstant.SubGrid.subVar
+print TSPConstant.SubGrid.hSubMid
+print TSPConstant.SubGrid.hSubVar
+print TSPConstant.EdgeCost
+print TSPConstant.kappaBar
+print TSPConstant.IsEdgeBound
+print TSPConstant.Lab
+print TSPConstant.Edge
+print TSPConstant.labJoin
+print TSPConstant.liftLab
+print TSPConstant.lowerLab
+print TSPConstant.present
+print TSPConstant.shiftOut
+print TSPConstant.applyChoice
+print TSPConstant.FrontierAutomaton
+print TSPConstant.FrontierAutomaton.Sound
+print TSPConstant.instDecSound
+print TSPConstant.SpurParams
+print TSPConstant.SpurParams.dir
+print TSPConstant.SpurParams.sideDist
+print TSPConstant.Row
+print TSPConstant.SpurParams.pieceArea
+print TSPConstant.SpurParams.RJ
+print TSPConstant.SpurParams.ThetaJ
+print TSPConstant.SpurProblem
+print TSPConstant.SpurProblem.Config
+print TSPConstant.SpurProblem.State
+print TSPConstant.SpurProblem.gammaOf
+print TSPConstant.SpurProblem.etaOf
+print TSPConstant.SpurProblem.nextConfig
+print TSPConstant.SpurProblem.edgeCostAt
+print TSPConstant.SpurProblem.choiceCost
+print TSPConstant.SpurProblem.listMin
+print TSPConstant.SpurProblem.bestValue
+print TSPConstant.SpurProblem.ext
+print TSPConstant.SpurProblem.rowOf
+print TSPConstant.SpurProblem.term
+print TSPConstant.SpurProblem.certOp
+print TSPConstant.hFinal
+print TSPConstant.θFinal
+print TSPConstant.pathLen
+print TSPConstant.cycleLen
+
+# --- Section 5.7: upper-bound theorems (Upper/EdgeBound, Coupling, Spur/Forest, Final)
+check TSPConstant.kappaBar_isEdgeBound
+check TSPConstant.IsEdgeBound.mono
+check TSPConstant.expectedTourLength_div_sqrt_le_of_cert_noSpur
+check TSPConstant.expectedTourLength_div_sqrt_le_of_cert
+check TSPConstant.upper_of_table
+check TSPConstant.tourLength_le_cycleLen
+check TSPConstant.cycleLen_with_doubled_edges
+# body written by WP-U2, now frozen (REVIEW_1.md finding 3; lean_work/wp/INTEGRATION_2.md)
+print TSPConstant.finalProblem
+# definitions named by the body of finalProblem, frozen so that every number and table entry of
+# Theorem 9.1(b) is fixed (review of WP-U2, finding 1, Option 1; INTEGRATION_2.md Section 8.2)
+print TSPConstant.equalStripGrid
+print TSPConstant.equalSubGrid
+print TSPConstant.finalGrid
+print TSPConstant.finalSub
+print TSPConstant.finalParams
+print TSPConstant.WP_U2.labOfList
+print TSPConstant.WP_U2.edgeOfPair
+print TSPConstant.WP_U2.choiceOfPairs
+print TSPConstant.WP_U2.transOfTable
+print TSPConstant.WP_U2.spurOfTable
+print TSPConstant.WP_U2.autOfTables
+print TSPConstant.lateLabels5
+print TSPConstant.lateTable5
+print TSPConstant.lateSpur5
+print TSPConstant.lateAut5
+check TSPConstant.lateAut5_sound
+check TSPConstant.upper_of_final_table
+# eventual form of Theorem 9.1(b) (PU:467; INTERFACE_PROBLEMS.md, FIX item 3)
+check TSPConstant.expectedTourLength_upper_of_final_table
+
+# --- Sections 5.6 and 5.7: the upper-bound checker (TSPCheck/Upper, Upper/CertSound)
+print TSPCheck.Upper.AutTables
+print TSPCheck.Upper.AutTables.choices
+print TSPCheck.Upper.AutTables.spur
+print TSPCheck.Upper.UInst
+check TSPCheck.Upper.certify
+print TSPConstant.subEdgeSurv
+print TSPConstant.subCount
+print TSPConstant.Represents
+check TSPConstant.certOp_le_of_certify
+check TSPConstant.upper_of_certify
+# instances and bridge without spurs, written by WP-U5 (lean_work/wp/WP-U5.md Section 6, item 5;
+# INTERFACE_PROBLEMS.md, WP-U5 item 6; lean_work/wp/INTEGRATION_3.md Section 2)
+print TSPCheck.Upper.inst08544
+print TSPCheck.Upper.inst08437
+print TSPConstant.ciProblem
+print TSPConstant.p08437Problem
+check TSPConstant.expectedTourLength_le_of_certify_noSpur
+check TSPConstant.represents_equal
+# definitions named by the entries above and not frozen before, added by the orchestrator after
+# INTEGRATION_3.md (scratch/ORCH/FrozenClosure2.lean lists the definitions that frozen entries
+# name). The definitions of O'Keefe's Defs.lean fix the meaning of every final theorem
+# (`IsBHHConstant`, `expectedTourLength`, `tourLength` and the square); the definitions of the
+# lower bound fix the meaning of the frozen term statements; the instance definitions are those of
+# INTEGRATION_3.md Section 11, item 1 (Option 1). The computable functions of TSPCheck that only
+# the checkers use are not frozen: their soundness theorems are frozen.
+print BHHBounds.Pt
+print BHHBounds.sqDist
+print BHHBounds.euclidDist
+print BHHBounds.disk
+print BHHBounds.unitSquare
+print BHHBounds.unitSquareMeasure
+print BHHBounds.unitSquarePi
+print BHHBounds.tourLength
+print BHHBounds.expectedTourLength
+print BHHBounds.IsBHHConstant
+print TSPConstant.Before
+print TSPConstant.rank
+print TSPConstant.nearest
+print TSPConstant.third
+print TSPConstant.excess
+print TSPConstant.minExcess
+print TSPConstant.minOn
+print TSPConstant.pairSum
+print TSPConstant.sampleNear
+print TSPConstant.sampleA
+print TSPConstant.gap
+print TSPConstant.paths4
+print TSPConstant.pathMin
+print TSPConstant.NearData
+print TSPConstant.NearData.IsClosedIn
+print TSPConstant.NearData.closedTriples
+print TSPConstant.NearData.famPlus
+print TSPConstant.NearData.groups
+print TSPConstant.NearData.degTerm
+print TSPConstant.NearData.nearFull
+print TSPConstant.ciGrid
+print TSPConstant.grid08437
+print TSPConstant.noSpurParams
+print TSPConstant.FrontierAutomaton.noSpur
+print TSPConstant.lateLabels4
+print TSPConstant.lateTable4
+print TSPConstant.lateSpur4
+print TSPConstant.lateAut4
+print TSPCheck.Upper.prefixSums
+print TSPCheck.Upper.autTablesOf
+print TSPCheck.Upper.lateTable4Data
+print TSPCheck.Upper.lateTable5Data
+print TSPCheck.Upper.noSpurData
+print TSPCheck.Upper.lateAutTables4NoSpur
+print TSPCheck.Upper.lateAutTables5NoSpur
+# check with spurs and the spur instances, written by WP-U6b (lean_work/wp/WP-U6b.md Section 6,
+# item 3; INTERFACE_PROBLEMS.md, WP-U6b item 1, Option 1), and the definitions that they and the
+# proofs of TSPMain.expectedTourLength_le_08489 and _08356 name (lean_work/wp/INTEGRATION_4.md)
+check TSPCheck.Upper.certifySpur
+check TSPConstant.certOp_le_of_certifySpur
+check TSPConstant.expectedTourLength_le_of_certifySpur
+print TSPCheck.Upper.inst08489
+print TSPCheck.Upper.inst08356
+print TSPCheck.Upper.lateSpur4Data
+print TSPCheck.Upper.lateSpur5Data
+print TSPCheck.Upper.lateAutTables4
+print TSPCheck.Upper.lateAutTables5
+print TSPConstant.spurSmallGrid
+print TSPConstant.spurSmallParams
+print TSPConstant.spurSmallProblem
+check TSPConstant.represents_08489
+check TSPConstant.represents_08356
+# checks on doubles that the shards of the instances ci0653 and m0663 evaluate, the constants their
+# bodies name, their soundness theorems and the combination lemmas of WP-N10c that the generated
+# proofs of TSPMainSmall/Lower.lean and TSPMain/Lower.lean name (findings 5 of review/WP-N7b.md,
+# 2 of review/WP-N8b.md, 2 of review/WP-N9b.md and 4 of review/WP-N10c.md;
+# lean_work/wp/INTEGRATION_5.md Section 2)
+print TSPCheck.J.rowsFast
+print TSPCheck.T.rangeFast
+print TSPCheck.T2.rangeFloat
+print TSPCheck.T3.rangeFloat
+print TSPCheck.GapFast.blockLevels
+print TSPCheck.GapFast.blockLevelsFix64
+print TSPCheck.GapFast.blockLevelsFloat
+print TSPCheck.Mbar.rangeFast
+print TSPCheck.WFast.rangeFloat
+print TSPCheck.FloatDir.kappa0Fast
+print TSPCheck.FloatDir.c0Fast
+print TSPCheck.kappa0Float
+print TSPCheck.c0Float
+print TSPCheck.GapFast.kappa0F
+print TSPCheck.GapFast.c0F
+check TSPConstant.J_def_le_of_rowsFast
+check TSPConstant.TCells_of_rangesFast
+check TSPConstant.T2Cells_of_rangesFloat
+check TSPConstant.T3Cells_of_rangesFloat
+check TSPConstant.GapData_of_fastBlocks
+check TSPConstant.GapData_of_fastBlocksFloat
+check TSPConstant.WP_N8b.MCells_of_rangesFast
+check TSPConstant.W_def_ge_of_rangesFast
+check TSPConstant.WP_N10.monotone_getD
+print TSPConstant.WP_N10c.dyNum
+check TSPConstant.WP_N10c.sum_fval_ge
+check TSPConstant.WP_N10c.sum_fval_le
+check TSPConstant.WP_N10c.eventually_lower_B5_of_bounds
+check TSPConstant.WP_N10c.eventually_lower_mono
+
+# --- Instance resolution (BLUEPRINT.md Section 7.2)
+example : MeasureTheory.IsProbabilityMeasure (MeasureTheory.volume : MeasureTheory.Measure UnitAddCircle) := inferInstance
+example (n : ℕ) : MeasureTheory.IsProbabilityMeasure (TSPConstant.torPi n) := inferInstance
+example : (MeasureTheory.volume : MeasureTheory.Measure TSPConstant.Tor).IsAddLeftInvariant := inferInstance
+example {w : ℕ} (A : TSPConstant.FrontierAutomaton w) (d : ℕ) : Decidable (A.Sound d) := inferInstance
+noncomputable example : TSPConstant.DirArithModel (TSPCheck.Fix 64) := inferInstance
+example : TSPCheck.DirArith (TSPCheck.Fix 64) := inferInstance
+
+# --- Section 5.8: final theorems of the CI instances (REVIEW_1.md findings 1 and 2); the guard
+# is built by the default target TSPMainSmall
+target TSPMainSmall/Guard.lean
+import TSPMainSmall.Lower
+import TSPMainSmall.Upper
+import TSPMainSmall.UpperSpur
+check TSPMain.expectedTourLength_ge_064
+check TSPMain.lower_064
+check TSPMain.expectedTourLength_le_08544
+check TSPMain.upper_08544
+check TSPMain.expectedTourLength_le_08489
+check TSPMain.upper_08489
+# the CI instance ci0653 of WP-N10c (lean_work/wp/INTEGRATION_5.md Section 2)
+check TSPConstant.WP_N10c.ci0653_eventually
+check TSPConstant.WP_N10c.ci0653_lower
+
+# --- Section 5.8: final theorems of the large instances (REVIEW_1.md findings 1 and 2); the guard
+# is built with TSPMain, which is not a default target
+target TSPMain/Guard.lean
+import TSPMain.Lower
+import TSPMain.Upper
+check TSPMain.expectedTourLength_ge_0652
+check TSPMain.lower_0652
+check TSPMain.expectedTourLength_ge_0655
+check TSPMain.lower_0655
+check TSPMain.expectedTourLength_ge_0660
+check TSPMain.lower_0660
+check TSPMain.expectedTourLength_ge_06615
+check TSPMain.lower_06615
+check TSPMain.expectedTourLength_ge_0663
+check TSPMain.lower_0663
+check TSPMain.expectedTourLength_ge_06656
+check TSPMain.bhh_lower_bound
+check TSPMain.expectedTourLength_le_08437
+check TSPMain.upper_08437
+check TSPMain.expectedTourLength_le_08356
+check TSPMain.bhh_upper_bound

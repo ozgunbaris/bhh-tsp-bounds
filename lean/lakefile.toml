@@ -1,0 +1,56 @@
+name = "TSPConstant"
+version = "0.1.0"
+keywords = ["math"]
+# The default build proves the hypothesis forms and runs the CI instances (BLUEPRINT.md Section 2.3).
+defaultTargets = ["TSPConstant", "TSPCheck", "TSPShardsSmall", "TSPMainSmall"]
+
+[leanOptions]
+pp.unicode.fun = true # pretty-prints `fun a ↦ b`
+relaxedAutoImplicit = false
+weak.linter.mathlibStandardSet = true
+maxSynthPendingDepth = 3
+weak.linter.style.header = false # files carry an MIT header, not the Mathlib one
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+# Stage 1 (unchanged), the proofs of Stages 2 and 4 and the soundness of Stage 3; imports Mathlib.
+# The glob builds every file under TSPConstant/, also the files that TSPConstant.lean does not import.
+[[lean_lib]]
+name = "TSPConstant"
+globs = ["TSPConstant.*"]
+
+# The checker code of Stages 3 and 4: core Lean only, compiled to shared libraries that Lean loads
+# when it elaborates an importing file, so that `native_decide` runs native code.
+[[lean_lib]]
+name = "TSPCheck"
+globs = ["TSPCheck.*"]
+precompileModules = true
+
+# Shard theorems of the CI instances (one `native_decide` each, minutes in all); import TSPCheck only.
+[[lean_lib]]
+name = "TSPShardsSmall"
+globs = ["TSPShardsSmall.*"]
+
+# Generated shards of the large instances; not a default target.
+[[lean_lib]]
+name = "TSPShards"
+globs = ["TSPShards.*"]
+
+# L forms of the CI instances.
+[[lean_lib]]
+name = "TSPMainSmall"
+globs = ["TSPMainSmall.*"]
+
+# L forms of the large instances and their audit; not a default target.
+[[lean_lib]]
+name = "TSPMain"
+globs = ["TSPMain.*"]
+
+# `#guard_msgs in #print axioms` per work package and for TSPMainSmall; built by the integrator at
+# milestone acceptance, so not a default target.
+[[lean_lib]]
+name = "TSPAudit"
+globs = ["TSPAudit.*"]

@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use these bounds, the programs or the logs, please cite the paper as below."
-title: "Bounds 0.6656 ≤ β ≤ 0.8356 for the Euclidean traveling salesman constant: paper, supplement, programs and logs"
+title: "Bounds 0.6656 ≤ β ≤ 0.8356 for the Euclidean traveling salesman constant: Lean 4 proof, paper, supplement, programs and logs"
 type: software
 authors:
   - family-names: "Kır"
@@ -9,8 +9,8 @@ authors:
   - family-names: "Çetin"
     given-names: "Bora"
     affiliation: "Operations, Information and Decisions Department, The Wharton School, University of Pennsylvania"
-version: "v1.3"
-date-released: "2026-12-01"
+version: "v1.4"
+date-released: "2026-12-10"
 doi: "10.5281/zenodo.24704779"
 identifiers:
   - type: doi
@@ -20,7 +20,7 @@ identifiers:
     value: "10.5281/zenodo.24704780"
     description: "Zenodo archive of release v1.3"
 repository-code: "https://github.com/ozgunbaris/bhh-tsp-bounds"
-url: "https://github.com/ozgunbaris/bhh-tsp-bounds/releases/tag/v1.3"
+url: "https://github.com/ozgunbaris/bhh-tsp-bounds/releases/tag/v1.4"
 keywords:
   - "Beardwood-Halton-Hammersley constant"
   - "Euclidean traveling salesman problem"

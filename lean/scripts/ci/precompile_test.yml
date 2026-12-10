@@ -1,0 +1,32 @@
+# Linux CI run of the WP0 acceptance test of BLUEPRINT.md Section 7.2: `native_decide` on 10^5
+# cells of the J grid in `Float` over the precompiled library `TSPCheck` takes about 1 s with
+# `precompileModules = true` (0.84 s on the Apple M5, against 32.1 s with the interpreter).
+# Prepared by WP0 for the authors; to enable it, copy this file to `.github/workflows/`.
+# The test needs only the core-only library `TSPCheck`, so no Mathlib build is required; Lake
+# still clones the Mathlib dependency, because `lakefile.toml` requires it.
+name: Precompiled checker test
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'lakefile.toml'
+      - 'TSPCheck/**'
+      - 'TSPShardsSmall/Test/**'
+
+jobs:
+  precompile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
+            | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build the checker library
+        run: lake build TSPCheck
+      - name: Time the native_decide test with the precompiled library
+        run: /usr/bin/time -v lake build TSPShardsSmall.Test.FloatJ
+      - name: Time the same test in the interpreter (no shared library loaded)
+        run: /usr/bin/time -v lake env lean TSPShardsSmall/Test/FloatJ.lean
