@@ -1,0 +1,34 @@
+ID                  = fb16a3a1-c6aa-cf3d-0766-13e75751bc5d
+Eval ID             = f22e5c45
+Name                = bhh-l3-u2-t24w.run[0]
+Node ID             = 0a2908fa
+Node Name           = <server-D>
+Job ID              = bhh-l3-u2-t24w
+Job Version         = 0
+Client Status       = complete
+Client Description  = All tasks have completed
+Desired Status      = run
+Desired Description = <none>
+Created             = 3d2h ago
+Modified            = 26m56s ago
+
+Task "run" is "dead"
+Task Resources:
+CPU (24 cores)  Memory  Disk     Addresses
+76800 MHz       35 GiB  300 MiB  
+
+Task Events:
+Started At     = 2026-12-09T13:33:54Z
+Finished At    = 2026-12-12T15:42:43Z
+Total Restarts = 0
+Last Restart   = N/A
+
+Recent Events:
+Time                  Type        Description
+2026-12-12T15:42:37Z  Terminated  Exit Code: 0
+2026-12-09T13:33:54Z  Started     Task started by client
+2026-12-09T13:33:49Z  Task Setup  Building Task Directory
+2026-12-09T13:33:48Z  Received    Task received by client
+
+
+==> View allocation details in the Web UI: http://127.0.0.1:4646/ui/allocations/fb16a3a1-c6aa-cf3d-0766-13e75751bc5d

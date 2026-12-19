@@ -1,0 +1,13 @@
+torus 0: points 250000, not exact 0, half E[A] 0.004373, half E[z1] 0.000310, half E[z2] 0.004063, P(A>0) 0.140404, sd of A/2 0.017275, int f (levels) 0.004373, near2 plain 0.003196, near3 plain 0.003526
+torus 1: points 250000, not exact 0, half E[A] 0.004397, half E[z1] 0.000317, half E[z2] 0.004081, P(A>0) 0.141324, sd of A/2 0.017404, int f (levels) 0.004397, near2 plain 0.003197, near3 plain 0.003517
+torus 2: points 250000, not exact 0, half E[A] 0.004396, half E[z1] 0.000312, half E[z2] 0.004084, P(A>0) 0.140892, sd of A/2 0.017417, int f (levels) 0.004396, near2 plain 0.003224, near3 plain 0.003547
+torus 3: points 250000, not exact 0, half E[A] 0.004353, half E[z1] 0.000315, half E[z2] 0.004038, P(A>0) 0.140420, sd of A/2 0.017317, int f (levels) 0.004353, near2 plain 0.003213, near3 plain 0.003511
+weighted mean over tori:
+   half E[A]        0.004380   (spread of tori: se 0.000010)
+   half E[z1]       0.000314   (spread of tori: se 0.000001)
+   half E[z2]       0.004066   (spread of tori: se 0.000011)
+   P(A>0)           0.140760   (spread of tori: se 0.000219)
+   sd of A/2        0.017353   (spread of tori: se 0.000034)
+   int f (levels)   0.004380   (spread of tori: se 0.000011)
+   near2 plain      0.003208   (spread of tori: se 0.000007)
+   near3 plain      0.003525   (spread of tori: se 0.000008)

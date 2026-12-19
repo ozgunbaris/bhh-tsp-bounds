@@ -1,0 +1,61 @@
+check-log gap2/cluster/results/bhh-gap2-full_e166a7b9_stdout.txt: 15090 lines
+  bootstrap start 2026-12-10T18:54:59Z
+  machine x86_64, python 3.12.16, reserved cores 12 (job 12 cores, usable CPUs 12 of 12)
+  cpu model name	: Intel(R) Core(TM) i7-6850K CPU @ 3.60GHz
+  cgroup memory.max 16777216000, cpuset 0-11
+  source archive sha256 082bf1c2040d59ba9734e7d51c7769e6fe472d4d3d434978787f1253f6a8f0f7
+  numpy 2.3.5, numba 0.62.1, llvmlite 0.45.1
+  PLAN levels 150, selected 150, shards 3450, cells 458623433
+  HASH manifest.json 369896e7c6e489c4d8c77bc9a3e3137f263438a88000524819c7cfbbcde084ab
+  HASH done-digest 11f7a5e64fefbae3f569c5fea701620310ddf73312954049addae6b9391ce0c2 over 3450 shards of 3450
+  HASH summary_lines.txt 332478c662f13c6acd8cbbed62ae91fe6a338481e73cd45eb0337b24e824989c, lines 3450
+  DISK work directory 7752007151 bytes
+  cgroup memory.peak 11493113856 bytes; usage_usec 2475577922584
+  bootstrap end 2026-12-15T00:52:00Z, failed commands: 0
+  === command: vp_run.py test --n 20000 --seed 9101 | start 2026-12-10T18:55:08Z
+  total failures: 0   (327 s)
+  === exit code 0 after 330 s | end 2026-12-10T19:00:39Z
+  === command: vp_sum.py --selftest /local/work/tmp/vp_sum_selftest | start 2026-12-10T19:00:39Z
+  total failures: 0
+  === exit code 0 after 58 s | end 2026-12-10T19:01:37Z
+  === command: vp_run.py plan --work /local/work/run | start 2026-12-10T19:01:37Z
+  === exit code 0 after 16 s | end 2026-12-10T19:01:52Z
+  === command: vp_run.py run --work /local/work/run --workers 12 | start 2026-12-10T19:01:52Z
+  === exit code 0 after 284512 s | end 2026-12-14T02:03:44Z
+  === command: vp_run.py status --work /local/work/run | start 2026-12-14T02:03:44Z
+  === exit code 0 after 19 s | end 2026-12-14T02:04:03Z
+  === command: vp_sum.py --work /local/work/run --classes --lines /local/work/run/summary_lines.txt | start 2026-12-14T02:04:03Z
+  FINAL: gap term (1/2)E°[A(o)] >= 3.072937017153e-03   (sum_j w_j sum_k max(0, L_k), exact, rounded down; 0.003072937017153373)
+  errors: 0
+  === exit code 0 after 280 s | end 2026-12-14T02:08:43Z
+  === command: test_ovl.py --n 300 --seed 9301 | start 2026-12-14T02:08:43Z
+  total failures: 0
+  === exit code 0 after 344 s | end 2026-12-14T02:14:28Z
+  === command: ovl_run.py plan --audited /local/work/run --work /local/work/run_ovl --variant A | start 2026-12-14T02:14:28Z
+  === exit code 0 after 1 s | end 2026-12-14T02:14:29Z
+  === command: ovl_run.py run --work /local/work/run_ovl --workers 12 | start 2026-12-14T02:14:29Z
+  === exit code 0 after 80328 s | end 2026-12-15T00:33:17Z
+  === command: ovl_run.py status --work /local/work/run_ovl | start 2026-12-15T00:33:17Z
+  === exit code 0 after 2 s | end 2026-12-15T00:33:19Z
+  === command: ovl_sum.py --work /local/work/run_ovl | start 2026-12-15T00:33:19Z
+  FINAL corrected: gap term >= 3.138119007491e-03 (0.003138119007491463)   [audited 3.072937017153e-03 + correction 6.518199033809e-05, exact sum rounded down once]
+  errors: 0
+  === exit code 0 after 1120 s | end 2026-12-15T00:51:59Z
+  === records of the work directory | 2026-12-15T00:51:59Z
+  === records of the correction directory | 2026-12-15T00:52:00Z
+SHARD lines: 3450 distinct shards
+digest of the SHARD lines: 11f7a5e64fefbae3f569c5fea701620310ddf73312954049addae6b9391ce0c2 over 3450 shards
+lower bound from the SHARD lines alone (sum_j w_j sum_shards vsum, exact, rounded down): 3.072937017020e-03 (0.0030729370170201513); levels 150, shards 3450, unusable lines 0
+TIME lines: 3450 shards, 3413479.5 core-seconds in all
+reference gap2/verified_proto/vp_run_mac2/summary_lines.txt: 46 shards, 46 in common, 45 of them differing in some field; differing per field: sha256 45, vsum 0, subpos 0, skipped 0, cells 0, badp 0, band 0, computed 0, j 0, ssum 12, t 0, zinv 0
+  largest relative ssum difference 3.39e-16 (shadow, platform math library; limit 1e-12)
+shard wall time, this log / reference: 8.743 in sum over 46 shards; shards above 30 s: median 9.542, range 6.695 to 11.023 (37 shards)
+cross-checks against the bootstrap records:
+  equal: sha256 of the 3450 runner lines 332478c662f13c6a, HASH summary_lines.txt 332478c662f13c6a
+  equal: runner lines 3450, summary_lines.txt lines 3450
+  equal: 0 shards with two different SHARD lines
+  equal: digest of the SHARD lines 11f7a5e64fefbae3, HASH done-digest 11f7a5e64fefbae3
+  equal: distinct SHARD lines 3450, done records 3450
+  equal: 0 runner lines with ERROR
+  equal: 0 shards differing from the reference in a verified field (all but sha256 and ssum), or with a relative ssum difference above 1e-12
+check-log verdict: OK, 0 failed checks

@@ -6,6 +6,17 @@ Authors: Özgün Barış Kır ([@ozgunbaris](https://github.com/ozgunbaris)) and
 
 To cite this work, use the Zenodo DOI 10.5281/zenodo.24704779 (all versions) or the box "Cite this repository" of GitHub.
 
+**Phase 2 (18 December 2026).** The folder `phase2` holds the paper "Local dual solutions and finite-state
+certificates for the Euclidean traveling salesman constant" and its supplement (PDF only), with the programs, job
+files and logs behind β ≥ 0.66905929834486733 and β ≤ 0.8303360210786971 (verified computations with directed
+rounding, not yet checked in Lean). Lean 4 checks β ≤ 0.83265 (`TSPMain2.bhh_upper_bound_083265`, cluster build
+of 17 to 18 December 2026, folder `phase2/upper/u2/lean2`; axioms `propext`, `Classical.choice`, `Quot.sound` and one
+`native_decide` shard axiom). Lean checks of the two new bounds are in progress. The new paper has been
+reviewed by the authors but has not been peer reviewed; we share it now so that the latest bounds are available to
+the community, and we are responsible for any mistakes. `phase2/README.md` lists the files and the one-second check
+`python3 phase2/assemble/final_bound_phase2.py`. The folders `paper`, `cert`, `lean` and the other folders of v1.4
+are unchanged.
+
 **Both bounds are proved in Lean 4 (10 December 2026).** The folder `lean` holds a Lean 4.36.0 / Mathlib v4.36.0
 proof of
 
@@ -84,7 +95,7 @@ Three examples: the second programs reach `cert` as `../../../cert`; `cert/resul
 `explore/Ao_term/impl/logs/run_h16_k16_w256_sched_r2.log` with its SHA-256, which `cert/final_bound_gaps.py`
 checks; the archives of the second-program jobs name their members `../explore/independent_checks/...` relative to
 `cert`.
-Every file outside `tools`, `lean` and the four top-level files is a byte-for-byte copy of the project file at the same
+Every file outside `tools`, `lean`, `phase2` and the four top-level files is a byte-for-byte copy of the project file at the same
 path, except the 17 files of section "Local paths", so the SHA-256 hashes that logs, job files and the two texts
 cite hold here.
 
@@ -120,6 +131,7 @@ cite hold here.
 | `paper/review_fix/code` | reruns on 24 November 2026 of `test_u3_areas.py` and `test_u3_cell.py` of `explore/j2_impl` with the final routine file of `cert` (Section S3.6 of the supplement): the copies in `t2_tests`, the script `t2_run_tests.sh` and its logs `t2_test_u3_*.log`; `t2_archive_check.out` compares the archive of `cert/cluster/bhh_t3_c08.nomad` with `cert` |
 | `tools` | `check_archives.py`, which checks the program archives of the 29 job files |
 | `lean` | the Lean 4 proof of both bounds (`TSPMain.bhh_lower_bound`, `TSPMain.bhh_upper_bound`), with its own `README.md`, the shard theorems of the certificate checks and the two audit files |
+| `phase2` | the bounds β ≥ 0.66905929834486733 and β ≤ 0.8303360210786971 (verified computations) and β ≤ 0.83265 (Lean 4) of phase 2: the paper and its supplement as PDF files, the assembly script, the programs, job files and saved outputs of the new gap, overlap, claim and group terms, the upper-bound engine U2 with its Lean library `upper/u2/lean2`, and the lookahead engine; `phase2/README.md` lists the files |
 
 The folder names `explore`, `review_*` and `*_rev_*` come from the project; the paper and the supplement cite these
 folders by these names.

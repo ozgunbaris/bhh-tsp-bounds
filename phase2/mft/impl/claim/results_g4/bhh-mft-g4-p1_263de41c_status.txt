@@ -1,0 +1,34 @@
+ID                  = 263de41c-4116-f526-8199-090cc8807617
+Eval ID             = d6dc46c4
+Name                = bhh-mft-g4-p1.run[0]
+Node ID             = 6e06dbf6
+Node Name           = <server-B>
+Job ID              = bhh-mft-g4-p1
+Job Version         = 0
+Client Status       = complete
+Client Description  = All tasks have completed
+Desired Status      = run
+Desired Description = <none>
+Created             = 2d8h ago
+Modified            = 10m46s ago
+
+Task "run" is "dead"
+Task Resources:
+CPU (8 cores)  Memory   Disk     Addresses
+42896 MHz      2.9 GiB  300 MiB  
+
+Task Events:
+Started At     = 2026-12-10T08:50:09Z
+Finished At    = 2026-12-12T17:29:29Z
+Total Restarts = 0
+Last Restart   = N/A
+
+Recent Events:
+Time                  Type        Description
+2026-12-12T17:29:29Z  Terminated  Exit Code: 0
+2026-12-10T08:50:09Z  Started     Task started by client
+2026-12-10T08:50:08Z  Task Setup  Building Task Directory
+2026-12-10T08:50:08Z  Received    Task received by client
+
+
+==> View allocation details in the Web UI: http://127.0.0.1:4646/ui/allocations/263de41c-4116-f526-8199-090cc8807617

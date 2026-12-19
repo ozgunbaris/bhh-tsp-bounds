@@ -1,0 +1,71 @@
+# mc_factorization.py  h=1.5  theta=(1.2, 2.4)  batches=400  batch=100000  N=40000000  seed=20261215
+# exact tables 0.1 s, simulation 464.5 s
+ownership violations (a piece owned by two designated points): 0
+largest X_4 18.205, smallest last neighbour coordinate 17.677 (over all samples)
+samples whose neighbour sequence ends before X_4 (pieces could miss points): 0
+
+(2) joint law of (J1, J2): exact (Lemma Y1.6) against Monte Carlo
+J1 J2   exact       MC          z
+1  1   0.002970    0.002970    +0.06
+1  2   0.006423    0.006420    -0.28
+1  3   0.045414    0.045377    -1.13
+2  1   0.006349    0.006367    +1.47
+2  2   0.013767    0.013718    -2.69
+2  3   0.097995    0.098023    +0.60
+3  1   0.045489    0.045454    -1.06
+3  2   0.097921    0.097881    -0.84
+3  3   0.683671    0.683789    +1.60
+sum of exact = 1.000000000000
+largest |z| over the 9 cells: 2.69
+
+(2b) joint law of (J1, J2, 2-cell of G3, P2 has a direction): 36 cells
+  J1=1 J2=1 G3-2cell=0 P2-dir=1  exact 0.000799  MC 0.000794  z -1.10
+  J1=1 J2=1 G3-2cell=1 P2-dir=1  exact 0.002171  MC 0.002177  z +0.74
+  J1=1 J2=2 G3-2cell=0 P2-dir=1  exact 0.001616  MC 0.001609  z -1.07
+  J1=1 J2=2 G3-2cell=1 P2-dir=1  exact 0.004808  MC 0.004811  z +0.30
+  J1=1 J2=3 G3-2cell=0 P2-dir=0  exact 0.011757  MC 0.011737  z -1.16
+  J1=1 J2=3 G3-2cell=0 P2-dir=1  exact 0.009343  MC 0.009344  z +0.12
+  J1=1 J2=3 G3-2cell=1 P2-dir=0  exact 0.016944  MC 0.016919  z -1.20
+  J1=1 J2=3 G3-2cell=1 P2-dir=1  exact 0.007371  MC 0.007377  z +0.38
+  J1=2 J2=1 G3-2cell=0 P2-dir=1  exact 0.001523  MC 0.001520  z -0.45
+  J1=2 J2=1 G3-2cell=1 P2-dir=1  exact 0.004826  MC 0.004847  z +1.94
+  J1=2 J2=2 G3-2cell=0 P2-dir=1  exact 0.003081  MC 0.003073  z -0.89
+  J1=2 J2=2 G3-2cell=1 P2-dir=1  exact 0.010687  MC 0.010645  z -2.57
+  J1=2 J2=3 G3-2cell=0 P2-dir=0  exact 0.022419  MC 0.022383  z -1.52
+  J1=2 J2=3 G3-2cell=0 P2-dir=1  exact 0.017815  MC 0.017824  z +0.43
+  J1=2 J2=3 G3-2cell=1 P2-dir=0  exact 0.041377  MC 0.041413  z +1.14
+  J1=2 J2=3 G3-2cell=1 P2-dir=1  exact 0.016385  MC 0.016404  z +0.94
+  J1=3 J2=1 G3-2cell=0 P2-dir=1  exact 0.014663  MC 0.014632  z -1.63
+  J1=3 J2=1 G3-2cell=1 P2-dir=1  exact 0.030826  MC 0.030822  z -0.15
+  J1=3 J2=2 G3-2cell=0 P2-dir=1  exact 0.029657  MC 0.029603  z -1.99
+  J1=3 J2=2 G3-2cell=1 P2-dir=1  exact 0.068264  MC 0.068278  z +0.35
+  J1=3 J2=3 G3-2cell=0 P2-dir=0  exact 0.215825  MC 0.215874  z +0.76
+  J1=3 J2=3 G3-2cell=0 P2-dir=1  exact 0.171505  MC 0.171484  z -0.35
+  J1=3 J2=3 G3-2cell=1 P2-dir=0  exact 0.191679  MC 0.191736  z +0.91
+  J1=3 J2=3 G3-2cell=1 P2-dir=1  exact 0.104662  MC 0.104694  z +0.66
+cells with positive exact probability: 24; largest |z| 2.57; sum of z^2 30.7
+Pearson chi-square 29.94 with 23 degrees of freedom, p-value 0.151
+
+(3) means of D on history events (per sample, i.e. E[D 1_event]), with z = mean / standard error
+    D2 = G3 - mean of its 2-cell (cell at arrival 3), D4 = G3 - mean of its 4-cell (cell at arrival 4)
+H3: D2 on J1=1                                                 +0.000006  z +0.32
+H3: D2 on J1=1, G3 upper half                                  +0.000009  z +0.47
+H4: D4 on J2=1                                                 -0.000038  z -2.53
+H4: D4 on J1=1, J2=1                                           -0.000009  z -2.42
+not H3: D2 on J2=1, P2 has a direction, G3 upper half          +0.000568  z +27.57
+H3: D2 on J1=2                                                 -0.000072  z -2.48
+H3: D2 on J1=2, G3 upper half                                  -0.000070  z -2.47
+H4: D4 on J2=2                                                 -0.000002  z -0.08
+H4: D4 on J1=2, J2=1                                           -0.000009  z -1.68
+not H3: D2 on J2=2, P2 has a direction, G3 upper half          +0.007244  z +227.67
+H3: D2 on J1=3                                                 -0.000028  z -0.42
+H3: D2 on J1=3, G3 upper half                                  -0.000040  z -0.60
+H4: D4 on J2=3                                                 -0.000038  z -0.81
+H4: D4 on J1=3, J2=1                                           -0.000020  z -1.51
+not H3: D2 on J2=3, P2 has a direction, G3 upper half          -0.007856  z -214.78
+
+(4) doubled edge: E[(2|P_m - z_m| - theta_j) 1{J_m = j}] must be <= 0 (Lemma Y1.10 (b))
+edge P1: (2|P-z| - theta_1) on J1=1              -0.018479  (standard error 0.000015)
+edge P1: (2|P-z| - theta_2) on J1=2              -0.073923  (standard error 0.000037)
+edge P2: (2|P-z| - theta_1) on J2=1              -0.018478  (standard error 0.000015)
+edge P2: (2|P-z| - theta_2) on J2=2              -0.073887  (standard error 0.000037)

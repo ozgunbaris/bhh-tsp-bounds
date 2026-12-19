@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use these bounds, the programs or the logs, please cite the paper as below."
-title: "Bounds 0.6656 ≤ β ≤ 0.8356 for the Euclidean traveling salesman constant: Lean 4 proof, paper, supplement, programs and logs"
+title: "Bounds for the Euclidean traveling salesman constant: 0.6656 ≤ β ≤ 0.8356 (Lean 4) and 0.66905 ≤ β ≤ 0.83034 (phase 2), papers, supplements, programs, logs and Lean proofs"
 type: software
 authors:
   - family-names: "Kır"
@@ -9,27 +9,33 @@ authors:
   - family-names: "Çetin"
     given-names: "Bora"
     affiliation: "Operations, Information and Decisions Department, The Wharton School, University of Pennsylvania"
-version: "v1.4"
-date-released: "2026-12-10"
+version: "v2.0"
+date-released: "2026-12-18"
 doi: "10.5281/zenodo.24704779"
 identifiers:
   - type: doi
     value: "10.5281/zenodo.24704779"
     description: "Zenodo archive, all versions"
   - type: doi
+    value: "10.5281/zenodo.25054310"
+    description: "Zenodo archive of release v1.4"
+  - type: doi
     value: "10.5281/zenodo.24704780"
     description: "Zenodo archive of release v1.3"
 repository-code: "https://github.com/ozgunbaris/bhh-tsp-bounds"
-url: "https://github.com/ozgunbaris/bhh-tsp-bounds/releases/tag/v1.4"
+url: "https://github.com/ozgunbaris/bhh-tsp-bounds/releases/tag/v2.0"
 keywords:
   - "Beardwood-Halton-Hammersley constant"
   - "Euclidean traveling salesman problem"
   - "computer-assisted proof"
   - "verified computation"
 abstract: >-
-  Proofs and verified computations of 0.6656 ≤ β ≤ 0.8356 for the Beardwood-Halton-Hammersley
-  constant β of the Euclidean traveling salesman problem in the unit square, with the programs,
-  logs and cluster job files behind the verified numbers. Preprint, not peer reviewed.
+  Proofs and verified computations of bounds for the Beardwood-Halton-Hammersley constant β of the
+  Euclidean traveling salesman problem in the unit square. Lean 4 checks 0.6656 ≤ β ≤ 0.8356 and
+  β ≤ 0.83265. Verified computations with directed rounding give β ≥ 0.66905929834486733 and
+  β ≤ 0.8303360210786971 (phase 2, folder phase2, paper and supplement as PDF files); their Lean
+  checks are in progress. The repository holds the programs, logs and cluster job files behind the
+  verified numbers. Preprints, not peer reviewed.
 preferred-citation:
   type: report
   title: "Bounds 0.6656 ≤ β ≤ 0.8356 for the Euclidean traveling salesman constant"
@@ -46,3 +52,18 @@ preferred-citation:
   doi: "10.5281/zenodo.24704779"
   url: "https://github.com/ozgunbaris/bhh-tsp-bounds"
   notes: "Draft of 28 November 2026, revised 30 November 2026; first public release 1 December 2026."
+references:
+  - type: report
+    title: "Local dual solutions and finite-state certificates for the Euclidean traveling salesman constant"
+    authors:
+      - family-names: "Kır"
+        given-names: "Özgün Barış"
+        affiliation: "Department of Industrial Engineering and Management Sciences, Northwestern University"
+      - family-names: "Çetin"
+        given-names: "Bora"
+        affiliation: "Operations, Information and Decisions Department, The Wharton School, University of Pennsylvania"
+    year: 2026
+    month: 12
+    status: preprint
+    url: "https://github.com/ozgunbaris/bhh-tsp-bounds/tree/main/phase2"
+    notes: "Draft of 18 December 2026, with a supplement; PDF files in phase2/paper."

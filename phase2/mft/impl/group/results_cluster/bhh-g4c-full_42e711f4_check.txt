@@ -1,0 +1,3 @@
+FINAL lower bound: rule=mfc5t kappa=0.54 c=-0.08 h=1/200 q=2 s=2 size_intervals=232 (first edge 0.08, ratio 1.015, last edge 2.530532) nstrip=1000 manifest=bd22bc30ac98e2e01e3de86c91f7791b785435cd149c09e8edef4e459c23ee53 lines=2 rows=100/100 value_floor15=0.000186330635966626 value_fraction_digest=09394f8cdb0c1876
+lines 2, sample lines dropped 2, coarse cells 274441887, fine cells 4332198844
+OK: complete cell sum, audited code, production grid; lower bound 0.000186330635966626

@@ -1,0 +1,3 @@
+cells 400000, usable boxes 592864, upper disks (classes other than B) 1000129  [12 s]
+star points counted in an upper cap (upper bound <= rbar): 362538; ties upper bound == rbar: 0; ties of the point o (rho_up == rbar): 0
+sampled distances of counted star points: 2900304; smallest (rbar + delta_j) - lambda: 1.100e-03 (must be >= 0)

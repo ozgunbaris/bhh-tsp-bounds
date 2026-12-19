@@ -1,0 +1,28 @@
+rem:joint(a): n = 5, closed groups [[np.int64(0), np.int64(1), np.int64(2), np.int64(3)]], sum of gamma over F+ = 0.0359996606
+  left side (sum w - max_H sum_H w) = 0.0659114165; shortest tour 2.5345891031; 2 sum y - sum w + gaps = 2.4686776866
+  M       C = [0.0000000000, 0.0149558780, 0.0000000000, 0.0000000000, 0.0000000000]
+          own group term: RHS - LHS = +0.000e+00, whole bound - shortest tour = +8.882e-16;  phase-1 group term: RHS - LHS = +0.0000000000, whole bound - shortest tour = +0.0000000000
+  MfT.3   C = [0.0000000000, 0.0299117559, 0.0000000000, 0.0000000000, 0.0000000000]
+          own group term: RHS - LHS = +0.000e+00, whole bound - shortest tour = +8.882e-16;  phase-1 group term: RHS - LHS = +0.0149558780, whole bound - shortest tour = +0.0149558780
+  MfT.15  C = [0.0000000000, 0.0239294048, 0.0000000000, 0.0000000000, 0.0000000000]
+          own group term: RHS - LHS = +0.000e+00, whole bound - shortest tour = +8.882e-16;  phase-1 group term: RHS - LHS = +0.0089735268, whole bound - shortest tour = +0.0089735268
+  Mfc.5t  C = [0.0000000000, 0.0299117559, 0.0000000000, 0.0000000000, 0.0000000000]
+          own group term: RHS - LHS = +0.000e+00, whole bound - shortest tour = +8.882e-16;  phase-1 group term: RHS - LHS = +0.0149558780, whole bound - shortest tour = +0.0149558780
+  Mft     C = [0.0000000000, 0.0149558780, 0.0000000000, 0.0000000000, 0.0000000000]
+          own group term: RHS - LHS = +0.000e+00, whole bound - shortest tour = +8.882e-16;  phase-1 group term: RHS - LHS = +0.0000000000, whole bound - shortest tour = +0.0000000000
+  Mfc.4   C = [0.0000000000, 0.0269205803, 0.0000000000, 0.0000000000, 0.0000000000]
+          own group term: RHS - LHS = +0.000e+00, whole bound - shortest tour = +8.882e-16;  phase-1 group term: RHS - LHS = +0.0119647024, whole bound - shortest tour = +0.0119647024
+d2 example: n = 5, closed groups [[np.int64(0), np.int64(1), np.int64(2), np.int64(3)]], sum of gamma over F+ = 0.0000000000
+  left side (sum w - max_H sum_H w) = 0.4640868531; shortest tour 7.4476067516; 2 sum y - sum w + gaps = 6.9835198984
+  M       C = [0.0000000000, 0.0000000000, 0.0000000000, 0.0000000000, 0.0000000000]
+          own group term: RHS - LHS = +4.441e-16, whole bound - shortest tour = +8.882e-16;  phase-1 group term: RHS - LHS = +0.0000000000, whole bound - shortest tour = +0.0000000000
+  MfT.3   C = [0.0400139207, 0.0240366880, 0.0400139207, 0.0240366880, 0.0000000000]
+          own group term: RHS - LHS = +4.441e-16, whole bound - shortest tour = +8.882e-16;  phase-1 group term: RHS - LHS = +0.1281012175, whole bound - shortest tour = +0.1281012175
+  MfT.15  C = [0.0400139207, 0.0240366880, 0.0400139207, 0.0240366880, 0.0000000000]
+          own group term: RHS - LHS = +4.441e-16, whole bound - shortest tour = +8.882e-16;  phase-1 group term: RHS - LHS = +0.1281012175, whole bound - shortest tour = +0.1281012175
+  Mfc.5t  C = [0.0400139207, 0.0240366880, 0.0400139207, 0.0240366880, 0.0000000000]
+          own group term: RHS - LHS = +4.441e-16, whole bound - shortest tour = +8.882e-16;  phase-1 group term: RHS - LHS = +0.1281012175, whole bound - shortest tour = +0.1281012175
+  Mft     C = [0.0400139207, 0.0240366880, 0.0400139207, 0.0240366880, 0.0000000000]
+          own group term: RHS - LHS = +4.441e-16, whole bound - shortest tour = +8.882e-16;  phase-1 group term: RHS - LHS = +0.1281012175, whole bound - shortest tour = +0.1281012175
+  Mfc.4   C = [0.0400139207, 0.0240366880, 0.0400139207, 0.0240366880, 0.0000000000]
+          own group term: RHS - LHS = +4.441e-16, whole bound - shortest tour = +8.882e-16;  phase-1 group term: RHS - LHS = +0.1281012175, whole bound - shortest tour = +0.1281012175

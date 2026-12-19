@@ -1,0 +1,35 @@
+ID                  = f2fe2ba7-a3aa-1021-fc06-380296aace84
+Eval ID             = 2a04f8bd
+Name                = bhh-mft-g4-w1.run[0]
+Node ID             = 0a2908fa
+Node Name           = <server-D>
+Job ID              = bhh-mft-g4-w1
+Job Version         = 0
+Client Status       = complete
+Client Description  = All tasks have completed
+Desired Status      = run
+Desired Description = <none>
+Created             = 2d4h ago
+Modified            = 25m45s ago
+
+Task "run" is "dead"
+Task Resources:
+CPU (8 cores)  Memory   Disk     Addresses
+25600 MHz      2.9 GiB  300 MiB  
+
+Task Events:
+Started At     = 2026-12-09T03:38:30Z
+Finished At    = 2026-12-11T08:10:16Z
+Total Restarts = 0
+Last Restart   = N/A
+
+Recent Events:
+Time                  Type        Description
+2026-12-11T08:10:15Z  Terminated  Exit Code: 0
+2026-12-09T03:38:30Z  Started     Task started by client
+2026-12-09T03:37:51Z  Driver      Downloading image
+2026-12-09T03:37:49Z  Task Setup  Building Task Directory
+2026-12-09T03:37:49Z  Received    Task received by client
+
+
+==> View allocation details in the Web UI: http://127.0.0.1:4646/ui/allocations/f2fe2ba7-a3aa-1021-fc06-380296aace84

@@ -1,0 +1,6 @@
+state ('A', 'A') r = 0
+state ('A', 'B') r = -1
+state ('B', 'A') r = 1
+state ('B', 'B') r = 0
+max r over every full state  : 1
+max r over one state per fibre: 0

@@ -1,0 +1,14 @@
+62 P0 sets violate; chosen set 66175: |X| = 5, violation 1.281012e-01
+points (paper constants kappa = 0.54, c = -0.08; the set is the whole point set):
+  x0 = (-0.124747, 1.540963)   d3 = 2.000348   N3 = [1, 3, 2]   M = 0.000000e+00   MfT(lam 0.3) = 4.001391e-02
+  x1 = (0.917851, 1.626146)   d3 = 1.600917   N3 = [0, 2, 3]   M = 0.000000e+00   MfT(lam 0.3) = 2.403668e-02
+  x2 = (1.311983, 0.149130)   d3 = 2.000348   N3 = [3, 1, 0]   M = 0.000000e+00   MfT(lam 0.3) = 4.001391e-02
+  x3 = (0.208477, 0.190972)   d3 = 1.600917   N3 = [2, 0, 1]   M = 0.000000e+00   MfT(lam 0.3) = 2.403668e-02
+  x4 = (2.491891, 2.085055)   d3 = 2.672608   N3 = [1, 2, 0]   M = 0.000000e+00   MfT(lam 0.3) = 0.000000e+00
+closed groups: [(0, 1, 2, 3)]; F+ triples: []
+shortest tour 7.4476061165
+present form 6.9835195567
+present + M + W_M (paper)            = 7.4476061165
+present + MfT + W_MfT (valid form)   = 7.4476061165
+present + MfT + W_M (naive joint)    = 7.5757072942  exceeds the shortest tour by 1.281e-01
+agreement with the numba run: violation 1.2810117770e-01 vs 1.2810117770e-01

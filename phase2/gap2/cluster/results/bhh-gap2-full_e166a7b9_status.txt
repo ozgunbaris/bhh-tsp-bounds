@@ -1,0 +1,34 @@
+ID                  = e166a7b9-4fec-20c1-4040-9902b3a9b408
+Eval ID             = 4c1f8cc4
+Name                = bhh-gap2-full.run[0]
+Node ID             = 5f0a86f1
+Node Name           = <server-A>
+Job ID              = bhh-gap2-full
+Job Version         = 2
+Client Status       = complete
+Client Description  = All tasks have completed
+Desired Status      = run
+Desired Description = <none>
+Created             = 4d6h ago
+Modified            = 3m35s ago
+
+Task "run" is "dead"
+Task Resources:
+CPU (12 cores)  Memory  Disk    Addresses
+48000 MHz       16 GiB  31 GiB  
+
+Task Events:
+Started At     = 2026-12-10T18:54:59Z
+Finished At    = 2026-12-15T00:52:01Z
+Total Restarts = 0
+Last Restart   = N/A
+
+Recent Events:
+Time                  Type        Description
+2026-12-15T00:52:01Z  Terminated  Exit Code: 0
+2026-12-10T18:54:59Z  Started     Task started by client
+2026-12-10T18:54:58Z  Task Setup  Building Task Directory
+2026-12-10T18:54:58Z  Received    Task received by client
+
+
+==> View allocation details in the Web UI: http://127.0.0.1:4646/ui/allocations/e166a7b9-4fec-20c1-4040-9902b3a9b408

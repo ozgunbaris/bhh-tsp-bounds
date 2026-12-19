@@ -1,0 +1,34 @@
+ID                  = 62db033a-6d9b-b4a0-4b3e-cfc48b835a9b
+Eval ID             = d4663878
+Name                = bhh-p1-6x10.run[0]
+Node ID             = 0a2908fa
+Node Name           = <server-D>
+Job ID              = bhh-p1-6x10
+Job Version         = 0
+Client Status       = complete
+Client Description  = All tasks have completed
+Desired Status      = run
+Desired Description = <none>
+Created             = 1d8h ago
+Modified            = 9m9s ago
+
+Task "run" is "dead"
+Task Resources:
+CPU (8 cores)  Memory  Disk     Addresses
+25600 MHz      68 GiB  300 MiB  
+
+Task Events:
+Started At     = 2026-12-11T08:40:17Z
+Finished At    = 2026-12-12T17:30:47Z
+Total Restarts = 0
+Last Restart   = N/A
+
+Recent Events:
+Time                  Type        Description
+2026-12-12T17:30:46Z  Terminated  Exit Code: 0
+2026-12-11T08:40:17Z  Started     Task started by client
+2026-12-11T08:40:11Z  Task Setup  Building Task Directory
+2026-12-11T08:40:10Z  Received    Task received by client
+
+
+==> View allocation details in the Web UI: http://127.0.0.1:4646/ui/allocations/62db033a-6d9b-b4a0-4b3e-cfc48b835a9b

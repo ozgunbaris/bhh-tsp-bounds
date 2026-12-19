@@ -1,0 +1,19 @@
+input gap2/cluster/results/bhh-gap2-full_e166a7b9_stdout.txt sha256 7e23991fe2db3428fb23762c62c646883e21a71b3f48b9fb72621cc6774c906b
+input gap2/cluster/results/bhh-gap2-full_e166a7b9_check.txt sha256 (check file)
+input mft/impl/group/results_cluster/bhh-g4c-full_42e711f4_stdout.txt sha256 7741fad387cfdde6807e69c36e6a945e58d02710aa8621ad4ffd6246210023fa
+input mft/impl/claim/results_g4/bhh-mft-g4-w1_f2fe2ba7_stdout.txt sha256 5a586e69ed9e86a0b17396dd29644f6da3e356c124f8c2a56ac32a377e75b80a
+input mft/impl/claim/results_g4/bhh-mft-g4-w2_a7149265_stdout.txt sha256 1ce6a597efd68fd7a15b92c7781cbd6b5a09e79f8d9d7788389c0c05de67f848
+input mft/impl/claim/results_g4/bhh-mft-g4-w3_127ac1f3_stdout.txt sha256 8c0bdece3bd32c9c7ce63d097cf193e90999ad9b258123f90cbd691e136864eb
+input mft/impl/claim/results_g4/bhh-mft-g4-d2a_231acef1_final_stdout.txt sha256 c2ec461cb057d08021e39dfe802188955c7af97073044f7ef373b0443da8602f
+input mft/impl/claim/results_g4/bhh-mft-g4-d4a_bfaacf4e_stdout.txt sha256 a2845bd8bfe0d6560df5c846cae0d6d84c704123d458699c14266dab6489d109
+input mft/impl/claim/results_g4/bhh-mft-g4-p1_263de41c_stdout.txt sha256 06042b16a510aa8c51348b05d2c6966793151656e35678d39f48fb84e0d81958
+input mft/impl/claim/results_g4/bhh-mft-g4-p2_a1c9c82f_stdout.txt sha256 ebc10819d9b747291c7d0ea39f5448300aa8631be5af97ad426bb78c2d5a3ce6
+input mft/impl/claim/results_g4/bhh-mft-g4-p3_251a3d2c_stdout.txt sha256 da858fde2143a72df8422bca79e0a329118db4631a90b304b98b4fdae29341ab
+input mft/impl/claim/results_g4/bhh-mft-g4-p4_af065bd6_stdout.txt sha256 c3577adac2e59ce11abad1303a58810bbf1db4eda2c8ef13d069342ba59703ec
+input mft/impl/claim/results_g4/bhh-mft-g4-p5_dba66dab_stdout.txt sha256 f669e078baa500a4237e2d13f009e2d65839b8045926a931d063b80052fd0eb0
+B3 >= 0.66371402022732700   [cert/final_bound_gaps.py]
+G >= 0.003138119007491463 (exact double 0x1.9b51cd0429da6p-9)   [bhh-gap2-full, audited + overlap correction]
+Cbar >= 0.002020828474082245   [sum_claim.py over the ten G4 logs, all 6528 first squares]
+W_C >= 0.000186330635966626   [postrun_check.py: complete cell sum, audited code, production grid]
+beta >= B = B3 + G + Cbar + W_C in exact rational arithmetic >= 0.66905929834486733
+rounded downward: B >= 0.6690592 and B >= 0.6690

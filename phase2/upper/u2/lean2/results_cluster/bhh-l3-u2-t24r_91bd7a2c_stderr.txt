@@ -1,0 +1,2 @@
+/local/bootstrap.py:61: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.
+  tarfile.open(fileobj=io.BytesIO(raw), mode="r:gz").extractall(work)

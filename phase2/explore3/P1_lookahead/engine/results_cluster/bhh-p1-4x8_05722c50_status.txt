@@ -1,0 +1,35 @@
+ID                  = 05722c50-f149-34d8-0c65-cd67a8acfcb3
+Eval ID             = a1d88bfc
+Name                = bhh-p1-4x8.run[0]
+Node ID             = 5f0a86f1
+Node Name           = <server-A>
+Job ID              = bhh-p1-4x8
+Job Version         = 0
+Client Status       = complete
+Client Description  = All tasks have completed
+Desired Status      = run
+Desired Description = <none>
+Created             = 4h53s ago
+Modified            = 22m26s ago
+
+Task "run" is "dead"
+Task Resources:
+CPU (6 cores)  Memory   Disk     Addresses
+24000 MHz      7.8 GiB  300 MiB  
+
+Task Events:
+Started At     = 2026-12-10T15:16:37Z
+Finished At    = 2026-12-10T18:54:58Z
+Total Restarts = 0
+Last Restart   = N/A
+
+Recent Events:
+Time                  Type        Description
+2026-12-10T18:54:58Z  Terminated  Exit Code: 0
+2026-12-10T15:16:37Z  Started     Task started by client
+2026-12-10T15:16:32Z  Driver      Downloading image
+2026-12-10T15:16:32Z  Task Setup  Building Task Directory
+2026-12-10T15:16:32Z  Received    Task received by client
+
+
+==> View allocation details in the Web UI: http://127.0.0.1:4646/ui/allocations/05722c50-f149-34d8-0c65-cd67a8acfcb3

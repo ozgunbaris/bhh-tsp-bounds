@@ -1,0 +1,74 @@
+name = "TSPBounds2"
+version = "0.1.0"
+keywords = ["math"]
+# The default build elaborates the checker, the soundness proofs, the CI instance 3 x 4 (shard,
+# L form, guard) and the axiom audit; the 6 x 10 shard and its main theorem (TSPShards2, TSPMain2)
+# and the cluster diagnostics (TSPDiag2, u2diag) are built only when named.
+defaultTargets = ["TSPCheck2", "TSPConstant2", "TSPShardsSmall2", "TSPMainSmall2", "TSPAudit2"]
+
+# The phase-1 package (package name `TSPConstant`, folder `bhh_bound/lean`; its own lakefile
+# requires Mathlib v4.36.0). Package option 2 of lean_plan/LEAN_PLAN.md Section 3: the cluster job
+# unpacks a vendored copy of the phase-1 sources at `vendor/phase1` inside this folder and checks
+# every file against `vendor/phase1.sha256`, which `scripts/vendor_phase1.py --check` compares with
+# the phase-1 folder. The copy holds no shard and no main theorem of phase 1, and Lake builds only
+# the phase-1 modules that lean2 imports (plus the whole precompiled library TSPCheck).
+# Switch to option 1 once the phase-1 release tag exists (README.md, "Package options"):
+#   [[require]]
+#   name = "TSPConstant"
+#   git = "https://github.com/ozgunbaris/bhh-tsp-bounds"
+#   rev = "<release tag>"
+#   subDir = "lean"
+[[require]]
+name = "TSPConstant"
+path = "vendor/phase1"
+
+# Checker of stored tables (core Lean only), compiled to shared libraries that Lean loads when it
+# elaborates an importing file, so that `native_decide` runs native code (as phase-1 TSPCheck).
+[[lean_lib]]
+name = "TSPCheck2"
+globs = ["TSPCheck2.*"]
+precompileModules = true
+
+# Soundness of the U2 check, the U2 problem and `represents_U2`, axiom audit and guard (Mathlib).
+[[lean_lib]]
+name = "TSPConstant2"
+globs = ["TSPConstant2.*"]
+
+# Shard of the CI instance 3 x 4 (one `native_decide` that passes, one control that fails).
+[[lean_lib]]
+name = "TSPShardsSmall2"
+globs = ["TSPShardsSmall2.*"]
+
+# L form of the CI instance and its guard.
+[[lean_lib]]
+name = "TSPMainSmall2"
+globs = ["TSPMainSmall2.*"]
+
+# `#guard_msgs in #print axioms` of the theorems of TSPMainSmall2 and TSPShardsSmall2.
+[[lean_lib]]
+name = "TSPAudit2"
+globs = ["TSPAudit2.*"]
+
+# Shard of the 6 x 10 instance; cluster only (two stored tables of 14.33 GB, 50 to 63 hours on
+# GPU server A); not a default target.
+[[lean_lib]]
+name = "TSPShards2"
+globs = ["TSPShards2.*"]
+
+# Main theorem of the U2 bound (imports the 6 x 10 shard), its guard and axiom audit; not a
+# default target.
+[[lean_lib]]
+name = "TSPMain2"
+globs = ["TSPMain2.*"]
+
+# Cluster tests T9 to T11 (medium grids): the diagnostic driver and the shard of 5 x 6; not a
+# default target.
+[[lean_lib]]
+name = "TSPDiag2"
+globs = ["TSPDiag2.+"]
+
+# The diagnostic run of tests T10 and T11 as a native program (output line by line):
+# `u2diag Ng Ny sweeps tasks residFrom`.
+[[lean_exe]]
+name = "u2diag"
+root = "U2Diag"

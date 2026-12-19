@@ -1,0 +1,54 @@
+=== apt-get update -qq && apt-get install -y -qq curl git ca-certificates time > /dev/null | start 2026-12-17T03:25:12Z
+=== exit code 0 after 7 s | end 2026-12-17T03:25:19Z
+=== container memory peak so far: /sys/fs/cgroup/memory.peak 344326144
+=== curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh && sh /tmp/elan-init.sh -y --default-toolchain none > /dev/null | start 2026-12-17T03:25:19Z
+=== exit code 0 after 0 s | end 2026-12-17T03:25:19Z
+=== container memory peak so far: /sys/fs/cgroup/memory.peak 344326144
+source archive sha256 fd7c082ba7637a99a0aec4464d0a47fc21e56bee4fb745c40c56416b3c967d96 (542498 bytes)
+=== set -o pipefail; python3 -I scripts/frozen_check.py | tail -4 | start 2026-12-17T03:25:19Z
+  | frozen definitions: all 19 unchanged
+  | frozen files: Layout.lean and Check.lean equal FROZEN.md Section 3; commands of Sweep.lean before certifyU2 as pinned
+  | declarations that shadow a name of a frozen definition: none (156 declarations in 31 files)
+  | forbidden attributes, commands and options: none in 31 files; frozen_check: pass
+=== exit code 0 after 0 s | end 2026-12-17T03:25:19Z
+=== container memory peak so far: /sys/fs/cgroup/memory.peak 344326144
+=== lake exe cache get | start 2026-12-17T03:25:19Z
+=== exit code 0 after 57 s | end 2026-12-17T03:26:16Z
+=== container memory peak so far: /sys/fs/cgroup/memory.peak 12855341056
+=== LEAN_NUM_THREADS=8 lake build | start 2026-12-17T03:26:16Z
+=== exit code 0 after 217 s | end 2026-12-17T03:29:53Z
+=== container memory peak so far: /sys/fs/cgroup/memory.peak 18435452928
+=== /usr/bin/time -v lake build TSPShards2.Upper.U2 | start 2026-12-17T03:29:53Z
+  | ✔ [265/266] Built TSPShards2.Upper.U2 (87241s)
+  | 	Elapsed (wall clock) time (h:mm:ss or m:ss): 24:14:02
+  | 	Maximum resident set size (kbytes): 29831328
+  | ✔ [265/266] Built TSPShards2.Upper.U2 (87241s)
+  | 	Elapsed (wall clock) time (h:mm:ss or m:ss): 24:14:02
+  | 	Maximum resident set size (kbytes): 29831328
+=== exit code 0 after 87243 s | end 2026-12-18T03:43:56Z
+=== container memory peak so far: /sys/fs/cgroup/memory.peak 37748736000
+=== lake build TSPMain2 | start 2026-12-18T03:43:56Z
+  | ✔ [18665/18673] Built TSPMain2.Upper (9.0s)
+  | ✔ [18667/18673] Built TSPMain2.Audit (3.6s)
+  | ✔ [18669/18673] Built TSPMain2.Guard (3.8s)
+  | ✔ [18671/18673] Built TSPMain2 (3.6s)
+  | ✔ [18665/18673] Built TSPMain2.Upper (9.0s)
+  | ✔ [18667/18673] Built TSPMain2.Audit (3.6s)
+  | ✔ [18669/18673] Built TSPMain2.Guard (3.8s)
+  | ✔ [18671/18673] Built TSPMain2 (3.6s)
+=== exit code 0 after 21 s | end 2026-12-18T03:44:17Z
+=== container memory peak so far: /sys/fs/cgroup/memory.peak 37748736000
+=== lake env lean cluster/print_axioms_u2.lean | start 2026-12-18T03:44:17Z
+  | 'TSPMain2.bhh_upper_bound_083265' depends on axioms: [propext,
+  | 'TSPMain2.expectedTourLength_le_083265' depends on axioms: [propext,
+  | 'TSPMain2.limit_le_083265' depends on axioms: [propext,
+=== exit code 0 after 5 s | end 2026-12-18T03:44:21Z
+=== container memory peak so far: /sys/fs/cgroup/memory.peak 37748736000
+=== lake env lean cluster/print_axioms_ci.lean | start 2026-12-18T03:44:21Z
+  | 'TSPMain2.upper_3x4U2' depends on axioms: [propext,
+  | 'TSPMain2.expectedTourLength_le_3x4U2' depends on axioms: [propext,
+  | 'TSPConstant2.upper_U2_of_certifyU2' depends on axioms: [propext, Classical.choice, Quot.sound]
+  | 'TSPConstant2.represents_U2' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== exit code 0 after 5 s | end 2026-12-18T03:44:26Z
+=== container memory peak so far: /sys/fs/cgroup/memory.peak 37748736000
+bootstrap end 2026-12-18T03:44:26Z, failed commands: 0

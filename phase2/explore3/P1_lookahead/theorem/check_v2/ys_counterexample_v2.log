@@ -1,0 +1,23 @@
+Thu Dec 10 22:29:13 CST 2026
+ys_counterexample_v2.py  n_instances=200  seed=20261210
+Part A: original counterexample (theorem/check/ys_counterexample.py) against (iii)
+  r at every full state: {('A', 'A'): '0', ('A', 'B'): '-1', ('B', 'A'): '1', ('B', 'B'): '0'}  max = 1
+  old pass, one state per fibre of sigma: max r over the 4 choices of representatives takes the values ['0', '1'] (the original script uses c1 = A in both fibres: 0)
+  R = {}      (i) 1 (ii) 1 (iii) 1 (iii') 0 | classes 1 | max r over one state per class: from -1 to 1 over 4 choices of representatives; full max 1
+  R = {1}     (i) 1 (ii) 1 (iii) 0 (iii') 0 | classes 2 | max r over one state per class: from 0 to 1 over 4 choices of representatives; full max 1
+  R = {2}     (i) 1 (ii) 0 (iii) 1 (iii') 1 | classes 2 | max r over one state per class: from 0 to 1 over 4 choices of representatives; full max 1
+  R = {1, 2}  (i) 1 (ii) 1 (iii) 0 (iii') 1 | classes 4 | max r over one state per class: from 1 to 1 over 1 choices of representatives; full max 1
+  old Corollary Y1.S broken by the example (some R with (i)-(iii), per-class max < full max): True
+  relevant sets with (i), (ii), (iii'): 1 ; every choice of representatives gives the full max for all of them: True
+
+Part B: random schedules with cell-dependent splits, V satisfying (iii')
+  instances 200, full states 39102, classes of equal (f, relevant cells) 7737
+  classes whose states have different numbers of children at an irrelevant position: 3209
+  B1 classes with a non-constant exact r: 0
+  B2 rounded pass looping over every coordinate: classes with different doubles 3551 (largest spread 4.086e-14); classes with min r_hat < max exact r: 0
+  B3 rounded pass with exact sum-out of irrelevant positions: classes with different doubles 0; classes with min r_hat < max exact r: 0
+
+Part B4: V reads extra irrelevant positions (old (iii) holds for sigma = (f, relevant and extra cells), (iii') fails)
+  instances with extra positions 199; one state per fibre gives a maximum below the full maximum in 24 (largest gap 3.062169)
+
+RESULT: PASS: the counterexample violates (iii'); every relevant set with (i), (ii), (iii') gives the full maximum; B1, B3 and the soundness half of B2 hold

@@ -1,0 +1,72 @@
+==== variant S
+20:08  up 10 days,  3:49, 6 users, load averages: 4.98 5.27 7.33
+manifest slice_S/work/manifest.json: variant S, 2 shards, 193311 cells
+OVL L016_B10 j=16 t=0.01 band=10 nsel=384518 npos=375294 nbox=2892 boxinv=0 uncov=0 dzero=0 dsum=7.388973667521341e-05 sha256=826467fdfdc13310cf1c82feed884a117461d43d4c28922b06e3f70856a06693 audited_sha256=2e8248d193f612607d0c01cc9745c88ebe33d6dcb734f654fb769634a03cf098
+      142.73 real       260.22 user         0.42 sys
+           267714560  maximum resident set size
+OVL L064_B10 j=64 t=0.06 band=10 nsel=355273 npos=345876 nbox=2636 boxinv=0 uncov=0 dzero=0 dsum=0.0001082827212930413 sha256=a4c80afbf5aa1ef05d25759c34d9f2377466adb1f2c3c30e9bb861af7bf014e7 audited_sha256=36b81127e9493843a219c3e784c528dae11b2a93603f43ab18758c242a68c3c1
+      134.99 real       247.35 user         0.38 sys
+           192315392  maximum resident set size
+slice_compare.py, work slice_S/work, start 20:13:25 CST
+L016_B10 t = 0.01: 2892 boxes; verified table time 121.1 s wall (2 threads), float 35.1 s wall (2 threads)
+  core-seconds per box: verified 0.0838, float 0.0243, ratio 3.45
+  per box verified/float (boxes with float > 1e-9: 2736): min 0.0000, 5% 0.6506, median 0.9797, 95% 0.9981, max 296.1481; boxes with verified > float: 9
+  sum over boxes: verified 3.112389e+00 float 3.156356e+00 ratio 0.9861
+  with the box of the hull centre instead of the minimum over the covering boxes (estimate, not a bound): verified 7.418273e-05, float 7.518129e-05; minimum rule / centre rule: verified 0.9961, float 0.9959
+  level sums over the selected sub-cells: verified 7.388974e-05 (shard dsum 7.388973667521341e-05), float 7.487347e-05, ratio 0.9869; sum of D- 9.868722e-02
+  audited band value sum_k L_k = 5.7378566873e-03; correction/audited: verified 1.2878%, float 1.3049%
+L064_B10 t = 0.06: 2636 boxes; verified table time 116.5 s wall (2 threads), float 38.7 s wall (2 threads)
+  core-seconds per box: verified 0.0884, float 0.0293, ratio 3.01
+  per box verified/float (boxes with float > 1e-9: 2481): min 0.0000, 5% 0.6249, median 0.9784, 95% 0.9985, max 215.4832; boxes with verified > float: 8
+  sum over boxes: verified 4.424124e+00 float 4.478691e+00 ratio 0.9878
+  with the box of the hull centre instead of the minimum over the covering boxes (estimate, not a bound): verified 1.087061e-04, float 1.099472e-04; minimum rule / centre rule: verified 0.9961, float 0.9958
+  level sums over the selected sub-cells: verified 1.082827e-04 (shard dsum 0.0001082827212930413), float 1.094822e-04, ratio 0.9890; sum of D- 9.379670e-02
+  audited band value sum_k L_k = 2.1891869429e-03; correction/audited: verified 4.9463%, float 5.0010%
+summary: L016_B10 ver/float 0.9869, 0.0838 core-s per box; L064_B10 ver/float 0.9890, 0.0884 core-s per box
+---- correction ----
+level  t          correction sum_k Delta_k (rounded down)   w_j * that
+   16  0.01       7.3889736678e-05   4.6181085424e-08
+   64  0.06       1.0828272130e-04   1.3535340162e-07
+correction shards present 2, missing 0; selected sub-cells 739791, with Delta > 0 721170
+correction sum_j w_j sum_k Delta_k = 1.815344870439e-07 (exact, rounded down)
+PARTIAL corrected: gap term >= 5.660144779252e-05 (5.660144779252464e-05)   [audited 5.641991330548e-05 + correction 1.815344870439e-07, exact sum rounded down once]
+errors: 0
+==== variant A
+20:15  up 10 days,  3:55, 6 users, load averages: 6.82 6.24 7.01
+manifest slice_A/work/manifest.json: variant A, 2 shards, 193311 cells
+2 shards to run with 2 workers
+warmup (compilation into the numba cache) 0.3 s
+OVL L064_B10 j=64 t=0.06 band=10 nsel=355273 npos=345876 nbox=2636 boxinv=0 uncov=0 dzero=0 dsum=9.564861153782962e-05 sha256=41db5fb34d28d926d913708b88891d30c743e3dd9133c9c8ae5211b7a400fe55 audited_sha256=36b81127e9493843a219c3e784c528dae11b2a93603f43ab18758c242a68c3c1
+OVL L016_B10 j=16 t=0.01 band=10 nsel=384518 npos=375294 nbox=2892 boxinv=0 uncov=0 dzero=0 dsum=6.36512462814735e-05 sha256=53c447f0f657906be0097fbcc557f98ef17b0f406845672b4920154d61c17f3d audited_sha256=2e8248d193f612607d0c01cc9745c88ebe33d6dcb734f654fb769634a03cf098
+      162.23 real       306.63 user         0.81 sys
+           207929344  maximum resident set size
+2 of 2 shards done
+slice_compare.py, work slice_A/work, start 20:18:15 CST
+L016_B10 t = 0.01: 2892 boxes; verified table time 139.1 s wall (1 threads), float 20.0 s wall (2 threads)
+  core-seconds per box: verified 0.0481, float 0.0139, ratio 3.47
+  per box verified/float (boxes with float > 1e-9: 2733): min 0.0000, 5% 0.6571, median 0.9799, 95% 0.9981, max 275.6991; boxes with verified > float: 9
+  sum over boxes: verified 2.678921e+00 float 2.716557e+00 ratio 0.9861
+  with the box of the hull centre instead of the minimum over the covering boxes (estimate, not a bound): verified 6.390217e-05, float 6.475970e-05; minimum rule / centre rule: verified 0.9961, float 0.9959
+  level sums over the selected sub-cells: verified 6.365125e-05 (shard dsum 6.36512462814735e-05), float 6.449661e-05, ratio 0.9869; sum of D- 9.868722e-02
+  audited band value sum_k L_k = 5.7378566873e-03; correction/audited: verified 1.1093%, float 1.1241%
+L064_B10 t = 0.06: 2636 boxes; verified table time 124.9 s wall (1 threads), float 18.4 s wall (2 threads)
+  core-seconds per box: verified 0.0474, float 0.0140, ratio 3.39
+  per box verified/float (boxes with float > 1e-9: 2479): min 0.0000, 5% 0.6250, median 0.9785, 95% 0.9985, max 215.5742; boxes with verified > float: 8
+  sum over boxes: verified 3.904708e+00 float 3.952454e+00 ratio 0.9879
+  with the box of the hull centre instead of the minimum over the covering boxes (estimate, not a bound): verified 9.601733e-05, float 9.710689e-05; minimum rule / centre rule: verified 0.9962, float 0.9958
+  level sums over the selected sub-cells: verified 9.564861e-05 (shard dsum 9.564861153782962e-05), float 9.670242e-05, ratio 0.9891; sum of D- 9.379670e-02
+  audited band value sum_k L_k = 2.1891869429e-03; correction/audited: verified 4.3691%, float 4.4173%
+summary: L016_B10 ver/float 0.9869, 0.0481 core-s per box; L064_B10 ver/float 0.9891, 0.0474 core-s per box
+---- correction ----
+level  t          correction sum_k Delta_k (rounded down)   w_j * that
+   16  0.01       6.3651246284e-05   3.9782028927e-08
+   64  0.06       9.5648611541e-05   1.1956076443e-07
+correction shards present 2, missing 0; selected sub-cells 739791, with Delta > 0 721170
+correction sum_j w_j sum_k Delta_k = 1.593427933532e-07 (exact, rounded down)
+PARTIAL corrected: gap term >= 5.657925609883e-05 (5.6579256098833914e-05)   [audited 5.641991330548e-05 + correction 1.593427933532e-07, exact sum rounded down once]
+errors: 0
+variant r3 range [0.6, 1.6]: table boxes (count model) 3807520, cells of the audited plan 143136021
+slice_A/work (variant A, nth 32, ucut 0.2): 0.0477 core-s per box, 2.14e-04 core-s per cell -> tables 50, cells 9, total 59 core-hours (Mac core under the recorded load)
+variant r3 range [0, 2.3]: table boxes (count model) 9283680, cells of the audited plan 458623433
+slice_S/work (variant S, nth 48, ucut 0.3): 0.0861 core-s per box, 1.98e-04 core-s per cell -> tables 222, cells 25, total 247 core-hours (Mac core under the recorded load)
+20:19  up 10 days, 4 hrs, 6 users, load averages: 6.77 6.67 7.00

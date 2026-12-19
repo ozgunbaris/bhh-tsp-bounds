@@ -1,0 +1,54 @@
+=== apt-get update -qq && apt-get install -y -qq curl git ca-certificates time > /dev/null | start 2026-12-09T13:33:53Z
+=== exit code 0 after 74 s | end 2026-12-09T13:35:08Z
+=== container memory peak so far: /sys/fs/cgroup/memory/memory.max_usage_in_bytes 345874432
+=== curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh && sh /tmp/elan-init.sh -y --default-toolchain none > /dev/null | start 2026-12-09T13:35:08Z
+=== exit code 0 after 1 s | end 2026-12-09T13:35:09Z
+=== container memory peak so far: /sys/fs/cgroup/memory/memory.max_usage_in_bytes 345874432
+source archive sha256 d98142cd7d863ce3699d8a6357f208ed1f90cd570fa9084db5168ea0e2ddbee5 (542446 bytes)
+=== set -o pipefail; python3 -I scripts/frozen_check.py | tail -4 | start 2026-12-09T13:35:09Z
+  | frozen definitions: all 19 unchanged
+  | frozen files: Layout.lean and Check.lean equal FROZEN.md Section 3; commands of Sweep.lean before certifyU2 as pinned
+  | declarations that shadow a name of a frozen definition: none (156 declarations in 31 files)
+  | forbidden attributes, commands and options: none in 31 files; frozen_check: pass
+=== exit code 0 after 0 s | end 2026-12-09T13:35:09Z
+=== container memory peak so far: /sys/fs/cgroup/memory/memory.max_usage_in_bytes 345874432
+=== lake exe cache get | start 2026-12-09T13:35:09Z
+=== exit code 0 after 465 s | end 2026-12-09T13:42:54Z
+=== container memory peak so far: /sys/fs/cgroup/memory/memory.max_usage_in_bytes 12466044928
+=== LEAN_NUM_THREADS=8 lake build | start 2026-12-09T13:42:54Z
+=== exit code 0 after 938 s | end 2026-12-09T13:58:32Z
+=== container memory peak so far: /sys/fs/cgroup/memory/memory.max_usage_in_bytes 17922969600
+=== /usr/bin/time -v lake build TSPShards2.Upper.U2 | start 2026-12-09T13:58:32Z
+  | ✔ [265/266] Built TSPShards2.Upper.U2 (264947s)
+  | 	Elapsed (wall clock) time (h:mm:ss or m:ss): 73:35:48
+  | 	Maximum resident set size (kbytes): 28940840
+  | ✔ [265/266] Built TSPShards2.Upper.U2 (264947s)
+  | 	Elapsed (wall clock) time (h:mm:ss or m:ss): 73:35:48
+  | 	Maximum resident set size (kbytes): 28940840
+=== exit code 0 after 264949 s | end 2026-12-12T15:34:21Z
+=== container memory peak so far: /sys/fs/cgroup/memory/memory.max_usage_in_bytes 37751484416
+=== lake build TSPMain2 | start 2026-12-12T15:34:21Z
+  | ✔ [18665/18673] Built TSPMain2.Upper (269s)
+  | ✔ [18667/18673] Built TSPMain2.Guard (4.0s)
+  | ✔ [18669/18673] Built TSPMain2.Audit (4.0s)
+  | ✔ [18671/18673] Built TSPMain2 (3.6s)
+  | ✔ [18665/18673] Built TSPMain2.Upper (269s)
+  | ✔ [18667/18673] Built TSPMain2.Guard (4.0s)
+  | ✔ [18669/18673] Built TSPMain2.Audit (4.0s)
+  | ✔ [18671/18673] Built TSPMain2 (3.6s)
+=== exit code 0 after 488 s | end 2026-12-12T15:42:29Z
+=== container memory peak so far: /sys/fs/cgroup/memory/memory.max_usage_in_bytes 37751484416
+=== lake env lean cluster/print_axioms_u2.lean | start 2026-12-12T15:42:29Z
+  | 'TSPMain2.bhh_upper_bound_U2' depends on axioms: [propext,
+  | 'TSPMain2.expectedTourLength_le_U2' depends on axioms: [propext,
+  | 'TSPMain2.limit_le_U2' depends on axioms: [propext,
+=== exit code 0 after 4 s | end 2026-12-12T15:42:33Z
+=== container memory peak so far: /sys/fs/cgroup/memory/memory.max_usage_in_bytes 37751484416
+=== lake env lean cluster/print_axioms_ci.lean | start 2026-12-12T15:42:33Z
+  | 'TSPMain2.upper_3x4U2' depends on axioms: [propext,
+  | 'TSPMain2.expectedTourLength_le_3x4U2' depends on axioms: [propext,
+  | 'TSPConstant2.upper_U2_of_certifyU2' depends on axioms: [propext, Classical.choice, Quot.sound]
+  | 'TSPConstant2.represents_U2' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== exit code 0 after 4 s | end 2026-12-12T15:42:37Z
+=== container memory peak so far: /sys/fs/cgroup/memory/memory.max_usage_in_bytes 37751484416
+bootstrap end 2026-12-12T15:42:37Z, failed commands: 0

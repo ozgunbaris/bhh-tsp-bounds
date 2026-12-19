@@ -1,0 +1,526 @@
+bootstrap start 2026-12-17T03:25:12Z, cores 24
+=== apt-get update -qq && apt-get install -y -qq curl git ca-certificates time > /dev/null | start 2026-12-17T03:25:12Z
+  last lines:
+  | debconf: unable to initialize frontend: Dialog
+  | debconf: (TERM is not set, so the dialog frontend is not usable.)
+  | debconf: falling back to frontend: Readline
+  | debconf: unable to initialize frontend: Readline
+  | debconf: (Can't locate Term/ReadLine.pm in @INC (you may need to install the Term::ReadLine module) (@INC entries checked: /etc/perl /usr/local/lib/x86_64-linux-gnu/perl/5.40.1 /usr/local/share/perl/5.40.1 /usr/lib/x86_64-linux-gnu/perl5/5.40 /usr/share/perl5 /usr/lib/x86_64-linux-gnu/perl-base /usr/lib/x86_64-linux-gnu/perl/5.40 /usr/share/perl/5.40 /usr/local/lib/site_perl) at /usr/share/perl5/Debconf/FrontEnd/Readline.pm line 8, <STDIN> line 53.)
+  | debconf: falling back to frontend: Teletype
+  | debconf: unable to initialize frontend: Teletype
+  | debconf: (This frontend requires a controlling tty.)
+  | debconf: falling back to frontend: Noninteractive
+=== exit code 0 after 7 s | end 2026-12-17T03:25:19Z
+=== container memory peak so far: /sys/fs/cgroup/memory.peak 344326144
+=== curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh && sh /tmp/elan-init.sh -y --default-toolchain none > /dev/null | start 2026-12-17T03:25:19Z
+  last lines:
+  | info: downloading installer
+=== exit code 0 after 0 s | end 2026-12-17T03:25:19Z
+=== container memory peak so far: /sys/fs/cgroup/memory.peak 344326144
+source archive sha256 fd7c082ba7637a99a0aec4464d0a47fc21e56bee4fb745c40c56416b3c967d96 (542498 bytes)
+vendor/phase1.sha256 sha256 7ba59fb91536397f67e0a2bcdeb0cd543ba470df96376f165361d1fbbbc68736
+vendored phase-1 sources: 134 files in the manifest, 134 unpacked, 0 missing or differing, 0 not in the manifest, 0 phase-1 shard, main or audit files
+sha256 7ddc3e4cad82b50bf2d799ab7af1c55f7dfc78d56f99cb36e75f4017eb67c269  lakefile.toml
+sha256 c63481c5ea815401bb6dd79397944e591282ed9bc677b1ad9b0e746ea251ce3b  lake-manifest.json
+sha256 38042c272985dac9273138437e4a28867a5dbc04d4604b76276e6381d053caab  TSPShards2/Upper/U2.lean
+sha256 8ddf529b1cb69121bca8a6ae999b5ea6d5386f909737976bc9cdebaca905ed2b  TSPMain2/Upper.lean
+sha256 a0831c19f4f2ea3f5dfefd7e2abaca52c89290249f63c18f4e18abf8d879cb5d  TSPShardsSmall2/Upper/U2Small.lean
+sha256 6f36ecc2835775f45ccdce67c2bcccdbb307b96be248a12b46cf6d2d5b3fdc9b  TSPDiag2/Upper/T9Shard5x6.lean
+=== set -o pipefail; python3 -I scripts/frozen_check.py | tail -4 | start 2026-12-17T03:25:19Z
+  | frozen definitions: all 19 unchanged
+  | frozen files: Layout.lean and Check.lean equal FROZEN.md Section 3; commands of Sweep.lean before certifyU2 as pinned
+  | declarations that shadow a name of a frozen definition: none (156 declarations in 31 files)
+  | forbidden attributes, commands and options: none in 31 files; frozen_check: pass
+=== exit code 0 after 0 s | end 2026-12-17T03:25:19Z
+=== container memory peak so far: /sys/fs/cgroup/memory.peak 344326144
+=== lake exe cache get | start 2026-12-17T03:25:19Z
+  last lines:
+  | Downloaded: 4652 file(s) [attempted 4652/9117 = 51%, 492 KB/s]
+  | Downloaded: 4734 file(s) [attempted 4734/9117 = 51%, 56 KB/s]
+  | Downloaded: 4845 file(s) [attempted 4845/9117 = 53%, 618 KB/s]
+  | Downloaded: 4986 file(s) [attempted 4986/9117 = 54%, 226 KB/s]
+  | Downloaded: 5114 file(s) [attempted 5114/9117 = 56%, 909 KB/s]
+  | Downloaded: 5256 file(s) [attempted 5256/9117 = 57%, 2529 KB/s]
+  | Downloaded: 5381 file(s) [attempted 5381/9117 = 59%, 543 KB/s]
+  | Downloaded: 5540 file(s) [attempted 5540/9117 = 60%, 2270 KB/s]
+  | Downloaded: 5690 file(s) [attempted 5690/9117 = 62%, 1847 KB/s]
+  | Downloaded: 5820 file(s) [attempted 5820/9117 = 63%, 340 KB/s]
+  | Downloaded: 5939 file(s) [attempted 5939/9117 = 65%, 699 KB/s]
+  | Downloaded: 6051 file(s) [attempted 6051/9117 = 66%, 684 KB/s]
+  | Downloaded: 6115 file(s) [attempted 6115/9117 = 67%, 828 KB/s]
+  | Downloaded: 6223 file(s) [attempted 6223/9117 = 68%, 731 KB/s]
+  | Downloaded: 6360 file(s) [attempted 6360/9117 = 69%, 339 KB/s]
+  | Downloaded: 6497 file(s) [attempted 6497/9117 = 71%, 920 KB/s]
+  | Downloaded: 6640 file(s) [attempted 6640/9117 = 72%, 696 KB/s]
+  | Downloaded: 6788 file(s) [attempted 6788/9117 = 74%, 1595 KB/s]
+  | Downloaded: 6916 file(s) [attempted 6916/9117 = 75%, 666 KB/s]
+  | Downloaded: 7041 file(s) [attempted 7041/9117 = 77%, 1596 KB/s]
+  | Downloaded: 7158 file(s) [attempted 7158/9117 = 78%, 160 KB/s]
+  | Downloaded: 7284 file(s) [attempted 7284/9117 = 79%, 176 KB/s]
+  | Downloaded: 7398 file(s) [attempted 7398/9117 = 81%, 244 KB/s]
+  | Downloaded: 7494 file(s) [attempted 7494/9117 = 82%, 545 KB/s]
+  | Downloaded: 7618 file(s) [attempted 7618/9117 = 83%, 1353 KB/s]
+  | Downloaded: 7748 file(s) [attempted 7748/9117 = 84%, 1362 KB/s]
+  | Downloaded: 7887 file(s) [attempted 7887/9117 = 86%, 632 KB/s]
+  | Downloaded: 8011 file(s) [attempted 8011/9117 = 87%, 597 KB/s]
+  | Downloaded: 8146 file(s) [attempted 8146/9117 = 89%, 2152 KB/s]
+  | Downloaded: 8290 file(s) [attempted 8290/9117 = 90%, 291 KB/s]
+  | Downloaded: 8429 file(s) [attempted 8429/9117 = 92%, 621 KB/s]
+  | Downloaded: 8573 file(s) [attempted 8573/9117 = 94%, 814 KB/s]
+  | Downloaded: 8699 file(s) [attempted 8699/9117 = 95%, 621 KB/s]
+  | Downloaded: 8811 file(s) [attempted 8811/9117 = 96%, 333 KB/s]
+  | Downloaded: 8905 file(s) [attempted 8905/9117 = 97%, 560 KB/s]
+  | Downloaded: 9054 file(s) [attempted 9054/9117 = 99%, 541 KB/s]
+  | Downloaded: 9117 file(s) [attempted 9117/9117 = 100%, 541 KB/s]
+  | Still decompressing downloaded files...
+  | Decompressed 9117 file(s)
+  | Already decompressed 9117 file(s)
+=== exit code 0 after 57 s | end 2026-12-17T03:26:16Z
+=== container memory peak so far: /sys/fs/cgroup/memory.peak 12855341056
+=== LEAN_NUM_THREADS=8 lake build | start 2026-12-17T03:26:16Z
+  | ✔ [513/1557] Built TSPCheck.Arith.DR (185ms)
+  | ✔ [1292/2219] Built TSPCheck.Arith.DR:c.o (47ms)
+  | ✔ [1293/2219] Built TSPCheck.Arith.DR:dynlib (53ms)
+  | ✔ [3386/4071] Built TSPCheck.Elem.Basic (283ms)
+  | ✔ [3388/4071] Built TSPCheck.Arith.Fix (229ms)
+  | ✔ [3390/4071] Built TSPCheck.Arith.FloatDir (293ms)
+  | ✔ [3392/4071] Built TSPCheck.Test.FloatJ (513ms)
+  | ✔ [3816/4679] Built TSPCheck.Arith.Fix:c.o (125ms)
+  | ✔ [3817/4679] Built TSPCheck.Arith.Fix:dynlib (49ms)
+  | ✔ [4424/5313] Built TSPCheck.Arith.FloatDir:c.o (208ms)
+  | ✔ [5054/5781] Built TSPCheck.Elem.Basic:c.o (338ms)
+  | ✔ [5055/5781] Built TSPCheck.Arith.FloatDir:dynlib (44ms)
+  | ✔ [5056/5781] Built TSPCheck.Lower.Params (209ms)
+  | ✔ [5533/6009] Built TSPCheck.Elem.Basic:dynlib (46ms)
+  | ✔ [5534/6009] Built TSPCheck.Lower.Params:c.o (86ms)
+  | ✔ [5535/6009] Built TSPCheck.Test.FloatJ:c.o (383ms)
+  | ✔ [5536/6009] Built TSPCheck.Test.FloatJ:dynlib (67ms)
+  | ✔ [5763/6415] Built TSPCheck.Arith.FloatDir.Fast (234ms)
+  | ✔ [5765/6415] Built TSPCheck.Lower.Params:dynlib (58ms)
+  | ✔ [6171/6953] Built TSPCheck.Arith.FloatDir.Fast:c.o (125ms)
+  | ✔ [6172/6953] Built TSPCheck.Arith.Interval (455ms)
+  | ✔ [6715/7345] Built TSPCheck.Upper.Aut (1.2s)
+  | ✔ [6717/7345] Built TSPCheck.Elem.Log (320ms)
+  | ✔ [6719/7345] Built TSPCheck.Elem.Trig (342ms)
+  | ✔ [6721/7345] Built TSPCheck.Elem.Exp (307ms)
+  | ✔ [6723/7345] Built TSPCheck.Arith.FloatDir.Fast:dynlib (54ms)
+  | ✔ [8528/9246] Built TSPCheck.Upper.Aut:c.o (297ms)
+  | ✔ [8529/9246] Built TSPCheck.Upper.Aut:dynlib (52ms)
+  | ✔ [8530/9246] Built TSPCheck.Elem.Log:c.o (284ms)
+  | ✔ [8531/9246] Built TSPCheck.Elem.Log:dynlib (55ms)
+  | ✔ [8532/9246] Built TSPCheck.Elem.Exp:c.o (341ms)
+  | ✔ [9022/10017] Built TSPCheck.Elem.Exp:dynlib (52ms)
+  | ✔ [9790/10647] Built TSPCheck.Elem.Trig:c.o (463ms)
+  | ✔ [9791/10647] Built TSPCheck.Elem.Trig:dynlib (52ms)
+  | ✔ [11358/12325] Built TSPCheck.Upper.Classes (354ms)
+  | ✔ [12826/13639] Built TSPCheck.Arith.Interval:c.o (1.1s)
+  | ✔ [12827/13639] Built TSPCheck.Elem.Gauss (360ms)
+  | ✔ [13423/14311] Built TSPCheck.Arith.Interval:dynlib (46ms)
+  | ✔ [14094/15071] Built TSPCheck.Upper.Classes:c.o (424ms)
+  | ✔ [14857/15849] Built TSPCheck.Upper.Classes:dynlib (45ms)
+  | ✔ [16396/17261] Built TSPCheck.Upper.Tables (248ms)
+  | ✔ [17786/18515] Built TSPCheck.Upper.Tables:c.o (174ms)
+  | ✔ [17787/18515] Built TSPCheck.Upper.Tables:dynlib (48ms)
+  | ✔ [18307/18687] Built TSPCheck.Elem.Gauss:c.o (902ms)
+  | ✔ [18308/18687] Built TSPCheck.Elem.Gauss:dynlib (59ms)
+  | ✔ [18309/18687] Built TSPCheck.Upper.Par (403ms)
+  | ✔ [18311/18687] Built TSPCheck.Elem (200ms)
+  | ✔ [18313/18687] Built TSPCheck.Elem:c.o (69ms)
+  | ✔ [18314/18687] Built TSPCheck.Elem:dynlib (52ms)
+  | ✔ [18315/18687] Built TSPCheck.Upper.Par:c.o (502ms)
+  | ✔ [18316/18687] Built TSPCheck.Lower.T2Ring.Acos (306ms)
+  | ✔ [18318/18687] Built TSPCheck.Upper.Par:dynlib (57ms)
+  | ✔ [18320/18687] Built TSPCheck.Geom.Lens (521ms)
+  | ✔ [18323/18687] Built TSPCheck.Geom.TriCell (372ms)
+  | ✔ [18324/18687] Built TSPCheck.Upper.DP (336ms)
+  | ✔ [18327/18687] Built TSPCheck.Gamma (713ms)
+  | ✔ [18329/18687] Built TSPCheck.Lower.T2Ring.Acos:c.o (319ms)
+  | ✔ [18330/18687] Built TSPCheck.Lower.T2Ring.Acos:dynlib (49ms)
+  | ✔ [18331/18687] Built TSPCheck.Geom.TriCell:c.o (385ms)
+  | ✔ [18332/18687] Built TSPCheck.Upper.DP:c.o (164ms)
+  | ✔ [18333/18687] Built TSPCheck.Geom.TriCell:dynlib (88ms)
+  | ✔ [18334/18687] Built TSPCheck.Upper.DP:dynlib (73ms)
+  | ✔ [18335/18687] Built TSPCheck.Geom.Lens:c.o (887ms)
+  | ✔ [18336/18687] Built TSPCheck.Geom.Lens:dynlib (66ms)
+  | ✔ [18337/18687] Built TSPCheck.Geom.Ring (462ms)
+  | ✔ [18338/18687] Built TSPCheck.Upper.Spur (631ms)
+  | ⚠ [18339/18687] Built TSPConstant.OKeefe.Upper.Automaton (2.6s)
+  | ✔ [18340/18687] Built TSPCheck.Geom.Union3 (322ms)
+  | ✔ [18344/18687] Built TSPCheck.Geom.GapRegions (365ms)
+  | ✔ [18347/18687] Built TSPCheck.Geom.Union4 (562ms)
+  | ✔ [18348/18687] Built TSPCheck.Geom.Ring:c.o (320ms)
+  | ⚠ [18349/18687] Built TSPConstant.OKeefe.Upper.Costs (3.2s)
+  | ✔ [18350/18687] Built TSPCheck.Lower.J (583ms)
+  | ⚠ [18353/18687] Built TSPConstant.OKeefe.Defs (3.4s)
+  | ✔ [18355/18687] Built TSPCheck.Geom.Ring:dynlib (63ms)
+  | ✔ [18356/18687] Built TSPCheck.Gamma:c.o (2.4s)
+  | ✔ [18358/18687] Built TSPCheck.Geom.GapRegions:c.o (509ms)
+  | ✔ [18359/18687] Built TSPCheck.Geom.Union3:c.o (646ms)
+  | ✔ [18360/18687] Built TSPCheck.Gamma:dynlib (59ms)
+  | ✔ [18361/18687] Built TSPCheck.Geom.FreeArea (252ms)
+  | ✔ [18362/18687] Built TSPCheck.Geom.GapRegions:dynlib (60ms)
+  | ✔ [18363/18687] Built TSPCheck.Geom.Union3:dynlib (61ms)
+  | ✔ [18364/18687] Built TSPCheck.Upper.Spur:c.o (1.2s)
+  | ✔ [18366/18687] Built TSPCheck.Geom.Union4:c.o (1.6s)
+  | ⚠ [18367/18687] Built TSPConstant.Upper.EdgeBound.Mixture (4.0s)
+  | ✔ [18368/18687] Built TSPCheck.Upper.Spur:dynlib (64ms)
+  | ✔ [18369/18687] Built TSPCheck.Geom.Union4:dynlib (62ms)
+  | ✔ [18370/18687] Built TSPCheck.Geom.FreeArea:c.o (315ms)
+  | ✔ [18371/18687] Built TSPCheck.Lower.MbarQuick.Gamma (680ms)
+  | ✔ [18373/18687] Built TSPCheck.Lower.J:c.o (2.1s)
+  | ✔ [18374/18687] Built TSPCheck.Geom.FreeArea:dynlib (68ms)
+  | ✔ [18375/18687] Built TSPCheck.Geom.Group4 (263ms)
+  | ✔ [18377/18687] Built TSPConstant.OKeefe.Upper.AutomatonSound (2.7s)
+  | ✔ [18379/18687] Built TSPCheck.Lower.J:dynlib (54ms)
+  | ✔ [18380/18687] Built TSPCheck.Lower.Gap (715ms)
+  | ✔ [18383/18687] Built TSPCheck.Geom.Union3Lo (281ms)
+  | ✔ [18384/18687] Built TSPCheck.Geom.Group4:c.o (348ms)
+  | ✔ [18386/18687] Built TSPCheck.Lower.T (1.2s)
+  | ✔ [18387/18687] Built TSPCheck.Lower.Mbar.Core (1.9s)
+  | ⚠ [18388/18687] Built TSPConstant.Upper.Statements (3.8s)
+  | ✔ [18391/18687] Built TSPCheck.Geom.Group4:dynlib (64ms)
+  | ⚠ [18393/18687] Built TSPConstant.OKeefe.Asymptotics (3.8s)
+  | ⚠ [18395/18687] Built TSPConstant.OKeefe.Upper.ExpBins (4.5s)
+  | ✔ [18396/18687] Built TSPCheck.Geom.Union3Lo:c.o (355ms)
+  | ✔ [18397/18687] Built TSPCheck.Lower.MbarQuick.Gamma:c.o (2.4s)
+  | ✔ [18398/18687] Built TSPCheck.Geom.Union3Lo:dynlib (62ms)
+  | ⚠ [18400/18687] Built TSPConstant.Upper.Spur.TablesSound.Area (7.7s)
+  | ✔ [18401/18687] Built TSPCheck.Lower.JFast.Code (2.4s)
+  | ✔ [18402/18687] Built TSPCheck.Lower.W (1.5s)
+  | ✔ [18403/18687] Built TSPCheck.Lower.MbarQuick.Gamma:dynlib (65ms)
+  | ✔ [18404/18687] Built TSPCheck.Lower.Gap:c.o (2.4s)
+  | ✔ [18408/18687] Built TSPCheck.Lower.Gap:dynlib (57ms)
+  | ✔ [18409/18687] Built TSPConstant.Upper.Spur.Pieces (3.3s)
+  | ⚠ [18410/18687] Built TSPConstant.OKeefe.Upper.TourHelpers (2.4s)
+  | ✔ [18413/18687] Built TSPCheck.Lower.T:c.o (5.0s)
+  | ✔ [18414/18687] Built TSPCheck.Lower.GapFast (663ms)
+  | ✔ [18416/18687] Built TSPConstant.Upper.LateRule (4.3s)
+  | ✔ [18417/18687] Built TSPCheck.Lower.T:dynlib (66ms)
+  | ✔ [18418/18687] Built TSPConstant.Upper.EdgeBound.Classes (4.0s)
+  | ✔ [18421/18687] Built TSPCheck.Lower.GapFast:c.o (1.5s)
+  | ✔ [18422/18687] Built TSPCheck.Lower.Mbar.Core:c.o (6.8s)
+  | ✔ [18423/18687] Built TSPCheck.Lower.TFast.Code (572ms)
+  | ⚠ [18424/18687] Built TSPConstant.OKeefe.Upper.DP (9.1s)
+  | ✔ [18425/18687] Built TSPCheck.Lower.GapFast:dynlib (59ms)
+  | ✔ [18426/18687] Built TSPCheck.Lower.Mbar.Core:dynlib (54ms)
+  | ✔ [18429/18687] Built TSPCheck.Lower.T2 (1.1s)
+  | ✔ [18431/18687] Built TSPConstant.Upper.Spur.Forest.Walk (3.4s)
+  | ✔ [18432/18687] Built TSPConstant.Upper.Spur.Class (3.4s)
+  | ✔ [18433/18687] Built TSPCheck.Lower.Mbar (269ms)
+  | ✔ [18437/18687] Built TSPCheck.Lower.GapFast.Float (883ms)
+  | ✔ [18439/18687] Built TSPConstant.Upper.Completion (3.7s)
+  | ✔ [18440/18687] Built TSPCheck.Lower.Mbar:c.o (313ms)
+  | ✔ [18441/18687] Built TSPCheck.Lower.TFast.Code:c.o (1.9s)
+  | ✔ [18443/18687] Built TSPCheck.Lower.Mbar:dynlib (58ms)
+  | ✔ [18444/18687] Built TSPCheck.Lower.TFast.Code:dynlib (59ms)
+  | ⚠ [18445/18687] Built TSPConstant.OKeefe.Upper.StripDPGeneric (1.0s)
+  | ✔ [18446/18687] Built TSPCheck.Lower.W:c.o (6.0s)
+  | ✔ [18447/18687] Built TSPCheck.Lower.GapFast.Float:c.o (2.0s)
+  | ✔ [18448/18687] Built TSPCheck.Lower.MbarQuick.Area (442ms)
+  | ✔ [18450/18687] Built TSPCheck.Lower.W:dynlib (66ms)
+  | ✔ [18452/18687] Built TSPCheck.Lower.GapFast.Float:dynlib (63ms)
+  | ✔ [18453/18687] Built TSPConstant.Upper.EdgeBound.Moments (4.4s)
+  | ✔ [18455/18687] Built TSPConstant.Upper.Spur.Area (3.3s)
+  | ✔ [18457/18687] Built TSPCheck.Lower.MbarQuick.Area:c.o (1.1s)
+  | ✔ [18458/18687] Built TSPCheck.Lower.MbarQuick.Area:dynlib (63ms)
+  | ✔ [18459/18687] Built TSPCheck.Lower.Mbar.Fast (2.5s)
+  | ✔ [18461/18687] Built TSPCheck.Lower.MbarQuick.Mono (600ms)
+  | ✔ [18463/18687] Built TSPCheck.Lower.MbarQuick.Cell (650ms)
+  | ✔ [18465/18687] Built TSPConstant.Upper.Spur.Rule.Run (3.8s)
+  | ✔ [18467/18687] Built TSPCheck.Lower.T2:c.o (5.1s)
+  | ✔ [18468/18687] Built TSPCheck.Lower.T2:dynlib (49ms)
+  | ✔ [18469/18687] Built TSPCheck.Lower.MbarQuick.Mono:c.o (575ms)
+  | ✔ [18470/18687] Built TSPCheck.Lower.MbarQuick.Mono:dynlib (52ms)
+  | ✔ [18471/18687] Built TSPCheck.Lower.TFast (3.4s)
+  | ✔ [18473/18687] Built TSPCheck.Lower.T2Ring.Fast (635ms)
+  | ✔ [18475/18687] Built TSPCheck.Lower.MbarQuick.Cell:c.o (1.3s)
+  | ✔ [18476/18687] Built TSPCheck.Lower.MbarQuick.Cell:dynlib (57ms)
+  | ⚠ [18477/18687] Built TSPConstant.OKeefe.Upper.PoissonRenewal (3.4s)
+  | ✔ [18478/18687] Built TSPCheck.Lower.T3 (1.6s)
+  | ✔ [18481/18687] Built TSPCheck.Lower.MbarQuick.MonoGamma (1.1s)
+  | ✔ [18482/18687] Built TSPCheck.Lower.MbarQuick.MonoArea (1.4s)
+  | ✔ [18483/18687] Built TSPConstant.Upper.EdgeBound (4.1s)
+  | ✔ [18486/18687] Built TSPCheck.Lower.T2Ring.Fast:c.o (2.2s)
+  | ✔ [18488/18687] Built TSPCheck.Lower.T2Ring.Fast:dynlib (67ms)
+  | ✔ [18489/18687] Built TSPCheck.Lower.MbarQuick.MonoGamma:c.o (1.8s)
+  | ✔ [18490/18687] Built TSPConstant.Upper.Spur.Pieces.Moments (2.4s)
+  | ✔ [18492/18687] Built TSPCheck.Lower.MbarQuick.MonoGamma:dynlib (63ms)
+  | ✔ [18493/18687] Built TSPConstant.OKeefe.Upper.PoissonSuperposition (3.5s)
+  | ✔ [18494/18687] Built TSPConstant.Upper.Spur.Class.Void (3.8s)
+  | ✔ [18495/18687] Built TSPCheck.Lower.Mbar.Fast:c.o (7.0s)
+  | ✔ [18496/18687] Built TSPCheck.Lower.Mbar.Fast:dynlib (66ms)
+  | ✔ [18499/18687] Built TSPCheck.Lower.T2Ring.Code (519ms)
+  | ✔ [18501/18687] Built TSPCheck.Lower.MbarQuick.MonoArea:c.o (1.8s)
+  | ✔ [18502/18687] Built TSPCheck.Lower.MbarQuick.MonoArea:dynlib (67ms)
+  | ✔ [18503/18687] Built TSPCheck.Lower.MbarQuick (982ms)
+  | ✔ [18505/18687] Built TSPCheck.Lower.T3:c.o (6.9s)
+  | ✔ [18506/18687] Built TSPCheck.Lower.T3:dynlib (65ms)
+  | ✔ [18507/18687] Built TSPCheck.Lower.T2Ring.Code:c.o (2.1s)
+  | ✔ [18508/18687] Built TSPConstant.Upper.Spur.Class.Jensen (3.7s)
+  | ✔ [18510/18687] Built TSPCheck.Lower.T2Ring.Code:dynlib (64ms)
+  | ✔ [18511/18687] Built TSPCheck.Lower.TFast:c.o (8.4s)
+  | ✔ [18512/18687] Built TSPCheck.Lower.TFast:dynlib (61ms)
+  | ✔ [18513/18687] Built TSPConstant.Upper.ForwardCert (3.9s)
+  | ✔ [18515/18687] Built TSPCheck.Lower.MbarQuick:c.o (2.4s)
+  | ✔ [18516/18687] Built TSPCheck.Lower.MbarQuick:dynlib (62ms)
+  | ✔ [18517/18687] Built TSPCheck.Lower.T2Ring (1.7s)
+  | ✔ [18519/18687] Built TSPCheck.Lower.T3B (3.3s)
+  | ✔ [18521/18687] Built TSPCheck.Lower.JFast.Code:c.o (25s)
+  | ✔ [18522/18687] Built TSPCheck.Lower.JFast.Code:dynlib (59ms)
+  | ✔ [18523/18687] Built TSPConstant.Upper.Strip (4.4s)
+  | ✔ [18525/18687] Built TSPCheck.Lower.JFast (2.1s)
+  | ✔ [18527/18687] Built TSPCheck.Arith.FloatDir.Lower (7.8s)
+  | ✔ [18529/18687] Built TSPCheck.Lower.T2Ring:c.o (6.0s)
+  | ✔ [18530/18687] Built TSPConstant.Upper.Spur.Pieces.IStrip (3.4s)
+  | ✔ [18532/18687] Built TSPConstant.Upper.Spur.Rule (3.0s)
+  | ✔ [18534/18687] Built TSPConstant.Upper.Superposition (5.0s)
+  | ✔ [18536/18687] Built TSPConstant.Upper.Spur.Pieces.Arrivals (3.3s)
+  | ✔ [18538/18687] Built TSPCheck.Lower.JFast:c.o (7.7s)
+  | ✔ [18539/18687] Built TSPCheck.Lower.JFast:dynlib (71ms)
+  | ✔ [18540/18687] Built TSPCheck.Lower.T3B:c.o (12s)
+  | ✔ [18541/18687] Built TSPCheck.Lower.T3B:dynlib (64ms)
+  | ✔ [18542/18687] Built TSPConstant.Upper.Coupling.Serpentine (4.9s)
+  | ✔ [18544/18687] Built TSPCheck.Lower.T3B.Bench (842ms)
+  | ✔ [18546/18687] Built TSPConstant.Upper.Spur.Pieces.Window (3.6s)
+  | ✔ [18548/18687] Built TSPConstant.Upper.Spur.Pieces.Multi (3.7s)
+  | ✔ [18550/18687] Built TSPCheck.Lower.T3B.Bench:c.o (2.1s)
+  | ✔ [18551/18687] Built TSPConstant.Upper.Spur.StripSpur.Run (4.7s)
+  | ✔ [18553/18687] Built TSPConstant.Upper.Spur.Pieces.Split (3.4s)
+  | ✔ [18555/18687] Built TSPCheck.Arith.FloatDir.Lower:c.o (16s)
+  | ✔ [18556/18687] Built TSPCheck.Arith.FloatDir.Lower:dynlib (57ms)
+  | ✔ [18557/18687] Built TSPConstant.Upper.Spur.StripSpur.Split0 (3.3s)
+  | ✔ [18559/18687] Built TSPCheck.Lower.WFast (3.8s)
+  | ✔ [18561/18687] Built TSPConstant.Upper.Spur.StripSpur.Compact (3.7s)
+  | ✔ [18563/18687] Built TSPCheck.Lower.WFast:c.o (1.3s)
+  | ✔ [18564/18687] Built TSPCheck.Lower.WFast:dynlib (57ms)
+  | ✔ [18565/18687] Built TSPCheck (204ms)
+  | ✔ [18567/18687] Built TSPCheck:c.o (81ms)
+  | ✔ [18568/18687] Built TSPCheck:shared (154ms)
+  | ✔ [18569/18687] Built TSPCheck2.Upper.Layout (309ms)
+  | ✔ [18571/18687] Built TSPConstant2.Upper.Bytes (559ms)
+  | ✔ [18573/18687] Built TSPCheck2.Upper.Layout:c.o (313ms)
+  | ✔ [18574/18687] Built TSPCheck2.Upper.Layout:dynlib (58ms)
+  | ✔ [18575/18687] Built TSPCheck2.Upper.Check (290ms)
+  | ✔ [18577/18687] Built TSPCheck2.Upper.InstU2 (240ms)
+  | ✔ [18579/18687] Built TSPCheck2.Upper.InstU2:c.o (63ms)
+  | ✔ [18580/18687] Built TSPCheck2.Upper.InstU2:dynlib (60ms)
+  | ✔ [18581/18687] Built TSPCheck2.Upper.Check:c.o (244ms)
+  | ✔ [18582/18687] Built TSPCheck2.Upper.Check:dynlib (59ms)
+  | ✔ [18583/18687] Built TSPCheck2.Upper.Sweep (632ms)
+  | ✔ [18585/18687] Built TSPConstant.Upper.Spur.StripSpur.Summary (3.8s)
+  | ✔ [18587/18687] Built TSPCheck2.Upper.Sweep:c.o (1.2s)
+  | ✔ [18588/18687] Built TSPCheck2.Upper.Sweep:dynlib (63ms)
+  | ✔ [18589/18687] Built TSPCheck2.Upper.Inst (319ms)
+  | ✔ [18591/18687] Built TSPConstant.Upper.Spur.StripSpur.DecSum (4.5s)
+  | ⚠ [18593/18687] Built TSPConstant.Num.Model (3.5s)
+  | ✔ [18595/18687] Built TSPCheck2.Upper.Inst:c.o (426ms)
+  | ✔ [18596/18687] Built TSPCheck2.Upper.Inst:dynlib (64ms)
+  | ✔ [18597/18687] Built TSPCheck2 (227ms)
+  | ✔ [18600/18687] Built TSPCheck2:c.o (59ms)
+  | ✔ [18601/18687] Built TSPCheck2:shared (52ms)
+  | ✔ [18602/18687] Built TSPConstant2.Upper.Gather (482ms)
+  | ⚠ [18604/18687] Built TSPConstant.Num.ElemSound.Basic (3.6s)
+  | ✔ [18606/18687] Built TSPConstant.Upper.Spur.StripSpur.Dec (4.7s)
+  | ✔ [18608/18687] Built TSPConstant.Num.FixSound (4.1s)
+  | ✔ [18610/18687] Built TSPConstant.Num.ElemSound.Log (3.0s)
+  | ✔ [18612/18687] Built TSPConstant.Num.ElemSound.Exp (4.1s)
+  | ✔ [18614/18687] Built TSPConstant.Upper.Spur.StripSpur.Law (4.7s)
+  | ✔ [18616/18687] Built TSPConstant.Num.ElemSound.Trig (4.5s)
+  | ✔ [18618/18687] Built TSPConstant.Upper.Spur.StripSpur.Chain (3.8s)
+  | ✔ [18620/18687] Built TSPConstant.Upper.Tables (17s)
+  | ✔ [18622/18687] Built TSPConstant.Upper.TablesSound (7.2s)
+  | ✔ [18624/18687] Built TSPConstant.Upper.Spur.StripSpur.Bound (4.1s)
+  | ✔ [18626/18687] Built TSPConstant.Upper.Coupling.Finite (35s)
+  | ✔ [18628/18687] Built TSPConstant.Upper.Spur.StripSpur.Main (4.9s)
+  | ✔ [18630/18687] Built TSPConstant.Upper.Spur.StripSpur (3.2s)
+  | ✔ [18632/18687] Built TSPConstant.Upper.Spur.CouplingSpur.Strip (3.9s)
+  | ✔ [18634/18687] Built TSPConstant.Upper.Spur.CouplingSpur.Walk (3.9s)
+  | ✔ [18636/18687] Built TSPConstant.Upper.Spur.CouplingSpur.Finite (4.2s)
+  | ✔ [18638/18687] Built TSPConstant.Upper.Coupling (19s)
+  | ✔ [18640/18687] Built TSPConstant.Upper.Spur.CouplingSpur (4.6s)
+  | ✔ [18642/18687] Built TSPConstant.Upper.Spur.Forest (3.1s)
+  | ✔ [18644/18687] Built TSPConstant.Upper.CertSound (6.9s)
+  | ✔ [18646/18687] Built TSPConstant2.Upper.CheckSpec (3.0s)
+  | ✔ [18648/18687] Built TSPConstant.Upper.Final (3.7s)
+  | ✔ [18650/18687] Built TSPConstant.Upper.CertSound.NoSpur (3.2s)
+  | ✔ [18652/18687] Built TSPConstant.Upper.Spur.TablesSound.Data (4.8s)
+  | ✔ [18654/18687] Built TSPConstant.Upper.Spur.TablesSound.Check (7.8s)
+  | ✔ [18656/18687] Built TSPConstant.Upper.Spur.TablesSound (3.9s)
+  | ✔ [18658/18687] Built TSPConstant2.Upper.BlockSound (6.7s)
+  | ✔ [18660/18687] Built TSPConstant2.Upper.U2Sound (3.0s)
+  | ✔ [18662/18687] Built TSPConstant2.Upper.InstU2 (3.1s)
+  | ✔ [18664/18687] Built TSPConstant2.Upper.Audit (2.0s)
+  | ✔ [18666/18687] Built TSPConstant2.Upper.Guard (3.1s)
+  | ✔ [18668/18687] Built TSPConstant2 (2.9s)
+  | ✔ [18671/18687] Built TSPShardsSmall2.Upper.U2Small (138s)
+  | ✔ [18673/18687] Built TSPShardsSmall2 (210ms)
+  | ✔ [18676/18687] Built TSPMainSmall2.Upper (3.2s)
+  | ✔ [18678/18687] Built TSPAudit2.Upper (2.9s)
+  | ✔ [18680/18687] Built TSPMainSmall2.Guard (3.0s)
+  | ✔ [18682/18687] Built TSPAudit2 (2.0s)
+  | ✔ [18685/18687] Built TSPMainSmall2 (2.0s)
+  | Build completed successfully (18687 jobs).
+  last lines:
+  | ✔ [18606/18687] Built TSPConstant.Upper.Spur.StripSpur.Dec (4.7s)
+  | ✔ [18608/18687] Built TSPConstant.Num.FixSound (4.1s)
+  | ✔ [18610/18687] Built TSPConstant.Num.ElemSound.Log (3.0s)
+  | ✔ [18612/18687] Built TSPConstant.Num.ElemSound.Exp (4.1s)
+  | ✔ [18614/18687] Built TSPConstant.Upper.Spur.StripSpur.Law (4.7s)
+  | ✔ [18616/18687] Built TSPConstant.Num.ElemSound.Trig (4.5s)
+  | ✔ [18618/18687] Built TSPConstant.Upper.Spur.StripSpur.Chain (3.8s)
+  | ✔ [18620/18687] Built TSPConstant.Upper.Tables (17s)
+  | ✔ [18622/18687] Built TSPConstant.Upper.TablesSound (7.2s)
+  | ✔ [18624/18687] Built TSPConstant.Upper.Spur.StripSpur.Bound (4.1s)
+  | ✔ [18626/18687] Built TSPConstant.Upper.Coupling.Finite (35s)
+  | ✔ [18628/18687] Built TSPConstant.Upper.Spur.StripSpur.Main (4.9s)
+  | ✔ [18630/18687] Built TSPConstant.Upper.Spur.StripSpur (3.2s)
+  | ✔ [18632/18687] Built TSPConstant.Upper.Spur.CouplingSpur.Strip (3.9s)
+  | ✔ [18634/18687] Built TSPConstant.Upper.Spur.CouplingSpur.Walk (3.9s)
+  | ✔ [18636/18687] Built TSPConstant.Upper.Spur.CouplingSpur.Finite (4.2s)
+  | ✔ [18638/18687] Built TSPConstant.Upper.Coupling (19s)
+  | ✔ [18640/18687] Built TSPConstant.Upper.Spur.CouplingSpur (4.6s)
+  | ✔ [18642/18687] Built TSPConstant.Upper.Spur.Forest (3.1s)
+  | ✔ [18644/18687] Built TSPConstant.Upper.CertSound (6.9s)
+  | ✔ [18646/18687] Built TSPConstant2.Upper.CheckSpec (3.0s)
+  | ✔ [18648/18687] Built TSPConstant.Upper.Final (3.7s)
+  | ✔ [18650/18687] Built TSPConstant.Upper.CertSound.NoSpur (3.2s)
+  | ✔ [18652/18687] Built TSPConstant.Upper.Spur.TablesSound.Data (4.8s)
+  | ✔ [18654/18687] Built TSPConstant.Upper.Spur.TablesSound.Check (7.8s)
+  | ✔ [18656/18687] Built TSPConstant.Upper.Spur.TablesSound (3.9s)
+  | ✔ [18658/18687] Built TSPConstant2.Upper.BlockSound (6.7s)
+  | ✔ [18660/18687] Built TSPConstant2.Upper.U2Sound (3.0s)
+  | ✔ [18662/18687] Built TSPConstant2.Upper.InstU2 (3.1s)
+  | ✔ [18664/18687] Built TSPConstant2.Upper.Audit (2.0s)
+  | ✔ [18666/18687] Built TSPConstant2.Upper.Guard (3.1s)
+  | ✔ [18668/18687] Built TSPConstant2 (2.9s)
+  | ✔ [18671/18687] Built TSPShardsSmall2.Upper.U2Small (138s)
+  | ✔ [18673/18687] Built TSPShardsSmall2 (210ms)
+  | ✔ [18676/18687] Built TSPMainSmall2.Upper (3.2s)
+  | ✔ [18678/18687] Built TSPAudit2.Upper (2.9s)
+  | ✔ [18680/18687] Built TSPMainSmall2.Guard (3.0s)
+  | ✔ [18682/18687] Built TSPAudit2 (2.0s)
+  | ✔ [18685/18687] Built TSPMainSmall2 (2.0s)
+  | Build completed successfully (18687 jobs).
+=== exit code 0 after 217 s | end 2026-12-17T03:29:53Z
+=== container memory peak so far: /sys/fs/cgroup/memory.peak 18435452928
+=== /usr/bin/time -v lake build TSPShards2.Upper.U2 | start 2026-12-17T03:29:53Z
+  | ✔ [265/266] Built TSPShards2.Upper.U2 (87241s)
+  | Build completed successfully (266 jobs).
+  | 	User time (seconds): 1818825.87
+  | 	System time (seconds): 334.71
+  | 	Percent of CPU this job got: 2085%
+  | 	Elapsed (wall clock) time (h:mm:ss or m:ss): 24:14:02
+  | 	Maximum resident set size (kbytes): 29831328
+  | 	Exit status: 0
+  last lines:
+  | ✔ [265/266] Built TSPShards2.Upper.U2 (87241s)
+  | Build completed successfully (266 jobs).
+  | 	Command being timed: "lake build TSPShards2.Upper.U2"
+  | 	User time (seconds): 1818825.87
+  | 	System time (seconds): 334.71
+  | 	Percent of CPU this job got: 2085%
+  | 	Elapsed (wall clock) time (h:mm:ss or m:ss): 24:14:02
+  | 	Average shared text size (kbytes): 0
+  | 	Average unshared data size (kbytes): 0
+  | 	Average stack size (kbytes): 0
+  | 	Average total size (kbytes): 0
+  | 	Maximum resident set size (kbytes): 29831328
+  | 	Average resident set size (kbytes): 0
+  | 	Major (requiring I/O) page faults: 6
+  | 	Minor (reclaiming a frame) page faults: 2826433
+  | 	Voluntary context switches: 876376
+  | 	Involuntary context switches: 65778774
+  | 	Swaps: 0
+  | 	File system inputs: 544
+  | 	File system outputs: 80
+  | 	Socket messages sent: 0
+  | 	Socket messages received: 0
+  | 	Signals delivered: 0
+  | 	Page size (bytes): 4096
+  | 	Exit status: 0
+=== exit code 0 after 87243 s | end 2026-12-18T03:43:56Z
+=== container memory peak so far: /sys/fs/cgroup/memory.peak 37748736000
+=== lake build TSPMain2 | start 2026-12-18T03:43:56Z
+  | ✔ [18665/18673] Built TSPMain2.Upper (9.0s)
+  | ✔ [18667/18673] Built TSPMain2.Audit (3.6s)
+  | ✔ [18669/18673] Built TSPMain2.Guard (3.8s)
+  | ✔ [18671/18673] Built TSPMain2 (3.6s)
+  | Build completed successfully (18673 jobs).
+  last lines:
+  | warning: TSPConstant/OKeefe/Upper/DP.lean: imports `Mathlib.Data.Fintype.BigOperators` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+  | warning: TSPConstant/OKeefe/Upper/DP.lean: imports `Mathlib.Data.Fintype.Pi` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+  | warning: TSPConstant/OKeefe/Upper/DP.lean: imports `Mathlib.Data.Fintype.Prod` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+  | ⚠ [18265/18673] Replayed TSPConstant.OKeefe.Upper.StripDPGeneric
+  | warning: TSPConstant/OKeefe/Upper/StripDPGeneric.lean: imports `Mathlib.MeasureTheory.Integral.Prod` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+  | warning: TSPConstant/OKeefe/Upper/StripDPGeneric.lean: imports `Mathlib.MeasureTheory.Constructions.Pi` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+  | ⚠ [18266/18673] Ran TSPConstant.OKeefe.Upper.StripDPGeneric:irArts
+  | warning: TSPConstant/OKeefe/Upper/StripDPGeneric.lean: imports `Mathlib.MeasureTheory.Integral.Prod` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+  | warning: TSPConstant/OKeefe/Upper/StripDPGeneric.lean: imports `Mathlib.MeasureTheory.Constructions.Pi` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+  | ⚠ [18267/18673] Replayed TSPConstant.OKeefe.Upper.PoissonRenewal
+  | warning: TSPConstant/OKeefe/Upper/PoissonRenewal.lean: imports `Mathlib.Analysis.SpecialFunctions.ExpDeriv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+  | warning: TSPConstant/OKeefe/Upper/PoissonRenewal.lean: imports `Mathlib.Analysis.Calculus.MeanValue` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+  | ⚠ [18268/18673] Ran TSPConstant.OKeefe.Upper.PoissonRenewal:irArts
+  | warning: TSPConstant/OKeefe/Upper/PoissonRenewal.lean: imports `Mathlib.Analysis.SpecialFunctions.ExpDeriv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+  | warning: TSPConstant/OKeefe/Upper/PoissonRenewal.lean: imports `Mathlib.Analysis.Calculus.MeanValue` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+  | ⚠ [18543/18673] Replayed TSPConstant.Upper.Spur.TablesSound.Area
+  | warning: TSPConstant/Upper/Spur/TablesSound/Area.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+  | ⚠ [18544/18673] Ran TSPConstant.Upper.Spur.TablesSound.Area:irArts
+  | warning: TSPConstant/Upper/Spur/TablesSound/Area.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+  | ⚠ [18545/18673] Replayed TSPConstant.Upper.Statements
+  | warning: TSPConstant/Upper/Statements.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+  | ⚠ [18546/18673] Ran TSPConstant.Upper.Statements:irArts
+  | warning: TSPConstant/Upper/Statements.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+  | ⚠ [18549/18673] Replayed TSPConstant.Upper.EdgeBound.Mixture
+  | warning: TSPConstant/Upper/EdgeBound/Mixture.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+  | ⚠ [18550/18673] Ran TSPConstant.Upper.EdgeBound.Mixture:irArts
+  | warning: TSPConstant/Upper/EdgeBound/Mixture.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+  | ⚠ [18625/18673] Replayed TSPConstant.Num.Model
+  | warning: TSPConstant/Num/Model.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+  | ⚠ [18626/18673] Ran TSPConstant.Num.Model:irArts
+  | warning: TSPConstant/Num/Model.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+  | ⚠ [18627/18673] Replayed TSPConstant.Num.ElemSound.Basic
+  | warning: TSPConstant/Num/ElemSound/Basic.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+  | ⚠ [18628/18673] Ran TSPConstant.Num.ElemSound.Basic:irArts
+  | warning: TSPConstant/Num/ElemSound/Basic.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+  | ✔ [18665/18673] Built TSPMain2.Upper (9.0s)
+  | ✔ [18667/18673] Built TSPMain2.Audit (3.6s)
+  | ✔ [18669/18673] Built TSPMain2.Guard (3.8s)
+  | ✔ [18671/18673] Built TSPMain2 (3.6s)
+  | Build completed successfully (18673 jobs).
+=== exit code 0 after 21 s | end 2026-12-18T03:44:17Z
+=== container memory peak so far: /sys/fs/cgroup/memory.peak 37748736000
+=== lake env lean cluster/print_axioms_u2.lean | start 2026-12-18T03:44:17Z
+  | TSPMain2.bhh_upper_bound_083265 (β : ℝ) (hβ : BHHBounds.IsBHHConstant β) : β ≤ 83265 / 10 ^ 5
+  | TSPMain2.expectedTourLength_le_083265 (ε : ℝ) :
+  |   ε > 0 → ∀ᶠ (n : ℕ) in Filter.atTop, BHHBounds.expectedTourLength n / √↑n ≤ 83265 / 10 ^ 5 + ε
+  | TSPShards2.Upper.certifyU2_U2 :
+  |   TSPCheck2.Upper.certifyU2 TSPCheck2.Upper.instU2 TSPCheck2.Upper.layU2 35 24 83265000 = true
+  | 'TSPMain2.bhh_upper_bound_083265' depends on axioms: [propext,
+  |  Classical.choice,
+  |  Quot.sound,
+  |  TSPShards2.Upper.certifyU2_U2._native.native_decide.ax_1_1]
+  | 'TSPMain2.expectedTourLength_le_083265' depends on axioms: [propext,
+  |  Classical.choice,
+  |  Quot.sound,
+  |  TSPShards2.Upper.certifyU2_U2._native.native_decide.ax_1_1]
+  | 'TSPMain2.limit_le_083265' depends on axioms: [propext,
+  |  Classical.choice,
+  |  Quot.sound,
+  |  TSPShards2.Upper.certifyU2_U2._native.native_decide.ax_1_1]
+=== exit code 0 after 5 s | end 2026-12-18T03:44:21Z
+=== container memory peak so far: /sys/fs/cgroup/memory.peak 37748736000
+=== lake env lean cluster/print_axioms_ci.lean | start 2026-12-18T03:44:21Z
+  | TSPMain2.upper_3x4U2 (β : ℝ) (hβ : BHHBounds.IsBHHConstant β) : β ≤ 85296646 / 10 ^ 8
+  | 'TSPMain2.upper_3x4U2' depends on axioms: [propext,
+  |  Classical.choice,
+  |  Quot.sound,
+  |  TSPShardsSmall2.Upper.certifyU2_3x4U2._native.native_decide.ax_1_1]
+  | 'TSPMain2.expectedTourLength_le_3x4U2' depends on axioms: [propext,
+  |  Classical.choice,
+  |  Quot.sound,
+  |  TSPShardsSmall2.Upper.certifyU2_3x4U2._native.native_decide.ax_1_1]
+  | 'TSPConstant2.upper_U2_of_certifyU2' depends on axioms: [propext, Classical.choice, Quot.sound]
+  | 'TSPConstant2.represents_U2' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== exit code 0 after 5 s | end 2026-12-18T03:44:26Z
+=== container memory peak so far: /sys/fs/cgroup/memory.peak 37748736000
+bootstrap end 2026-12-18T03:44:26Z, failed commands: 0
