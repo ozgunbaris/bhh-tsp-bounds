@@ -3,6 +3,8 @@
 This folder holds the paper "Local dual solutions and finite-state certificates for the Euclidean traveling
 salesman constant" and its supplement (PDF only), with the programs, the job files that ran, the saved job outputs
 and the test logs behind three new bounds for the Euclidean traveling salesman constant β.
+To cite the paper, use the entry `KirCetin2026b` of the section on citing in the top-level `README.md`
+(DOI 10.5281/zenodo.25401552, release v2.0).
 
 - **β ≥ 0.66905929834486733: verified computation with directed rounding, not yet checked in Lean.** The bound
   keeps the terms B_3 of the paper in `../paper` and replaces its gap term, degree term and closed-group term by a

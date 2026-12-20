@@ -4,7 +4,30 @@
 
 Authors: Özgün Barış Kır ([@ozgunbaris](https://github.com/ozgunbaris)) and Bora Çetin ([@bcet78](https://github.com/bcet78)).
 
-To cite this work, use the Zenodo DOI 10.5281/zenodo.24704779 (all versions) or the box "Cite this repository" of GitHub.
+To cite this work, cite the paper whose bounds you use, or use the box "Cite this repository" of GitHub (it gives the
+first entry below). The Zenodo DOI 10.5281/zenodo.24704779 covers all versions of the repository.
+
+```bibtex
+@misc{KirCetin2026b,
+  author       = {K{\i}r, {\"O}zg{\"u}n Bar{\i}{\c{s}} and {\c{C}}etin, Bora},
+  title        = {Local dual solutions and finite-state certificates for the {E}uclidean traveling salesman constant},
+  year         = {2026},
+  month        = dec,
+  note         = {Preprint, 18 December 2026, with a supplement. Bounds $0.66905 \le \beta \le 0.83034$ and $\beta \le 0.83265$ (Lean 4).
+                  Release v2.0, folder \texttt{phase2}, of \url{https://github.com/ozgunbaris/bhh-tsp-bounds}},
+  doi          = {10.5281/zenodo.25401552}
+}
+
+@misc{KirCetin2026,
+  author       = {K{\i}r, {\"O}zg{\"u}n Bar{\i}{\c{s}} and {\c{C}}etin, Bora},
+  title        = {Bounds $0.6656 \le \beta \le 0.8356$ for the {E}uclidean traveling salesman constant},
+  year         = {2026},
+  month        = nov,
+  note         = {Preprint, 28 November 2026, revised 30 November 2026; Lean 4 proof of both bounds in release v1.4.
+                  \url{https://github.com/ozgunbaris/bhh-tsp-bounds}},
+  doi          = {10.5281/zenodo.25054310}
+}
+```
 
 **Phase 2 (18 December 2026).** The folder `phase2` holds the paper "Local dual solutions and finite-state
 certificates for the Euclidean traveling salesman constant" and its supplement (PDF only), with the programs, job

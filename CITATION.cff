@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use these bounds, the programs or the logs, please cite the paper as below."
+message: "If you use these bounds, the programs or the logs, please cite the paper below; for the bounds 0.6656 ≤ β ≤ 0.8356 and their Lean 4 proof, also cite the first paper listed under references."
 title: "Bounds for the Euclidean traveling salesman constant: 0.6656 ≤ β ≤ 0.8356 (Lean 4) and 0.66905 ≤ β ≤ 0.83034 (phase 2), papers, supplements, programs, logs and Lean proofs"
 type: software
 authors:
@@ -41,7 +41,7 @@ abstract: >-
   verified numbers. Preprints, not peer reviewed.
 preferred-citation:
   type: report
-  title: "Bounds 0.6656 ≤ β ≤ 0.8356 for the Euclidean traveling salesman constant"
+  title: "Local dual solutions and finite-state certificates for the Euclidean traveling salesman constant"
   authors:
     - family-names: "Kır"
       given-names: "Özgün Barış"
@@ -50,14 +50,14 @@ preferred-citation:
       given-names: "Bora"
       affiliation: "Operations, Information and Decisions Department, The Wharton School, University of Pennsylvania"
   year: 2026
-  month: 11
+  month: 12
   status: preprint
-  doi: "10.5281/zenodo.24704779"
-  url: "https://github.com/ozgunbaris/bhh-tsp-bounds"
-  notes: "Draft of 28 November 2026, revised 30 November 2026; first public release 1 December 2026."
+  doi: "10.5281/zenodo.25401552"
+  url: "https://github.com/ozgunbaris/bhh-tsp-bounds/tree/v2.0/phase2"
+  notes: "Preprint of 18 December 2026, with a supplement (phase2/paper); bounds 0.66905 ≤ β ≤ 0.83034 and β ≤ 0.83265 (Lean 4)."
 references:
   - type: report
-    title: "Local dual solutions and finite-state certificates for the Euclidean traveling salesman constant"
+    title: "Bounds 0.6656 ≤ β ≤ 0.8356 for the Euclidean traveling salesman constant"
     authors:
       - family-names: "Kır"
         given-names: "Özgün Barış"
@@ -66,7 +66,8 @@ references:
         given-names: "Bora"
         affiliation: "Operations, Information and Decisions Department, The Wharton School, University of Pennsylvania"
     year: 2026
-    month: 12
+    month: 11
     status: preprint
-    url: "https://github.com/ozgunbaris/bhh-tsp-bounds/tree/main/phase2"
-    notes: "Draft of 18 December 2026, with a supplement; PDF files in phase2/paper."
+    doi: "10.5281/zenodo.25054310"
+    url: "https://github.com/ozgunbaris/bhh-tsp-bounds"
+    notes: "Draft of 28 November 2026, revised 30 November 2026; first public release 1 December 2026; Lean 4 proof of both bounds in release v1.4 (10 December 2026)."
