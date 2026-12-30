@@ -17,6 +17,12 @@ identifiers:
     value: "10.5281/zenodo.24704779"
     description: "Zenodo archive, all versions"
   - type: doi
+    value: "10.5281/zenodo.25775369"
+    description: "Zenodo archive of release v2.2 (Lean proofs of 0.6682 ≤ β ≤ 0.83034)"
+  - type: doi
+    value: "10.5281/zenodo.25775365"
+    description: "Zenodo archive of release v2.1 (announcement)"
+  - type: doi
     value: "10.5281/zenodo.25401552"
     description: "Zenodo archive of release v2.0"
   - type: doi
@@ -36,8 +42,9 @@ abstract: >-
   Proofs and verified computations of bounds for the Beardwood-Halton-Hammersley constant β of the
   Euclidean traveling salesman problem in the unit square. Lean 4 checks 0.6656 ≤ β ≤ 0.8356 and
   β ≤ 0.83265. Verified computations with directed rounding give β ≥ 0.66905929834486733 and
-  β ≤ 0.8303360210786971 (phase 2, folder phase2, paper and supplement as PDF files); their Lean
-  checks are in progress. The repository holds the programs, logs and cluster job files behind the
+  β ≤ 0.8303360210786971 (phase 2, folder phase2, paper and supplement as PDF files). Lean 4 also
+  checks 0.6682 ≤ β ≤ 0.83034 (folder lean_phase2). The folder announcement holds a note with newer
+  bounds whose proofs are not public yet. The repository holds the programs, logs and cluster job files behind the
   verified numbers. Preprints, not peer reviewed.
 preferred-citation:
   type: report

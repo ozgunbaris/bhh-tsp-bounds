@@ -46,9 +46,10 @@ what Lean trusts and how the proofs were checked. The code has not been peer rev
 **Phase 2 (18 December 2026).** The folder `phase2` holds the paper "Local dual solutions and finite-state
 certificates for the Euclidean traveling salesman constant" and its supplement (PDF only), with the programs, job
 files and logs behind β ≥ 0.66905929834486733 and β ≤ 0.8303360210786971 (verified computations with directed
-rounding, not yet checked in Lean). Lean 4 checks β ≤ 0.83265 (`TSPMain2.bhh_upper_bound_083265`, cluster build
+rounding). Lean 4 checks β ≤ 0.83265 (`TSPMain2.bhh_upper_bound_083265`, cluster build
 of 17 to 18 December 2026, folder `phase2/upper/u2/lean2`; axioms `propext`, `Classical.choice`, `Quot.sound` and one
-`native_decide` shard axiom). Lean checks of the two new bounds are in progress. The new paper has been
+`native_decide` shard axiom). Since 29 December 2026 Lean 4 also
+checks β ≤ 0.83034 and β ≥ 0.6682 (folder `lean_phase2`); 0.66905 itself has no Lean proof. The new paper has been
 reviewed by the authors but has not been peer reviewed; we share it now so that the latest bounds are available to
 the community, and we are responsible for any mistakes. `phase2/README.md` lists the files and the one-second check
 `python3 phase2/assemble/final_bound_phase2.py`. The folders `paper`, `cert`, `lean` and the other folders of v1.4
