@@ -1,0 +1,8 @@
+SHA-256 fingerprints of the files behind the announcement of 29 December 2026
+(the files are not public yet; the authors keep these versions unchanged)
+
+f7dbed87ef176534c89dcf6348ba37ab578a2248b63d962dbe3801f319f58ed5  plane1.pdf                     first manuscript on the plane with its supplement
+9d702a7d194e4dd820648b5cdf7422a39585e5b9a13237899f15aec9f71e9694  plane2.pdf                     second manuscript on the plane (upper bound 0.8165241)
+d1d8b979f33f60a9019b31729f197690b5101f314d132f69d4145cdb4ec44783  plane_archive.tar.xz           programs, tables up to 20 MB and logs of both manuscripts on the plane
+c7df6edb474ad0dff0936d633d0a7a7f831946f81138324655c726a808fd7c73  manuscript3.pdf                third manuscript (dimensions 3 to 5 and every dimension) with its companion
+03789233e1dc3ec7f0b3d682c960773f018bd04c2d89b93d7a9f19bc07219e2f  manuscript3_archive.tar.xz     programs, tables up to 20 MB and logs of the third manuscript

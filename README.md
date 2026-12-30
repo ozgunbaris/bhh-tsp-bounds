@@ -29,6 +29,15 @@ first entry below). The Zenodo DOI 10.5281/zenodo.24704779 covers all versions o
 }
 ```
 
+**Announcement (29 December 2026).** The folder `announcement` holds a one-page note with new bounds:
+0.6791579 ≤ β ≤ 0.8165241 in the plane, 0.6739688 ≤ β₃ ≤ 0.8652282, 0.7047711 ≤ β₄ ≤ 0.9512954 and
+0.7349913 ≤ β₅ ≤ 1.0243355 for dimensions 3 to 5, and bounds for every dimension. The proofs are in three
+manuscripts that are not public yet, and neither are the programs, so these bounds cannot be checked with the files
+of this repository.
+The file `announcement/FINGERPRINTS.txt` lists the SHA-256 fingerprints of the manuscripts and of
+the archives with programs, tables up to 20 MB and logs as they were on this date. The note has been reviewed by the authors; the proofs have not
+been peer reviewed. All other folders are unchanged.
+
 **Phase 2 (18 December 2026).** The folder `phase2` holds the paper "Local dual solutions and finite-state
 certificates for the Euclidean traveling salesman constant" and its supplement (PDF only), with the programs, job
 files and logs behind β ≥ 0.66905929834486733 and β ≤ 0.8303360210786971 (verified computations with directed
