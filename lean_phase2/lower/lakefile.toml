@@ -1,0 +1,37 @@
+name = "TSPLower2"
+version = "0.1.0"
+keywords = ["math"]
+defaultTargets = ["TSPCheckL2", "TSPConstantL2", "TSPShardsL2", "TSPMainSmallL2"]
+
+[leanOptions]
+relaxedAutoImplicit = false
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "TSPConstant"
+path = "../../lean"
+
+[[lean_lib]]
+name = "TSPCheckL2"
+globs = ["TSPCheckL2.*"]
+precompileModules = true
+
+[[lean_lib]]
+name = "TSPConstantL2"
+globs = ["TSPConstantL2.*"]
+
+[[lean_lib]]
+name = "TSPShardsL2"
+globs = ["TSPShardsL2.*"]
+
+[[lean_lib]]
+name = "TSPMainL2"
+globs = ["TSPMainL2.*"]
+
+[[lean_lib]]
+name = "TSPMainSmallL2"
+globs = ["TSPMainSmallL2.*"]
+
+[[lean_lib]]
+name = "TSPAuditL2"
+globs = ["TSPAuditL2.*"]

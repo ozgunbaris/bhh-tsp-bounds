@@ -9,7 +9,7 @@ authors:
   - family-names: "Çetin"
     given-names: "Bora"
     affiliation: "Operations, Information and Decisions Department, The Wharton School, University of Pennsylvania"
-version: "v2.1"
+version: "v2.2"
 date-released: "2026-12-29"
 doi: "10.5281/zenodo.24704779"
 identifiers:
@@ -26,7 +26,7 @@ identifiers:
     value: "10.5281/zenodo.24704780"
     description: "Zenodo archive of release v1.3"
 repository-code: "https://github.com/ozgunbaris/bhh-tsp-bounds"
-url: "https://github.com/ozgunbaris/bhh-tsp-bounds/releases/tag/v2.1"
+url: "https://github.com/ozgunbaris/bhh-tsp-bounds/releases/tag/v2.2"
 keywords:
   - "Beardwood-Halton-Hammersley constant"
   - "Euclidean traveling salesman problem"

@@ -1,0 +1,37 @@
+name = "TSPBounds2"
+version = "0.1.0"
+keywords = ["math"]
+defaultTargets = ["TSPCheck2", "TSPConstant2", "TSPShardsSmall2", "TSPMainSmall2", "TSPAudit2"]
+
+[[require]]
+name = "TSPConstant"
+path = "../../lean"
+
+[[lean_lib]]
+name = "TSPCheck2"
+globs = ["TSPCheck2.*"]
+precompileModules = true
+
+[[lean_lib]]
+name = "TSPConstant2"
+globs = ["TSPConstant2.*"]
+
+[[lean_lib]]
+name = "TSPShardsSmall2"
+globs = ["TSPShardsSmall2.*"]
+
+[[lean_lib]]
+name = "TSPMainSmall2"
+globs = ["TSPMainSmall2.*"]
+
+[[lean_lib]]
+name = "TSPAudit2"
+globs = ["TSPAudit2.*"]
+
+[[lean_lib]]
+name = "TSPShards2"
+globs = ["TSPShards2.*"]
+
+[[lean_lib]]
+name = "TSPMain2"
+globs = ["TSPMain2.*"]

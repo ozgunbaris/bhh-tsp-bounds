@@ -1,0 +1,37 @@
+name = "TSPBounds3"
+version = "0.1.0"
+keywords = ["math"]
+defaultTargets = ["TSPCheck3", "TSPConstant3", "TSPShardsSmall3", "TSPMainSmall3", "TSPAudit3"]
+
+[[require]]
+name = "TSPBounds2"
+path = "../upper"
+
+[[lean_lib]]
+name = "TSPCheck3"
+globs = ["TSPCheck3.*"]
+precompileModules = true
+
+[[lean_lib]]
+name = "TSPConstant3"
+globs = ["TSPConstant3.*"]
+
+[[lean_lib]]
+name = "TSPShardsSmall3"
+globs = ["TSPShardsSmall3.*"]
+
+[[lean_lib]]
+name = "TSPMainSmall3"
+globs = ["TSPMainSmall3.*"]
+
+[[lean_lib]]
+name = "TSPAudit3"
+globs = ["TSPAudit3.*"]
+
+[[lean_lib]]
+name = "TSPShards3"
+globs = ["TSPShards3.*"]
+
+[[lean_lib]]
+name = "TSPMain3"
+globs = ["TSPMain3.*"]

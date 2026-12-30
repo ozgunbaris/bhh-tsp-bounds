@@ -38,6 +38,11 @@ The file `announcement/FINGERPRINTS.txt` lists the SHA-256 fingerprints of the m
 the archives with programs, tables up to 20 MB and logs as they were on this date. The note has been reviewed by the authors; the proofs have not
 been peer reviewed. All other folders are unchanged.
 
+**Lean proofs of 0.6682 ≤ β ≤ 0.83034 (29 December 2026).** The folder `lean_phase2` holds Lean 4 proofs of
+these two bounds. The upper bound is the one of release v2.0; the Lean proof of the lower bound covers 0.6682, slightly less
+than the 0.66905 of that release. The large finite computations run as compiled code. `lean_phase2/README.md` explains
+what Lean trusts and how the proofs were checked. The code has not been peer reviewed.
+
 **Phase 2 (18 December 2026).** The folder `phase2` holds the paper "Local dual solutions and finite-state
 certificates for the Euclidean traveling salesman constant" and its supplement (PDF only), with the programs, job
 files and logs behind β ≥ 0.66905929834486733 and β ≤ 0.8303360210786971 (verified computations with directed
